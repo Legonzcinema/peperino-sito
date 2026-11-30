@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peperino — Quanto ti conoscono davvero?</title>
+<meta name="description" content="Peperino è il quiz piccante tra amici: scrivi la verità su di te, loro devono riconoscerla tra tre bugie. Gratis, in 2 minuti, solo per maggiorenni.">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:title" content="Peperino — Quanto ti conoscono davvero?">
+<meta property="og:description" content="Il quiz piccante tra amici. Scrivi la verità, loro devono riconoscerla tra tre bugie.">
+<meta property="og:image" content="img/icon.png">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0C;--s1:#18181D;--s2:#232329;--line:#2E2E36;--mut:#A1A1AA;--mut2:#8A8A94;--pink:#FF5C93;--lil:#C7B5FF;
+--g1:linear-gradient(135deg,#E8155F 0%,#C4127A 50%,#9B1BD4 100%);--g2:linear-gradient(135deg,#D9CCFF 0%,#FFB3CF 100%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.gtext{background:linear-gradient(90deg,#FF5C93,#C7B5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl{background:var(--g1);border-radius:14px;padding:0 10px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,10,12,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.navlinks{display:flex;gap:26px;align-items:center;font-weight:600;font-size:15px}
+.navlinks a{text-decoration:none;color:var(--mut)}
+.navlinks a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn.p{background:var(--g1);color:#fff}
+.btn.w{background:#fff;color:#0A0A0C}
+.btn.o{background:transparent;color:#fff;border:1.5px solid var(--line)}
+.btn.s{min-height:42px;padding:0 18px;font-size:14px}
+.btn.dis{opacity:.75;cursor:default}
+.glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(10px)}
+section{position:relative;padding:90px 0;overflow:hidden}
+h1{font-size:clamp(42px,6.4vw,76px);line-height:1.02;letter-spacing:-.04em;margin:0 0 20px;font-weight:800}
+h2{font-size:clamp(32px,4.2vw,50px);line-height:1.06;letter-spacing:-.035em;margin:0 0 16px;font-weight:800}
+h3{font-size:20px;margin:0 0 8px;letter-spacing:-.02em}
+p{line-height:1.6}
+.lead{font-size:clamp(19px,2vw,24px);color:var(--mut);max-width:560px;margin:0 0 30px;font-weight:600}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-bottom:16px}
+.hero{padding:56px 0 70px;overflow:hidden;position:relative}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.store{display:inline-flex;align-items:center;gap:12px;background:#fff;color:#0A0A0C;border-radius:16px;padding:10px 20px 10px 16px;text-decoration:none;min-height:58px}
+.store small{display:block;font-size:11px;font-weight:600;opacity:.7}
+.store b{display:block;font-size:17px;line-height:1.1}
+.store.dis{opacity:.8}
+.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:var(--mut2);font-size:14px;font-weight:600}
+.meta span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--pink)}
+.phones{position:relative;height:620px}
+.phone{position:absolute;width:290px;border-radius:44px;padding:10px;background:#1b1b21;border:1px solid #33333c;box-shadow:0 40px 80px -20px rgba(232,21,95,.35)}
+.phone img{display:block;width:100%;border-radius:34px}
+.phone.a{right:40px;top:10px;transform:rotate(4deg);z-index:2}
+.phone.b{right:230px;top:90px;transform:rotate(-7deg);width:250px;opacity:.95}
+.bubble{position:absolute;z-index:3;background:#fff;color:#0A0A0C;border-radius:20px;padding:12px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
+.bubble svg{width:34px;height:34px;border-radius:50%;flex-shrink:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:28px;padding:26px}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--g1);display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:16px}
+.step img{width:100%;border-radius:22px;margin-top:18px;border:1px solid var(--line)}
+.step p{color:var(--mut);margin:0}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.feat .card p{color:var(--mut);margin:0;font-size:15px}
+.ic{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.packs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.pack{font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--line)}
+.pack.hot{background:linear-gradient(135deg,#E5261C,#9E0B0F);border-color:transparent}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.price .big{font-size:56px;font-weight:800;letter-spacing:-.04em}
+.price ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:10px;color:var(--mut)}
+.price li{display:flex;gap:10px;align-items:flex-start}
+.price li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);margin-top:8px;flex-shrink:0}
+.ios{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:36px;padding:44px;overflow:hidden;position:relative}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;background:var(--g1);padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.field{width:100%;min-height:54px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);color:#fff;font-size:16px;padding:0 18px;font-family:inherit}
+.field:focus{outline:none;border-color:var(--pink)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);line-height:1.45;margin:12px 0}
+.err{color:var(--pink);font-size:13px;min-height:18px;margin:0 0 10px}
+details{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:20px 24px}
+details+details{margin-top:12px}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--pink);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin:12px 0 0}
+.final{text-align:center}
+.final .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--mut2);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer a{color:var(--mut);text-decoration:none}
+.legal{font-size:12px;line-height:1.6;margin:10px 0 0;color:var(--mut2)}
+footer a:hover{color:#fff}
+.flinks{display:flex;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#fff;color:#0A0A0C;font-weight:700;padding:14px 20px;border-radius:999px;z-index:50;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.center{text-align:center}
+.tiny{color:var(--mut2);font-size:14px;font-weight:600;margin:16px 0 0}
+.vidwrap{position:relative;height:640px}
+.phone.v{position:absolute;left:50%;top:0;margin-left:-160px;width:320px;transform:rotate(3deg);z-index:2}
+.phone video{display:block;width:100%;border-radius:34px;background:#0A0A0C;aspect-ratio:9/16;object-fit:cover}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:34px}
+.shots figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.phone.s{position:relative;width:100%;max-width:280px}
+.shots figure:nth-child(1) .phone{transform:rotate(-3deg)}.shots figure:nth-child(3) .phone{transform:rotate(3deg)}
+.phone.s img{aspect-ratio:9/16;object-fit:cover;object-position:top}
+figcaption{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+figcaption b{width:32px;height:32px;border-radius:50%;background:var(--g1);display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.slogan{max-width:860px;margin:0 auto 26px;font-size:clamp(30px,4.4vw,54px)}
+.euro{font-size:clamp(56px,8vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:22px}
+:root{--ok2:#7CD992}
+.free2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fh{font-size:24px;margin:0 0 6px}
+.ticks{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px;color:var(--mut);font-size:16px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.ticks li:before{content:"";width:18px;height:18px;flex-shrink:0;margin-top:2px;border-radius:50%;background:var(--ok2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230A0A0C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.ticks b{color:#fff}
+.ticks.paid{display:inline-grid;grid-template-columns:repeat(2,auto);gap:10px 28px;text-align:left;margin:0 auto 18px}
+.ticks.paid li:before{background-color:var(--pink)}
+.euro .hl{border-radius:30px;padding:0 26px}
+.pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pl{display:inline-flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:8px 20px 8px 8px;font-weight:700;font-size:16px}
+.pl i{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.row2{display:flex;gap:10px}
+.row2 .field{flex:1}
+details{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:18px 22px;margin-top:12px}
+@media (max-width:900px){
+  .vidwrap{height:560px;margin-top:6px}
+  .phone.v{width:280px;margin-left:-140px}
+  .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:30px -22px 0;padding:0 22px 10px}
+  .shots figure{flex:0 0 72%;scroll-snap-align:center}
+  .hero{text-align:center}.hero .ctas{justify-content:center}.lead{margin-left:auto;margin-right:auto}
+  .row2{flex-direction:column}
+  .free2{grid-template-columns:1fr}
+  .ticks.paid{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .hero .grid,.ios,.price{grid-template-columns:1fr}
+  .phones{height:540px;margin-top:10px}
+  .phone.a{right:50%;margin-right:-150px;width:270px}
+  .phone.b{display:none}
+  .steps,.feat{grid-template-columns:1fr}
+  .navlinks a.hide{display:none}
+  .ios{padding:30px 24px}
+  section{padding:64px 0}
+}
+@media (max-width:480px){ .navlinks{gap:14px} .btn{width:100%} .ctas .store{width:100%;justify-content:center} .bubble{font-size:13px} }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Peperino"><svg id="logoNav" aria-hidden="true"></svg>peperino</a>
+  <div class="navlinks"><a class="hide" href="#come">Come si gioca</a><a class="hide" href="#faq">Domande</a><a class="btn p s" href="gioca/index.html">Gioca ora</a></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="glow" style="right:-120px;top:-60px;width:620px;height:620px;background:radial-gradient(circle,rgba(232,21,95,.55) 0%,rgba(0,0,0,0) 65%)"></div>
+  <div class="glow" style="left:-200px;top:300px;width:520px;height:520px;background:radial-gradient(circle,rgba(155,27,212,.35) 0%,rgba(0,0,0,0) 65%)"></div>
+  <div class="wrap grid">
+    <div style="position:relative">
+      <h1>Quanto ti conoscono <span class="hl">davvero?</span></h1>
+      <p class="lead">Il quiz piccante da fare in due o in gruppo.</p>
+      <div class="ctas" id="heroCtas"></div>
+      <p class="tiny">Gratis · 18+</p>
+    </div>
+    <div class="vidwrap">
+      <div class="phone v"><video src="img/spot.mp4" poster="img/spot-poster.jpg" autoplay muted loop playsinline aria-label="Spot di Peperino"></video></div>
+      <div class="bubble" style="left:0;top:90px" data-face="Giulia">Giulia ti ha sfidato</div>
+      <div class="bubble" style="right:0;bottom:80px" data-face="Marco">Marco: 9/12</div>
+    </div>
+  </div>
+</header>
+
+<section id="come">
+  <div class="wrap">
+    <h2 class="center">Si gioca così</h2>
+    <div class="shots">
+      <figure><div class="phone s"><img src="img/00b_home.jpg" alt="Crea il quiz" loading="lazy"></div><figcaption><b>1</b>Scrivi la verità</figcaption></figure>
+      <figure><div class="phone s"><img src="img/05_question.jpg" alt="Una domanda" loading="lazy"></div><figcaption><b>2</b>Gli amici indovinano</figcaption></figure>
+      <figure><div class="phone s"><img src="img/07_results.jpg" alt="I risultati" loading="lazy"></div><figcaption><b>3</b>Scopri chi ti conosce</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="free2">
+      <div class="card"><span class="eyebrow" style="color:var(--ok2)">Sempre gratis</span><h3 class="fh">Per chi risponde</h3><ul class="ticks"><li>Rispondi dall'app, oppure al volo dal link</li><li>Nessuna registrazione</li><li>Il tuo verdetto e il tuo titolo</li></ul></div>
+      <div class="card"><span class="eyebrow" style="color:var(--ok2)">Sempre gratis</span><h3 class="fh">Per chi crea</h3><ul class="ticks"><li>Quiz e inviti illimitati</li><li>Chi ti conosce meglio, svelato</li><li>Il verdetto di ogni amico</li><li><span><b>Chiave d'oro</b>: con 5 amici, una verità in regalo</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="price1">
+  <div class="glow" style="left:50%;top:10%;margin-left:-340px;width:680px;height:520px;background:radial-gradient(ellipse,rgba(232,21,95,.42) 0%,rgba(0,0,0,0) 65%)"></div>
+  <div class="wrap center" style="position:relative">
+    <h2 class="slogan">Quanto avresti pagato per sapere le <span class="gtext">scomode verità</span>… o le <span class="gtext">dolci bugie</span>?</h2>
+    <div class="euro"><span class="hl">1 €</span></div>
+    <ul class="ticks paid"><li>Classifica completa con i titoli</li><li>Chi ti conosce meno</li><li>Le domande più sbagliate</li><li>Messaggi anonimi</li><li>Come ti vedono gli altri</li><li>La vostra intesa, in due</li><li>Pacchetti piccanti di domande</li></ul>
+    <p class="tiny">1 € a sblocco · pagamento unico con Google Play · nessun abbonamento</p>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="pills">
+      <span class="pl"><i style="background:linear-gradient(135deg,#E5261C,#9E0B0F)"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M15.5 7.5c2.5 1 3.5 4 2 7.5-1.8 4.2-6.6 6.8-11.5 6.5-.8 0-1-.9-.3-1.3 3.6-1.7 5.6-4.6 6.3-8.5.4-2.3 1.4-4.9 3.5-4.2z" fill="#fff"/><path d="M15.5 7.5c.2-1.8 1.2-3.2 3-4" fill="none" stroke="#7CD992" stroke-width="2.2" stroke-linecap="round"/></svg></i>Piccante, mai volgare</span>
+      <span class="pl"><i style="background:var(--g1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></i>Messaggi anonimi</span>
+      <span class="pl"><i style="background:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0C" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z"/></svg></i>QR a tavola</span>
+      <span class="pl"><i style="background:var(--g2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></i>Pacchetti speciali</span>
+    </div>
+  </div>
+</section>
+
+<section id="iphone" style="padding-top:20px">
+  <div class="wrap">
+    <div class="ios">
+      <div style="position:relative"><span class="tag">IN ARRIVO</span><h2 style="font-size:clamp(28px,3.4vw,40px);margin:0">Peperino su iPhone</h2></div>
+      <div style="position:relative" id="iosBox">
+        <div class="row2"><input class="field" id="iwMail" type="email" maxlength="120" autocomplete="email" placeholder="La tua email"><button class="btn p" id="iwGo">Prenota</button></div>
+        <label class="chk"><input type="checkbox" id="iwOk" style="margin-top:3px"><span>Ok a una sola email all'uscita. Poi la cancelliamo.</span></label>
+        <p class="err" id="iwErr"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:10px">
+  <div class="wrap" style="max-width:760px">
+    <h2 class="center" style="font-size:clamp(26px,3vw,36px)">Domande</h2>
+    <details><summary>Devo installare l'app?</summary><p>Per creare il quiz sì (Android). Gli amici possono giocare anche dal link.</p></details>
+    <details><summary>Funziona su iPhone?</summary><p>Dal browser sì. L'app per iPhone è in arrivo.</p></details>
+    <details><summary>Le domande piccanti sono volgari?</summary><p>No: allusive, mai volgari. E puoi spegnerle.</p></details>
+    <details><summary>Quanto costa?</summary><p>Rispondere e creare quiz è sempre gratis. Ogni sblocco costa 1 €, senza abbonamenti.</p></details>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div style="max-width:420px">
+    <a class="logo" href="#top" style="margin-bottom:12px"><svg id="logoFoot" aria-hidden="true"></svg>peperino</a>
+    <p style="margin:0">Il quiz piccante, in due o in gruppo. Riservato ai maggiorenni.</p><p class="legal">© 2026 Legonz Cinema S.r.l.s. a socio unico · Sede legale: Via Nazionale 639, 88070 Botricello (CZ) · P.IVA e C.F. 04081680797 · REA CZ-233761 · Capitale sociale 1.000 € i.v. · PEC legonzcinema@pec.it</p>
+  </div>
+  <div class="flinks"><a href="gioca/index.html#/aiuto">Come si gioca</a><a href="gioca/index.html#/info">Privacy e regole</a><a id="mailLink" href="#">Contatti</a></div>
+</div></footer>
+
+<script src="config.js"></script>
+<script>
+var C = window.PEP_CONFIG || {};
+var LOGO = '<svg viewBox="61 42 80 80" width="100%" height="100%"><defs><linearGradient id="LG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset=".55" stop-color="#ff2d87"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M84 66C78 92 92 118 124 116C112 110 104 96 104 70C104 62 88 60 84 66Z" fill="url(#LG)"/><path d="M82 66C86 60 102 60 106 68M94 62C94 54 100 48 108 46" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+["logoNav","logoFoot"].forEach(function(id){ var e = document.getElementById(id); e.outerHTML = '<span style="width:30px;height:30px;display:block">'+LOGO+'</span>'; });
+var PLAY_ICON = '<svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 1.5l13.5 12.5L1 26.5c-.6-.3-1-.9-1-1.7V3.2c0-.8.4-1.4 1-1.7z" fill="#00D4FF"/><path d="M19 9.8L14.5 14 1 1.5c.4-.2.9-.2 1.4.1L19 9.8z" fill="#00F076"/><path d="M19 18.2L2.4 26.4c-.5.3-1 .3-1.4.1L14.5 14l4.5 4.2z" fill="#FF3A44"/><path d="M24.5 12.6c1 .6 1 2.2 0 2.8L19 18.2 14.5 14 19 9.8l5.5 2.8z" fill="#FFD400"/></svg>';
+function storeBtn(){ var ok = /^https:\/\//.test(C.PLAY_URL||""); return '<a class="store'+(ok?'':' dis')+'" '+(ok?'href="'+C.PLAY_URL+'" target="_blank" rel="noopener"':'href="#iphone" onclick="return false"')+'>'+PLAY_ICON+'<span><small>'+(ok?'DISPONIBILE SU':'PRESTO SU')+'</small><b>Google Play</b></span></a>'; }
+var ctas = storeBtn()+'<a class="btn o" href="gioca/index.html">Gioca dal browser</a>';
+document.getElementById("heroCtas").innerHTML = ctas;
+if (C.SUPPORT_EMAIL) document.getElementById("mailLink").href = "mailto:"+C.SUPPORT_EMAIL; else document.getElementById("mailLink").href = "gioca/index.html#/aiuto";
+
+/* faccine come nell'app */
+function nameHash(n){ var h = 5381, t = String(n||"?").trim().toLowerCase(); for (var i=0;i<t.length;i++) h = ((h<<5)+h+t.charCodeAt(i))>>>0; return h; }
+var BG = ["#FF5C93","#C7B5FF","#FFFFFF","#FFB86B","#7CD992","#7FD1FF","#F7A1C4","#FFD966"], HC = ["#0A0A0C","#4A2C20","#2B1B4A","#7A3B12"];
+var HAIR = ["", '<path d="M4 18C4 6 36 6 36 18C31 12 25 11 20 13C15 11 9 12 4 18Z" fill="%"/>', '<circle cx="20" cy="4" r="6" fill="%"/><path d="M5 16C6 7 34 7 35 16C30 11 10 11 5 16Z" fill="%"/>', '<circle cx="9" cy="9" r="6" fill="%"/><circle cx="16" cy="5" r="6" fill="%"/><circle cx="24" cy="5" r="6" fill="%"/><circle cx="31" cy="9" r="6" fill="%"/>', '<path d="M3 20C2 6 30 2 37 14C28 10 16 10 8 22Z" fill="%"/>', ""];
+var EY = '<circle cx="15" cy="19" r="1.9" fill="#0A0A0C"/><circle cx="25" cy="19" r="1.9" fill="#0A0A0C"/>', ST = 'fill="none" stroke="#0A0A0C" stroke-width="1.9" stroke-linecap="round"';
+var EX = ['<circle cx="15" cy="19" r="1.9" fill="#0A0A0C"/><path d="M22.5 19.2q2.5-2.2 5 0M14.5 25q5.5 4.5 11-1" '+ST+'/>','<path d="M12.5 19.5q2.2-3 4.4 0M23.1 19.5q2.2-3 4.4 0" '+ST+'/><path d="M14 24h12q-.8 6.5-6 6.5t-6-6.5z" fill="#0A0A0C"/>','<circle cx="17" cy="19.5" r="1.9" fill="#0A0A0C"/><circle cx="26" cy="19.5" r="1.9" fill="#0A0A0C"/><path d="M17 27q4.5 1.5 8-2.5" '+ST+'/>','<path d="M15 21.5l-3.1-3a1.8 1.8 0 0 1 3.1-2.3a1.8 1.8 0 0 1 3.1 2.3zM25 21.5l-3.1-3a1.8 1.8 0 0 1 3.1-2.3a1.8 1.8 0 0 1 3.1 2.3z" fill="#E8155F"/><path d="M15 25.5q5 4.5 10 0" '+ST+'/>',EY+'<path d="M14.5 25q5.5 4.5 11 0" '+ST+'/>',EY+'<path d="M15 26.5q5 2 10-1.5M22.5 14.8l4 1" '+ST+'/>',EY+'<circle cx="20" cy="27" r="2.3" fill="#0A0A0C"/>'];
+function face(n){ var h = nameHash(n); return '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="'+BG[h%BG.length]+'"/>'+HAIR[(h>>>6)%HAIR.length].split("%").join(HC[(h>>>9)%HC.length])+(((h>>>11)%2)?'<circle cx="11" cy="24" r="2" fill="#C4127A" opacity=".3"/><circle cx="29" cy="24" r="2" fill="#C4127A" opacity=".3"/>':'')+EX[(h>>>3)%EX.length]+'</svg>'; }
+document.querySelectorAll("[data-face]").forEach(function(b){ b.insertAdjacentHTML("afterbegin", face(b.getAttribute("data-face"))); });
+
+/* prenotazione iPhone */
+function toast(t){ var d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2600); }
+function online(){ return !!(C.FIREBASE && C.FIREBASE.apiKey && C.FIREBASE.projectId); }
+function saveWait(email){
+  if (!online()) return Promise.resolve();
+  var b = "https://www.gstatic.com/firebasejs/10.12.2/";
+  return Promise.all([import(b+"firebase-app.js"), import(b+"firebase-firestore.js")]).then(function(m){
+    var db = m[1].getFirestore(m[0].initializeApp(C.FIREBASE));
+    return m[1].addDoc(m[1].collection(db, "iphone_waitlist"), {email:email, consent:true, from:"sito", at:m[1].serverTimestamp()});
+  });
+}
+function iosDone(){ document.getElementById("iosBox").innerHTML = '<div class="card" style="text-align:center"><h3>Prenotata!</h3><p style="color:var(--mut);margin:0">Ti scriviamo il giorno in cui Peperino arriva su iPhone.</p></div>'; }
+try { if (localStorage.getItem("pc_ioswait")) iosDone(); } catch(e){}
+var go = document.getElementById("iwGo");
+if (go) go.onclick = function(){
+  var m = document.getElementById("iwMail").value.trim(), err = document.getElementById("iwErr");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { err.textContent = "Scrivi un'email valida"; return; }
+  if (!document.getElementById("iwOk").checked) { err.textContent = "Spunta il consenso per prenotare"; return; }
+  go.disabled = true; go.textContent = "Invio…";
+  saveWait(m).then(function(){ try { localStorage.setItem("pc_ioswait","true"); } catch(e){} iosDone(); toast("Prenotata! Ti scriviamo all'uscita"); })
+    .catch(function(){ go.disabled = false; go.textContent = "Prenota"; err.textContent = "Connessione assente, riprova"; });
+};
+document.getElementById("iwMail").oninput = function(){ document.getElementById("iwErr").textContent = ""; };
+</script>
+</body>
+</html>

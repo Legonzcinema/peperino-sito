@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Peperino · Admin</title>
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0C;--s1:#18181D;--s2:#232329;--line:#2E2E36;--mut:#A1A1AA;--mut2:#8A8A94;--pink:#FF5C93;--lil:#C7B5FF;--ok:#7CD992;
+--g1:linear-gradient(135deg,#E8155F 0%,#C4127A 50%,#9B1BD4 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit}
+a{color:inherit}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;margin:0 8px 18px}
+.logo span.l{width:28px;height:28px;display:block}
+.logo small{font-size:11px;font-weight:800;letter-spacing:.1em;background:var(--s2);border:1px solid var(--line);padding:3px 8px;border-radius:999px;color:var(--mut)}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;color:var(--mut);font-weight:700;font-size:15px;cursor:pointer;border:none;background:none;text-align:left;width:100%}
+.nav svg{width:20px;height:20px;flex-shrink:0}
+.nav.on{background:var(--s1);color:#fff}
+.nav:hover{color:#fff}
+.who{margin-top:auto;font-size:13px;color:var(--mut2);padding:0 8px;display:flex;flex-direction:column;gap:8px}
+main{padding:28px 32px 100px;max-width:1100px;width:100%}
+h1{font-size:30px;letter-spacing:-.03em;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 22px}
+.banner{background:linear-gradient(135deg,rgba(232,21,95,.18),rgba(155,27,212,.14));border:1px solid rgba(255,92,147,.35);border-radius:18px;padding:14px 18px;font-size:14px;line-height:1.5;margin-bottom:22px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:20px}
+.kpi .lab{font-size:13px;color:var(--mut);font-weight:700}
+.kpi .val{font-size:34px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
+.kpi .hint{font-size:12px;color:var(--mut2)}
+.row{display:flex;gap:14px;align-items:center}
+.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}
+h2{font-size:18px;margin:0 0 14px;letter-spacing:-.02em}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);font-weight:700}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:180px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;align-items:stretch;position:relative}
+.bar span{display:block;border-radius:5px 5px 2px 2px}
+.bar em{font-style:normal;font-size:10px;color:var(--mut2);text-align:center;margin-top:6px}
+.split{height:14px;border-radius:999px;overflow:hidden;display:flex;background:var(--s2);margin:10px 0}
+.split span{display:block;height:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut2);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;border:none;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--g1);color:#fff}
+.btn.w{background:#fff;color:#0A0A0C}
+.btn.o{background:transparent;color:#fff;border:1.5px solid var(--line)}
+.btn:disabled{opacity:.6;cursor:default}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.field{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:#fff;font-size:15px;padding:0 14px}
+.field:focus{outline:none;border-color:var(--pink)}
+.form{display:flex;flex-direction:column;gap:14px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.err{color:var(--pink);font-size:13px;min-height:16px;margin:0}
+.check{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:none}
+.st{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.st.ok{background:var(--ok);color:#0A0A0C}
+.st.no{background:var(--s2);border:1px solid var(--line);color:var(--mut)}
+.check b{display:block;font-size:15px}
+.check span.d{color:var(--mut);font-size:13px;line-height:1.45}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sponsor{display:flex;align-items:center;gap:12px;background:#fff;color:#111;border-radius:20px;padding:10px 12px;text-decoration:none}
+.sponsor .th{width:80px;height:50px;border-radius:12px;background:#111;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login .card{max-width:420px;width:100%;text-align:center;padding:34px 28px;display:flex;flex-direction:column;gap:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#0A0A0C;font-weight:700;padding:12px 18px;border-radius:999px;z-index:50}
+.mobnav{display:none}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  aside{display:none}
+  main{padding:18px 18px 110px}
+  .kpis{grid-template-columns:1fr 1fr}
+  .grid2,.links{grid-template-columns:1fr}
+  .kpi .val{font-size:28px}
+  .mobnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,12,.95);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:30;backdrop-filter:blur(12px)}
+  .mobnav .nav{flex-direction:column;gap:4px;font-size:11px;padding:8px 4px;align-items:center;text-align:center}
+  .mobtop{display:flex!important}
+  table.resp thead{display:none}
+  table.resp td{display:block;border:none;padding:2px 0}
+  table.resp tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}
+}
+.mobtop{display:none;align-items:center;justify-content:space-between;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="../config.js"></script>
+<script>
+var C = window.PEP_CONFIG || {}, ADMINS = (C.ADMINS||[]).map(function(x){ return String(x).toLowerCase(); });
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(t){ var d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2400); }
+function online(){ return !!(C.FIREBASE && C.FIREBASE.apiKey && C.FIREBASE.projectId); }
+function fmt(n){ return Number(n||0).toLocaleString("it-IT"); }
+function eur(n){ return Number(n||0).toLocaleString("it-IT", {style:"currency", currency:"EUR"}); }
+var LOGO_T = '<svg viewBox="61 42 80 80" width="100%" height="100%"><defs><linearGradient id="LG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset=".55" stop-color="#ff2d87"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M84 66C78 92 92 118 124 116C112 110 104 96 104 70C104 62 88 60 84 66Z" fill="url(#LG)"/><path d="M82 66C86 60 102 60 106 68M94 62C94 54 100 48 108 46" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+var LGN = 0; function LOGOf(){ LGN++; return LOGO_T.split("LG").join("LG"+LGN); }
+var I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>',
+  ios:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
+  ad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3"/></svg>',
+  set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
+};
+var TABS = [["home","Panoramica"],["ios","iPhone"],["ad","Sponsor"],["set","Impostazioni"]];
+var S = {tab:"home", user:null, demo:false, data:null, FB:null};
+
+/* ---------- Firebase ---------- */
+function fb(){
+  if (S.FB) return S.FB;
+  var b = "https://www.gstatic.com/firebasejs/10.12.2/";
+  S.FB = Promise.all([import(b+"firebase-app.js"), import(b+"firebase-firestore.js"), import(b+"firebase-auth.js")]).then(function(m){
+    var app = m[0].initializeApp(C.FIREBASE);
+    return {F:m[1], A:m[2], db:m[1].getFirestore(app), auth:m[2].getAuth(app)};
+  });
+  return S.FB;
+}
+function signIn(){
+  fb().then(function(x){ return x.A.signInWithPopup(x.auth, new x.A.GoogleAuthProvider()); }).then(function(r){
+    var e = (r.user.email||"").toLowerCase();
+    if (ADMINS.indexOf(e) < 0) { return fb().then(function(x){ return x.A.signOut(x.auth); }).then(function(){ loginView("L'account "+e+" non è autorizzato."); }); }
+    S.user = {email:e, name:r.user.displayName}; S.demo = false; load();
+  }).catch(function(){ loginView("Accesso non riuscito. Riprova."); });
+}
+function signOut(){
+  if (S.demo || !online()) { S.user = null; S.demo = false; return loginView(); }
+  fb().then(function(x){ return x.A.signOut(x.auth); }).then(function(){ S.user = null; loginView(); });
+}
+
+/* ---------- Dati ---------- */
+function dayKey(d){ return d.toISOString().slice(0,10); }
+function last14(){ var out = []; for (var i=13;i>=0;i--){ var d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-i); out.push(dayKey(d)); } return out; }
+function demoData(){
+  var days = last14(), q = {}, p = {}, s = {}, seed = 7;
+  function rnd(){ seed = (seed*9301+49297)%233280; return seed/233280; }
+  days.forEach(function(d, i){ var base = 12 + i*i*1.6; q[d] = Math.round(base*(0.8+rnd()*0.4)); p[d] = Math.round(q[d]*(4.2+rnd()*1.6)); s[d] = Math.round(q[d]*(0.14+rnd()*0.06)); });
+  var sum = function(o){ return Object.keys(o).reduce(function(a,k){ return a+o[k]; }, 0); };
+  var names = ["giulia.r","marco88","sara.b","luca.v","elena.m","davide.p","chiara.f","andrea.s"];
+  return {quizzes:sum(q)+64, quizzes7:days.slice(7).reduce(function(a,d){return a+q[d];},0), plays:sum(p)+290, playsIos:Math.round((sum(p)+290)*0.34), sales:sum(s)+9, days:days, qDay:q, pDay:p, sDay:s,
+    wait:names.map(function(n,i){ return {email:(i%3===2?"":n+"@esempio.it"), from:(i%2?"invito":"sito"), at:new Date(Date.now()-i*86400000*1.7)}; }), sponsor:{title:"StrongHer · il docufilm", sub:"Con Alessia D'Andrea", cta:"Trailer", url:"https://strongher.it", active:true}};
+}
+function load(){
+  S.data = null; view();
+  if (S.demo || !online()) { S.data = demoData(); return view(); }
+  fb().then(function(x){
+    var F = x.F, db = x.db, t14 = new Date(); t14.setDate(t14.getDate()-13); t14.setHours(0,0,0,0); var t7 = new Date(); t7.setDate(t7.getDate()-7);
+    var cnt = function(q){ return F.getCountFromServer(q).then(function(r){ return r.data().count; }).catch(function(){ return 0; }); };
+    var docs = function(q){ return F.getDocs(q).then(function(r){ return r.docs.map(function(d){ return d.data(); }); }).catch(function(){ return []; }); };
+    return Promise.all([
+      cnt(F.collection(db,"quizzes")),
+      cnt(F.query(F.collection(db,"quizzes"), F.where("created",">=",t7))),
+      cnt(F.collectionGroup(db,"plays")),
+      cnt(F.query(F.collectionGroup(db,"plays"), F.where("os","==","ios"))),
+      cnt(F.collection(db,"sales")),
+      docs(F.query(F.collection(db,"quizzes"), F.where("created",">=",t14))),
+      docs(F.query(F.collectionGroup(db,"plays"), F.where("at",">=",t14))),
+      docs(F.query(F.collection(db,"sales"), F.where("at",">=",t14))),
+      docs(F.query(F.collection(db,"iphone_waitlist"), F.orderBy("at","desc"))),
+      F.getDoc(F.doc(db,"config","public")).then(function(d){ return d.exists() ? d.data() : {}; }).catch(function(){ return {}; })
+    ]).then(function(r){
+      var days = last14(), by = function(list, field){ var o = {}; days.forEach(function(d){ o[d] = 0; }); list.forEach(function(x){ var t = x[field] && x[field].toDate ? x[field].toDate() : null; if (t) { var k = dayKey(new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12)); if (k in o) o[k]++; } }); return o; };
+      S.data = {quizzes:r[0], quizzes7:r[1], plays:r[2], playsIos:r[3], sales:r[4], days:days, qDay:by(r[5],"created"), pDay:by(r[6],"at"), sDay:by(r[7],"at"),
+        wait:r[8].map(function(w){ return {email:w.email, from:w.from, at:w.at && w.at.toDate ? w.at.toDate() : null}; }),
+        sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false})};
+      view();
+    });
+  }).catch(function(){ toast("Non riesco a leggere i dati"); S.data = demoData(); S.demo = true; view(); });
+}
+
+/* ---------- Viste ---------- */
+function loginView(msg){
+  document.getElementById("root").innerHTML = '<div class="login"><div class="card"><div class="logo" style="justify-content:center;margin:0"><span class="l">'+LOGOf()+'</span>peperino <small>ADMIN</small></div>'+
+    '<p style="color:var(--mut);margin:0;line-height:1.5">Area riservata. Entra con il tuo account Google autorizzato.</p>'+
+    (online() ? '<button class="btn w" id="gIn">Accedi con Google</button>' : '<p class="banner" style="margin:0;text-align:left">Firebase non è ancora collegato: puoi vedere l\'area admin con dati di esempio.</p>')+
+    '<button class="btn o" id="demo">Anteprima con dati di esempio</button>'+
+    '<p class="err">'+esc(msg||"")+'</p></div></div>';
+  if ($("gIn")) $("gIn").onclick = signIn;
+  $("demo").onclick = function(){ S.demo = true; S.user = {email:"anteprima", name:"Anteprima"}; load(); };
+}
+function shell(content){
+  var nav = function(cls){ return TABS.map(function(t){ return '<button class="nav'+(S.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+I[t[0]]+'<span>'+t[1]+'</span></button>'; }).join(""); };
+  document.getElementById("root").innerHTML = '<div class="app"><aside><div class="logo"><span class="l">'+LOGOf()+'</span>peperino <small>ADMIN</small></div>'+nav()+
+    '<div class="who"><span>'+esc(S.user ? S.user.email : "")+'</span><a href="../index.html" target="_blank" rel="noopener">Apri il sito</a><a href="../gioca/index.html" target="_blank" rel="noopener">Apri l\'app</a><a href="#" id="out">Esci</a></div></aside>'+
+    '<main><div class="mobtop"><div class="logo" style="margin:0"><span class="l">'+LOGOf()+'</span>peperino <small>ADMIN</small></div><a href="#" id="out2" style="color:var(--mut);font-weight:700;font-size:14px;text-decoration:none">Esci</a></div>'+
+    (S.demo ? '<div class="banner"><b>Dati di esempio.</b> Quando colleghi Firebase qui compaiono i numeri veri di Peperino.</div>' : '')+content+'</main></div>'+
+    '<nav class="mobnav">'+nav()+'</nav>';
+  document.querySelectorAll("[data-tab]").forEach(function(b){ b.onclick = function(){ S.tab = b.getAttribute("data-tab"); view(); window.scrollTo(0,0); }; });
+  [$("out"),$("out2")].forEach(function(o){ if (o) o.onclick = function(e){ e.preventDefault(); signOut(); }; });
+}
+function view(){
+  if (!S.user) return loginView();
+  if (!S.data) return shell('<p style="color:var(--mut)">Carico i numeri…</p>');
+  ({home:vHome, ios:vIos, ad:vSponsor, set:vSettings})[S.tab]();
+}
+function kpi(lab, val, hint){ return '<div class="card kpi"><div class="lab">'+lab+'</div><div class="val">'+val+'</div><div class="hint">'+(hint||"&nbsp;")+'</div></div>'; }
+function vHome(){
+  var D = S.data, perQuiz = D.quizzes ? (D.plays/D.quizzes) : 0, iosPct = D.plays ? Math.round(D.playsIos/D.plays*100) : 0, waitN = D.wait.length, gross = D.sales*1, net = gross*0.85;
+  var max = 1; D.days.forEach(function(d){ max = Math.max(max, D.pDay[d] + D.qDay[d]); });
+  var bars = D.days.map(function(d){ var dd = new Date(d+"T12:00:00"); return '<div class="bar" title="'+dd.toLocaleDateString("it-IT")+': '+D.qDay[d]+' quiz, '+D.pDay[d]+' partite"><span style="height:'+Math.round(D.pDay[d]/max*140)+'px;background:#C7B5FF"></span><span style="height:'+Math.round(D.qDay[d]/max*140)+'px;background:#FF5C93"></span><em>'+dd.getDate()+'</em></div>'; }).join("");
+  var conv = D.plays ? (D.sales/D.quizzes*100) : 0;
+  shell('<h1>Panoramica</h1><p class="sub">Come sta andando Peperino.</p>'+
+    '<div class="kpis">'+
+      kpi("Quiz creati", fmt(D.quizzes), fmt(D.quizzes7)+" negli ultimi 7 giorni")+
+      kpi("Partite giocate", fmt(D.plays), "amici che hanno risposto")+
+      kpi("Amici per quiz", perQuiz.toLocaleString("it-IT",{maximumFractionDigits:1}), perQuiz>=5?"ottimo: il passaparola funziona":"obiettivo: almeno 5")+
+      kpi("Sblocchi da 1 €", fmt(D.sales), "lordo "+eur(gross)+" · netto stimato "+eur(net))+
+      kpi("Quiz che pagano", conv.toLocaleString("it-IT",{maximumFractionDigits:1})+"%", "sblocchi ogni 100 quiz")+
+      kpi("Prenotazioni iPhone", fmt(waitN), "dal sito e dall\'app")+
+    '</div>'+
+    '<div class="grid2"><div class="card"><div class="row between" style="margin-bottom:4px"><h2 style="margin:0">Ultimi 14 giorni</h2><div class="legend"><span><i style="background:#FF5C93"></i>Quiz</span><span><i style="background:#C7B5FF"></i>Partite</span></div></div><div class="bars">'+bars+'</div></div>'+
+    '<div class="card"><h2>Da che telefono giocano</h2><div class="split"><span style="width:'+(100-iosPct)+'%;background:var(--ok)"></span><span style="width:'+iosPct+'%;background:#fff"></span></div>'+
+      '<div class="row between" style="font-size:14px;font-weight:700"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ok);margin-right:6px"></i>Android e PC '+(100-iosPct)+'%</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#fff;margin-right:6px"></i>iPhone '+iosPct+'%</span></div>'+
+      '<p style="color:var(--mut);font-size:14px;line-height:1.5;margin:16px 0 0">'+(iosPct>=30 || waitN>=2000 ? '<b style="color:#fff">L\'app per iPhone conviene:</b> le partite da iPhone sono almeno il 30% o le prenotazioni sono tante.' : 'Regola: l\'app per iPhone conviene quando le partite da iPhone arrivano al 30% o le prenotazioni superano qualche migliaio.')+'</p></div></div>'+
+    '<p style="color:var(--mut2);font-size:12px;margin-top:14px">Incassi: il netto stima la commissione di Google Play del 15%. Le cifre ufficiali sono nella Play Console.</p>');
+}
+function vIos(){
+  var W = S.data.wait, withMail = W.filter(function(w){ return w.email; }).length;
+  var rows = W.map(function(w){ return '<tr><td>'+(w.email ? esc(w.email) : '<span style="color:var(--mut2)">senza email</span>')+'</td><td>'+(w.from==="sito"?"Sito":(w.from==="invito"?"Invito":"App"))+'</td><td>'+(w.at ? w.at.toLocaleDateString("it-IT") : "")+'</td></tr>'; }).join("");
+  shell('<h1>Prenotazioni iPhone</h1><p class="sub">Chi aspetta Peperino su iPhone.</p>'+
+    '<div class="kpis">'+kpi("Prenotazioni", fmt(W.length))+kpi("Con email", fmt(withMail), "da avvisare all\'uscita")+kpi("Partite da iPhone", fmt(S.data.playsIos))+'</div>'+
+    '<div class="card" style="margin-top:14px"><div class="row between" style="margin-bottom:10px;flex-wrap:wrap"><h2 style="margin:0">Elenco</h2><button class="btn o" id="csv" style="min-height:40px">Scarica CSV</button></div>'+
+    (W.length ? '<table class="resp"><thead><tr><th>Email</th><th>Da</th><th>Data</th></tr></thead><tbody>'+rows+'</tbody></table>' : '<p style="color:var(--mut)">Ancora nessuna prenotazione.</p>')+
+    '<p style="color:var(--mut2);font-size:12px;margin:14px 0 0">Le email servono solo per avvisare dell\'uscita su iPhone, come promesso nel consenso. Dopo l\'invio vanno cancellate.</p></div>');
+  $("csv").onclick = function(){
+    var csv = "email,origine,data\n"+W.map(function(w){ return '"'+(w.email||"").replace(/"/g,'""')+'",'+(w.from||"")+','+(w.at ? dayKey(w.at) : ""); }).join("\n");
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"})); a.download = "prenotazioni-iphone.csv"; a.click();
+  };
+}
+function vSponsor(){
+  var sp = S.data.sponsor || {};
+  shell('<h1>Sponsor</h1><p class="sub">Il riquadro sponsorizzato che appare nell\'app, dopo il verdetto.</p>'+
+    '<div class="grid2" style="margin-top:0"><div class="card form">'+
+      '<label class="sw"><input type="checkbox" id="spOn" '+(sp.active!==false?'checked':'')+'> Mostra lo sponsor nell\'app</label>'+
+      '<label class="f">Titolo<input class="field" id="spT" maxlength="40" value="'+esc(sp.title)+'"></label>'+
+      '<label class="f">Sottotitolo<input class="field" id="spS" maxlength="50" value="'+esc(sp.sub)+'"></label>'+
+      '<label class="f">Testo del pulsante<input class="field" id="spC" maxlength="14" value="'+esc(sp.cta)+'"></label>'+
+      '<label class="f">Link (https)<input class="field" id="spU" maxlength="200" value="'+esc(sp.url)+'"></label>'+
+      '<p class="err" id="spErr"></p><button class="btn p" id="spSave">Salva</button></div>'+
+    '<div class="card"><h2>Anteprima</h2><div id="spPrev"></div><p style="color:var(--mut2);font-size:12px;margin-top:14px">Nell\'app è sempre segnalato come "Sponsorizzato".</p></div></div>');
+  function prev(){ $("spPrev").innerHTML = $("spOn").checked ? '<div class="sponsor"><span class="th"><span style="width:24px;height:24px;border-radius:50%;background:#fff"></span></span><span style="flex:1;min-width:0"><b style="display:block;font-size:14px">'+esc($("spT").value||"Titolo")+'</b><span style="font-size:12px;color:#4a4a4a">'+esc($("spS").value)+'</span></span><span style="font-size:12px;font-weight:700;border:1.5px solid #111;border-radius:999px;padding:6px 10px">'+esc($("spC").value||"Scopri")+'</span></div>' : '<p style="color:var(--mut)">Lo sponsor è nascosto.</p>'; }
+  ["spT","spS","spC","spU"].forEach(function(id){ $(id).oninput = function(){ $("spErr").textContent = ""; prev(); }; }); $("spOn").onchange = prev; prev();
+  $("spSave").onclick = function(){
+    var d = {title:$("spT").value.trim(), sub:$("spS").value.trim(), cta:$("spC").value.trim(), url:$("spU").value.trim(), active:$("spOn").checked};
+    if (d.active && (!d.title || !d.cta)) { $("spErr").textContent = "Servono almeno titolo e testo del pulsante"; return; }
+    if (d.active && !/^https:\/\//.test(d.url)) { $("spErr").textContent = "Il link deve iniziare con https://"; return; }
+    if (S.demo || !online()) { S.data.sponsor = d; return toast("Salvato (anteprima: non pubblicato)"); }
+    $("spSave").disabled = true;
+    fb().then(function(x){ return x.F.setDoc(x.F.doc(x.db,"config","public"), {sponsor:d}, {merge:true}); }).then(function(){ S.data.sponsor = d; toast("Sponsor aggiornato nell'app"); }).catch(function(){ $("spErr").textContent = "Salvataggio non riuscito"; }).then(function(){ $("spSave").disabled = false; });
+  };
+}
+function vSettings(){
+  var chk = function(ok, t, d){ return '<div class="check"><span class="st '+(ok?'ok':'no')+'">'+(ok?'✓':'')+'</span><span><b>'+t+'</b><span class="d">'+d+'</span></span></div>'; };
+  var pid = C.FIREBASE && C.FIREBASE.projectId;
+  shell('<h1>Impostazioni</h1><p class="sub">Cosa è collegato e cosa manca. Si modifica nel file config.js del sito.</p>'+
+    '<div class="card">'+
+      chk(online(), "Firebase", online() ? "Collegato al progetto "+esc(pid)+"." : "Da collegare: servono i dati dell\'app web di Firebase.")+
+      chk(/^https:\/\//.test(C.PLAY_URL||""), "Google Play", C.PLAY_URL ? "Scheda dell\'app collegata." : "Da collegare quando l\'app è pubblicata.")+
+      chk(!!C.SUPPORT_EMAIL, "Email di supporto", C.SUPPORT_EMAIL ? esc(C.SUPPORT_EMAIL) : "Da scegliere: arrivano qui le segnalazioni.")+
+      chk(!!C.APP_URL, "Indirizzo dell\'app", C.APP_URL ? esc(C.APP_URL) : "Da impostare con il dominio, es. https://peperino.app/gioca/")+
+      chk(ADMINS.length>0, "Amministratori", ADMINS.map(esc).join(", ")||"Nessuno")+
+    '</div>'+
+    '<h2 style="margin-top:22px">Collegamenti rapidi</h2><div class="links">'+
+      '<a class="btn o" target="_blank" rel="noopener" href="'+(pid?'https://console.firebase.google.com/project/'+encodeURIComponent(pid):'https://console.firebase.google.com/')+'">Console Firebase</a>'+
+      '<a class="btn o" target="_blank" rel="noopener" href="https://play.google.com/console">Google Play Console</a>'+
+      '<a class="btn o" target="_blank" rel="noopener" href="../index.html">Apri il sito</a>'+
+      '<a class="btn o" target="_blank" rel="noopener" href="../gioca/index.html">Apri l\'app</a></div>');
+}
+
+/* ---------- Avvio ---------- */
+if (online()) fb().then(function(x){ x.A.onAuthStateChanged(x.auth, function(u){ if (u && ADMINS.indexOf((u.email||"").toLowerCase()) >= 0 && !S.user) { S.user = {email:u.email.toLowerCase(), name:u.displayName}; load(); } else if (!S.user) loginView(); }); }).catch(function(){ loginView(); });
+else loginView();
+</script>
+</body>
+</html>

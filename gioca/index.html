@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A0A0C">
+<title>Peperino — Quanto ti conoscono davvero?</title>
+<meta name="description" content="Il quiz tra amici per adulti: rispondi a 12 domande su di te, manda il link e scopri chi ti conosce davvero.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0C;--s1:#18181D;--s2:#232329;--line:#2E2E36;--txt:#FFFFFF;--mut:#A1A1AA;--mut2:#8A8A94;
+  --pink:#FF5C93;--lil:#C7B5FF;
+  --g1:linear-gradient(135deg,#E8155F 0%,#C4127A 50%,#9B1BD4 100%);
+  --g2:linear-gradient(135deg,#D9CCFF 0%,#FFB3CF 100%);
+  --red:linear-gradient(135deg,#E5261C 0%,#9E0B0F 100%);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+button,input,textarea{font-family:inherit}
+a{color:var(--txt)}
+#app{max-width:440px;margin:0 auto;min-height:100vh;position:relative;overflow-x:hidden}
+.screen{min-height:100vh;padding:18px 22px 26px;display:flex;flex-direction:column;gap:16px;position:relative}
+.glow{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.screen>*:not(.glow){position:relative;z-index:1}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.col{display:flex;flex-direction:column}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-0.02em;text-decoration:none}
+.gtext{background:linear-gradient(90deg,#FF5C93,#C7B5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:none;background:var(--s1);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none}
+h1{margin:0;font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-0.035em}
+h2{margin:0;font-weight:800;font-size:22px;letter-spacing:-0.02em}
+p{margin:0}
+.mut{color:var(--mut)}
+.small{font-size:12px}
+.hl{background:var(--g1);padding:0 8px;border-radius:12px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.btn{min-height:58px;border-radius:999px;border:none;font-size:17px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;padding:0 22px;width:100%}
+.btn.p{background:var(--g1);color:#fff}
+.btn.w{background:#fff;color:#0A0A0C}
+.btn.o{background:transparent;color:#fff;border:1.5px solid var(--line);min-height:52px;font-size:15px}
+.btn.s{min-height:44px;font-size:14px;width:auto}
+.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:none;color:var(--mut);font-weight:700;font-size:14px;cursor:pointer;padding:10px;align-self:center;text-decoration:none}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;background:transparent;color:#fff;border:1.5px solid var(--line)}
+.chip.on{background:#fff;color:#0A0A0C;border-color:#fff}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:26px;padding:18px}
+.spicy{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;background:var(--red);color:#fff;padding:5px 11px 5px 8px;border-radius:999px}
+.badge{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
+.qcard{position:relative;border-radius:34px;background:var(--g1);padding:16px 20px 26px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.bars span{height:4px;border-radius:2px;background:rgba(10,10,12,.3)}
+.bars span.on{background:#fff}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:92px;border-radius:24px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer;background:var(--s1);color:#fff;border:1.5px solid var(--line);font-size:15px;font-weight:700;line-height:1.25}
+.opt b{font-size:12px;opacity:.7}
+.opt.on{background:var(--g2);color:#0A0A0C;border-color:var(--lil)}
+.avatar{border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+input.field,textarea.field{width:100%;border-radius:20px;border:1.5px solid var(--line);background:var(--s1);color:#fff;font-size:16px;padding:16px 18px;outline:none}
+input.field:focus,textarea.field:focus{border-color:var(--pink)}
+textarea.field{min-height:160px;resize:none;line-height:1.5}
+.switch{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 12px;border-radius:999px;border:none;background:var(--s1);color:#fff;cursor:pointer;text-align:left;width:100%}
+.track{width:50px;height:30px;border-radius:15px;display:flex;align-items:center;padding:0 3px;background:var(--line);flex-shrink:0}
+.track i{width:24px;height:24px;border-radius:50%;background:#fff;display:block}
+.track.on{background:var(--red);justify-content:flex-end}
+.lock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lockitem{display:flex;flex-direction:column;gap:8px;text-align:center;font-size:12px;font-weight:700;line-height:1.3}
+.lockbox{position:relative;height:120px;border-radius:22px;background:var(--s1);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lockbox .blob{width:64px;height:64px;border-radius:50%;filter:blur(9px)}
+.lockbox .pad{position:absolute;width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.list{display:flex;flex-direction:column;gap:8px}
+.li{display:flex;align-items:center;gap:12px;background:var(--s1);border-radius:18px;padding:10px 14px}
+.bubble{background:var(--s1);border-radius:22px 22px 22px 6px;padding:14px 16px;font-size:15px;line-height:1.45}
+.sponsor{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:8px 12px 8px 8px;text-decoration:none}
+.overlay{position:fixed;inset:0;background:rgba(5,5,7,.82);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:16px}
+.sheet{width:100%;max-width:420px;background:var(--s1);border:1px solid var(--line);border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#0A0A0C;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;z-index:60;max-width:90%;text-align:center}
+.center{text-align:center}
+.grow{flex-grow:1}
+.mt-auto{margin-top:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:6px}
+.seg button{border:none;border-radius:17px;background:transparent;color:#fff;padding:12px 10px;display:flex;flex-direction:column;gap:2px;align-items:center;cursor:pointer;font-family:inherit}
+.seg button b{font-size:16px;font-weight:800}.seg button span{font-size:12px;color:var(--mut)}
+.seg button.on{background:var(--g1)}.seg button.on span{color:rgba(255,255,255,.85)}
+</style>
+<style>
+.screen{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(26px,env(safe-area-inset-bottom))}
+.counter{font-size:12px;color:var(--mut2);text-align:right}
+.counter.ok{color:#7CD992}
+.readyopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.readyopt{min-height:48px;border-radius:16px;border:1.5px solid var(--line);background:transparent;color:#fff;font-size:13px;font-weight:700;padding:8px 10px;text-align:left;cursor:pointer}
+.status{align-self:flex-start;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.st-new{background:var(--s2);color:var(--mut)}
+.st-sent{background:#2A2340;color:#C7B5FF}
+.st-done{background:#163826;color:#7CD992}
+.qrbox{background:#fff;border-radius:24px;padding:16px;align-self:center;width:min(300px,100%)}
+.qrbox svg{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="qrcode.js"></script>
+<script src="../config.js"></script>
+<script>
+/* ================== CONFIGURAZIONE ==================
+   FIREBASE: incolla qui la configurazione web del progetto Firebase (Impostazioni progetto > App web).
+   Finché è vuota, l'app funziona senza server: il quiz viaggia dentro il link e i risultati
+   tornano a chi l'ha creato con il pulsante "Manda il risultato".                              */
+var CONFIG = {
+  FIREBASE: { apiKey: "", authDomain: "", projectId: "", appId: "" },
+  APP_URL: "",                 /* indirizzo pubblico, es. https://peperino.app/ */
+  PLAY_URL: "",                /* link alla scheda Google Play, quando esiste */
+  PLAY_SKU: "sblocco_1euro",   /* prodotto da 1 € creato in Play Console (consumabile) */
+  TEST_MODE: true,             /* true = pagamenti e video simulati. Mettere false alla pubblicazione */
+  WEB_CAN_CREATE: true,        /* true = si può creare un quiz anche dal browser */
+  SPONSOR: { title: "StrongHer · il docufilm", sub: "Con Alessia D'Andrea", cta: "Trailer", url: "https://strongher.it" },
+  SUPPORT_EMAIL: "[EMAIL DI SUPPORTO]"
+};
+/* Le impostazioni comuni (Firebase, Google Play, email) stanno in config.js, alla radice del sito */
+if (window.PEP_CONFIG) Object.keys(window.PEP_CONFIG).forEach(function(k){ var v = window.PEP_CONFIG[k]; if (v && (typeof v !== "object" || Object.keys(v).some(function(x){ return v[x]; }))) CONFIG[k] = v; });
+
+/* ================== DOMANDE ================== */
+var RAW = [
+ ["g1","gen","Al bar cosa ordino sempre?",["Cappuccino","Caffè macchiato","Spritz","Acqua frizzante"]],
+ ["g2","gen","Qual è il mio peggior difetto?",["Il ritardo cronico","La permalosità","Il disordine","La testardaggine"]],
+ ["g3","gen","Che lavoro sognavo di fare alle elementari?",["Astronauta","Medico","Cantante o attore","Sportivo professionista"]],
+ ["g4","gen","La mia vacanza ideale?",["Spiaggia e zero pensieri","Città d'arte","Montagna e silenzio","Avventura dall'altra parte del mondo"]],
+ ["g5","gen","Cosa mi fa perdere la pazienza in un secondo?",["Chi arriva tardi","Chi urla al telefono","Le file","Chi mi interrompe"]],
+ ["g6","gen","Chi chiamerei per primo alle 3 di notte?",["Mia madre o mio padre","La mia persona del cuore","L'amico di sempre","Nessuno, me la cavo da me"]],
+ ["g7","gen","Il mio piatto preferito?",["Pasta","Pizza","Sushi","Carne alla brace"]],
+ ["g8","gen","La mia domenica perfetta?",["Divano e serie TV","Pranzo lungo in famiglia","Gita fuori porta","Sport e aria aperta"]],
+ ["g9","gen","La mia paura più stupida?",["Ragni e insetti","Il buio","Volare","I palloncini che scoppiano"]],
+ ["g10","gen","Quale superpotere vorrei?",["Leggere nel pensiero","Teletrasporto","Volare","Fermare il tempo"]],
+ ["g11","gen","Il mio genere di film preferito?",["Commedia","Thriller","Romantico","Fantascienza"]],
+ ["g12","gen","La prima cosa che faccio la mattina?",["Guardo il telefono","Caffè, subito","Rimando la sveglia tre volte","Un po' di sport"]],
+ ["g13","gen","Cosa farei se vincessi alla lotteria?",["Una casa al mare","Il giro del mondo","Un'auto da sogno","Metterei tutto da parte"]],
+ ["g14","gen","Il mio talento nascosto?",["Cucinare","Cantare","Imitare le persone","Ricordare tutto"]],
+ ["g15","gen","Che animale sarei?",["Gatto","Cane","Gufo","Delfino"]],
+ ["g16","gen","Sotto la doccia canto…",["Un classico italiano","Un tormentone estivo","Rock anni '80","Non canto mai"]],
+ ["g17","gen","Come reagisco a una sorpresa?",["Mi commuovo","Rido","Mi imbarazzo","Fingo di non saperlo già"]],
+ ["g18","gen","Il mio social preferito?",["Instagram","TikTok","Facebook","WhatsApp e basta"]],
+ ["g19","gen","Cosa non manca mai nel mio frigo?",["Formaggio","Birra o vino","Frutta","Dolci"]],
+ ["g20","gen","Quanto ci metto a prepararmi per uscire?",["10 minuti","Mezz'ora","Un'ora","Dipende da chi c'è"]],
+ ["g21","gen","In un gruppo di amici io sono…",["Chi organizza tutto","Chi fa ridere","Chi ascolta","Chi arriva per ultimo"]],
+ ["g22","gen","Il complimento che mi fa più effetto?",["Sei intelligente","Stai benissimo oggi","Sei una persona buona","Sei divertente"]],
+ ["g23","gen","Cosa mi rende felice in un attimo?",["Un messaggio inaspettato","Il sole","Il cibo buono","Un abbraccio"]],
+ ["g24","gen","La mia stagione preferita?",["Primavera","Estate","Autunno","Inverno"]],
+ ["c1","coppia","Dove vorrei andare per un weekend romantico?",["Parigi","Una baita in montagna","Un'isola greca","Una città mai vista"]],
+ ["c2","coppia","Il mio gesto romantico preferito?",["Una cena a sorpresa","Un biglietto scritto a mano","Un viaggio improvvisato","La colazione a letto"]],
+ ["c3","coppia","Cosa mi fa ingelosire?",["Gli ex","I messaggi a tarda notte","Le uscite senza di me","Niente, la gelosia non fa per me"]],
+ ["c4","coppia","Il mio linguaggio dell'amore?",["Le parole","I gesti concreti","Il contatto fisico","I regali"]],
+ ["c5","coppia","Cosa mi fa arrabbiare in coppia?",["Il disordine in casa","Il telefono a tavola","I ritardi","Le decisioni prese senza di me"]],
+ ["c6","coppia","Il film perfetto per una serata a due?",["Una commedia romantica","Un grande classico","Un drammone strappalacrime","Meglio un thriller"]],
+ ["c7","coppia","Come festeggio un anniversario?",["Ristorante elegante","Cena fatta in casa","Un'esperienza nuova insieme","Un regalo speciale"]],
+ ["c8","coppia","Quale abitudine non cambierei mai per amore?",["Il caffè del mattino","Le uscite con gli amici","Il mio sport","Il mio tempo per me"]],
+ ["w1","colleghi","Cosa faccio in pausa pranzo?",["Mangio alla scrivania","Pranzo con i colleghi","Una passeggiata","Salto il pranzo"]],
+ ["w2","colleghi","La mia frase tipica in riunione?",["«Ne parliamo dopo»","«Facciamo una call veloce»","«Quindi, ricapitolando…»","Non parlo mai"]],
+ ["w3","colleghi","Come arrivo al lavoro?",["In auto","Con i mezzi","In bici o a piedi","Lavoro da casa appena posso"]],
+ ["w4","colleghi","La mia scrivania è…",["Perfettamente ordinata","Un caos creativo","Piena di foto e ricordi","Quasi vuota"]],
+ ["w5","colleghi","Cosa mi stressa di più al lavoro?",["Le email infinite","Le riunioni inutili","Le scadenze","I colleghi rumorosi"]],
+ ["w6","colleghi","Il mio lavoro alternativo da sogno?",["Aprire un locale","Vivere su un'isola","Fare l'artista","Girare il mondo"]],
+ ["w7","colleghi","Il venerdì dopo il lavoro?",["Aperitivo","Divano","Cena fuori","Palestra"]],
+ ["w8","colleghi","Quanti caffè bevo in ufficio?",["Nessuno","Uno","Due o tre","Ho perso il conto"]],
+ ["f1","famiglia","Il piatto di famiglia che adoro?",["Le lasagne","Il ragù della domenica","I dolci delle feste","La parmigiana"]],
+ ["f2","famiglia","Il mio gioco preferito nell'infanzia?",["Nascondino","Videogiochi","Costruzioni","Giochi all'aperto"]],
+ ["f3","famiglia","Cosa facevo per farmi perdonare?",["Un disegno","Un abbraccio","Facevo finta di niente","Promettevo di non farlo più"]],
+ ["f4","famiglia","La festa di famiglia che preferisco?",["Natale","Pasqua","Ferragosto","I compleanni"]],
+ ["f5","famiglia","Chi mi somiglia di più in famiglia?",["Mia madre","Mio padre","Un nonno o una nonna","Nessuno: faccio storia a sé"]],
+ ["f6","famiglia","La mia materia preferita a scuola?",["Italiano","Matematica","Storia","Educazione fisica"]],
+ ["f7","famiglia","In casa, il mio compito era…",["Apparecchiare","Buttare la spazzatura","Lavare i piatti","Riuscivo sempre a evitarli"]],
+ ["f8","famiglia","Il ricordo d'infanzia più bello?",["Le estati al mare","Le feste coi cugini","Le domeniche dai nonni","Il primo animale domestico"]],
+ ["p1","piccanti","Il posto più strano in cui ho dato un bacio?",["In ascensore","Al cinema, in ultima fila","In un museo","Non lo confesserò mai"]],
+ ["p2","piccanti","La prima cosa che noto in chi mi piace?",["Gli occhi","Il sorriso","Le mani","Come parla"]],
+ ["p3","piccanti","Ho mai mandato un messaggio audace alla persona sbagliata?",["Sì, e ci ridiamo ancora","Sì, e vorrei dimenticarlo","Per un pelo no","Mai"]],
+ ["p4","piccanti","Quanti anni avevo al primo bacio?",["Meno di 13","Tra 13 e 15","Tra 16 e 18","Più di 18"]],
+ ["p5","piccanti","Cosa mi fa capire subito che c'è attrazione?",["Uno sguardo che dura troppo","Una risata complice","Un tocco casuale","I messaggi a tarda notte"]],
+ ["p6","piccanti","Il mio appuntamento perfetto?",["Cena a lume di candela","Aperitivo che diventa notte","Passeggiata sotto le stelle","Un concerto"]],
+ ["p7","piccanti","Ho mai finto un impegno per scappare da un appuntamento?",["Sì, più di una volta","Una volta sola","No, ma ci ho pensato","Mai"]],
+ ["p8","piccanti","Il mio punto debole in amore?",["La gelosia","Mi innamoro troppo in fretta","Non mi apro facilmente","Scelgo le persone sbagliate"]],
+ ["p9","piccanti","Cosa indosso a un primo appuntamento?",["Il mio outfit migliore","Qualcosa di comodo","Nero, sempre","Qualcosa che lasci il segno"]],
+ ["p10","piccanti","La cosa più folle fatta per amore?",["Un viaggio improvviso","Una dichiarazione in pubblico","Ho cambiato città","Niente di folle, per ora"]],
+ ["p11","piccanti","Ho mai avuto una cotta per qualcuno di questo gruppo?",["Sì","Forse…","No","Non lo saprete mai"]],
+ ["p12","piccanti","Il mio messaggio della buonanotte ideale?",["Un vocale","Una foto","Una sola parola","Una canzone"]],
+ ["m1","mezzanotte","Alle 3 di notte dove mi trovo più facilmente?",["A letto da ore","In discoteca","A chattare","In cucina a mangiare"]],
+ ["m2","mezzanotte","Il mio peccato di gola notturno?",["Pizza fredda","Gelato dal barattolo","Patatine","Biscotti nel latte"]],
+ ["m3","mezzanotte","Ho mai scritto a un ex dopo mezzanotte?",["Sì","Più volte di quanto ammetta","Ho scritto e cancellato","Mai"]],
+ ["m4","mezzanotte","La cosa più audace che farei in una notte d'estate?",["Un bagno al mare di notte","Partire senza meta","Baciare uno sconosciuto","Ballare fino all'alba"]],
+ ["m5","mezzanotte","Cosa non mi fa dormire la notte?",["I pensieri","Le serie TV","Il telefono","Una persona"]],
+ ["m6","mezzanotte","La mia frase da ultimo bicchiere?",["«Ancora uno e andiamo»","«Domani lavoro»","«Vi voglio bene»","«Chiamiamo un taxi?»"]],
+ ["e1","ex","Quanto ci ho messo a dimenticare la storia più importante?",["Una settimana","Qualche mese","Più di un anno","Non l'ho mai dimenticata del tutto"]],
+ ["e2","ex","Con i miei ex sono in buoni rapporti?",["Con tutti","Con qualcuno","Con nessuno","Dipende dalle giornate"]],
+ ["e3","ex","Il segreto che custodisco meglio?",["Uno mio","Uno di un amico","Uno di famiglia","Non ho segreti"]],
+ ["e4","ex","Ho mai sbirciato il telefono di qualcuno?",["Sì","Una volta sola","Ci ho pensato","Mai"]],
+ ["e5","ex","Perché di solito finisce una mia storia?",["Noia","Gelosia","Distanza","Mi lasciano loro"]],
+ ["e6","ex","Cosa non direi mai al mio partner?",["Quanto spendo","Cosa penso dei suoi amici","Chi mi piaceva prima","Niente: dico tutto"]],
+ ["pv1","primevolte","Dove ho dato il mio primo bacio?",["A una festa","A scuola","Al mare d'estate","In macchina"]],
+ ["pv2","primevolte","La mia prima cotta era per…",["Qualcuno della mia classe","Un amico di famiglia","Un personaggio famoso","Un insegnante"]],
+ ["pv3","primevolte","La prima volta che ho detto «ti amo» è stata…",["Troppo presto","Al momento giusto","Per messaggio","Non l'ho ancora detto"]],
+ ["pv4","primevolte","Il mio primo appuntamento vero è finito…",["Con un bacio","Con una figuraccia","Con un altro appuntamento","Prima del dolce"]],
+ ["pv5","primevolte","La prima volta che ho mentito a un partner era per…",["Nascondere un regalo","Coprire un'uscita","Non ferire l'altro","Non l'ho mai fatto"]],
+ ["pv6","primevolte","La mia prima notte fuori con qualcuno è stata…",["In vacanza","Dopo una festa","Di nascosto dai miei","Molto più tardi del previsto"]],
+ ["pv7","primevolte","Il primo messaggio audace che ho mandato era…",["Una foto","Una frase allusiva","Un vocale","Una faccina e basta"]],
+ ["pv8","primevolte","La prima volta che ho lasciato qualcuno l'ho fatto…",["Di persona","Per telefono","Per messaggio","Sparendo nel nulla"]],
+ ["fg1","figuracce","Dove è successa la mia figuraccia peggiore?",["Al lavoro","A un appuntamento","Davanti ai suoceri","In un gruppo WhatsApp"]],
+ ["fg2","figuracce","Ho mai chiamato qualcuno con il nome sbagliato?",["Sì, il mio partner","Sì, un collega","Sì, a un appuntamento","Mai, memoria di ferro"]],
+ ["fg3","figuracce","La caduta più ridicola della mia vita?",["Sulle scale","Davanti a tutti a una festa","Dalla bici","Non ricordo cadute"]],
+ ["fg4","figuracce","Cosa ho sbagliato a un colloquio di lavoro?",["L'orario","Il nome dell'azienda","Una risposta assurda","Niente: tutto perfetto"]],
+ ["fg5","figuracce","La mia gaffe più grande a tavola?",["Rovesciare il vino","Criticare il cuoco presente","Ridere al momento sbagliato","Addormentarmi a cena"]],
+ ["fg6","figuracce","Ho mai risposto a un saluto che non era per me?",["Sì, più volte","Una volta, indimenticabile","Sì, e ho finto di salutare","Mai"]],
+ ["fg7","figuracce","La cosa più imbarazzante che mi ha visto fare un vicino?",["Ballare in casa","Cantare a squarciagola","Uscire in pigiama","Litigare con la lavatrice"]],
+ ["fg8","figuracce","Il correttore automatico mi ha tradito scrivendo a…",["Il capo","Mia madre","Una persona che mi piaceva","Un gruppo intero"]]
+];
+var BANK = {}; RAW.forEach(function(r){ BANK[r[0]] = {id:r[0], cat:r[1], t:r[2], o:r[3], spicy:(r[1]==="piccanti"||r[1]==="mezzanotte"||r[1]==="ex"||r[1]==="primevolte")}; });
+var PACKS = [{id:"mezzanotte", name:"Dopo mezzanotte", spicy:true},{id:"ex", name:"Ex e segreti", spicy:true},{id:"primevolte", name:"Prime volte", spicy:true},{id:"figuracce", name:"Figuracce", spicy:false}];
+var MODES = [["amici","Amici"],["coppia","Coppia"],["colleghi","Colleghi"],["famiglia","Famiglia"]];
+
+/* ================== UTILITÀ ================== */
+var MEM = {};
+function lsGet(k, d){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : (k in MEM ? MEM[k] : d); } catch(e){ return k in MEM ? MEM[k] : d; } }
+function lsSet(k, v){ MEM[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function enc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function dec(s){ try { s = s.replace(/-/g,"+").replace(/_/g,"/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch(e){ return null; } }
+function rid(n){ var a = "abcdefghjkmnpqrstuvwxyz23456789", s = ""; var buf = new Uint32Array(n); (window.crypto||window.msCrypto).getRandomValues(buf); for (var i=0;i<n;i++) s += a[buf[i] % a.length]; return s; }
+function shuffle(a){ a = a.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function nameHash(n){ var h = 5381, t = String(n||"?").trim().toLowerCase(); for (var i=0;i<t.length;i++) h = ((h<<5)+h+t.charCodeAt(i))>>>0; return h; }
+var FACE_BG = ["#FF5C93","#C7B5FF","#FFFFFF","#FFB86B","#7CD992","#7FD1FF","#F7A1C4","#FFD966"];
+var FACE_HAIR_C = ["#0A0A0C","#4A2C20","#2B1B4A","#7A3B12"];
+var FACE_HAIR = ["", '<path d="M4 18C4 6 36 6 36 18C31 12 25 11 20 13C15 11 9 12 4 18Z" fill="%"/>', '<circle cx="20" cy="4" r="6" fill="%"/><path d="M5 16C6 7 34 7 35 16C30 11 10 11 5 16Z" fill="%"/>', '<circle cx="9" cy="9" r="6" fill="%"/><circle cx="16" cy="5" r="6" fill="%"/><circle cx="24" cy="5" r="6" fill="%"/><circle cx="31" cy="9" r="6" fill="%"/>', '<path d="M3 20C2 6 30 2 37 14C28 10 16 10 8 22Z" fill="%"/>', ""];
+var EY = '<circle cx="15" cy="19" r="1.9" fill="#0A0A0C"/><circle cx="25" cy="19" r="1.9" fill="#0A0A0C"/>';
+var FACE_EXPR = [
+  '<circle cx="15" cy="19" r="1.9" fill="#0A0A0C"/><path d="M22.5 19.2q2.5-2.2 5 0M14.5 25q5.5 4.5 11-1" fill="none" stroke="#0A0A0C" stroke-width="1.9" stroke-linecap="round"/>',
+  '<path d="M12.5 19.5q2.2-3 4.4 0M23.1 19.5q2.2-3 4.4 0" fill="none" stroke="#0A0A0C" stroke-width="1.9" stroke-linecap="round"/><path d="M14 24h12q-.8 6.5-6 6.5t-6-6.5z" fill="#0A0A0C"/>',
+  '<circle cx="17" cy="19.5" r="1.9" fill="#0A0A0C"/><circle cx="26" cy="19.5" r="1.9" fill="#0A0A0C"/><path d="M17 27q4.5 1.5 8-2.5" fill="none" stroke="#0A0A0C" stroke-width="1.9" stroke-linecap="round"/>',
+  '<path d="M15 21.5l-3.1-3a1.8 1.8 0 0 1 3.1-2.3a1.8 1.8 0 0 1 3.1 2.3zM25 21.5l-3.1-3a1.8 1.8 0 0 1 3.1-2.3a1.8 1.8 0 0 1 3.1 2.3z" fill="#E8155F"/><path d="M15 25.5q5 4.5 10 0" fill="none" stroke="#0A0A0C" stroke-width="1.9" stroke-linecap="round"/>',
+  EY+'<path d="M14.5 25q5.5 4.5 11 0" fill="none" stroke="#0A0A0C" stroke-width="1.9" stroke-linecap="round"/>',
+  EY+'<path d="M15 26.5q5 2 10-1.5M22.5 14.8l4 1" fill="none" stroke="#0A0A0C" stroke-width="1.9" stroke-linecap="round"/>',
+  EY+'<circle cx="20" cy="27" r="2.3" fill="#0A0A0C"/>'
+];
+function initial(n){
+  var h = nameHash(n), bg = FACE_BG[h % FACE_BG.length], ex = FACE_EXPR[(h>>>3) % FACE_EXPR.length], hs = FACE_HAIR[(h>>>6) % FACE_HAIR.length], hc = FACE_HAIR_C[(h>>>9) % FACE_HAIR_C.length];
+  var blush = ((h>>>11) % 2) ? '<circle cx="11" cy="24" r="2" fill="#C4127A" opacity=".3"/><circle cx="29" cy="24" r="2" fill="#C4127A" opacity=".3"/>' : "";
+  return '<svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 40 40" style="display:block"><rect width="40" height="40" fill="'+bg+'"/>'+hs.split("%").join(hc)+blush+ex+'</svg>';
+}
+function appBase(){ if (CONFIG.APP_URL) return CONFIG.APP_URL.replace(/#.*$/,""); return location.href.replace(/#.*$/,""); }
+function online(){ return !!(CONFIG.FIREBASE && CONFIG.FIREBASE.apiKey && CONFIG.FIREBASE.projectId); }
+function $(id){ return document.getElementById(id); }
+function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+function toast(msg){ var t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2600); }
+function go(h){ if (location.hash === h) route(); else location.hash = h; }
+function waLink(text){ return "https://wa.me/?text=" + encodeURIComponent(text); }
+function openShare(text){ var w = null; try { w = window.open(waLink(text), "_blank"); } catch(e){} if (!w) copyText(text); }
+function copyText(t){
+  function fallback(){ var ta = document.createElement("textarea"); ta.value = t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("Copiato!"); } catch(e){ toast("Tieni premuto sul link per copiarlo"); } ta.remove(); }
+  try { navigator.clipboard.writeText(t).then(function(){ toast("Copiato!"); }, fallback); } catch(e){ fallback(); }
+}
+function norm(s){ s = String(s||"").replace(/\s+/g," ").trim().replace(/[.!;,:]+$/,""); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function same(a, b){ return norm(a).toLowerCase() === norm(b).toLowerCase(); }
+function inApp(){
+  try { if (sessionStorage.getItem("pc_twa")) return true; } catch(e){}
+  var yes = ("getDigitalGoodsService" in window) || (document.referrer||"").indexOf("android-app://") === 0 || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  if (yes) { try { sessionStorage.setItem("pc_twa", "1"); } catch(e){} }
+  return yes;
+}
+
+var KEY = function(c){ c = c || "grad"; var f = c==="grad" ? "url(#pgr)" : c, st = (c==="grad"||c==="#fff"||c==="#FFFFFF") ? "#fff" : c; return '<svg aria-hidden="true" width="100%" height="100%" viewBox="61 42 80 80"><defs><linearGradient id="pgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset=".55" stop-color="#ff2d87"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="M84 66C78 92 92 118 124 116C112 110 104 96 104 70C104 62 88 60 84 66Z" fill="'+f+'"/><path d="M82 66C86 60 102 60 106 68M94 62C94 54 100 48 108 46" fill="none" stroke="'+st+'" stroke-width="4" stroke-linecap="round"/></svg>'; };
+var PEP = function(s){ return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24"><path d="M15.5 7.5c2.5 1 3.5 4 2 7.5-1.8 4.2-6.6 6.8-11.5 6.5-.8 0-1-.9-.3-1.3 3.6-1.7 5.6-4.6 6.3-8.5.4-2.3 1.4-4.9 3.5-4.2z" fill="#FFFFFF"/><path d="M15.5 7.5c.2-1.8 1.2-3.2 3-4" fill="none" stroke="#7CD992" stroke-width="2.2" stroke-linecap="round"/></svg>'; };
+var HELP = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17v.2"/></svg>';
+var BACK = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+var CLOSE = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var LOCK = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+var CHEV = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+var LAUGH = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0A0A0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 10l1.5-1 1.5 1M13 10l1.5-1 1.5 1"/><path d="M7.5 14h9a4.5 4.5 0 0 1-9 0z"/></svg>';
+var PLAY = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="#FF5C93"/></svg>';
+var FACES = {
+  wink: '<circle cx="11" cy="14" r="1.7" fill="#0A0A0C"/><path d="M18.5 14.2q2.5-2.2 5 0M10.5 19.5q5.5 4.5 11-1" fill="none" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.5" cy="18" r="1.8" fill="#C4127A" opacity=".35"/><circle cx="23.5" cy="18" r="1.8" fill="#C4127A" opacity=".35"/>',
+  laugh: '<path d="M8.5 14.5q2.2-3.2 4.4 0M19.1 14.5q2.2-3.2 4.4 0" fill="none" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round"/><path d="M10 18.5h12q-.8 6.5-6 6.5t-6-6.5z" fill="#0A0A0C"/><path d="M13 23q3-1.6 6 0" fill="none" stroke="#FF5C93" stroke-width="1.6" stroke-linecap="round"/>',
+  side: '<circle cx="13" cy="14.5" r="1.7" fill="#0A0A0C"/><circle cx="22" cy="14.5" r="1.7" fill="#0A0A0C"/><path d="M10 10.5l4-1M18.5 9l4 1.2M13 21.5q4.5 1.5 8-2.5" fill="none" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="18.5" r="1.8" fill="#C4127A" opacity=".3"/>',
+  shh: '<path d="M10.8 16.6l-2.9-2.8a1.7 1.7 0 0 1 2.9-2.2a1.7 1.7 0 0 1 2.9 2.2zM21.2 16.6l-2.9-2.8a1.7 1.7 0 0 1 2.9-2.2a1.7 1.7 0 0 1 2.9 2.2z" fill="#E8155F"/><path d="M11 20.5q5 4.5 10 0" fill="none" stroke="#0A0A0C" stroke-width="1.8" stroke-linecap="round"/>'
+};
+function faceAv(k, bg, overlap){ return '<span class="avatar" aria-hidden="true" style="width:38px;height:38px;padding:0;overflow:hidden;background:'+bg+';border:2px solid #18181D'+(overlap?';margin-left:-10px':'')+'"><svg width="100%" height="100%" viewBox="0 0 32 32">'+FACES[k]+'</svg></span>'; }
+function logo(){ return '<a class="logo" href="#/" aria-label="Peperino, home"><span style="width:30px;height:30px;display:block">'+KEY("grad")+'</span><span>peperino</span></a>'; }
+function glow(css){ return '<div class="glow" aria-hidden="true" style="'+css+'"></div>'; }
+function sponsorCard(){
+  var s = CONFIG.SPONSOR; if (!s || !s.url) return "";
+  var safe = /^https:\/\//.test(s.url) ? s.url : "#";
+  return '<div class="col" style="gap:8px"><span class="small" style="font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--mut2)">SPONSORIZZATO</span>'+
+  '<a class="sponsor" href="'+esc(safe)+'" target="_blank" rel="noopener"><span aria-hidden="true" style="position:relative;width:92px;height:56px;border-radius:14px;background:#111;flex-shrink:0;display:flex;align-items:center;justify-content:center;overflow:hidden"><span style="position:absolute;left:8px;bottom:6px;font-size:8px;font-weight:700;letter-spacing:.2em;color:#bbb">SPONSOR</span><span style="width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#111"/></svg></span></span>'+
+  '<span class="col grow" style="gap:2px"><span style="font-size:14px;font-weight:700;color:#111">'+esc(s.title)+'</span><span style="font-size:12px;color:#4a4a4a">'+esc(s.sub)+'</span></span><span style="font-size:12px;font-weight:700;color:#111;border:1.5px solid #111;border-radius:999px;padding:6px 10px">'+esc(s.cta)+'</span></a></div>';
+}
+
+/* Quiz: {id, secret, creator, mode, spicy, q:[{id, o:[4 testi], c:indice giusto}], created} */
+function upgradeQuiz(q){ if (q && q.q && q.q.length && Array.isArray(q.q[0])) q.q = q.q.map(function(x){ var b = BANK[x[0]]; return {id:x[0], o:b ? b.o.slice() : ["A","B","C","D"], c:x[1]}; }); return q; }
+function qText(item){ var b = BANK[item.id]; return b ? b.t : "Domanda"; }
+function qSpicy(item){ var b = BANK[item.id]; return !!(b && b.spicy); }
+
+/* ================== DATI: locale + Firebase ================== */
+var FB = null;
+function fb(){
+  if (FB) return FB;
+  var V = "10.12.2", base = "https://www.gstatic.com/firebasejs/" + V + "/";
+  FB = Promise.all([import(base+"firebase-app.js"), import(base+"firebase-firestore.js"), import(base+"firebase-auth.js")]).then(function(m){
+    var app = m[0].initializeApp(CONFIG.FIREBASE), F = m[1], A = m[2];
+    var db = F.getFirestore(app), auth = A.getAuth(app);
+    return A.signInAnonymously(auth).then(function(){ return {F:F, db:db, uid:auth.currentUser.uid}; });
+  });
+  FB.catch(function(){ FB = null; });
+  return FB;
+}
+
+function devOS(){ var u = navigator.userAgent||""; if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return "ios"; if (/Android/.test(u)) return "android"; return "desktop"; }
+function isIOS(){ return devOS() === "ios"; }
+var DB = {
+  report: function(quizId, body){ var h = lsGet("pc_reports", []); h.push({q:quizId, b:String(body).slice(0,400), at:Date.now()}); lsSet("pc_reports", h); if (!online()) return Promise.resolve(); return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "reports"), {quiz:String(quizId).slice(0,40), body:String(body).slice(0,400), at:F.serverTimestamp()}); }).catch(function(){}); },
+  logSale: function(what){ if (!online()) return; fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "sales"), {what:String(what||"").slice(0,60), eur:1, os:devOS(), at:F.serverTimestamp()}); }).catch(function(){}); },
+  loadPublicConfig: function(){ if (!online()) return; fb().then(function(x){ return x.F.getDoc(x.F.doc(x.db, "config", "public")); }).then(function(d){ if (d && d.exists()) { var c = d.data(); if (c.sponsor) CONFIG.SPONSOR = c.sponsor.active === false ? {} : c.sponsor; } }).catch(function(){}); },
+  iosWait: function(email){
+    lsSet("pc_ioswait", true);
+    if (!online()) return Promise.resolve(true);
+    return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "iphone_waitlist"), {email:email||"", consent:!!email, from:(location.hash.indexOf("#/g/")===0?"invito":"app"), at:F.serverTimestamp()}); }).then(function(){ return true; });
+  },
+  saveLocalQuiz: function(q){ lsSet("pc_quiz_"+q.id, q); var my = lsGet("pc_my", []); if (!my.some(function(m){return m.id===q.id;})) my.unshift({id:q.id, secret:q.secret, creator:q.creator, created:q.created}); lsSet("pc_my", my); },
+  localQuiz: function(id){ return upgradeQuiz(lsGet("pc_quiz_"+id, null)); },
+  createQuiz: function(q){
+    DB.saveLocalQuiz(q);
+    if (!online()) return Promise.resolve(q);
+    return fb().then(function(x){ var F = x.F; return F.setDoc(F.doc(x.db, "quizzes", q.id), {owner:x.uid, creator:q.creator, mode:q.mode, spicy:q.spicy, size:q.size||"gruppo", msg:q.msg!==false, q:q.q, created:F.serverTimestamp()}); }).then(function(){ return q; });
+  },
+  getQuiz: function(key){
+    var local = DB.localQuiz(key);
+    if (local) return Promise.resolve({id:local.id, creator:local.creator, mode:local.mode, spicy:local.spicy, size:local.size||"gruppo", msg:local.msg!==false, q:local.q, source:"local"});
+    var p = dec(key);
+    if (p && p.i && p.q) return Promise.resolve(upgradeQuiz({id:p.i, creator:p.n, mode:p.m, spicy:!!p.s, size:p.g===2?"due":"gruppo", msg:p.a!==0, q:p.q.map(function(x){ return Array.isArray(x) && x.length === 3 ? {id:x[0], o:x[1], c:x[2]} : x; }), source:"link"}));
+    if (online()) return fb().then(function(x){ return x.F.getDoc(x.F.doc(x.db, "quizzes", key)); }).then(function(s){ if (!s.exists()) return null; var d = s.data(); return {id:key, creator:d.creator, mode:d.mode, spicy:d.spicy, size:d.size||"gruppo", msg:d.msg!==false, q:d.q, source:"online"}; });
+    return Promise.resolve(null);
+  },
+  submitPlay: function(quiz, name, answers, inv){
+    var correct = answers.map(function(a, i){ return a === quiz.q[i].c; });
+    var score = correct.filter(Boolean).length;
+    var rec = {name:name, answers:answers, score:score, inv:inv||"", at:Date.now()};
+    if (quiz.source === "local") { var plays = lsGet("pc_plays_"+quiz.id, []); plays.push(rec); lsSet("pc_plays_"+quiz.id, plays); }
+    if (quiz.source === "online") return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "quizzes", quiz.id, "plays"), {name:name, answers:answers, score:score, inv:inv||"", os:devOS(), at:F.serverTimestamp()}); }).then(function(){ return {score:score, correct:correct}; });
+    return Promise.resolve({score:score, correct:correct});
+  },
+  submitMessage: function(quiz, text){
+    if (quiz.source === "online") return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "quizzes", quiz.id, "messages"), {body:text, at:F.serverTimestamp()}); });
+    var m = lsGet("pc_msgs_"+quiz.id, []); m.push({body:text, at:Date.now()}); lsSet("pc_msgs_"+quiz.id, m); return Promise.resolve();
+  },
+  getResults: function(id){
+    var my = lsGet("pc_my", []).filter(function(m){ return m.id === id; })[0];
+    var quiz = DB.localQuiz(id);
+    if (!my || !quiz) return Promise.resolve(null);
+    var lp = lsGet("pc_plays_"+id, []), lm = lsGet("pc_msgs_"+id, []);
+    if (!online()) return Promise.resolve({quiz:quiz, plays:lp, messages:lm});
+    return fb().then(function(x){ var F = x.F; return Promise.all([F.getDocs(F.collection(x.db, "quizzes", id, "plays")), F.getDocs(F.collection(x.db, "quizzes", id, "messages"))]); }).then(function(r){
+      var plays = r[0].docs.map(function(d){ var v = d.data(); return {name:v.name, answers:v.answers, score:v.score, inv:v.inv||"", at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
+      var msgs = r[1].docs.map(function(d){ var v = d.data(); return {body:v.body, at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
+      return {quiz:quiz, plays:plays.concat(lp), messages:msgs.concat(lm)};
+    }).catch(function(){ return {quiz:quiz, plays:lp, messages:lm, offline:true}; });
+  },
+  importResult: function(p){
+    var quiz = DB.localQuiz(p.i); if (!quiz) return false;
+    var score = p.a.filter(function(a, i){ return a === quiz.q[i].c; }).length;
+    var plays = lsGet("pc_plays_"+p.i, []);
+    if (!plays.some(function(x){ return x.name === p.p && JSON.stringify(x.answers) === JSON.stringify(p.a); })) { plays.push({name:p.p, answers:p.a, score:score, inv:p.v||"", at:Date.now()}); lsSet("pc_plays_"+p.i, plays); }
+    return true;
+  }
+};
+
+/* ================== INVITI ================== */
+function invites(id){ return lsGet("pc_inv_"+id, []); }
+function saveInvites(id, list){ lsSet("pc_inv_"+id, list); }
+function quizKeyFor(quiz){ return online() ? quiz.id : enc({i:quiz.id, n:quiz.creator, m:quiz.mode, s:quiz.spicy?1:0, g:quiz.size==="due"?2:0, a:quiz.msg===false?0:1, q:quiz.q.map(function(x){ return [x.id, x.o, x.c]; })}); }
+function shareLinkFor(quiz, inv){ var l = appBase()+"#/g/"+quizKeyFor(quiz); if (inv) l += "/i/"+inv.id+"/"+encodeURIComponent(inv.name); return l; }
+function playedInvite(plays, inv){ return plays.some(function(p){ return p.inv === inv.id || (!p.inv && same(p.name, inv.name)); }); }
+
+/* ================== LOGICA DI GIOCO ================== */
+function allQ(){ return Object.keys(BANK).map(function(k){ return BANK[k]; }); }
+function pickQuestions(mode, spicy){
+  var packs = lsGet("pc_packs", []);
+  var gen = allQ().filter(function(q){ return q.cat === "gen"; });
+  var modeQ = allQ().filter(function(q){ return q.cat === mode; });
+  var spicyQ = allQ().filter(function(q){ return q.cat === "piccanti" || (q.spicy && packs.indexOf(q.cat) >= 0); });
+  var extra = allQ().filter(function(q){ return !q.spicy && packs.indexOf(q.cat) >= 0; });
+  var out = [];
+  if (spicy) out = out.concat(shuffle(spicyQ).slice(0, 4));
+  out = out.concat(shuffle(modeQ).slice(0, 4)).concat(shuffle(extra).slice(0, 2));
+  var rest = shuffle(gen); while (out.length < 12 && rest.length) out.push(rest.shift());
+  return shuffle(out).map(function(q){ return q.id; });
+}
+function swapQuestion(state, idx){
+  var cur = BANK[state.qids[idx]], packs = lsGet("pc_packs", []);
+  var pool = allQ().filter(function(q){
+    if (state.qids.indexOf(q.id) >= 0) return false;
+    if (cur.spicy) return q.cat === "piccanti" || (q.spicy && packs.indexOf(q.cat) >= 0);
+    return q.cat === "gen" || q.cat === state.mode || (!q.spicy && packs.indexOf(q.cat) >= 0);
+  });
+  if (!pool.length) return false; state.qids[idx] = shuffle(pool)[0].id; return true;
+}
+/* Lunghezza consigliata della risposta vera, per non farla riconoscere */
+function lenRange(qid){ var lens = BANK[qid].o.map(function(o){ return o.length; }); return {min:Math.max(2, Math.min.apply(null, lens) - 3), max:Math.min(40, Math.max.apply(null, lens) + 6)}; }
+/* Costruisce le 4 risposte: la vera + 3 false dell'archivio con lunghezza simile */
+function buildOptions(qid, truth){
+  var t = norm(truth), bank = BANK[qid].o.map(norm);
+  var fakes = bank.filter(function(o){ return !same(o, t); });
+  fakes.sort(function(a, b){ return Math.abs(a.length - t.length) - Math.abs(b.length - t.length); });
+  var opts = shuffle([t].concat(fakes.slice(0, 3)));
+  return {o:opts, c:opts.indexOf(t)};
+}
+function titleFor(score){
+  if (score >= 12) return "Anima gemella";
+  if (score >= 10) return "Il Confidente";
+  if (score >= 8) return "Cuore fidato";
+  if (score >= 6) return "Buon conoscente";
+  if (score >= 4) return "Conoscenza di facciata";
+  return "Perfetto sconosciuto";
+}
+function commentFor(score, N, quiz, correct){
+  var bands = [
+    [12, ["Nessun segreto di "+N+" ti è sfuggito. A questo punto conviene tenerti buono.", "Dodici su dodici: conosci "+N+" meglio del suo specchio."]],
+    [10, ["Conosci le abitudini di "+N+" e perfino qualche segreto. Ma su una cosa ti ha tenuto all'oscuro.", "Ti manca pochissimo per leggere nel pensiero di "+N+"."]],
+    [8, ["Con "+N+" c'è confidenza vera: sai molto, ma non tutto.", "Sei nella cerchia stretta di "+N+". Quasi."]],
+    [6, ["Conosci "+N+" bene in superficie. Sotto, c'è ancora parecchio da scoprire.", "Metà la sai, metà la indovini. Un caffè in più con "+N+" non guasterebbe."]],
+    [4, ["Con "+N+" vi salutate, vi sorridete… e poco altro.", "Conosci la versione da ufficio di "+N+". Quella vera ti manca."]],
+    [0, ["Siete perfetti sconosciuti. Ma ogni grande amicizia è cominciata così.", N+" per te è ancora un mistero. Forse è il momento di chiedere."]]
+  ];
+  var arr = bands.filter(function(b){ return score >= b[0]; })[0][1], txt = arr[Math.floor(Math.random()*arr.length)];
+  var sp = quiz.q.map(function(x, i){ return qSpicy(x) ? i : -1; }).filter(function(i){ return i >= 0; });
+  if (sp.length && correct) { var ok = sp.filter(function(i){ return correct[i]; }).length; txt += ok >= Math.ceil(sp.length/2) ? " E sui segreti piccanti sai più di quanto dovresti." : " Sui segreti piccanti, però, sei ancora all'oscuro."; }
+  return txt;
+}
+/* ---------- Protezione: niente insulti, body shaming, minacce, molestie ---------- */
+var BAD_WORDS = ["stronz","coglion","troia","puttan","bagasci","zoccol","vaffanc","cazz","merd","frocio","froci","ricchion","finocchi","ritardat","mongolo","handicappat","subnormal","cesso","cessa","racchi","sfigat","idiot","deficient","imbecill","cretin","bastard","suicid","ucciditi","ammazzati","impiccati","sparati","buttati","crepa","schifos","ciccion","scrofa","maiala","fallit","verme","pezzente","scopami","pompin","tette","culon","segaiol"];
+var BAD_EXACT = ["negro","negri","negra","negre","porca","maiale","vacca"];
+var BAD_RX = [/sei\s+([a-z]+\s+)?(un[ao']?\s+)?(brutt|grass|ciccion|cess|racchi|mostr|schif|nullit|niente|fallit)/, /nessuno\s+ti\s+(vuole|ama|sopporta|cerca|caga)/, /fai\s+(schifo|pena|cagare|ribrezzo|vomitare)/, /ti\s+(ammazzo|uccido|meno|picchio|vengo\s+a\s+prendere|trovo)/, /(vai|va)\s+a\s+morire/, /(muori|morissi|dovresti\s+morire)/, /(brutt[ao]|grass[ao])\s+come/, /sei\s+([a-z]+\s+)?(un[ao']?\s+)?(balena|vacca|maiale|porca|scrofa)/, /ti\s+scopo/, /faccia\s+da/];
+function cleanText(t){
+  var s = String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  s = s.replace(/[@4]/g,"a").replace(/3/g,"e").replace(/[1!|]/g,"i").replace(/0/g,"o").replace(/[5$]/g,"s").replace(/7/g,"t");
+  s = s.replace(/[^a-z\s]/g, " ").replace(/(.)\1{2,}/g, "$1$1").replace(/\s+/g, " ").trim();
+  return s;
+}
+function isOffensive(t){
+  var s = cleanText(t); if (!s) return false;
+  if (BAD_RX.some(function(r){ return r.test(s); })) return true;
+  var toks = s.split(" "), runs = [], cur = "";
+  toks.forEach(function(k){ if (k.length === 1) cur += k; else { if (cur.length > 2) runs.push(cur); cur = ""; } }); if (cur.length > 2) runs.push(cur);
+  if (toks.some(function(k){ return BAD_EXACT.indexOf(k) >= 0 && /^(sei|che|brutt|tu)/.test(s) ; })) return true;
+  if (runs.some(function(k){ return BAD_WORDS.some(function(w){ return k.indexOf(w) >= 0; }); })) return true;
+  return toks.some(function(k){ return BAD_WORDS.some(function(w){ return k.indexOf(w) === 0; }); });
+}
+function kindBlock(){
+  sheet('<span class="badge" style="background:var(--g2);color:#0A0A0C">CON GENTILEZZA</span><h2>Questo potrebbe ferire qualcuno</h2><p class="mut" style="font-size:14px;line-height:1.5">Peperino è un gioco: niente insulti, commenti sull\'aspetto fisico, minacce o allusioni pesanti. Riscrivilo come lo diresti guardando la persona negli occhi.</p><button class="btn w" id="kbOk">Riscrivo</button>', function(o){ $("kbOk").onclick = function(){ o.remove(); }; });
+}
+
+/* ================== SCHERMATE ================== */
+var app = $("app"), S = {};
+function render(html, after){ app.innerHTML = html; window.scrollTo(0,0); if (after) after(); bindIosWait(); }
+function sheet(html, onReady){ var o = document.createElement("div"); o.className = "overlay"; o.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>'; document.body.appendChild(o); o.addEventListener("click", function(e){ if (e.target === o) o.remove(); }); if (onReady) onReady(o); return o; }
+
+function ageGate(next){
+  render('<div class="screen" style="justify-content:center;gap:22px">'+glow("right:-90px;top:60px;width:300px;height:300px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.7")+
+  '<div style="width:96px;height:96px;border-radius:28px;background:#0d0b12;border:1px solid var(--line);padding:14px;align-self:center">'+KEY("grad")+'</div>'+
+  '<h1 class="center">peperino</h1><p class="center" style="margin-top:-12px;font-weight:700"><span class="gtext">Quanto ti conoscono davvero?</span></p>'+
+  '<p class="mut center" style="font-size:15px;line-height:1.5">Il quiz piccante per adulti, in due o in gruppo. Per entrare devi avere almeno 18 anni.</p>'+
+  '<button class="btn p" id="ageYes">Ho almeno 18 anni</button><button class="link" id="ageNo">Ho meno di 18 anni</button><a class="link small" href="#/info">Privacy e regole</a></div>', function(){
+    $("ageYes").onclick = function(){ lsSet("pc_age", true); next(); };
+    $("ageNo").onclick = function(){ render('<div class="screen" style="justify-content:center"><h2 class="center">Ci vediamo più avanti</h2><p class="mut center">Peperino è riservato ai maggiorenni.</p></div>'); };
+  });
+}
+
+function canCreate(){ return inApp() || CONFIG.WEB_CAN_CREATE; }
+function getAppBlock(){
+  if (isIOS()) return iosWaitBlock();
+  var play = CONFIG.PLAY_URL && /^https:\/\//.test(CONFIG.PLAY_URL) ? '<a class="btn p" href="'+esc(CONFIG.PLAY_URL)+'" target="_blank" rel="noopener">Scarica l\'app da Google Play</a>' : '<span class="btn p" style="opacity:.6">Presto su Google Play</span>';
+  return '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Crea il tuo quiz dall\'app</span><span class="mut" style="font-size:14px;line-height:1.45">Per creare un quiz e scoprire i risultati serve l\'app.</span>'+play+'</div>';
+}
+
+function screenHome(){
+  if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", "")};
+  var c = S.create, my = lsGet("pc_my", []);
+  var LBL = c.size === "due" ? {amici:"Un amico", coppia:"Partner", colleghi:"Un collega", famiglia:"Un parente"} : {amici:"Amici", coppia:"Coppia", colleghi:"Colleghi", famiglia:"Famiglia"};
+  var chips = MODES.filter(function(m){ return !(c.size === "gruppo" && m[0] === "coppia"); }).map(function(m){ return '<button class="chip'+(c.mode===m[0]?' on':'')+'" data-mode="'+m[0]+'" aria-pressed="'+(c.mode===m[0])+'">'+LBL[m[0]]+'</button>'; }).join("");
+  var seg = '<div class="seg" role="group" aria-label="Come giocate"><button data-size="due" class="'+(c.size==="due"?'on':'')+'" aria-pressed="'+(c.size==="due")+'"><b>In due</b><span>Tu e una persona</span></button><button data-size="gruppo" class="'+(c.size==="gruppo"?'on':'')+'" aria-pressed="'+(c.size==="gruppo")+'"><b>In gruppo</b><span>Tu e i tuoi amici</span></button></div>';
+  var mine = my.length ? '<div class="col" style="gap:8px"><span style="font-weight:800;font-size:15px">I tuoi quiz</span>'+my.slice(0,5).map(function(m){
+      return '<a class="li" href="#/risultati/'+esc(m.id)+'" style="text-decoration:none"><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(m.creator)+'</span><span class="col grow"><span style="font-weight:700;font-size:14px">Quiz di '+esc(m.creator)+'</span><span class="small mut">'+new Date(m.created).toLocaleDateString("it-IT")+'</span></span>'+CHEV+'</a>';
+    }).join("")+'</div>' : "";
+  var form = canCreate() ?
+    seg+'<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Come ti chiami?</span><input class="field" id="cName" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(c.name)+'"></label>'+
+    '<div class="row" style="flex-wrap:wrap;gap:8px" role="group" aria-label="Per chi è il quiz">'+chips+'</div>'+
+    '<button class="switch" id="cSpicy" role="switch" aria-checked="'+c.spicy+'"><span class="avatar" style="width:38px;height:38px;background:var(--red)">'+PEP(22)+'</span><span class="col grow"><span style="font-size:15px;font-weight:700">Domande piccanti</span><span class="small mut">Allusive, mai volgari</span></span><span class="track'+(c.spicy?' on':'')+'"><i></i></span></button>'+
+    '<button class="switch" id="cMsg" role="switch" aria-checked="'+c.msg+'"><span class="avatar" style="width:38px;height:38px;background:var(--g1)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span class="col grow"><span style="font-size:15px;font-weight:700">'+(c.size==="due"?'Messaggio segreto':'Messaggi anonimi')+'</span><span class="small mut">Filtrati: niente insulti</span></span><span class="track'+(c.msg?' on':'')+'"><i></i></span></button>'+
+    '<div class="col" style="gap:6px"><button class="btn p" id="cGo">Crea il tuo quiz</button><p class="center small" style="color:var(--mut2)">Gratis · 2 minuti · Scrivi tu le risposte vere</p></div>'
+    : getAppBlock();
+  render('<div class="screen">'+
+    glow("right:-90px;top:110px;width:260px;height:260px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.7")+
+    glow("left:-110px;top:300px;width:220px;height:220px;background:radial-gradient(circle,#9B1BD4 0%,rgba(0,0,0,0) 70%);opacity:.6")+
+    '<header class="row between">'+logo()+'<a class="icon-btn" href="#/aiuto" aria-label="Aiuto e regole">'+HELP+'</a></header>'+
+    '<div aria-hidden="true" style="position:relative;height:230px">'+
+      '<div style="position:absolute;left:18%;top:16px;width:62%;height:186px;border-radius:30px;background:var(--g2);transform:rotate(9deg)"></div>'+
+      '<div style="position:absolute;left:10%;top:12px;width:62%;height:186px;border-radius:30px;background:var(--g1);transform:rotate(-7deg)"></div>'+
+      '<div style="position:absolute;left:14%;top:22px;width:66%;height:192px;border-radius:30px;background:var(--s1);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px">'+
+        '<span class="spicy">'+PEP(14)+'PICCANTE</span><span style="font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.02em">Il posto più strano in cui…</span>'+
+        '<span class="row" style="margin-top:auto;gap:0">'+faceAv("wink","#FF5C93",0)+faceAv("laugh","#C7B5FF",1)+faceAv("side","#FFFFFF",1)+faceAv("shh","#FFB86B",1)+'<span class="small mut" style="margin-left:8px">stanno rispondendo</span></span>'+
+      '</div></div>'+
+    '<h1>Quanto ti conoscono <span class="hl">davvero?</span></h1>'+ form + mine +
+  '</div>', function(){
+    if (!canCreate()) return;
+    each("[data-mode]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.mode = b.getAttribute("data-mode"); screenHome(); }; });
+    each("[data-size]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.size = b.getAttribute("data-size"); if (c.size === "due" && c.mode === "amici") c.mode = "coppia"; if (c.size === "gruppo" && c.mode === "coppia") c.mode = "amici"; screenHome(); }; });
+    $("cMsg").onclick = function(){ c.name = $("cName").value; c.msg = !c.msg; screenHome(); };
+    $("cSpicy").onclick = function(){ c.name = $("cName").value; c.spicy = !c.spicy; screenHome(); };
+    $("cGo").onclick = function(){
+      var n = $("cName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("cName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; }
+      c.name = n; lsSet("pc_name", n);
+      S.build = {mode:c.mode, size:c.size, msg:c.msg, spicy:c.spicy, name:n, qids:pickQuestions(c.mode, c.spicy), truth:[], i:0};
+      go("#/crea");
+    };
+  });
+}
+
+function screenBuild(){
+  var b = S.build; if (!b) return go("#/");
+  var q = BANK[b.qids[b.i]], r = lenRange(q.id), cur = b.truth[b.i] || "";
+  var bars = b.qids.map(function(_, k){ return '<span class="'+(k<=b.i?'on':'')+'"></span>'; }).join("");
+  render('<div class="screen">'+
+    '<header class="row"><button class="icon-btn" id="bBack" aria-label="Indietro">'+BACK+'</button><span class="col grow"><span style="font-weight:800;font-size:16px">Rispondi per te</span><span class="small mut">Scrivi la verità: gli amici dovranno indovinarla</span></span><span style="font-weight:800;font-size:14px;background:var(--s1);padding:8px 12px;border-radius:999px">'+(b.i+1)+'/12</span></header>'+
+    '<div class="qcard"><div class="bars" aria-hidden="true">'+bars+'</div>'+(q.spicy?'<span class="spicy" style="box-shadow:0 0 0 2px #fff">'+PEP(14)+'PICCANTE</span>':'')+'<h1 style="font-size:28px;line-height:1.12">'+esc(q.t)+'</h1></div>'+
+    '<label class="col" style="gap:6px"><span style="font-weight:700;font-size:14px">La tua risposta vera</span><input class="field" id="bTruth" maxlength="'+r.max+'" autocomplete="off" placeholder="Scrivi qui…" value="'+esc(cur)+'"></label>'+
+    '<div class="counter" id="bCount"></div>'+
+    '<p class="small mut" style="line-height:1.45;margin-top:-6px">Tienila tra '+r.min+' e '+r.max+' caratteri: così si confonde tra 3 risposte false e nessuno la riconosce dalla lunghezza.</p>'+
+    '<button class="btn p" id="bOk">Conferma</button>'+
+    '<span style="font-weight:700;font-size:13px" class="mut">Oppure scegli una risposta pronta</span>'+
+    '<div class="readyopts">'+q.o.map(function(o, k){ return '<button class="readyopt" data-k="'+k+'">'+esc(o)+'</button>'; }).join("")+'</div>'+
+    '<button class="link" id="bSwap">Cambia domanda</button>'+
+  '</div>', function(){
+    var inp = $("bTruth"), cnt = $("bCount"), okb = $("bOk");
+    function upd(){ var L = norm(inp.value).length; cnt.textContent = L+" / "+r.max+" caratteri"; cnt.className = "counter"+(L >= r.min ? " ok" : ""); okb.disabled = L < r.min; }
+    inp.oninput = upd; upd();
+    inp.onkeydown = function(e){ if (e.key === "Enter" && !okb.disabled) okb.click(); };
+    function next(val){ b.truth[b.i] = norm(val); if (b.i < 11) { b.i++; screenBuild(); } else finishBuild(); }
+    okb.onclick = function(){ if (isOffensive(inp.value)) { kindBlock(); return; } next(inp.value); };
+    each(".readyopt", function(el){ el.onclick = function(){ next(q.o[+el.getAttribute("data-k")]); }; });
+    $("bBack").onclick = function(){ b.truth[b.i] = inp.value; if (b.i > 0) { b.i--; screenBuild(); } else go("#/"); };
+    $("bSwap").onclick = function(){ if (swapQuestion(b, b.i)) { b.truth[b.i] = ""; screenBuild(); } else toast("Nessun'altra domanda disponibile"); };
+  });
+}
+
+function finishBuild(){
+  var b = S.build;
+  var quiz = {id:rid(8), secret:rid(18), creator:b.name, mode:b.mode, size:b.size||"gruppo", msg:b.msg!==false, spicy:b.spicy, created:Date.now(),
+    q:b.qids.map(function(id, i){ var o = buildOptions(id, b.truth[i]); return {id:id, o:o.o, c:o.c}; })};
+  render('<div class="screen" style="justify-content:center"><p class="center mut">Preparo il tuo quiz…</p></div>');
+  DB.createQuiz(quiz).then(function(){ S.build = null; go("#/condividi/"+quiz.id); }).catch(function(){ toast("Connessione assente: il quiz è salvato sul telefono"); S.build = null; go("#/condividi/"+quiz.id); });
+}
+
+/* ---------- Condivisione e inviti ---------- */
+function inviteText(quiz, inv){ return inv.name+", "+quiz.creator+" ti sfida: quanto lo conosci davvero? 12 domande, alcune piccanti. Gioca qui: "+shareLinkFor(quiz, inv); }
+function screenShare(id){
+  var quiz = DB.localQuiz(id); if (!quiz) return go("#/");
+  var link = shareLinkFor(quiz);
+  var duo = quiz.size === "due";
+  var groupMsg = "Quanto mi conosci davvero? Ho preparato 12 domande su di me (alcune piccanti). Scoprilo qui: "+link;
+  var inv = invites(id), plays = lsGet("pc_plays_"+id, []);
+  var invHtml = inv.map(function(x){
+    var done = playedInvite(plays, x), st = done ? '<span class="status st-done">Ha giocato</span>' : (x.sent ? '<span class="status st-sent">Invitato</span>' : '<span class="status st-new">Da invitare</span>');
+    return '<div class="li"><span class="avatar" style="width:34px;height:34px;background:var(--g1)">'+initial(x.name)+'</span><span class="col grow" style="gap:3px"><span style="font-weight:700">'+esc(x.name)+'</span>'+st+'</span>'+(done ? '' : '<a class="btn s '+(x.sent?'o':'w')+'" style="min-height:40px;padding:0 14px" href="'+esc(waLink(inviteText(quiz, x)))+'" target="_blank" rel="noopener" data-inv="'+esc(x.id)+'">'+(x.sent?'Ricorda':'Invia')+'</a>')+'</div>';
+  }).join("");
+  render('<div class="screen">'+glow("left:50%;top:20px;margin-left:-170px;width:340px;height:300px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.5")+
+    '<header class="row between">'+logo()+'<a class="icon-btn" href="#/risultati/'+esc(id)+'" aria-label="Risultati">'+CHEV+'</a></header>'+
+    '<h1>Il tuo quiz è <span class="hl">pronto</span></h1>'+
+    (duo ? '<p class="mut" style="font-size:15px;line-height:1.5">Mandalo alla persona che vuoi mettere alla prova.</p>' : '<p class="mut" style="font-size:15px;line-height:1.5">Scegli come far giocare i tuoi amici. Più persone giocano, più verità scopri.</p>'+
+    '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:17px">Un gruppo intero</span><span class="small mut" style="font-size:13px">Un solo invio nel gruppo WhatsApp, gioca chi vuole.</span><a class="btn p" id="sGroup" href="'+esc(waLink(groupMsg))+'" target="_blank" rel="noopener">Invia a un gruppo WhatsApp</a></div>')+
+    '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:17px">'+(duo?'Invita la persona':'Inviti con il nome')+'</span><span class="small mut" style="font-size:13px">'+(duo?'Un invito personale, con il suo nome già scritto.':'Un invito personale per ognuno, con il nome già scritto. E vedi chi manca.')+'</span>'+
+      ((duo && inv.length) ? '' : '<div class="row" style="gap:8px"><input class="field" id="sName" maxlength="24" placeholder="'+(duo?'Il suo nome':'Nome dell\'amico')+'" style="padding:13px 16px"><button class="btn w s" id="sAdd">Aggiungi</button></div>')+
+      (inv.length ? '<div class="list">'+invHtml+'</div>' : '')+'</div>'+
+    '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:17px">QR a tavola</span><span class="small mut" style="font-size:13px">Siete insieme? Mostra il codice: lo inquadrano con la fotocamera e giocano subito.</span><button class="btn o" id="sQr">Mostra il codice QR</button></div>'+
+    '<div class="row" style="gap:8px"><input class="field" id="sLink" readonly value="'+esc(link)+'" aria-label="Link del quiz" style="font-size:13px;padding:14px"><button class="btn w s" id="sCopy">Copia</button></div>'+
+    '<div class="col" style="gap:8px"><a class="btn o" href="#/g/'+esc(quiz.id)+'">Provalo come se fossi un amico</a><a class="btn w" href="#/risultati/'+esc(id)+'">Vai ai tuoi risultati</a></div>'+
+  '</div>', function(){
+    function add(){ var n = $("sName").value.trim(); if (!n) { $("sName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } var l = invites(id); if (l.some(function(x){ return same(x.name, n); })) { toast(n+" è già nella lista"); return; } l.push({id:rid(6), name:n.slice(0,24), sent:false}); saveInvites(id, l); screenShare(id); setTimeout(function(){ var f = $("sName"); if (f) f.focus(); }, 50); }
+    if ($("sAdd")) { $("sAdd").onclick = add; $("sName").onkeydown = function(e){ if (e.key === "Enter") add(); }; }
+    each("[data-inv]", function(a){ a.addEventListener("click", function(){ var l = invites(id); l.forEach(function(x){ if (x.id === a.getAttribute("data-inv")) x.sent = true; }); saveInvites(id, l); setTimeout(function(){ screenShare(id); }, 400); }); });
+    $("sCopy").onclick = function(){ copyText(link); };
+    $("sLink").onclick = function(){ this.select(); };
+    $("sQr").onclick = function(){ showQR(link, quiz.creator); };
+  });
+}
+function showQR(link, name){
+  var svg = "";
+  try { var qr = qrcode(0, "M"); qr.addData(link); qr.make(); svg = qr.createSvgTag({cellSize:6, margin:2, scalable:true}); } catch(e){ svg = '<p style="color:#111;text-align:center">Link troppo lungo per il QR: usa WhatsApp</p>'; }
+  sheet('<span class="badge" style="background:var(--g2);color:#0A0A0C">QR A TAVOLA</span><h2>Inquadrate e giocate</h2><div class="qrbox">'+svg+'</div><p class="mut center small" style="font-size:13px">Il quiz di '+esc(name)+' si apre sul telefono di chi inquadra il codice.</p><button class="btn w" id="qrClose">Chiudi</button>', function(o){ $("qrClose").onclick = function(){ o.remove(); }; });
+}
+
+/* ---------- Giocatore ---------- */
+function screenPlay(arg){
+  var parts = arg.split("/"), key = parts[0], inv = null;
+  if (parts[1] === "i" && parts[2]) inv = {id:parts[2], name:decodeURIComponent(parts.slice(3).join("/") || "")};
+  render('<div class="screen" style="justify-content:center"><p class="center mut">Apro il quiz…</p></div>');
+  DB.getQuiz(key).then(function(quiz){
+    if (!quiz) return render('<div class="screen" style="justify-content:center;gap:18px"><h2 class="center">Quiz non trovato</h2><p class="mut center">Il link potrebbe essere incompleto. Chiedi a chi te l\'ha mandato di inviarlo di nuovo.</p><a class="btn p" href="#/">Vai alla home</a></div>');
+    S.play = {quiz:quiz, key:key, inv:inv, i:0, ans:[], name:inv ? inv.name : "", step:"intro"};
+    playStep();
+  }).catch(function(){ render('<div class="screen" style="justify-content:center"><h2 class="center">Connessione assente</h2><p class="mut center">Riprova tra poco.</p></div>'); });
+}
+function playStep(){
+  var P = S.play, quiz = P.quiz, N = quiz.creator;
+  if (P.step === "intro") {
+    render('<div class="screen">'+glow("right:-90px;top:80px;width:280px;height:280px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.7")+
+      '<header class="row between">'+logo()+'</header>'+
+      '<div class="row" style="justify-content:center;margin-top:20px"><span class="avatar" style="width:110px;height:110px;font-size:44px;background:var(--g2);color:#0A0A0C;transform:rotate(-6deg)">'+initial(N)+'</span></div>'+
+      '<h1 class="center">'+(P.inv && P.inv.name ? esc(P.inv.name)+', '+esc(N)+'<br>ti mette alla <span class="hl">prova</span>' : esc(N)+' ti mette<br>alla <span class="hl">prova</span>')+'</h1>'+
+      '<p class="center mut" style="font-size:15px;line-height:1.5">12 domande'+(quiz.spicy?' (alcune piccanti)':'')+'. Una sola risposta è quella vera di '+esc(N)+': le altre sono false.</p>'+
+      '<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Il tuo nome</span><input class="field" id="pName" maxlength="24" autocomplete="given-name" placeholder="Come ti chiami?" value="'+esc(P.name)+'"></label>'+
+      '<p class="small mut center" style="line-height:1.5">'+esc(N)+' vedrà il tuo nome e il tuo punteggio.<br>I messaggi anonimi restano anonimi.</p>'+
+      webNudge("intro")+'<button class="btn '+(!inApp() && /^https:\/\//.test(CONFIG.PLAY_URL||"") && !isIOS() ? 'o' : 'p')+' mt-auto" id="pGo">'+(inApp()?'Inizia':'Gioca senza app')+'</button>'+
+    '</div>', function(){
+      $("pGo").onclick = function(){ var n = $("pName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("pName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } P.name = n; P.step = "q"; playStep(); };
+    });
+    return;
+  }
+  if (P.step === "q") {
+    var item = quiz.q[P.i], bars = quiz.q.map(function(_, k){ return '<span class="'+(k<=P.i?'on':'')+'"></span>'; }).join("");
+    render('<div class="screen" style="padding-left:18px;padding-right:18px">'+
+      '<header class="row"><button class="icon-btn" id="qBack" aria-label="Indietro">'+BACK+'</button><span class="avatar" style="width:40px;height:40px;background:var(--lil);color:#0A0A0C">'+initial(N)+'</span><span class="col grow"><span style="font-weight:800;font-size:16px">'+esc(N)+'</span><span class="small mut">ti chiede</span></span><span style="font-weight:800;font-size:14px;background:var(--s1);padding:8px 12px;border-radius:999px">'+(P.i+1)+'/'+quiz.q.length+'</span></header>'+
+      '<div class="qcard"><div class="bars" aria-hidden="true">'+bars+'</div>'+(qSpicy(item)?'<span class="spicy" style="box-shadow:0 0 0 2px #fff">'+PEP(14)+'PICCANTE</span>':'')+'<h1 style="font-size:29px;line-height:1.12">'+esc(qText(item))+'</h1></div>'+
+      '<div class="opts" role="radiogroup" aria-label="Risposte">'+item.o.map(function(o, k){ return '<button class="opt'+(P.ans[P.i]===k?' on':'')+'" data-k="'+k+'"><b>'+"ABCD"[k]+'</b><span>'+esc(o)+'</span></button>'; }).join("")+'</div>'+
+    '</div>', function(){
+      $("qBack").onclick = function(){ if (P.i > 0) { P.i--; playStep(); } else { P.step = "intro"; playStep(); } };
+      each(".opt", function(el){ el.onclick = function(){
+        P.ans[P.i] = +el.getAttribute("data-k"); el.classList.add("on");
+        setTimeout(function(){ if (P.i < quiz.q.length-1) { P.i++; playStep(); } else { P.step = (quiz.source === "link" || quiz.msg === false) ? "submit" : "msg"; playStep(); } }, 280);
+      }; });
+    });
+    return;
+  }
+  if (P.step === "msg") {
+    render('<div class="screen">'+glow("left:-80px;top:60px;width:280px;height:280px;background:radial-gradient(circle,#9B1BD4 0%,rgba(0,0,0,0) 70%);opacity:.6")+
+      '<header class="row between"><span style="width:44px"></span><span class="small mut" style="font-weight:700;font-size:13px">Un\'ultima cosa…</span><span style="width:44px"></span></header>'+
+      '<span class="badge" style="background:var(--g2);color:#0A0A0C">'+(quiz.size==="due"?'SEGRETO':'ANONIMO')+'</span>'+
+      '<h1 style="font-size:31px">Lascia un messaggio a '+esc(N)+'</h1>'+
+      '<p class="mut" style="font-size:15px;line-height:1.45">'+(quiz.size==="due"?'Qualcosa che non gli hai mai detto. Lo leggerà solo '+esc(N)+'.':'Qualcosa che non hai mai detto. Non saprà mai che sei tu.')+'</p>'+
+      '<label class="sr" for="mText">Il tuo messaggio anonimo</label><textarea class="field" id="mText" maxlength="400" placeholder="Scrivi qui…"></textarea>'+
+      '<div class="row" style="flex-wrap:wrap;gap:8px"><button class="chip" data-s="Ti stimo più di quanto pensi perché ">Un complimento</button><button class="chip" data-s="Mi ricordo ancora quando ">Un ricordo</button><button class="chip" data-s="Non te l\'ho mai detto, ma ">Una confessione</button></div>'+
+      '<div class="li"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7B5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="small mut" style="font-size:13px;line-height:1.4">Scrivi solo quello che diresti guardandolo negli occhi. Insulti, commenti sull\'aspetto e minacce vengono bloccati.</span></div>'+
+      '<div class="col mt-auto" style="gap:4px"><button class="btn p" id="mSend">'+(quiz.size==="due"?'Invia':'Invia in anonimo')+'</button><button class="link" id="mSkip">Salta e vedi il verdetto</button></div>'+
+    '</div>', function(){
+      each("[data-s]", function(b){ b.onclick = function(){ var t = $("mText"); t.value = b.getAttribute("data-s"); t.focus(); }; });
+      $("mSkip").onclick = function(){ P.step = "submit"; playStep(); };
+      $("mSend").onclick = function(){
+        var t = $("mText").value.trim();
+        if (t.length < 3) { toast("Scrivi qualcosa, oppure salta"); return; }
+        if (isOffensive(t)) { kindBlock(); return; }
+        $("mSend").disabled = true;
+        DB.submitMessage(quiz, t).then(function(){ toast("Messaggio inviato in anonimo"); P.step = "submit"; playStep(); }).catch(function(){ toast("Invio non riuscito, riprova"); $("mSend").disabled = false; });
+      };
+    });
+    return;
+  }
+  if (P.step === "submit") {
+    render('<div class="screen" style="justify-content:center"><p class="center mut">Calcolo il verdetto…</p></div>');
+    DB.submitPlay(quiz, P.name, P.ans, P.inv ? P.inv.id : "").then(function(r){ P.result = r; P.step = "verdict"; playStep(); }).catch(function(){ toast("Connessione assente, riprova"); P.step = "q"; P.i = quiz.q.length-1; playStep(); });
+    return;
+  }
+  if (P.step === "verdict") {
+    var r = P.result, title = titleFor(r.score), comment = commentFor(r.score, N, quiz, r.correct);
+    var link = appBase()+"#/g/"+P.key;
+    var shareMsg = "Ho fatto "+r.score+"/12 nel quiz di "+N+" su Peperino: sono «"+title+"». Tu quanto lo conosci? "+link;
+    var sendBack = quiz.source === "link" ? '<a class="btn w" target="_blank" rel="noopener" href="'+esc(waLink("Ho fatto il tuo quiz su Peperino! Apri questo link per vedere il mio risultato: "+appBase()+"#/import/"+enc({i:quiz.id, p:P.name, a:P.ans, v:P.inv ? P.inv.id : ""})))+'">Manda il risultato a '+esc(N)+'</a>' : "";
+    render('<div class="screen">'+glow("left:50%;top:40px;margin-left:-170px;width:340px;height:340px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.55")+
+      '<header class="row between"><span class="small mut" style="font-weight:700;font-size:13px">Il quiz di '+esc(N)+'</span><a class="icon-btn" href="#/" aria-label="Chiudi">'+CLOSE+'</a></header>'+
+      '<div class="col" style="align-items:center;gap:10px">'+
+        '<div aria-hidden="true" style="position:relative;width:190px;height:112px"><span class="avatar" style="position:absolute;left:0;top:0;width:104px;height:104px;font-size:34px;background:var(--g2);color:#0A0A0C;transform:rotate(-8deg);border:4px solid #0A0A0C">Tu</span><span class="avatar" style="position:absolute;right:0;top:0;width:104px;height:104px;font-size:40px;background:var(--g1);transform:rotate(8deg);border:4px solid #0A0A0C">'+initial(N)+'</span><span style="position:absolute;left:71px;top:62px;width:48px;height:48px;border-radius:50%;background:#fff;padding:7px">'+KEY("#E8155F")+'</span></div>'+
+        '<h1 class="center" style="font-size:32px">'+(r.score>=8?'Vi conoscete<br>sul serio':(r.score>=4?'Vi conoscete<br>a metà':'Perfetti<br>sconosciuti'))+'</h1>'+
+        '<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span style="font-weight:800;font-size:15px;background:#fff;color:#0A0A0C;padding:7px 14px;border-radius:999px">'+r.score+'/12</span><span style="font-weight:700;font-size:15px;background:var(--s1);padding:7px 14px;border-radius:999px">'+esc(title)+'</span></div>'+
+      '</div>'+
+      '<div class="bubble" style="align-self:flex-start;max-width:320px"><p>'+esc(comment)+'</p><span class="small" style="color:var(--mut2);display:block;margin-top:6px;font-size:11px">Commento generato automaticamente</span></div>'+
+      sendBack+
+      '<div class="row" style="gap:10px"><a class="btn p" target="_blank" rel="noopener" href="'+esc(waLink(shareMsg))+'" style="flex:1.3">Condividi</a><a class="btn w" href="#/" style="flex:1">Crea il tuo</a></div>'+
+      webNudge("verdict")+
+      '<div class="mt-auto">'+sponsorCard()+'</div>'+
+    '</div>');
+  }
+}
+
+function screenImport(payload){
+  var p = dec(payload);
+  if (!p || !p.i) return render('<div class="screen" style="justify-content:center"><h2 class="center">Link non valido</h2></div>');
+  if (!DB.importResult(p)) return render('<div class="screen" style="justify-content:center;gap:16px"><h2 class="center">Apri questo link dal telefono con cui hai creato il quiz</h2><p class="mut center">Il risultato di '+esc(p.p)+' verrà aggiunto ai tuoi.</p><a class="btn p" href="#/">Vai alla home</a></div>');
+  toast("Risultato di "+p.p+" aggiunto"); go("#/risultati/"+p.i);
+}
+
+/* ---------- Pagamenti: Google Play (nell'app) o simulati (test) ---------- */
+function unlocks(id){ return lsGet("pc_unlock_"+id, {}); }
+function setUnlock(id, keys){ var u = unlocks(id); keys.forEach(function(k){ u[k] = true; }); lsSet("pc_unlock_"+id, u); }
+function playBillingBuy(){
+  return window.getDigitalGoodsService("https://play.google.com/billing").then(function(svc){
+    var req = new PaymentRequest([{supportedMethods:"https://play.google.com/billing", data:{sku:CONFIG.PLAY_SKU}}], {total:{label:"Totale", amount:{currency:"EUR", value:"1"}}});
+    return req.show().then(function(resp){ var token = resp.details && resp.details.purchaseToken; return (token ? svc.consume(token) : Promise.resolve()).then(function(){ return resp.complete("success"); }); });
+  });
+}
+function pay(label, onOk){
+  if (CONFIG.TEST_MODE) {
+    return sheet('<span class="badge" style="background:var(--g2);color:#0A0A0C">PAGAMENTO DI PROVA</span><h2>'+esc(label)+' · 1 €</h2><p class="mut" style="font-size:14px;line-height:1.5">Nell\'app pubblicata qui si apre il pagamento di Google Play. In questa versione di prova lo sblocco è gratuito.</p><button class="btn p" id="payOk">Paga 1 €</button><button class="link" id="payNo">Annulla</button>', function(o){
+      $("payNo").onclick = function(){ o.remove(); };
+      $("payOk").onclick = function(){ o.remove(); onOk(); toast("Sbloccato!"); };
+    });
+  }
+  if ("getDigitalGoodsService" in window && window.PaymentRequest) {
+    return playBillingBuy().then(function(){ onOk(); DB.logSale(label); toast("Sbloccato!"); }).catch(function(){ toast("Pagamento annullato"); });
+  }
+  sheet('<h2>Sblocca dall\'app</h2><p class="mut" style="font-size:14px;line-height:1.5">I segreti si sbloccano a 1 € dall\'app per Android, con il pagamento sicuro di Google Play.</p>'+(CONFIG.PLAY_URL?'<a class="btn p" href="'+esc(CONFIG.PLAY_URL)+'" target="_blank" rel="noopener">Apri Google Play</a>':'<span class="btn p" style="opacity:.6">Presto su Google Play</span>')+'<button class="link" id="payNo">Chiudi</button>', function(o){ $("payNo").onclick = function(){ o.remove(); }; });
+}
+function rewarded(onOk){
+  var n = 5;
+  var o = sheet('<span class="small" style="font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--mut2)">VIDEO SPONSOR</span><div style="height:190px;border-radius:20px;background:#111;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px"><span style="font-weight:800">'+esc(CONFIG.SPONSOR.title)+'</span><span class="small mut">Video di prova</span></div><button class="btn w" id="rwBtn" disabled>Attendi <span id="rwN">5</span> secondi</button>');
+  var t = setInterval(function(){ n--; var s = $("rwN"); if (s) s.textContent = n; if (n <= 0) { clearInterval(t); var b = $("rwBtn"); b.disabled = false; b.textContent = "Chiudi e sblocca"; b.onclick = function(){ o.remove(); onOk(); toast("Sbloccato!"); }; } }, 1000);
+}
+
+/* ---------- Risultati del creatore ---------- */
+function screenResults(id){
+  render('<div class="screen" style="justify-content:center"><p class="center mut">Carico i risultati…</p></div>');
+  DB.getResults(id).then(function(R){
+    if (!R) return render('<div class="screen" style="justify-content:center;gap:16px"><h2 class="center">Risultati non disponibili</h2><p class="mut center">Si possono vedere solo dal telefono con cui hai creato il quiz.</p><a class="btn p" href="#/">Vai alla home</a></div>');
+    S.R = R; drawResults();
+  });
+}
+function missingBlock(id, quiz, plays){
+  var miss = invites(id).filter(function(x){ return !playedInvite(plays, x); });
+  if (!miss.length) return "";
+  return '<div class="col" style="gap:8px"><div class="row between"><h2 style="font-size:19px">Chi manca</h2><span class="small mut">'+miss.length+'</span></div><div class="list">'+miss.map(function(x){
+    return '<div class="li"><span class="avatar" style="width:34px;height:34px;background:var(--s2)">'+initial(x.name)+'</span><span class="grow" style="font-weight:700">'+esc(x.name)+'</span><a class="btn o s" style="min-height:40px;padding:0 14px" target="_blank" rel="noopener" href="'+esc(waLink("Ehi "+x.name+", mancano solo le tue risposte nel quiz di "+quiz.creator+"! "+shareLinkFor(quiz, x)))+'">Ricordaglielo</a></div>';
+  }).join("")+'</div></div>';
+}
+function drawResults(){
+  var R = S.R, quiz = R.quiz, id = quiz.id, U = unlocks(id);
+  var plays = R.plays.slice().sort(function(a, b){ return b.score - a.score || a.at - b.at; });
+  var duo = quiz.size === "due";
+  var head = '<header class="row"><a class="icon-btn" href="#/" aria-label="Home">'+BACK+'</a><span class="col grow"><span style="font-size:13px;font-weight:700" class="gtext">'+(duo?'Il vostro quiz in due':'Il tuo quiz')+'</span><h1 style="font-size:28px">'+(duo ? (plays.length ? esc(plays[0].name)+' ha giocato' : 'In attesa') : plays.length+' '+(plays.length===1?'amico ha':'amici hanno')+' giocato')+'</h1></span></header>';
+  if (!plays.length) return render('<div class="screen">'+head+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a><a class="btn o" href="#/g/'+esc(id)+'">Provalo come amico</a></div>');
+  var best = plays[0], sections = "";
+  var free = '<div style="position:relative;border-radius:30px;background:var(--g2);color:#0A0A0C;padding:18px;display:flex;align-items:center;gap:14px;overflow:hidden"><span class="avatar" style="width:64px;height:64px;font-size:26px;background:#0A0A0C;color:#fff;transform:rotate(-6deg)">'+initial(best.name)+'</span><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">SVELATO GRATIS</span><span style="font-weight:800;font-size:22px">'+esc(best.name)+'</span><span style="font-size:13px;font-weight:600">'+esc(titleFor(best.score))+(duo?'':' · ti conosce meglio di tutti')+'</span></span><span style="font-weight:800;font-size:22px">'+best.score+'/12</span></div>';
+  if (duo) {
+    if (U.wrong) { var wr = quiz.q.map(function(x, i){ return {x:x, i:i}; }).filter(function(o){ return best.answers[o.i] !== o.x.c; });
+      sections += '<div class="col" style="gap:8px"><h2>Dove ti ha sbagliato</h2>'+(wr.length ? wr.map(function(o){ return '<div class="card col" style="gap:4px;padding:14px 16px"><span style="font-weight:700">'+esc(qText(o.x))+'</span><span class="small mut">Ha risposto «'+esc(o.x.o[best.answers[o.i]]||"–")+'». La verità: «'+esc(o.x.o[o.x.c])+'».</span></div>'; }).join("") : '<p class="mut">Nessun errore: ti conosce a memoria.</p>')+'</div>'; }
+    if (U.compat) { var pc = Math.round(best.score/12*100); sections += '<div class="card col" style="gap:6px"><span class="small mut" style="font-weight:700">LA VOSTRA INTESA</span><span style="font-weight:800;font-size:34px">'+pc+'%</span><span class="mut" style="font-size:14px">'+(pc>=80?"Intesa rara: vi capite al volo.":pc>=50?"Buona intesa, con qualche sorpresa ancora da scoprire.":"Vi state ancora scoprendo. Ed è il bello.")+'</span></div>'; }
+  }
+  if (!duo && U.board) sections += '<div class="col" style="gap:8px"><h2>Classifica con i titoli</h2><div class="list">'+plays.map(function(p, k){ return '<div class="li"><span style="font-weight:800;width:22px">'+(k+1)+'</span><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(p.name)+'</span><span class="col grow"><span style="font-weight:700">'+esc(p.name)+'</span><span class="small mut">'+esc(titleFor(p.score))+'</span></span><span style="font-weight:800">'+p.score+'/12</span></div>'; }).join("")+'</div></div>';
+  if (!duo && U.least) { var w = plays[plays.length-1]; sections += '<div class="card col" style="gap:6px"><span class="small mut" style="font-weight:700">CHI TI CONOSCE MENO</span><span style="font-weight:800;font-size:22px">'+esc(w.name)+' · '+w.score+'/12</span><span class="mut" style="font-size:14px">'+esc(titleFor(w.score))+'</span></div>'; }
+  if (!duo && U.wrong) {
+    var stats = quiz.q.map(function(x, i){ return {i:i, wrong:plays.filter(function(p){ return p.answers[i] !== x.c; }).length}; }).sort(function(a, b){ return b.wrong - a.wrong; }).slice(0, 3);
+    sections += '<div class="col" style="gap:8px"><h2>Le domande più sbagliate</h2>'+stats.map(function(s){ var x = quiz.q[s.i]; return '<div class="card col" style="gap:4px;padding:14px 16px"><span style="font-weight:700">'+esc(qText(x))+'</span><span class="small mut">'+Math.round(s.wrong/plays.length*100)+'% ha sbagliato · la verità: '+esc(x.o[x.c])+'</span></div>'; }).join("")+'</div>';
+  }
+  var lockItems = (duo ? [["wrong","Dove ti ha sbagliato","#FF5C93"],["compat","La vostra intesa","#C7B5FF"]] : [["board","La classifica con i titoli","#FF5C93"],["least","Chi ti conosce meno","#E5261C"],["wrong","Le domande più sbagliate","#FFFFFF"]]).filter(function(x){ return !U[x[0]]; });
+  var gold = (!duo && plays.length >= 5 && !U.gold && lockItems.length) ? '<div style="border-radius:26px;padding:16px 18px;background:linear-gradient(135deg,#F7D774,#E9A93B);color:#0A0A0C;display:flex;align-items:center;gap:14px"><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">CHIAVE D\'ORO</span><span style="font-weight:800;font-size:17px">5 amici hanno giocato</span><span style="font-size:13px;font-weight:600">Una verità te la regaliamo noi</span></span><button class="btn s" id="uGold" style="background:#0A0A0C;color:#fff;padding:0 16px;flex-shrink:0">Svelala</button></div>' : (!duo && !U.gold && lockItems.length ? '<p class="small mut center" style="margin:-4px 0 0">Con 5 amici che giocano, una verità è in regalo: la <b>Chiave d\'oro</b>.</p>' : '');
+  var lockHtml = lockItems.length ? '<div class="row between"><span style="font-weight:800;font-size:18px">Ancora '+lockItems.length+' verità</span><span class="mut small" style="font-size:13px">bloccate</span></div><div class="lock">'+lockItems.map(function(x){ return '<div class="lockitem"><div class="lockbox"><span class="blob" style="background:'+x[2]+'"></span><span class="pad">'+LOCK+'</span></div><span>'+x[1]+'</span></div>'; }).join("")+'</div>'+
+    gold+'<button class="btn p" id="uAll">Svela '+(lockItems.length>1?'tutte e '+lockItems.length:'l\'ultima')+' · 1 €</button>'+(CONFIG.TEST_MODE?'<button class="btn o" id="uAd">'+PLAY+' Guarda un breve video e svelane una</button>':'') : "";
+  var msgs = R.messages.length;
+  render('<div class="screen">'+head+free+sections+lockHtml+missingBlock(id, quiz, plays)+
+    '<a class="li" href="#/segreti/'+esc(id)+'" style="text-decoration:none;padding:12px 14px;border:1px solid var(--line)"><span style="width:40px;height:40px;border-radius:50%;background:var(--g1);padding:8px;flex-shrink:0">'+KEY("#fff")+'</span><span class="col grow"><span style="font-size:15px;font-weight:800">Altri segreti</span><span class="small mut">'+(duo?(msgs?'Un messaggio segreto ti aspetta':'Messaggio segreto, ritratto, pacchetti'):(msgs?msgs+' '+(msgs===1?'messaggio anonimo ti aspetta':'messaggi anonimi ti aspettano'):'Messaggi anonimi, ritratto, pacchetti'))+'</span></span>'+CHEV+'</a>'+
+    (duo?'<a class="btn w" href="#/">Sfida un\'altra persona</a>':'<a class="btn w" href="#/condividi/'+esc(id)+'">Invita altri amici</a>')+
+    '<p class="center small" style="color:var(--mut2)">Pagamento unico con Google Play</p>'+
+  '</div>', function(){
+    if ($("uAll")) $("uAll").onclick = function(){ pay("Svela le verità", function(){ setUnlock(id, duo ? ["wrong","compat"] : ["board","least","wrong"]); drawResults(); }); };
+    if ($("uGold")) $("uGold").onclick = function(){ setUnlock(id, [lockItems[0][0], "gold"]); toast("Chiave d'oro usata!"); drawResults(); };
+    if ($("uAd")) $("uAd").onclick = function(){ rewarded(function(){ setUnlock(id, [lockItems[0][0]]); drawResults(); }); };
+  });
+}
+function portrait(quiz, plays){
+  var avg = plays.reduce(function(s, p){ return s + p.score; }, 0) / plays.length, lines = [];
+  quiz.q.forEach(function(x, i){
+    var counts = [0,0,0,0]; plays.forEach(function(p){ if (p.answers[i] != null) counts[p.answers[i]]++; });
+    var top = counts.indexOf(Math.max.apply(null, counts));
+    if (top !== x.c && counts[top] > 0) lines.push({t:qText(x), think:x.o[top], real:x.o[x.c], share:Math.round(counts[top]/plays.length*100)});
+  });
+  var intro = avg >= 9 ? "Per i tuoi amici sei un libro aperto: ti leggono senza fatica." : avg >= 6 ? "Gli altri ti conoscono bene, ma hai un lato che mostri a pochi." : avg >= 3 ? "Gli altri vedono di te solo la superficie: il resto lo tieni ben custodito." : "Sei un mistero per tutti. E forse ti piace così.";
+  return {intro:intro, lines:lines.slice(0, 4)};
+}
+function screenSecrets(id){
+  DB.getResults(id).then(function(R){
+    if (!R) return go("#/");
+    var quiz = R.quiz, plays = R.plays, U = unlocks(id), packs = lsGet("pc_packs", []);
+    var duo = quiz.size === "due", hid = lsGet("pc_hidden_"+id, []), mkey = function(m){ return String(m.at)+"|"+String(m.body).slice(0,20); };
+    var shown = R.messages.filter(function(m){ return hid.indexOf(mkey(m)) < 0 && !isOffensive(m.body); }), blocked = R.messages.filter(function(m){ return isOffensive(m.body); }).length;
+    var msgHtml = U.msgs ? '<div class="col" style="gap:8px"><h2>'+(duo?'Il suo messaggio segreto':'Messaggi anonimi')+'</h2>'+(shown.length ? shown.map(function(m){ return '<div class="col" style="gap:4px"><div class="bubble">'+esc(m.body)+'</div><span class="row" style="gap:14px;padding-left:6px"><button class="link small" style="padding:4px 0" data-hide="'+esc(mkey(m))+'">Nascondi</button><button class="link small" style="padding:4px 0;color:#FF5C93" data-rep="'+esc(mkey(m))+'">Segnala</button></span></div>'; }).join("") : '<p class="mut">Ancora nessun messaggio. I nuovi compariranno qui.</p>')+(blocked ? '<p class="small mut">'+blocked+' '+(blocked===1?'messaggio nascosto perché poteva ferire':'messaggi nascosti perché potevano ferire')+'.</p>' : '')+'</div>'
+      : '<div style="border-radius:30px;background:var(--g1);padding:18px;display:flex;flex-direction:column;gap:12px"><div class="row between"><span style="font-weight:800;font-size:19px">'+(duo ? 'Il suo messaggio segreto' : (R.messages.length||"I tuoi")+' messaggi anonimi')+'</span>'+(R.messages.length?'<span class="badge" style="background:#0A0A0C">NUOVI</span>':'')+'</div><div aria-hidden="true" class="col" style="gap:6px;filter:blur(5px)"><span style="align-self:flex-start;background:#fff;color:#0A0A0C;font-size:13px;padding:9px 12px;border-radius:16px 16px 16px 4px">Non te l\'ho mai detto, ma da quella sera…</span><span style="align-self:flex-start;background:rgba(255,255,255,.75);color:#0A0A0C;font-size:13px;padding:9px 12px;border-radius:16px 16px 16px 4px">Ti stimo più di quanto pensi</span></div><button class="btn w s" id="xMsgs" style="align-self:flex-start;padding:0 18px">Leggili · 1 €</button></div>';
+    var por = plays.length ? portrait(quiz, plays) : null;
+    var porHtml = !por ? "" : (U.portrait ? '<div class="col" style="gap:8px"><h2>Come ti vedono gli altri</h2><div class="bubble">'+esc(por.intro)+'</div>'+por.lines.map(function(l){ return '<div class="card col" style="gap:4px;padding:14px 16px"><span style="font-weight:700">'+esc(l.t)+'</span><span class="small mut">Il '+l.share+'% pensa «'+esc(l.think)+'». In realtà: «'+esc(l.real)+'».</span></div>'; }).join("")+'<span class="small" style="color:var(--mut2)">Ritratto generato automaticamente dalle risposte</span></div>'
+      : '<div style="border-radius:30px;background:var(--g2);color:#0A0A0C;padding:16px 18px;display:flex;align-items:center;gap:14px"><span class="col grow" style="gap:4px"><span style="font-weight:800;font-size:18px">Come ti vedono gli altri</span><span style="font-size:13px;font-weight:600;line-height:1.35">Il tuo ritratto costruito con tutte le risposte</span></span><button class="btn s" id="xPor" style="background:#0A0A0C;color:#fff;padding:0 16px;white-space:nowrap;flex-shrink:0">1 €</button></div>');
+    var compHtml = "";
+    if (quiz.mode === "coppia" && !duo) compHtml = (U.compat && plays.length) ? '<div class="col" style="gap:8px"><h2>Compatibilità di coppia</h2>'+plays.map(function(p){ var pct = Math.round(p.score/12*100); return '<div class="li"><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(p.name)+'</span><span class="col grow"><span style="font-weight:700">Tu e '+esc(p.name)+'</span><span class="small mut">'+(pct>=80?"Intesa rara: vi capite al volo.":pct>=50?"Buona intesa, con qualche sorpresa ancora da scoprire.":"Vi state ancora scoprendo.")+'</span></span><span style="font-weight:800">'+pct+'%</span></div>'; }).join("")+'</div>'
+      : '<div class="card row" style="gap:14px"><span class="col grow" style="gap:2px"><span style="font-weight:800;font-size:17px">Compatibilità di coppia</span><span class="small mut" style="font-size:13px">La vostra intesa in percentuale</span></span><button class="btn p s" id="xComp" style="padding:0 16px;white-space:nowrap;flex-shrink:0">1 €</button></div>';
+    var packHtml = '<div class="col" style="gap:10px"><span style="font-weight:800;font-size:17px">Pacchetti di domande</span><span class="small mut">Si aggiungono ai tuoi prossimi quiz</span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'+PACKS.map(function(pk){
+      var has = packs.indexOf(pk.id) >= 0;
+      return '<button data-pack="'+pk.id+'" style="height:96px;border-radius:22px;border:'+(pk.spicy?'none':'1.5px solid var(--line)')+';background:'+(pk.spicy?'var(--red)':'var(--g2)')+';color:'+(pk.spicy?'#fff':'#0A0A0C')+';padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer">'+(pk.spicy?PEP(20):LAUGH)+'<span style="font-size:14px;font-weight:800;line-height:1.2">'+pk.name+'<br><span style="font-weight:600;opacity:.85">'+(has?'Sbloccato':'1 €')+'</span></span></button>';
+    }).join("")+'</div></div>';
+    render('<div class="screen"><header class="row"><a class="icon-btn" href="#/risultati/'+esc(id)+'" aria-label="Indietro">'+BACK+'</a><span class="col"><span style="font-weight:800;font-size:26px;letter-spacing:-.03em">Altri segreti</span><span class="small mut" style="font-size:13px">Ognuno costa 1 €</span></span></header>'+
+      msgHtml+porHtml+compHtml+packHtml+'<p class="center small mt-auto" style="color:var(--mut2)">Pagamento unico con Google Play</p></div>', function(){
+      each("[data-hide]", function(b){ b.onclick = function(){ var h = lsGet("pc_hidden_"+id, []); h.push(b.getAttribute("data-hide")); lsSet("pc_hidden_"+id, h); toast("Messaggio nascosto"); screenSecrets(id); }; });
+      each("[data-rep]", function(b){ b.onclick = function(){ var k = b.getAttribute("data-rep"), m = R.messages.filter(function(x){ return mkey(x) === k; })[0];
+        sheet('<h2>Segnalare questo messaggio?</h2><p class="mut" style="font-size:14px;line-height:1.5">Lo nascondiamo subito e lo mandiamo al nostro controllo. Se ti ha fatto stare male, parlane con qualcuno di cui ti fidi.</p><button class="btn p" id="rpOk">Segnala e nascondi</button><button class="link" id="rpNo">Annulla</button>', function(o){
+          $("rpNo").onclick = function(){ o.remove(); };
+          $("rpOk").onclick = function(){ o.remove(); DB.report(id, m ? m.body : ""); var h = lsGet("pc_hidden_"+id, []); h.push(k); lsSet("pc_hidden_"+id, h); toast("Segnalato. Grazie"); screenSecrets(id); };
+        }); }; });
+      if ($("xMsgs")) $("xMsgs").onclick = function(){ pay("Messaggi anonimi", function(){ setUnlock(id, ["msgs"]); screenSecrets(id); }); };
+      if ($("xPor")) $("xPor").onclick = function(){ pay("Come ti vedono gli altri", function(){ setUnlock(id, ["portrait"]); screenSecrets(id); }); };
+      if ($("xComp")) $("xComp").onclick = function(){ pay("Compatibilità di coppia", function(){ setUnlock(id, ["compat"]); screenSecrets(id); }); };
+      each("[data-pack]", function(b){ b.onclick = function(){
+        var pid = b.getAttribute("data-pack"), cur = lsGet("pc_packs", []); if (cur.indexOf(pid) >= 0) { toast("Già sbloccato: lo trovi nei prossimi quiz"); return; }
+        pay("Pacchetto «"+PACKS.filter(function(p){ return p.id === pid; })[0].name+"»", function(){ cur.push(pid); lsSet("pc_packs", cur); screenSecrets(id); });
+      }; });
+    });
+  });
+}
+
+function iosWaitBlock(){
+  var done = lsGet("pc_ioswait", false);
+  return '<div class="card col" style="gap:10px;border:1px solid var(--line)"><span class="row" style="gap:8px;align-items:center"><span style="font-size:11px;font-weight:800;letter-spacing:.12em;background:var(--g1);padding:4px 9px;border-radius:999px">IN ARRIVO</span><span style="font-weight:800;font-size:16px">Peperino su iPhone</span></span><span class="mut" style="font-size:14px;line-height:1.5">Stiamo preparando l\'app per iPhone. Prenotala adesso e sarai tra i primi a giocarci.</span>'+
+    (done ? '<span class="btn o s" style="min-height:42px;opacity:.85">Prenotata · ti avvisiamo all\'uscita</span>' : '<button class="btn p s" style="min-height:42px" id="iosWant">Prenota</button>')+'</div>';
+}
+function refreshIos(){ var b = $("iosWant"); if (b) { var c = b.closest(".card"); if (c) c.outerHTML = iosWaitBlock(); } }
+function bindIosWait(){
+  var b = $("iosWant"); if (!b) return;
+  b.onclick = function(){
+    sheet('<h2>Prenota Peperino per iPhone</h2><p class="mut" style="font-size:14px;line-height:1.5">Lasciaci la tua email: ti scriviamo il giorno in cui esce.</p>'+
+      '<input class="field" id="iwMail" type="email" maxlength="120" autocomplete="email" placeholder="La tua email">'+
+      '<label class="row" style="gap:10px;align-items:flex-start;font-size:13px;line-height:1.45"><input type="checkbox" id="iwOk" style="margin-top:3px"><span class="mut">Acconsento a ricevere una sola email all\'uscita di Peperino per iPhone. Poi la cancelliamo.</span></label>'+
+      '<p id="iwErr" class="small" style="color:#FF5C93;min-height:16px"></p>'+
+      '<button class="btn p" id="iwGo">Prenota</button><button class="link" id="iwSkip">Prenota senza email</button>', function(o){
+      $("iwSkip").onclick = function(){ DB.iosWait("").then(function(){ o.remove(); toast("Prenotata!"); refreshIos(); }).catch(function(){ o.remove(); refreshIos(); }); };
+      $("iwMail").oninput = function(){ $("iwErr").textContent = ""; };
+      $("iwGo").onclick = function(){
+        var m = $("iwMail").value.trim();
+        if (!m) { $("iwErr").textContent = "Scrivi la tua email, oppure prenota senza email"; return; }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { $("iwErr").textContent = "Controlla l'email"; return; }
+        if (!$("iwOk").checked) { $("iwErr").textContent = "Spunta il consenso per lasciare l'email"; return; }
+        DB.iosWait(m).then(function(){ o.remove(); toast("Prenotata! Ti scriviamo all'uscita"); refreshIos(); }).catch(function(){ o.remove(); toast("Prenotata!"); refreshIos(); });
+      };
+    });
+  };
+}
+function webNudge(where){
+  if (!inApp() && isIOS()) return iosWaitBlock();
+  if (inApp()) return "";
+  var dl = CONFIG.PLAY_URL && /^https:\/\//.test(CONFIG.PLAY_URL) ? '<a class="btn p" href="'+esc(CONFIG.PLAY_URL)+'" target="_blank" rel="noopener">Rispondi dall\'app</a>' : '<span class="btn p s" style="min-height:42px;opacity:.6">Presto su Google Play</span>';
+  var txt = where === "intro" ? "Meglio dall'app: ti avvisa quando ti sfidano e ti tiene le rivincite. Da qui puoi giocare lo stesso, ma <b>poi ci perdiamo di vista</b>." : "Ci stiamo già perdendo di vista? Con l'app ti avvisiamo quando un amico ti sfida e quando escono i risultati.";
+  return '<div class="card col" style="gap:10px;border:1px solid var(--line)"><span style="font-size:14px;line-height:1.5">'+txt+'</span>'+dl+'</div>';
+}
+function screenHelp(){
+  var mail = function(subj){ return 'mailto:'+encodeURIComponent(CONFIG.SUPPORT_EMAIL)+'?subject='+encodeURIComponent("Peperino · "+subj)+'&body='+encodeURIComponent("Racconta cosa è successo:\n\n\n---\nDispositivo: "+navigator.userAgent+"\nVersione: "+(inApp()?"app":"web")+"\nPagina: "+location.hash); };
+  var step = function(n, t, d){ return '<div class="row" style="gap:12px;align-items:flex-start"><span class="avatar" style="width:30px;height:30px;font-size:14px;background:var(--g1);flex-shrink:0">'+n+'</span><span class="col" style="gap:2px"><span style="font-weight:800;font-size:15px">'+t+'</span><span class="mut" style="font-size:14px;line-height:1.45">'+d+'</span></span></div>'; };
+  var faq = function(q, a){ return '<details class="card" style="padding:14px 16px"><summary style="font-weight:700;font-size:15px;cursor:pointer">'+q+'</summary><p class="mut" style="font-size:14px;line-height:1.5;margin-top:8px">'+a+'</p></details>'; };
+  render('<div class="screen"><header class="row"><a class="icon-btn" href="#/" aria-label="Indietro">'+BACK+'</a><h2>Come si gioca</h2></header>'+
+  '<div class="col" style="gap:14px">'+
+    step(1,"Rispondi tu","Scegli 12 domande e scrivi la tua risposta vera. Peperino la nasconde tra 3 risposte false della stessa lunghezza.")+
+    step(2,"Sfida gli amici","Mandalo al gruppo WhatsApp, a un amico per nome o fai inquadrare il QR a tavola.")+
+    step(3,"Indovinano","Ogni amico deve riconoscere la tua risposta vera tra le 4. Alla fine riceve il suo verdetto.")+
+    step(4,"Scopri chi ti conosce","Vedi gratis chi ti conosce meglio. Con 1 € sveli classifica, chi ti conosce meno e le domande più sbagliate.")+
+  '</div>'+
+  '<h3 style="margin-top:8px">Domande frequenti</h3>'+
+  faq("Devo installare l\'app?","No, chi è invitato può giocare anche dal link. Ma con l\'app ricevi gli avvisi quando qualcuno ti sfida o risponde, e trovi tutti i tuoi quiz in un posto solo.")+
+  faq("Funziona da computer?","Sì, il link si apre anche da computer. Peperino però è pensato per il telefono.")+
+  faq("Gli amici vedono il mio nome?","Chi crea il quiz vede nome e punteggio di chi gioca. I messaggi anonimi restano sempre anonimi.")+
+  faq("Le domande piccanti sono volgari?","No: sono allusive, mai volgari. Puoi anche spegnerle prima di creare il quiz.")+
+  faq("Come funzionano i pagamenti?","Ogni sblocco costa 1 € ed è un pagamento singolo con Google Play. Nessun abbonamento.")+
+  '<h3 style="margin-top:8px">Regolamento</h3>'+
+  '<div class="card col" style="gap:8px;font-size:14px;line-height:1.5"><p>Solo maggiorenni. Niente insulti, minacce o contenuti che possano ferire qualcuno: vengono bloccati. Non usare l\'app per prendere in giro una persona. Verdetti e commenti sono generati automaticamente: sono un gioco, non un giudizio.</p><a class="link small" href="#/info" style="align-self:flex-start;padding:0">Privacy e dati</a></div>'+
+  '<h3 style="margin-top:8px">Segnala un problema</h3>'+
+  '<div class="col" style="gap:10px">'+
+    '<a class="btn o" href="'+mail("Qualcosa non funziona")+'">Qualcosa non funziona</a>'+
+    '<a class="btn o" href="'+mail("Contenuto offensivo")+'">Segnala un contenuto offensivo</a>'+
+    '<a class="btn o" href="'+mail("Problema con un pagamento")+'">Problema con un pagamento</a>'+
+  '</div><p class="small mut center">Ti rispondiamo a '+esc(CONFIG.SUPPORT_EMAIL)+'</p></div>');
+}
+function screenInfo(){
+  render('<div class="screen"><header class="row"><a class="icon-btn" href="#/" aria-label="Indietro">'+BACK+'</a><h2>Privacy e regole</h2></header>'+
+  '<div class="card col" style="gap:10px;font-size:14px;line-height:1.55"><p><b>Solo maggiorenni.</b> Peperino è riservato a chi ha almeno 18 anni.</p>'+
+  '<p><b>Cosa vede chi crea il quiz.</b> Il nome e il punteggio di chi gioca e le risposte date. I messaggi anonimi arrivano senza nome e non vengono mai collegati a chi li scrive.</p>'+
+  '<p><b>Contenuti automatici.</b> Risposte false, verdetti e ritratti sono generati automaticamente: sono un gioco, non un giudizio sulle persone.</p>'+
+  '<p><b>Rispetto.</b> I messaggi con insulti vengono bloccati. Non usare l\'app per prendere in giro o ferire qualcuno.</p>'+
+  '<p><b>Pagamenti.</b> Gli sblocchi da 1 € avvengono tramite Google Play.</p>'+
+  '<p><b>Pubblicità.</b> I contenuti sponsorizzati sono sempre indicati come tali.</p>'+
+  '<p><b>Contatti.</b> '+esc(CONFIG.SUPPORT_EMAIL)+'</p>'+
+  '<p class="mut small">Modalità: '+(online()?'online':'senza server')+(CONFIG.TEST_MODE?' · versione di prova':'')+'</p></div>'+
+  '<button class="btn o" id="iReset">Cancella i miei dati da questo telefono</button></div>', function(){
+    $("iReset").onclick = function(){
+      sheet('<h2>Cancellare tutto?</h2><p class="mut" style="font-size:14px;line-height:1.5">Quiz, risultati e sblocchi salvati su questo telefono verranno eliminati. Non si può annullare.</p><button class="btn p" id="rsOk">Cancella</button><button class="link" id="rsNo">Annulla</button>', function(o){
+        $("rsNo").onclick = function(){ o.remove(); };
+        $("rsOk").onclick = function(){ o.remove(); try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf("pc_")===0) localStorage.removeItem(k); }); } catch(e){} MEM = {}; toast("Dati cancellati"); go("#/"); };
+      });
+    };
+  });
+}
+
+/* ================== ROUTER ================== */
+function route(){
+  var h = location.hash.replace(/^#\/?/, ""), parts = h.split("/"), page = parts[0] || "", arg = parts.slice(1).join("/");
+  document.querySelectorAll(".overlay").forEach(function(o){ o.remove(); });
+  if (page === "info") return screenInfo();
+  if (page === "aiuto") return screenHelp();
+  if (!lsGet("pc_age", false)) return ageGate(route);
+  if (page === "crea") return screenBuild();
+  if (page === "condividi") return screenShare(arg);
+  if (page === "g") return screenPlay(arg);
+  if (page === "risultati") return screenResults(arg);
+  if (page === "segreti") return screenSecrets(arg);
+  if (page === "import") return screenImport(arg);
+  return screenHome();
+}
+window.addEventListener("hashchange", route);
+inApp(); DB.loadPublicConfig(); route();
+if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|claudeusercontent/.test(location.hostname)) { try { navigator.serviceWorker.register("sw.js"); } catch(e){} }
+</script>
+</body>
+</html>

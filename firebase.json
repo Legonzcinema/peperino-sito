@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "firestore.rules", "build.sh", "LEGGIMI.md", "**/.*", "!.well-known/**", "!gioca/.well-known/**"],
+    
+    "headers": [
+      {"source": "**/sw.js", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
+      {"source": "**/assetlinks.json", "headers": [{"key": "Content-Type", "value": "application/json"}]},
+      {"source": "admin/**", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}
+    ]
+  },
+  "firestore": { "rules": "firestore.rules" }
+}

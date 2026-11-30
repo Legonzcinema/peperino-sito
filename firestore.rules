@@ -1,0 +1,60 @@
+rules_version = '2';
+// Peperino: chiunque può giocare; solo chi ha creato il quiz legge risultati e messaggi.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Area admin: solo questi account Google (stessa lista di config.js > ADMINS)
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email in ['dottorfalsetta@gmail.com', 'peperinoapp@gmail.com'];
+    }
+    match /config/public {
+      allow get: if true;
+      allow write: if isAdmin();
+    }
+    match /sales/{sid} {
+      allow create: if request.auth != null && request.resource.data.eur == 1;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+    match /{path=**}/plays/{pid} {
+      allow list: if isAdmin();
+    }
+    match /reports/{rid} {
+      allow create: if request.resource.data.body is string && request.resource.data.body.size() <= 400
+        && request.resource.data.quiz is string && request.resource.data.quiz.size() <= 40;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+    match /iphone_waitlist/{wid} {
+      allow create: if request.resource.data.email is string && request.resource.data.email.size() <= 120
+        && (request.resource.data.email == "" || request.resource.data.consent == true);
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+    match /quizzes/{qid} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow update, delete: if false;
+      allow create: if request.auth != null
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.creator is string && request.resource.data.creator.size() <= 24
+        && request.resource.data.q is list && request.resource.data.q.size() == 12;
+
+      function isOwner() {
+        return request.auth != null && get(/databases/$(database)/documents/quizzes/$(qid)).data.owner == request.auth.uid;
+      }
+      match /plays/{pid} {
+        allow create: if request.resource.data.name is string && request.resource.data.name.size() <= 24
+          && request.resource.data.answers is list && request.resource.data.answers.size() == 12
+          && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 12;
+        allow read: if isOwner();
+        allow update, delete: if false;
+      }
+      match /messages/{mid} {
+        allow create: if request.resource.data.body is string && request.resource.data.body.size() >= 3 && request.resource.data.body.size() <= 400;
+        allow read: if isOwner();
+        allow update, delete: if false;
+      }
+    }
+  }
+}
