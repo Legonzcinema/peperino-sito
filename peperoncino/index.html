@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Che peperoncino sei? — Peperino</title>
+<meta name="description" content="Sei domande, un minuto: scopri che peperoncino sei. Dal peperone dolce al Carolina Reaper.">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Che peperoncino sei? 🌶️">
+<meta property="og:description" content="Sei domande, un minuto. Dal peperone dolce al Carolina Reaper: tu quanto bruci?">
+<meta property="og:image" content="https://peperino.app/peperoncino/og/test.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0A0C;--s1:#18181D;--s2:#232329;--line:#2E2E36;--mut:#A1A1AA;--g1:linear-gradient(135deg,#E8155F 0%,#C4127A 50%,#9B1BD4 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:#fff;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.app{max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:18px 20px 28px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:28px;height:28px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:none;cursor:pointer;font-family:inherit;width:100%}
+.btn.p{background:var(--g1);color:#fff}
+.btn.w{background:#fff;color:#0A0A0C}
+.btn.o{background:transparent;color:#fff;border:1.5px solid var(--line)}
+.mut{color:var(--mut)}
+h1{font-size:40px;line-height:1.04;letter-spacing:-.04em;margin:0;font-weight:800}
+h2{font-size:26px;line-height:1.12;letter-spacing:-.03em;margin:0;font-weight:800}
+.gtext{background:linear-gradient(90deg,#FF5C93,#C7B5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;background:var(--s1);border:1px solid var(--line)}
+.prog{height:6px;border-radius:9px;background:var(--s2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--g1);transition:width .3s}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:16px 16px;border-radius:18px;background:var(--s1);border:1.5px solid var(--line);color:#fff;font:600 16px/1.35 inherit;font-family:inherit;cursor:pointer;width:100%}
+.opt:active,.opt.on{border-color:#FF5C93;background:#22161C}
+.opt b{font-size:22px;width:30px;text-align:center;flex-shrink:0}
+.res{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:26px 20px;border-radius:28px;position:relative;overflow:hidden}
+.res .pep{width:150px;height:150px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.35))}
+.scale{width:100%;display:flex;gap:4px;margin-top:4px}
+.scale span{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.22)}
+.scale span.on{background:#fff}
+.small{font-size:13px}
+input{width:100%;min-height:54px;border-radius:16px;border:1.5px solid var(--line);background:var(--s1);color:#fff;font:600 16px inherit;font-family:inherit;padding:0 16px;outline:none}
+input:focus{border-color:#FF5C93}
+.hook{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:#0A0A0C;font-weight:700;padding:12px 18px;border-radius:999px;z-index:50;font-size:14px}
+footer{font-size:12px;color:#77777F;text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script src="../config.js"></script>
+<script>
+var C = window.PEP_CONFIG || {};
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function toast(t){ var d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(function(){ d.remove(); }, 2400); }
+var PATH = "M84 66C78 92 92 118 124 116C112 110 104 96 104 70C104 62 88 60 84 66Z", STEM = "M82 66C86 60 102 60 106 68M94 62C94 54 100 48 108 46";
+var LOGO = '<svg viewBox="61 42 80 80"><defs><linearGradient id="lg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset=".55" stop-color="#ff2d87"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs><path d="'+PATH+'" fill="url(#lg0)"/><path d="'+STEM+'" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+
+/* I cinque peperoncini, dal più dolce al più piccante */
+var R = {
+  dolce:  {name:"Peperone dolce", shu:"0 Scoville", lvl:1, a:"#FF7A59", b:"#FFC15E", stem:"#3BAA5C",
+           txt:"Sembri innocuo, e lo sei davvero. Quasi. Tutti si fidano di te, e i segreti finiscono sempre nelle tue orecchie.", tag:"il confidente"},
+  jalapeno:{name:"Jalapeño", shu:"5.000 Scoville", lvl:2, a:"#1FA463", b:"#7BD67A", stem:"#0E6B3B",
+           txt:"Piccante quanto basta per divertirti, mai abbastanza per farti nemici. Senza di te il gruppo non partirebbe.", tag:"l'anima del gruppo"},
+  diavolicchio:{name:"Diavolicchio calabrese", shu:"30.000 Scoville", lvl:3, a:"#E8153A", b:"#FF6A3D", stem:"#2E8B57",
+           txt:"Sembri tranquillo, poi arriva la battuta che brucia per tre giorni. Ironia affilata, cuore enorme.", tag:"la frecciatina d'oro"},
+  habanero:{name:"Habanero", shu:"300.000 Scoville", lvl:4, a:"#FF8A00", b:"#FF2D55", stem:"#2E8B57",
+           txt:"Dici sempre la verità, anche quando nessuno l'ha chiesta. Con te non ci si annoia mai.", tag:"la verità senza filtri"},
+  reaper: {name:"Carolina Reaper", shu:"2.200.000 Scoville", lvl:5, a:"#B0103A", b:"#6E1BD4", stem:"#1F6B45",
+           txt:"Leggenda. Nessuno sa davvero cosa pensi, ma tutti vorrebbero saperlo. Maneggiare con cautela.", tag:"il mistero piccante"}
+};
+var ORDER = ["dolce","jalapeno","diavolicchio","habanero","reaper"];
+
+var Q = [
+  {q:"Il tuo sabato sera ideale?", o:[
+    ["🛋️","Divano, coperta e una serie","dolce"],["🍹","Aperitivo lungo con gli amici","jalapeno"],["🍝","Cena di famiglia che dura cinque ore","diavolicchio"],["🪩","Festa fino all'alba","habanero"],["🤫","Qualcosa di cui non si parla","reaper"]]},
+  {q:"Un amico ti chiede: «Come sto?». Il vestito è orribile.", o:[
+    ["🥰","«Stai benissimo!»","dolce"],["🙂","«Carino… ma prova l'altro»","jalapeno"],["😏","«Mia nonna ha delle tende così»","diavolicchio"],["🙅","«Toglilo. Subito.»","habanero"],["📸","Gli faccio una foto e la mando nel gruppo","reaper"]]},
+  {q:"Nel gruppo WhatsApp tu sei quello che…", o:[
+    ["❤️","Mette i cuori a tutto","dolce"],["📅","Organizza e nessuno risponde","jalapeno"],["🎯","Piazza la frecciatina al momento giusto","diavolicchio"],["🎙️","Manda vocali da quattro minuti","habanero"],["🌙","Scrive alle 3 di notte e poi cancella","reaper"]]},
+  {q:"Il tuo segreto peggiore lo sa…", o:[
+    ["😇","Nessuno: non ne ho","dolce"],["🤝","Il mio migliore amico","jalapeno"],["👵","Mia madre, purtroppo","diavolicchio"],["📢","Mezzo mondo: l'ho raccontato io","habanero"],["🔒","Tu no di sicuro","reaper"]]},
+  {q:"Al primo appuntamento…", o:[
+    ["🌷","Arrivo dieci minuti prima, con un fiore","dolce"],["😂","Rido a ogni battuta","jalapeno"],["🕵️","Faccio il terzo grado, con il sorriso","diavolicchio"],["🗣️","Dico tutto quello che penso","habanero"],["😈","Decido io come finisce la serata","reaper"]]},
+  {q:"Scegli un'emoji, d'istinto.", o:[
+    ["🧸","Orsetto","dolce"],["😜","Linguaccia","jalapeno"],["🌶️","Peperoncino","diavolicchio"],["🔥","Fuoco","habanero"],["💀","Teschio","reaper"]]}
+];
+
+var S = {i:0, pts:{}, res:null, name:""};
+var ref = window.pepRef ? window.pepRef() : "";
+var params = new URLSearchParams(location.search);
+var fromRes = params.get("da");   /* arrivato dalla cartolina di un amico */
+
+function pepSvg(r, big){
+  var id = "pg"+Math.random().toString(36).slice(2,7);
+  return '<svg class="pep" viewBox="61 42 80 80"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+r.a+'"/><stop offset="1" stop-color="'+r.b+'"/></linearGradient></defs><path d="'+PATH+'" fill="url(#'+id+')" stroke="#fff" stroke-width="'+(big?1.2:0)+'"/><path d="'+STEM+'" fill="none" stroke="'+r.stem+'" stroke-width="4.5" stroke-linecap="round"/></svg>';
+}
+function head(){ return '<header><a class="logo" href="../">'+LOGO+'<span>peperino</span></a><span class="small mut" style="font-weight:700">Che peperoncino sei?</span></header>'; }
+function foot(){ return '<footer>Un gioco di <a href="../" style="font-weight:700">Peperino</a> · Legonz Cinema S.r.l.s. · <a href="../#privacy">Privacy</a></footer>'; }
+function draw(html){ $("app").innerHTML = html; window.scrollTo(0,0); }
+
+function intro(){
+  var fr = fromRes && R[fromRes] ? R[fromRes] : null;
+  draw(head()+'<div class="hero">'+
+    (fr ? '<div class="chips"><span class="chip">Un amico è un '+esc(fr.name)+' '+'🌶️</span></div>' : '<div class="chips"><span class="chip">6 domande</span><span class="chip">1 minuto</span><span class="chip">Gratis</span></div>')+
+    '<h1>Che <span class="gtext">peperoncino</span> sei?</h1>'+
+    '<p class="mut" style="font-size:17px;line-height:1.5;margin:0">'+(fr ? 'Tocca a te: scopri quanto bruci e confrontati con chi ti ha mandato il link.' : 'Dal peperone dolce al Carolina Reaper. Rispondi d\'istinto: il risultato non perdona.')+'</p>'+
+    '<div style="display:flex;gap:6px;justify-content:center;margin:6px 0">'+ORDER.map(function(k){ return '<span style="width:58px;height:58px">'+pepSvg(R[k])+'</span>'; }).join("")+'</div>'+
+    '<button class="btn p" id="go">Inizia</button></div>'+foot());
+  $("go").onclick = function(){ S.i = 0; S.pts = {}; question(); };
+}
+
+function question(){
+  var q = Q[S.i], opts = q.o.slice().sort(function(){ return Math.random()-.5; });
+  draw(head()+'<div class="prog"><i style="width:'+Math.round(S.i/Q.length*100)+'%"></i></div>'+
+    '<span class="small mut" style="font-weight:700">Domanda '+(S.i+1)+' di '+Q.length+'</span><h2>'+esc(q.q)+'</h2>'+
+    '<div class="opts">'+opts.map(function(o){ return '<button class="opt" data-k="'+o[2]+'"><b>'+o[0]+'</b><span>'+esc(o[1])+'</span></button>'; }).join("")+'</div>');
+  document.querySelectorAll(".opt").forEach(function(b){ b.onclick = function(){
+    b.classList.add("on"); var k = b.getAttribute("data-k"); S.pts[k] = (S.pts[k]||0)+1;
+    setTimeout(function(){ S.i++; if (S.i < Q.length) question(); else finish(); }, 180);
+  }; });
+}
+
+function finish(){
+  /* vince il più votato; a pari merito vince il più piccante */
+  var best = ORDER[0], bv = -1;
+  ORDER.forEach(function(k){ var v = S.pts[k]||0; if (v >= bv) { bv = v; best = k; } });
+  S.res = best; log(best); result();
+}
+
+function result(){
+  var r = R[S.res];
+  var scale = ORDER.map(function(k, i){ return '<span class="'+(i < r.lvl ? 'on' : '')+'"></span>'; }).join("");
+  draw(head()+
+    '<div class="res" style="background:linear-gradient(160deg,'+r.a+' 0%,'+r.b+' 100%)">'+
+      '<span class="small" style="font-weight:800;letter-spacing:.14em;opacity:.9">SEI UN</span>'+pepSvg(r, true)+
+      '<h1 style="font-size:36px;color:#fff">'+esc(r.name)+'</h1>'+
+      '<span style="font-weight:800;font-size:15px;background:rgba(0,0,0,.22);padding:6px 12px;border-radius:999px">'+esc(r.tag)+' · '+esc(r.shu)+'</span>'+
+      '<p style="font-size:16px;line-height:1.5;margin:4px 0 0;font-weight:600">'+esc(r.txt)+'</p>'+
+      '<div class="scale">'+scale+'</div></div>'+
+    '<div class="col" style="display:flex;flex-direction:column;gap:10px">'+
+      '<input id="nm" maxlength="16" placeholder="Il tuo nome sulla cartolina (facoltativo)" autocomplete="given-name">'+
+      '<button class="btn w" id="shr">Condividi la cartolina</button>'+
+      '<button class="btn o" id="dl">Salva l\'immagine per le storie</button>'+
+    '</div>'+
+    '<div class="hook"><span style="font-weight:800;font-size:20px;letter-spacing:-.02em">Ok, sei un '+esc(r.name)+'. Ma i tuoi amici lo sanno?</span>'+
+      '<span class="mut" style="font-size:15px;line-height:1.5">Crea il tuo quiz su Peperino: scrivi una verità su di te, loro devono riconoscerla tra le bugie. Scopri chi ti conosce davvero.</span>'+
+      '<a class="btn p" id="cta" href="../gioca/">Crea il mio Peperino, gratis</a><span class="small mut center" style="text-align:center">Peperino è per maggiorenni.</span></div>'+
+    '<button class="btn o" id="again">Rifai il test</button>'+foot());
+  $("again").onclick = intro;
+  $("cta").onclick = function(){ track("cta"); };
+  $("nm").oninput = function(){ S.name = this.value.replace(/[^\p{L}\p{M}' .-]/gu, "").slice(0,16).trim(); };
+  $("dl").onclick = function(){ card(true).then(function(blob){ var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "peperino-"+S.res+".png"; a.click(); toast("Immagine salvata"); track("save"); }); };
+  $("shr").onclick = share;
+}
+
+function shareUrl(){ var u = "https://peperino.app/peperoncino/r/"+S.res+".html"; return ref ? u+"?ref="+encodeURIComponent(ref) : u; }
+function share(){
+  var r = R[S.res], text = (S.name ? S.name+" è" : "Sono")+" un "+r.name+" 🌶️ ("+r.shu+"). E tu che peperoncino sei?";
+  track("share");
+  card(true).then(function(blob){
+    var file = new File([blob], "peperino-"+S.res+".png", {type:"image/png"});
+    if (navigator.canShare && navigator.canShare({files:[file]})) return navigator.share({files:[file], text:text+" "+shareUrl()}).catch(function(){});
+    if (navigator.share) return navigator.share({text:text, url:shareUrl()}).catch(function(){});
+    window.open("https://wa.me/?text="+encodeURIComponent(text+" "+shareUrl()), "_blank");
+  });
+}
+
+/* Cartolina 1080x1920 per le storie, disegnata nel browser */
+function card(){
+  var r = R[S.res], W = 1080, H = 1920, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var x = cv.getContext("2d");
+  return (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){
+    var g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, r.a); g.addColorStop(1, r.b); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.fillStyle = "rgba(0,0,0,.18)"; x.beginPath(); x.arc(W*0.9, H*0.12, 320, 0, 7); x.fill(); x.beginPath(); x.arc(W*0.05, H*0.86, 260, 0, 7); x.fill();
+    x.textAlign = "center"; x.fillStyle = "#fff";
+    x.font = "800 46px 'Plus Jakarta Sans', sans-serif"; x.fillText((S.name ? S.name.toUpperCase()+" È UN" : "SONO UN"), W/2, 300);
+    /* peperoncino */
+    x.save(); x.translate(W/2 - 330, 360); x.scale(8.2, 8.2); x.translate(-61, -42);
+    x.shadowColor = "rgba(0,0,0,.3)"; x.shadowBlur = 6; x.shadowOffsetY = 3;
+    var pg = x.createLinearGradient(80, 60, 125, 116); pg.addColorStop(0, "#fff"); pg.addColorStop(.05, r.a); pg.addColorStop(1, r.b);
+    x.fillStyle = "rgba(255,255,255,.96)"; x.fill(new Path2D(PATH));
+    x.shadowColor = "transparent"; x.strokeStyle = r.stem; x.lineWidth = 4.5; x.lineCap = "round"; x.stroke(new Path2D(STEM));
+    x.restore();
+    x.font = "800 "+(r.name.length > 16 ? 84 : 118)+"px 'Plus Jakarta Sans', sans-serif"; x.fillText(r.name, W/2, 1140);
+    x.font = "800 40px 'Plus Jakarta Sans', sans-serif";
+    var tag = r.tag+" · "+r.shu, tw = x.measureText(tag).width + 70;
+    x.fillStyle = "rgba(0,0,0,.25)"; roundRect(x, W/2 - tw/2, 1185, tw, 76, 38); x.fill(); x.fillStyle = "#fff"; x.fillText(tag, W/2, 1236);
+    x.font = "600 44px 'Plus Jakarta Sans', sans-serif"; wrap(x, r.txt, W/2, 1350, 880, 62);
+    for (var i = 0; i < 5; i++) { x.fillStyle = i < r.lvl ? "#fff" : "rgba(255,255,255,.3)"; roundRect(x, 140 + i*166, 1600, 140, 18, 9); x.fill(); }
+    x.fillStyle = "#fff"; x.font = "800 50px 'Plus Jakarta Sans', sans-serif"; x.fillText("E tu che peperoncino sei?", W/2, 1720);
+    x.font = "700 40px 'Plus Jakarta Sans', sans-serif"; x.fillStyle = "rgba(255,255,255,.9)"; x.fillText("peperino.app/peperoncino", W/2, 1790);
+    return new Promise(function(res){ cv.toBlob(res, "image/png"); });
+  });
+}
+function roundRect(x, a, b, w, h, rr){ x.beginPath(); x.moveTo(a+rr, b); x.arcTo(a+w, b, a+w, b+h, rr); x.arcTo(a+w, b+h, a, b+h, rr); x.arcTo(a, b+h, a, b, rr); x.arcTo(a, b, a+w, b, rr); x.closePath(); }
+function wrap(x, t, cx, y, maxW, lh){ var words = t.split(" "), line = ""; words.forEach(function(w){ var test = line ? line+" "+w : w; if (x.measureText(test).width > maxW && line) { x.fillText(line, cx, y); line = w; y += lh; } else line = test; }); if (line) x.fillText(line, cx, y); }
+
+/* Statistiche anonime: risultato, codice influencer, azioni */
+var FBP = null;
+function db(){
+  if (!(C.FIREBASE && C.FIREBASE.apiKey)) return Promise.reject();
+  if (!FBP) { var b = "https://www.gstatic.com/firebasejs/10.12.2/"; FBP = Promise.all([import(b+"firebase-app.js"), import(b+"firebase-firestore-lite.js")]).then(function(m){ var app = m[0].initializeApp(C.FIREBASE, "pepe"); return {F:m[1], db:m[1].getFirestore(app)}; }); }
+  return FBP;
+}
+function os(){ var u = navigator.userAgent; return /iPhone|iPad|iPod/.test(u) ? "ios" : /Android/.test(u) ? "android" : "pc"; }
+function log(k){ db().then(function(z){ return z.F.addDoc(z.F.collection(z.db, "pepe"), {r:k, ref:ref, from:(fromRes && R[fromRes]) ? "amico" : "diretto", os:os(), at:z.F.serverTimestamp()}); }).catch(function(){}); }
+function track(a){ db().then(function(z){ return z.F.addDoc(z.F.collection(z.db, "pepe_act"), {a:a, r:S.res||"", ref:ref, at:z.F.serverTimestamp()}); }).catch(function(){}); }
+
+intro();
+</script>
+</body>
+</html>

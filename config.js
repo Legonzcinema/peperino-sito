@@ -7,3 +7,14 @@ window.PEP_CONFIG = {
   SUPPORT_EMAIL: "ciao@peperino.app",    /* es. ciao@peperino.app */
   ADMINS: ["dottorfalsetta@gmail.com", "peperinoapp@gmail.com"]   /* account Google che possono entrare nell'area admin */
 };
+
+/* Codici influencer: ?ref=CODICE nel link. Vale il primo codice visto, per 60 giorni, su questo telefono. */
+(function(){
+  var K = "pc_ref", MAX = 60*864e5;
+  try {
+    var m = (location.search+"&"+location.hash).match(/[?&#]ref=([a-z0-9_-]{2,24})/i), now = Date.now();
+    var cur = JSON.parse(localStorage.getItem(K) || "null");
+    if (m && (!cur || now - cur.t > MAX)) localStorage.setItem(K, JSON.stringify({c:m[1].toLowerCase(), t:now}));
+  } catch(e) {}
+  window.pepRef = function(){ try { var c = JSON.parse(localStorage.getItem(K) || "null"); return c && Date.now() - c.t < MAX ? c.c : ""; } catch(e) { return ""; } };
+})();

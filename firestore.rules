@@ -12,7 +12,8 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
     match /sales/{sid} {
-      allow create: if request.auth != null && request.resource.data.eur == 1;
+      allow create: if request.auth != null && request.resource.data.eur == 1
+        && (!('ref' in request.resource.data) || (request.resource.data.ref is string && request.resource.data.ref.size() <= 24));
       allow read: if isAdmin();
       allow update, delete: if false;
     }
@@ -30,6 +31,25 @@ service cloud.firestore {
         && (request.resource.data.email == "" || request.resource.data.consent == true);
       allow read, delete: if isAdmin();
       allow update: if false;
+    }
+    // Test "Che peperoncino sei?": statistiche anonime
+    match /pepe/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['r','ref','from','os','at'])
+        && request.resource.data.r in ['dolce','jalapeno','diavolicchio','habanero','reaper']
+        && request.resource.data.ref is string && request.resource.data.ref.size() <= 24;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+    match /pepe_act/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['a','r','ref','at'])
+        && request.resource.data.a in ['cta','save','share']
+        && request.resource.data.ref is string && request.resource.data.ref.size() <= 24;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+    // Influencer: solo l'admin
+    match /influencers/{code} {
+      allow read, write: if isAdmin();
     }
     match /quizzes/{qid} {
       allow get: if true;

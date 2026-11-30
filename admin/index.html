@@ -108,9 +108,11 @@ var I = {
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>',
   ios:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
   ad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3"/></svg>',
+  inf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M17 4l1.5 3 3 .5-2.2 2 .6 3-2.9-1.6"/></svg>',
   set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
-var TABS = [["home","Panoramica"],["ios","iPhone"],["ad","Sponsor"],["set","Impostazioni"]];
+var TABS = [["home","Panoramica"],["inf","Influencer"],["ios","iPhone"],["ad","Sponsor"],["set","Impostazioni"]];
+var RATE = 0.10; /* commissione per ogni sblocco da 1 € portato da un influencer */
 var S = {tab:"home", user:null, demo:false, data:null, FB:null};
 
 /* ---------- Firebase ---------- */
@@ -145,7 +147,7 @@ function demoData(){
   var sum = function(o){ return Object.keys(o).reduce(function(a,k){ return a+o[k]; }, 0); };
   var names = ["giulia.r","marco88","sara.b","luca.v","elena.m","davide.p","chiara.f","andrea.s"];
   return {quizzes:sum(q)+64, quizzes7:days.slice(7).reduce(function(a,d){return a+q[d];},0), plays:sum(p)+290, playsIos:Math.round((sum(p)+290)*0.34), sales:sum(s)+9, days:days, qDay:q, pDay:p, sDay:s,
-    wait:names.map(function(n,i){ return {email:(i%3===2?"":n+"@esempio.it"), from:(i%2?"invito":"sito"), at:new Date(Date.now()-i*86400000*1.7)}; }), sponsor:{title:"StrongHer · il docufilm", sub:"Con Alessia D'Andrea", cta:"Trailer", url:"https://strongher.it", active:true}};
+    wait:names.map(function(n,i){ return {email:(i%3===2?"":n+"@esempio.it"), from:(i%2?"invito":"sito"), at:new Date(Date.now()-i*86400000*1.7)}; }), pepe:2840, pepeCta:611, inf:[{code:"giulia",name:"Giulia R.",handle:"@giulia.ride",paid:0,pepe:1240,quizzes:212,sales:96},{code:"marco",name:"Marco B.",handle:"@marcobattute",paid:5,pepe:880,quizzes:150,sales:71}], sponsor:{title:"StrongHer · il docufilm", sub:"Con Alessia D'Andrea", cta:"Trailer", url:"https://strongher.it", active:true}};
 }
 function load(){
   S.data = null; view();
@@ -164,13 +166,16 @@ function load(){
       docs(F.query(F.collectionGroup(db,"plays"), F.where("at",">=",t14))),
       docs(F.query(F.collection(db,"sales"), F.where("at",">=",t14))),
       docs(F.query(F.collection(db,"iphone_waitlist"), F.orderBy("at","desc"))),
-      F.getDoc(F.doc(db,"config","public")).then(function(d){ return d.exists() ? d.data() : {}; }).catch(function(){ return {}; })
+      F.getDoc(F.doc(db,"config","public")).then(function(d){ return d.exists() ? d.data() : {}; }).catch(function(){ return {}; }),
+      cnt(F.collection(db,"pepe")),
+      cnt(F.query(F.collection(db,"pepe_act"), F.where("a","==","cta"))),
+      F.getDocs(F.collection(db,"influencers")).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.code = d.id; return v; }); }).catch(function(){ return []; })
     ]).then(function(r){
       var days = last14(), by = function(list, field){ var o = {}; days.forEach(function(d){ o[d] = 0; }); list.forEach(function(x){ var t = x[field] && x[field].toDate ? x[field].toDate() : null; if (t) { var k = dayKey(new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12)); if (k in o) o[k]++; } }); return o; };
       S.data = {quizzes:r[0], quizzes7:r[1], plays:r[2], playsIos:r[3], sales:r[4], days:days, qDay:by(r[5],"created"), pDay:by(r[6],"at"), sDay:by(r[7],"at"),
         wait:r[8].map(function(w){ return {email:w.email, from:w.from, at:w.at && w.at.toDate ? w.at.toDate() : null}; }),
-        sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false})};
-      view();
+        sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false}), pepe:r[10], pepeCta:r[11], inf:r[12]};
+      return Promise.all(S.data.inf.map(function(it){ return Promise.all([cnt(F.query(F.collection(db,"pepe"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"quizzes"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code)))]).then(function(c){ it.pepe = c[0]; it.quizzes = c[1]; it.sales = c[2]; }); })).then(view);
     });
   }).catch(function(){ toast("Non riesco a leggere i dati"); S.data = demoData(); S.demo = true; view(); });
 }
@@ -198,7 +203,7 @@ function shell(content){
 function view(){
   if (!S.user) return loginView();
   if (!S.data) return shell('<p style="color:var(--mut)">Carico i numeri…</p>');
-  ({home:vHome, ios:vIos, ad:vSponsor, set:vSettings})[S.tab]();
+  ({home:vHome, inf:vInf, ios:vIos, ad:vSponsor, set:vSettings})[S.tab]();
 }
 function kpi(lab, val, hint){ return '<div class="card kpi"><div class="lab">'+lab+'</div><div class="val">'+val+'</div><div class="hint">'+(hint||"&nbsp;")+'</div></div>'; }
 function vHome(){
@@ -214,6 +219,7 @@ function vHome(){
       kpi("Sblocchi da 1 €", fmt(D.sales), "lordo "+eur(gross)+" · netto stimato "+eur(net))+
       kpi("Quiz che pagano", conv.toLocaleString("it-IT",{maximumFractionDigits:1})+"%", "sblocchi ogni 100 quiz")+
       kpi("Prenotazioni iPhone", fmt(waitN), "dal sito e dall\'app")+
+      kpi("Test peperoncino", fmt(D.pepe||0), (D.pepe ? Math.round((D.pepeCta||0)/D.pepe*100) : 0)+"% poi clicca «Crea il mio Peperino»")+
     '</div>'+
     '<div class="grid2"><div class="card"><div class="row between" style="margin-bottom:4px"><h2 style="margin:0">Ultimi 14 giorni</h2><div class="legend"><span><i style="background:#FF5C93"></i>Quiz</span><span><i style="background:#C7B5FF"></i>Partite</span></div></div><div class="bars">'+bars+'</div></div>'+
     '<div class="card"><h2>Da che telefono giocano</h2><div class="split"><span style="width:'+(100-iosPct)+'%;background:var(--ok)"></span><span style="width:'+iosPct+'%;background:#fff"></span></div>'+
@@ -254,6 +260,44 @@ function vSponsor(){
     if (S.demo || !online()) { S.data.sponsor = d; return toast("Salvato (anteprima: non pubblicato)"); }
     $("spSave").disabled = true;
     fb().then(function(x){ return x.F.setDoc(x.F.doc(x.db,"config","public"), {sponsor:d}, {merge:true}); }).then(function(){ S.data.sponsor = d; toast("Sponsor aggiornato nell'app"); }).catch(function(){ $("spErr").textContent = "Salvataggio non riuscito"; }).then(function(){ $("spSave").disabled = false; });
+  };
+}
+function vInf(){
+  var L = (S.data.inf||[]).slice().sort(function(a,b){ return (b.sales||0)-(a.sales||0); });
+  var tot = L.reduce(function(a,it){ return a + (it.sales||0)*RATE; }, 0), due = L.reduce(function(a,it){ return a + Math.max(0,(it.sales||0)*RATE - (it.paid||0)); }, 0);
+  var rows = L.map(function(it){
+    var earned = (it.sales||0)*RATE, owe = Math.max(0, earned - (it.paid||0));
+    return '<div class="card" style="margin-bottom:12px"><div class="row between" style="gap:10px;flex-wrap:wrap"><div><b style="font-size:17px">'+esc(it.name||it.code)+'</b> <span style="color:var(--mut)">'+esc(it.handle||"")+'</span><div style="color:var(--mut2);font-size:13px;margin-top:4px">Codice <b style="color:#fff">'+esc(it.code)+'</b></div></div>'+
+      '<div style="text-align:right"><div style="font-size:22px;font-weight:800">'+eur(owe)+'</div><div style="color:var(--mut2);font-size:12px">da pagare · maturato '+eur(earned)+'</div></div></div>'+
+      '<div class="kpis" style="margin:14px 0 10px">'+kpi("Test fatti", fmt(it.pepe||0))+kpi("Quiz creati", fmt(it.quizzes||0))+kpi("Sblocchi da 1 €", fmt(it.sales||0), "× "+eur(RATE)+" ciascuno")+'</div>'+
+      '<div class="links"><button class="btn o" data-copy="https://peperino.app/peperoncino/?ref='+esc(it.code)+'">Copia link test</button><button class="btn o" data-copy="https://peperino.app/gioca/?ref='+esc(it.code)+'">Copia link app</button>'+(owe>0?'<button class="btn w" data-paid="'+esc(it.code)+'">Segna '+eur(owe)+' come pagati</button>':'')+'</div></div>';
+  }).join("");
+  shell('<h1>Influencer</h1><p class="sub">Ogni influencer ha un codice. Chi arriva dal suo link resta collegato a lui per 60 giorni: per ogni sblocco da 1 € gli spettano '+eur(RATE)+'.</p>'+
+    '<div class="kpis">'+kpi("Influencer attivi", fmt(L.length))+kpi("Commissioni maturate", eur(tot))+kpi("Da pagare", eur(due), "prima di pagare, confronta con i report di Google Play")+'</div>'+
+    '<div class="grid2"><div>'+(rows || '<div class="card"><p style="color:var(--mut);margin:0">Nessun influencer ancora. Aggiungi il primo qui accanto.</p></div>')+'</div>'+
+    '<div class="card form" style="align-self:start"><h2>Nuovo influencer</h2>'+
+      '<label class="f">Nome<input class="field" id="inN" maxlength="40" placeholder="Giulia Rossi"></label>'+
+      '<label class="f">Profilo social<input class="field" id="inH" maxlength="40" placeholder="@giulia.ride"></label>'+
+      '<label class="f">Codice (lettere, numeri, _ e -)<input class="field" id="inC" maxlength="24" placeholder="giulia"></label>'+
+      '<p class="err" id="inErr"></p><button class="btn p" id="inAdd">Crea codice</button>'+
+      '<p style="color:var(--mut2);font-size:12px;margin:6px 0 0;line-height:1.5">Il link da dare è peperino.app/peperoncino/?ref=CODICE (il test) oppure peperino.app/gioca/?ref=CODICE (l\'app).</p></div></div>');
+  document.querySelectorAll("[data-copy]").forEach(function(b){ b.onclick = function(){ var t = b.getAttribute("data-copy"); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ toast("Link copiato"); }).catch(function(){ prompt("Copia il link", t); }); }; });
+  document.querySelectorAll("[data-paid]").forEach(function(b){ b.onclick = function(){
+    var code = b.getAttribute("data-paid"), it = L.filter(function(x){ return x.code === code; })[0]; if (!it) return;
+    var paid = Math.round((it.sales||0)*RATE*100)/100;
+    if (!confirm("Confermi di aver pagato "+eur(paid-(it.paid||0))+" a "+(it.name||code)+"?")) return;
+    if (S.demo || !online()) { it.paid = paid; toast("Segnato (anteprima)"); return vInf(); }
+    fb().then(function(x){ return x.F.setDoc(x.F.doc(x.db,"influencers",code), {paid:paid, paidAt:x.F.serverTimestamp()}, {merge:true}); }).then(function(){ it.paid = paid; toast("Pagamento registrato"); vInf(); }).catch(function(){ toast("Salvataggio non riuscito"); });
+  }; });
+  $("inAdd").onclick = function(){
+    var code = $("inC").value.trim().toLowerCase(), name = $("inN").value.trim(), handle = $("inH").value.trim();
+    if (!/^[a-z0-9_-]{2,24}$/.test(code)) { $("inErr").textContent = "Codice non valido: 2-24 caratteri, solo lettere, numeri, _ e -"; return; }
+    if (!name) { $("inErr").textContent = "Scrivi il nome"; return; }
+    if ((S.data.inf||[]).some(function(x){ return x.code === code; })) { $("inErr").textContent = "Questo codice esiste già"; return; }
+    var d = {name:name, handle:handle, rate:RATE, paid:0};
+    if (S.demo || !online()) { d.code = code; d.pepe = d.quizzes = d.sales = 0; S.data.inf.push(d); toast("Creato (anteprima)"); return vInf(); }
+    $("inAdd").disabled = true;
+    fb().then(function(x){ return x.F.setDoc(x.F.doc(x.db,"influencers",code), Object.assign({created:x.F.serverTimestamp()}, d)); }).then(function(){ d.code = code; d.pepe = d.quizzes = d.sales = 0; S.data.inf.push(d); toast("Codice creato"); vInf(); }).catch(function(){ $("inErr").textContent = "Salvataggio non riuscito"; $("inAdd").disabled = false; });
   };
 }
 function vSettings(){

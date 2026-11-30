@@ -256,6 +256,7 @@ var PLAY_ICON = '<svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="tr
 function storeBtn(){ var ok = /^https:\/\//.test(C.PLAY_URL||""); return '<a class="store'+(ok?'':' dis')+'" '+(ok?'href="'+C.PLAY_URL+'" target="_blank" rel="noopener"':'href="#iphone" onclick="return false"')+'>'+PLAY_ICON+'<span><small>'+(ok?'DISPONIBILE SU':'PRESTO SU')+'</small><b>Google Play</b></span></a>'; }
 var ctas = storeBtn()+'<a class="btn o" href="gioca/index.html">Gioca dal browser</a>';
 document.getElementById("heroCtas").innerHTML = ctas;
+document.getElementById("heroCtas").insertAdjacentHTML("afterend", '<a href="peperoncino/" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:700;font-size:15px;color:#fff;text-decoration:none;background:#18181D;border:1px solid #2E2E36;border-radius:999px;padding:9px 16px">🌶️ Prima, un test veloce: <span style="background:linear-gradient(90deg,#FF5C93,#C7B5FF);-webkit-background-clip:text;background-clip:text;color:transparent">che peperoncino sei?</span> →</a>');
 if (C.SUPPORT_EMAIL) document.getElementById("mailLink").href = "mailto:"+C.SUPPORT_EMAIL; else document.getElementById("mailLink").href = "gioca/index.html#/aiuto";
 
 /* faccine come nell'app */
