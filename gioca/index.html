@@ -318,7 +318,7 @@ function devOS(){ var u = navigator.userAgent||""; if (/iPhone|iPad|iPod/.test(u
 function isIOS(){ return devOS() === "ios"; }
 var DB = {
   report: function(quizId, body){ var h = lsGet("pc_reports", []); h.push({q:quizId, b:String(body).slice(0,400), at:Date.now()}); lsSet("pc_reports", h); if (!online()) return Promise.resolve(); return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "reports"), {quiz:String(quizId).slice(0,40), body:String(body).slice(0,400), at:F.serverTimestamp()}); }).catch(function(){}); },
-  logSale: function(what){ if (!online()) return; fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "sales"), {what:String(what||"").slice(0,60), eur:1, os:devOS(), at:F.serverTimestamp()}); }).catch(function(){}); },
+  logSale: function(what){ if (!online()) return; fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "sales"), {what:String(what||"").slice(0,60), eur:1, ref:(window.pepRef?window.pepRef():""), os:devOS(), at:F.serverTimestamp()}); }).catch(function(){}); },
   loadPublicConfig: function(){ if (!online()) return; fb().then(function(x){ return x.F.getDoc(x.F.doc(x.db, "config", "public")); }).then(function(d){ if (d && d.exists()) { var c = d.data(); if (c.sponsor) CONFIG.SPONSOR = c.sponsor.active === false ? {} : c.sponsor; } }).catch(function(){}); },
   iosWait: function(email){
     lsSet("pc_ioswait", true);
@@ -330,27 +330,29 @@ var DB = {
   createQuiz: function(q){
     DB.saveLocalQuiz(q);
     if (!online()) return Promise.resolve(q);
-    return fb().then(function(x){ var F = x.F; return F.setDoc(F.doc(x.db, "quizzes", q.id), {owner:x.uid, creator:q.creator, mode:q.mode, spicy:q.spicy, size:q.size||"gruppo", msg:q.msg!==false, q:q.q, created:F.serverTimestamp()}); }).then(function(){ return q; });
+    return fb().then(function(x){ var F = x.F; return F.setDoc(F.doc(x.db, "quizzes", q.id), {owner:x.uid, creator:q.creator, mode:q.mode, spicy:q.spicy, size:q.size||"gruppo", msg:q.msg!==false, q:q.q, rev:q.rev||"", revBy:q.revBy||"", ref:(window.pepRef?window.pepRef():""), created:F.serverTimestamp()}); }).then(function(){ return q; });
   },
   getQuiz: function(key){
     var local = DB.localQuiz(key);
-    if (local) return Promise.resolve({id:local.id, creator:local.creator, mode:local.mode, spicy:local.spicy, size:local.size||"gruppo", msg:local.msg!==false, q:local.q, source:"local"});
+    if (local) return Promise.resolve({id:local.id, creator:local.creator, mode:local.mode, spicy:local.spicy, size:local.size||"gruppo", msg:local.msg!==false, q:local.q, rev:local.rev||"", revBy:local.revBy||"", source:"local"});
     var p = dec(key);
-    if (p && p.i && p.q) return Promise.resolve(upgradeQuiz({id:p.i, creator:p.n, mode:p.m, spicy:!!p.s, size:p.g===2?"due":"gruppo", msg:p.a!==0, q:p.q.map(function(x){ return Array.isArray(x) && x.length === 3 ? {id:x[0], o:x[1], c:x[2]} : x; }), source:"link"}));
-    if (online()) return fb().then(function(x){ return x.F.getDoc(x.F.doc(x.db, "quizzes", key)); }).then(function(s){ if (!s.exists()) return null; var d = s.data(); return {id:key, creator:d.creator, mode:d.mode, spicy:d.spicy, size:d.size||"gruppo", msg:d.msg!==false, q:d.q, source:"online"}; });
+    if (p && p.i && p.q) return Promise.resolve(upgradeQuiz({id:p.i, creator:p.n, mode:p.m, spicy:!!p.s, size:p.g===2?"due":"gruppo", msg:p.a!==0, q:p.q.map(function(x){ return Array.isArray(x) && x.length === 3 ? {id:x[0], o:x[1], c:x[2]} : x; }), rev:p.v||"", revBy:p.vb||"", source:"link"}));
+    if (online()) return fb().then(function(x){ return x.F.getDoc(x.F.doc(x.db, "quizzes", key)); }).then(function(s){ if (!s.exists()) return null; var d = s.data(); return {id:key, creator:d.creator, mode:d.mode, spicy:d.spicy, size:d.size||"gruppo", msg:d.msg!==false, q:d.q, rev:d.rev||"", revBy:d.revBy||"", source:"online"}; });
     return Promise.resolve(null);
   },
   submitPlay: function(quiz, name, answers, inv){
     var correct = answers.map(function(a, i){ return a === quiz.q[i].c; });
     var score = correct.filter(Boolean).length;
     var rec = {name:name, answers:answers, score:score, inv:inv||"", at:Date.now()};
+    savePlayed(quiz.id, {score:score, answers:answers, creator:quiz.creator, at:Date.now()});
     if (quiz.source === "local") { var plays = lsGet("pc_plays_"+quiz.id, []); plays.push(rec); lsSet("pc_plays_"+quiz.id, plays); }
     if (quiz.source === "online") return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "quizzes", quiz.id, "plays"), {name:name, answers:answers, score:score, inv:inv||"", os:devOS(), at:F.serverTimestamp()}); }).then(function(){ return {score:score, correct:correct}; });
     return Promise.resolve({score:score, correct:correct});
   },
-  submitMessage: function(quiz, text){
-    if (quiz.source === "online") return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "quizzes", quiz.id, "messages"), {body:text, at:F.serverTimestamp()}); });
-    var m = lsGet("pc_msgs_"+quiz.id, []); m.push({body:text, at:Date.now()}); lsSet("pc_msgs_"+quiz.id, m); return Promise.resolve();
+  submitMessage: function(quiz, text, bonusQ){
+    var extra = bonusQ ? {k:"bonus", q:String(bonusQ).slice(0,140)} : {};
+    if (quiz.source === "online") return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "quizzes", quiz.id, "messages"), Object.assign({body:text, at:F.serverTimestamp()}, extra)); });
+    var m = lsGet("pc_msgs_"+quiz.id, []); m.push(Object.assign({body:text, at:Date.now()}, extra)); lsSet("pc_msgs_"+quiz.id, m); return Promise.resolve();
   },
   getResults: function(id){
     var my = lsGet("pc_my", []).filter(function(m){ return m.id === id; })[0];
@@ -360,12 +362,13 @@ var DB = {
     if (!online()) return Promise.resolve({quiz:quiz, plays:lp, messages:lm});
     return fb().then(function(x){ var F = x.F; return Promise.all([F.getDocs(F.collection(x.db, "quizzes", id, "plays")), F.getDocs(F.collection(x.db, "quizzes", id, "messages"))]); }).then(function(r){
       var plays = r[0].docs.map(function(d){ var v = d.data(); return {name:v.name, answers:v.answers, score:v.score, inv:v.inv||"", at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
-      var msgs = r[1].docs.map(function(d){ var v = d.data(); return {body:v.body, at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
+      var msgs = r[1].docs.map(function(d){ var v = d.data(); return {body:v.body, k:v.k||"", q:v.q||"", at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
       return {quiz:quiz, plays:plays.concat(lp), messages:msgs.concat(lm)};
     }).catch(function(){ return {quiz:quiz, plays:lp, messages:lm, offline:true}; });
   },
   importResult: function(p){
     var quiz = DB.localQuiz(p.i); if (!quiz) return false;
+    if (p.b) { var lm = lsGet("pc_msgs_"+p.i, []); if (!lm.some(function(m){ return m.body === p.b; })) { lm.push({body:String(p.b).slice(0,400), k:"bonus", q:String(p.bq||"").slice(0,140), at:Date.now()}); lsSet("pc_msgs_"+p.i, lm); } return true; }
     var score = p.a.filter(function(a, i){ return a === quiz.q[i].c; }).length;
     var plays = lsGet("pc_plays_"+p.i, []);
     if (!plays.some(function(x){ return x.name === p.p && JSON.stringify(x.answers) === JSON.stringify(p.a); })) { plays.push({name:p.p, answers:p.a, score:score, inv:p.v||"", at:Date.now()}); lsSet("pc_plays_"+p.i, plays); }
@@ -376,7 +379,49 @@ var DB = {
 /* ================== INVITI ================== */
 function invites(id){ return lsGet("pc_inv_"+id, []); }
 function saveInvites(id, list){ lsSet("pc_inv_"+id, list); }
-function quizKeyFor(quiz){ return online() ? quiz.id : enc({i:quiz.id, n:quiz.creator, m:quiz.mode, s:quiz.spicy?1:0, g:quiz.size==="due"?2:0, a:quiz.msg===false?0:1, q:quiz.q.map(function(x){ return [x.id, x.o, x.c]; })}); }
+function quizKeyFor(quiz){ if (online()) return quiz.id; var o = {i:quiz.id, n:quiz.creator, m:quiz.mode, s:quiz.spicy?1:0, g:quiz.size==="due"?2:0, a:quiz.msg===false?0:1, q:quiz.q.map(function(x){ return [x.id, x.o, x.c]; })}; if (quiz.rev) { o.v = quiz.rev; o.vb = quiz.revBy||""; } return enc(o); }
+/* ---------- Gioco a due: rivincita, pagella, domanda bonus ---------- */
+var DUO_KEYS = ["wrong","compat","msgs","card","bonus","cross"];
+function myPlayed(id){ return lsGet("pc_played", {})[id] || null; }
+function savePlayed(id, rec){ var m = lsGet("pc_played", {}); m[id] = rec; lsSet("pc_played", m); }
+function pct(score){ return Math.round(score/12*100); }
+function intesaTitle(p){ return p>=92?"Anime gemelle":p>=75?"Complici di ferro":p>=58?"Coinquilini dell'anima":p>=40?"Amici a metà strada":p>=20?"Sconosciuti con le chiavi di casa":"Perfetti sconosciuti"; }
+function isBonus(m){ return m && m.k === "bonus"; }
+function revengeLink(quiz, from, to){ return appBase()+"#/rivincita/"+enc({r:quiz.id, n:from, p:to||"", m:quiz.mode}); }
+function crossHtml(nameOther, theyKnowMe, iKnowThem){
+  var a = pct(theyKnowMe), b = pct(iKnowThem), avg = Math.round((a+b)/2);
+  var who = a === b ? "Pareggio perfetto: vi conoscete allo stesso modo." : (a > b ? esc(nameOther)+" ti conosce meglio di quanto tu conosca lui/lei." : "Tu conosci "+esc(nameOther)+" meglio di quanto lui/lei conosca te.");
+  return '<div style="border-radius:30px;background:var(--g1);padding:18px;display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">IL VERDETTO INCROCIATO</span>'+
+    '<div class="row between"><span style="font-weight:700">'+esc(nameOther)+' conosce te</span><span style="font-weight:800;font-size:24px">'+a+'%</span></div>'+
+    '<div class="row between"><span style="font-weight:700">Tu conosci '+esc(nameOther)+'</span><span style="font-weight:800;font-size:24px">'+b+'%</span></div>'+
+    '<span style="font-size:14px;font-weight:600;line-height:1.4">'+who+'</span><span class="badge" style="align-self:flex-start;background:#0A0A0C">'+esc(intesaTitle(avg))+' · '+avg+'%</span></div>';
+}
+function fitText(x, t, max, size, weight){ do { x.font = weight+" "+size+"px system-ui,-apple-system,Segoe UI,Roboto,sans-serif"; size -= 4; } while (x.measureText(t).width > max && size > 24); }
+function pagellaCanvas(me, other, p, cross){
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1920; var x = c.getContext("2d");
+  x.fillStyle = "#0A0A0C"; x.fillRect(0, 0, 1080, 1920);
+  var g = x.createRadialGradient(540, 820, 40, 540, 820, 760); g.addColorStop(0, "rgba(232,21,95,.85)"); g.addColorStop(.55, "rgba(155,27,212,.35)"); g.addColorStop(1, "rgba(10,10,12,0)"); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  x.textAlign = "center"; x.fillStyle = "#fff";
+  x.font = "800 52px system-ui,sans-serif"; x.fillText("PEPERINO", 540, 190);
+  x.fillStyle = "rgba(255,255,255,.75)"; x.font = "700 40px system-ui,sans-serif"; x.fillText("LA PAGELLA DELL'INTESA", 540, 270);
+  x.fillStyle = "#fff"; fitText(x, me+" & "+other, 960, 92, 800); x.fillText(me+" & "+other, 540, 520);
+  x.font = "900 300px system-ui,sans-serif"; x.fillText(p+"%", 540, 900);
+  var t = intesaTitle(p); x.fillStyle = "#FFD6E5"; fitText(x, "«"+t+"»", 980, 84, 800); x.fillText("«"+t+"»", 540, 1060);
+  x.fillStyle = "rgba(255,255,255,.85)"; x.font = "600 46px system-ui,sans-serif";
+  if (cross) { x.fillText(other+" conosce "+me+" al "+cross[0]+"%", 540, 1220); x.fillText(me+" conosce "+other+" al "+cross[1]+"%", 540, 1290); }
+  else x.fillText(other+" conosce "+me+" al "+p+"%", 540, 1240);
+  x.fillStyle = "#fff"; x.font = "800 58px system-ui,sans-serif"; x.fillText("«Ti conosco come le mie tasche»", 540, 1520);
+  x.fillStyle = "rgba(255,255,255,.75)"; x.font = "600 46px system-ui,sans-serif"; x.fillText("Davvero? Mettetevi alla prova su peperino.app", 540, 1600);
+  return c;
+}
+function sharePagella(me, other, p, cross){
+  var c = pagellaCanvas(me, other, p, cross), text = me+" & "+other+": "+p+"% di intesa, «"+intesaTitle(p)+"». E voi quanto vi conoscete? "+appBase();
+  c.toBlob(function(blob){
+    var f = null; try { f = new File([blob], "pagella-peperino.png", {type:"image/png"}); } catch(e){}
+    if (f && navigator.canShare && navigator.canShare({files:[f]})) { navigator.share({files:[f], text:text}).catch(function(){}); return; }
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "pagella-peperino.png"; document.body.appendChild(a); a.click(); a.remove(); toast("Pagella salvata: pubblicala nelle storie");
+  }, "image/png");
+}
 function shareLinkFor(quiz, inv){ var l = appBase()+"#/g/"+quizKeyFor(quiz); if (inv) l += "/i/"+inv.id+"/"+encodeURIComponent(inv.name); return l; }
 function playedInvite(plays, inv){ return plays.some(function(p){ return p.inv === inv.id || (!p.inv && same(p.name, inv.name)); }); }
 
@@ -508,6 +553,7 @@ function screenHome(){
         '<span class="spicy">'+PEP(14)+'PICCANTE</span><span style="font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.02em">Il posto più strano in cui…</span>'+
         '<span class="row" style="margin-top:auto;gap:0">'+faceAv("wink","#FF5C93",0)+faceAv("laugh","#C7B5FF",1)+faceAv("side","#FFFFFF",1)+faceAv("shh","#FFB86B",1)+'<span class="small mut" style="margin-left:8px">stanno rispondendo</span></span>'+
       '</div></div>'+
+    (S.rev && canCreate() ? '<div style="border-radius:26px;background:var(--g1);padding:16px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">LA RIVINCITA</span><span style="font-weight:800;font-size:18px">Ora tocca a te'+(S.rev.n?' sfidare '+esc(S.rev.n):'')+'</span><span style="font-size:13px;font-weight:600;line-height:1.4">Rispondi su di te: alla fine vedrete chi conosce meglio l\'altro.</span></div>' : '')+
     '<h1>Quanto ti conoscono <span class="hl">davvero?</span></h1>'+ form + mine +
   '</div>', function(){
     if (!canCreate()) return;
@@ -555,6 +601,8 @@ function finishBuild(){
   var b = S.build;
   var quiz = {id:rid(8), secret:rid(18), creator:b.name, mode:b.mode, size:b.size||"gruppo", msg:b.msg!==false, spicy:b.spicy, created:Date.now(),
     q:b.qids.map(function(id, i){ var o = buildOptions(id, b.truth[i]); return {id:id, o:o.o, c:o.c}; })};
+  if (S.rev && quiz.size === "due") { quiz.rev = S.rev.r; quiz.revBy = S.rev.n; if (quiz.revBy) saveInvites(quiz.id, [{id:rid(6), name:quiz.revBy, sent:false}]); }
+  S.rev = null;
   render('<div class="screen" style="justify-content:center"><p class="center mut">Preparo il tuo quiz…</p></div>');
   DB.createQuiz(quiz).then(function(){ S.build = null; go("#/condividi/"+quiz.id); }).catch(function(){ toast("Connessione assente: il quiz è salvato sul telefono"); S.build = null; go("#/condividi/"+quiz.id); });
 }
@@ -617,7 +665,7 @@ function playStep(){
       '<h1 class="center">'+(P.inv && P.inv.name ? esc(P.inv.name)+', '+esc(N)+'<br>ti mette alla <span class="hl">prova</span>' : esc(N)+' ti mette<br>alla <span class="hl">prova</span>')+'</h1>'+
       '<p class="center mut" style="font-size:15px;line-height:1.5">12 domande'+(quiz.spicy?' (alcune piccanti)':'')+'. Una sola risposta è quella vera di '+esc(N)+': le altre sono false.</p>'+
       '<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Il tuo nome</span><input class="field" id="pName" maxlength="24" autocomplete="given-name" placeholder="Come ti chiami?" value="'+esc(P.name)+'"></label>'+
-      '<p class="small mut center" style="line-height:1.5">'+esc(N)+' vedrà il tuo nome e il tuo punteggio.<br>I messaggi anonimi restano anonimi.</p>'+
+      '<p class="small mut center" style="line-height:1.5">'+esc(N)+' vedrà il tuo nome e il tuo punteggio.<br>'+(quiz.size==="due"?'Il messaggio segreto lo leggerà solo '+esc(N)+'.':'I messaggi anonimi restano anonimi.')+'</p>'+
       webNudge("intro")+'<button class="btn '+(!inApp() && /^https:\/\//.test(CONFIG.PLAY_URL||"") && !isIOS() ? 'o' : 'p')+' mt-auto" id="pGo">'+(inApp()?'Inizia':'Gioca senza app')+'</button>'+
     '</div>', function(){
       $("pGo").onclick = function(){ var n = $("pName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("pName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } P.name = n; P.step = "q"; playStep(); };
@@ -645,7 +693,7 @@ function playStep(){
       '<span class="badge" style="background:var(--g2);color:#0A0A0C">'+(quiz.size==="due"?'SEGRETO':'ANONIMO')+'</span>'+
       '<h1 style="font-size:31px">Lascia un messaggio a '+esc(N)+'</h1>'+
       '<p class="mut" style="font-size:15px;line-height:1.45">'+(quiz.size==="due"?'Qualcosa che non gli hai mai detto. Lo leggerà solo '+esc(N)+'.':'Qualcosa che non hai mai detto. Non saprà mai che sei tu.')+'</p>'+
-      '<label class="sr" for="mText">Il tuo messaggio anonimo</label><textarea class="field" id="mText" maxlength="400" placeholder="Scrivi qui…"></textarea>'+
+      '<label class="sr" for="mText">'+(quiz.size==="due"?'Il tuo messaggio segreto':'Il tuo messaggio anonimo')+'</label><textarea class="field" id="mText" maxlength="400" placeholder="Scrivi qui…"></textarea>'+
       '<div class="row" style="flex-wrap:wrap;gap:8px"><button class="chip" data-s="Ti stimo più di quanto pensi perché ">Un complimento</button><button class="chip" data-s="Mi ricordo ancora quando ">Un ricordo</button><button class="chip" data-s="Non te l\'ho mai detto, ma ">Una confessione</button></div>'+
       '<div class="li"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7B5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="small mut" style="font-size:13px;line-height:1.4">Scrivi solo quello che diresti guardandolo negli occhi. Insulti, commenti sull\'aspetto e minacce vengono bloccati.</span></div>'+
       '<div class="col mt-auto" style="gap:4px"><button class="btn p" id="mSend">'+(quiz.size==="due"?'Invia':'Invia in anonimo')+'</button><button class="link" id="mSkip">Salta e vedi il verdetto</button></div>'+
@@ -657,7 +705,7 @@ function playStep(){
         if (t.length < 3) { toast("Scrivi qualcosa, oppure salta"); return; }
         if (isOffensive(t)) { kindBlock(); return; }
         $("mSend").disabled = true;
-        DB.submitMessage(quiz, t).then(function(){ toast("Messaggio inviato in anonimo"); P.step = "submit"; playStep(); }).catch(function(){ toast("Invio non riuscito, riprova"); $("mSend").disabled = false; });
+        DB.submitMessage(quiz, t).then(function(){ toast(quiz.size==="due"?"Messaggio segreto inviato":"Messaggio inviato in anonimo"); P.step = "submit"; playStep(); }).catch(function(){ toast("Invio non riuscito, riprova"); $("mSend").disabled = false; });
       };
     });
     return;
@@ -680,19 +728,73 @@ function playStep(){
         '<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center"><span style="font-weight:800;font-size:15px;background:#fff;color:#0A0A0C;padding:7px 14px;border-radius:999px">'+r.score+'/12</span><span style="font-weight:700;font-size:15px;background:var(--s1);padding:7px 14px;border-radius:999px">'+esc(title)+'</span></div>'+
       '</div>'+
       '<div class="bubble" style="align-self:flex-start;max-width:320px"><p>'+esc(comment)+'</p><span class="small" style="color:var(--mut2);display:block;margin-top:6px;font-size:11px">Commento generato automaticamente</span></div>'+
-      sendBack+
+      sendBack+(quiz.rev && DB.localQuiz(quiz.rev) ? '<div id="pCross"></div>' : '')+
+      (quiz.size === "due" && !quiz.rev ? '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">Vuoi la rivincita?</span><span class="small mut" style="font-size:13px;line-height:1.45">Ora tocca a te: rispondi su di te e sfida '+esc(N)+'. Scoprirete chi conosce meglio l\'altro.</span><a class="btn w" href="'+esc(revengeLink(quiz, N, P.name))+'">Crea la rivincita</a></div>' : '')+
       '<div class="row" style="gap:10px"><a class="btn p" target="_blank" rel="noopener" href="'+esc(waLink(shareMsg))+'" style="flex:1.3">Condividi</a><a class="btn w" href="#/" style="flex:1">Crea il tuo</a></div>'+
       webNudge("verdict")+
       '<div class="mt-auto">'+sponsorCard()+'</div>'+
-    '</div>');
+    '</div>', function(){ if ($("pCross")) fillCross(quiz, r.score); });
   }
+}
+function fillCross(quiz, myScore){
+  DB.getResults(quiz.rev).then(function(R){
+    var box = $("pCross"); if (!box || !R) return;
+    var other = quiz.creator, theirs = R.plays.filter(function(p){ return same(p.name, other); })[0] || R.plays.slice().sort(function(a, b){ return b.score - a.score; })[0];
+    if (!theirs) return;
+    if (unlocks(quiz.rev).cross) { box.outerHTML = crossHtml(other, theirs.score, myScore); return; }
+    box.outerHTML = '<div style="border-radius:30px;background:var(--g1);padding:18px;display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">IL VERDETTO INCROCIATO</span><span style="font-weight:800;font-size:20px;line-height:1.2">Chi conosce meglio l\'altro, tu o '+esc(other)+'?</span><span style="font-size:13px;font-weight:600">Con il pacchetto «Svela tutto in due» del tuo quiz</span><button class="btn w s" id="pCrossBuy" style="align-self:flex-start;padding:0 18px">Scoprilo · 1 €</button></div>';
+    $("pCrossBuy").onclick = function(){ pay("Svela tutto in due", function(){ setUnlock(quiz.rev, DUO_KEYS); playStep(); }); };
+  });
+}
+function screenRevenge(arg){
+  var p = dec(arg); if (!p || !p.r) return go("#/");
+  S.rev = {r:p.r, n:String(p.n||"").slice(0,24)};
+  S.create = {mode:p.m || "coppia", size:"due", spicy:true, msg:true, name:p.p || lsGet("pc_name", "")};
+  go("#/");
+}
+function screenBonus(arg){
+  var p = dec(arg); if (!p || !p.k || !p.q) return go("#/");
+  render('<div class="screen" style="justify-content:center"><p class="center mut">Apro la domanda…</p></div>');
+  DB.getQuiz(p.k).then(function(quiz){
+    if (!quiz) return render('<div class="screen" style="justify-content:center;gap:18px"><h2 class="center">Domanda non trovata</h2><a class="btn p" href="#/">Vai alla home</a></div>');
+    var N = quiz.creator;
+    render('<div class="screen">'+glow("left:-80px;top:60px;width:280px;height:280px;background:radial-gradient(circle,#9B1BD4 0%,rgba(0,0,0,0) 70%);opacity:.6")+
+      '<header class="row between">'+logo()+'</header>'+
+      '<span class="badge" style="background:var(--g2);color:#0A0A0C">DOMANDA BONUS</span>'+
+      '<h1 style="font-size:30px">'+esc(N)+' ha una domanda solo per te</h1>'+
+      '<div class="qcard"><h1 style="font-size:26px;line-height:1.15">'+esc(p.q)+'</h1></div>'+
+      '<label class="sr" for="bAns">La tua risposta</label><textarea class="field" id="bAns" maxlength="300" placeholder="Rispondi con la verità…"></textarea>'+
+      '<p class="small mut" style="line-height:1.45">Rispondi e scopri in quali domande del quiz di '+esc(N)+' hai sbagliato.</p>'+
+      '<button class="btn p mt-auto" id="bSend">Rispondi a '+esc(N)+'</button>'+
+    '</div>', function(){
+      $("bSend").onclick = function(){
+        var t = $("bAns").value.trim();
+        if (t.length < 3) { toast("Scrivi la tua risposta"); return; }
+        if (isOffensive(t)) { kindBlock(); return; }
+        if (quiz.source === "link") return bonusDone(quiz, p, t, true);
+        $("bSend").disabled = true;
+        DB.submitMessage(quiz, t, p.q).then(function(){ bonusDone(quiz, p, t, false); }).catch(function(){ toast("Invio non riuscito, riprova"); $("bSend").disabled = false; });
+      };
+    });
+  });
+}
+function bonusDone(quiz, p, answer, viaLink){
+  var N = quiz.creator, mine = myPlayed(quiz.id), wrong = "";
+  if (mine && mine.answers) {
+    var wr = quiz.q.map(function(x, i){ return {x:x, i:i}; }).filter(function(o){ return mine.answers[o.i] !== o.x.c; });
+    wrong = '<div class="col" style="gap:8px"><h2>Dove hai sbagliato</h2>'+(wr.length ? wr.map(function(o){ return '<div class="card col" style="gap:4px;padding:14px 16px"><span style="font-weight:700">'+esc(qText(o.x))+'</span><span class="small mut">Hai risposto «'+esc(o.x.o[mine.answers[o.i]]||"–")+'». La verità: «'+esc(o.x.o[o.x.c])+'».</span></div>'; }).join("") : '<p class="mut">Nessun errore: conosci '+esc(N)+' a memoria.</p>')+'</div>';
+  } else wrong = '<p class="mut">Gioca dal telefono con cui hai fatto il quiz per vedere dove hai sbagliato.</p>';
+  var back = viaLink ? '<a class="btn p" target="_blank" rel="noopener" href="'+esc(waLink("Ecco la mia risposta alla tua domanda bonus su Peperino: "+appBase()+"#/import/"+enc({i:quiz.id, b:answer, bq:p.q})))+'">Manda la risposta a '+esc(N)+'</a>' : '';
+  render('<div class="screen"><header class="row between">'+logo()+'<a class="icon-btn" href="#/" aria-label="Chiudi">'+CLOSE+'</a></header>'+
+    '<h1 style="font-size:30px">'+(viaLink?'Ultimo passo':'Risposta inviata')+'</h1>'+back+wrong+
+    '<a class="btn w mt-auto" href="#/">Crea il tuo quiz</a></div>');
 }
 
 function screenImport(payload){
   var p = dec(payload);
   if (!p || !p.i) return render('<div class="screen" style="justify-content:center"><h2 class="center">Link non valido</h2></div>');
-  if (!DB.importResult(p)) return render('<div class="screen" style="justify-content:center;gap:16px"><h2 class="center">Apri questo link dal telefono con cui hai creato il quiz</h2><p class="mut center">Il risultato di '+esc(p.p)+' verrà aggiunto ai tuoi.</p><a class="btn p" href="#/">Vai alla home</a></div>');
-  toast("Risultato di "+p.p+" aggiunto"); go("#/risultati/"+p.i);
+  if (!DB.importResult(p)) return render('<div class="screen" style="justify-content:center;gap:16px"><h2 class="center">Apri questo link dal telefono con cui hai creato il quiz</h2><p class="mut center">'+(p.b?'La risposta alla domanda bonus verrà aggiunta ai tuoi risultati.':'Il risultato di '+esc(p.p)+' verrà aggiunto ai tuoi.')+'</p><a class="btn p" href="#/">Vai alla home</a></div>');
+  toast(p.b ? "Risposta alla domanda bonus arrivata" : "Risultato di "+p.p+" aggiunto"); go("#/risultati/"+p.i);
 }
 
 /* ---------- Pagamenti: Google Play (nell'app) o simulati (test) ---------- */
@@ -745,10 +847,19 @@ function drawResults(){
   if (!plays.length) return render('<div class="screen">'+head+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a><a class="btn o" href="#/g/'+esc(id)+'">Provalo come amico</a></div>');
   var best = plays[0], sections = "";
   var free = '<div style="position:relative;border-radius:30px;background:var(--g2);color:#0A0A0C;padding:18px;display:flex;align-items:center;gap:14px;overflow:hidden"><span class="avatar" style="width:64px;height:64px;font-size:26px;background:#0A0A0C;color:#fff;transform:rotate(-6deg)">'+initial(best.name)+'</span><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">SVELATO GRATIS</span><span style="font-weight:800;font-size:22px">'+esc(best.name)+'</span><span style="font-size:13px;font-weight:600">'+esc(titleFor(best.score))+(duo?'':' · ti conosce meglio di tutti')+'</span></span><span style="font-weight:800;font-size:22px">'+best.score+'/12</span></div>';
+  var secretMsgs = R.messages.filter(function(m){ return !isBonus(m) && !isOffensive(m.body); }), bonusAns = R.messages.filter(isBonus);
+  var mineOnRev = duo && quiz.rev ? myPlayed(quiz.rev) : null;
   if (duo) {
     if (U.wrong) { var wr = quiz.q.map(function(x, i){ return {x:x, i:i}; }).filter(function(o){ return best.answers[o.i] !== o.x.c; });
       sections += '<div class="col" style="gap:8px"><h2>Dove ti ha sbagliato</h2>'+(wr.length ? wr.map(function(o){ return '<div class="card col" style="gap:4px;padding:14px 16px"><span style="font-weight:700">'+esc(qText(o.x))+'</span><span class="small mut">Ha risposto «'+esc(o.x.o[best.answers[o.i]]||"–")+'». La verità: «'+esc(o.x.o[o.x.c])+'».</span></div>'; }).join("") : '<p class="mut">Nessun errore: ti conosce a memoria.</p>')+'</div>'; }
     if (U.compat) { var pc = Math.round(best.score/12*100); sections += '<div class="card col" style="gap:6px"><span class="small mut" style="font-weight:700">LA VOSTRA INTESA</span><span style="font-weight:800;font-size:34px">'+pc+'%</span><span class="mut" style="font-size:14px">'+(pc>=80?"Intesa rara: vi capite al volo.":pc>=50?"Buona intesa, con qualche sorpresa ancora da scoprire.":"Vi state ancora scoprendo. Ed è il bello.")+'</span></div>'; }
+    if (U.cross && mineOnRev) sections += crossHtml(best.name, best.score, mineOnRev.score);
+    if (U.msgs && quiz.msg !== false) sections += '<div class="col" style="gap:8px"><h2>Il suo messaggio segreto</h2>'+(secretMsgs.length ? secretMsgs.map(function(m){ return '<div class="bubble">'+esc(m.body)+'</div>'; }).join("") : '<p class="mut">Non ti ha lasciato messaggi. Se lo farà, comparirà qui.</p>')+'</div>';
+    if (U.card) sections += '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">La pagella dell\'intesa</span><span class="small mut" style="font-size:13px">«'+esc(intesaTitle(mineOnRev ? Math.round((pct(best.score)+pct(mineOnRev.score))/2) : pct(best.score)))+'». Una cartolina per le storie, con la vostra percentuale.</span><button class="btn p s" id="uCard" style="min-height:44px">Condividi la pagella</button></div>';
+    if (U.bonus) sections += '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">La domanda bonus</span>'+
+      (bonusAns.length ? bonusAns.map(function(m){ return '<span class="small mut">'+esc(m.q||"La tua domanda")+'</span><div class="bubble">'+esc(m.body)+'</div>'; }).join("") : '<span class="small mut" style="font-size:13px;line-height:1.45">Fai a '+esc(best.name)+' una domanda libera. Per scoprire dove ha sbagliato dovrà risponderti con la verità.</span>')+
+      '<label class="sr" for="uBonusQ">La tua domanda</label><input class="field" id="uBonusQ" maxlength="140" placeholder="Es. Cosa hai pensato la prima volta che mi hai visto?" style="padding:13px 16px"><button class="btn w s" id="uBonus" style="min-height:44px">Manda la domanda a '+esc(best.name)+'</button></div>';
+    if (!quiz.rev) sections += '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">La rivincita</span><span class="small mut" style="font-size:13px;line-height:1.45">Ora tocca a '+esc(best.name)+': risponde su di sé e tu indovini. Scoprirete chi conosce meglio l\'altro.</span><a class="btn w s" style="min-height:44px" target="_blank" rel="noopener" href="'+esc(waLink(best.name+", tocca a te! Rispondi a 12 domande su di te e vediamo se ti conosco meglio io: "+revengeLink(quiz, quiz.creator, best.name)))+'">Proponi la rivincita</a></div>';
   }
   if (!duo && U.board) sections += '<div class="col" style="gap:8px"><h2>Classifica con i titoli</h2><div class="list">'+plays.map(function(p, k){ return '<div class="li"><span style="font-weight:800;width:22px">'+(k+1)+'</span><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(p.name)+'</span><span class="col grow"><span style="font-weight:700">'+esc(p.name)+'</span><span class="small mut">'+esc(titleFor(p.score))+'</span></span><span style="font-weight:800">'+p.score+'/12</span></div>'; }).join("")+'</div></div>';
   if (!duo && U.least) { var w = plays[plays.length-1]; sections += '<div class="card col" style="gap:6px"><span class="small mut" style="font-weight:700">CHI TI CONOSCE MENO</span><span style="font-weight:800;font-size:22px">'+esc(w.name)+' · '+w.score+'/12</span><span class="mut" style="font-size:14px">'+esc(titleFor(w.score))+'</span></div>'; }
@@ -756,17 +867,22 @@ function drawResults(){
     var stats = quiz.q.map(function(x, i){ return {i:i, wrong:plays.filter(function(p){ return p.answers[i] !== x.c; }).length}; }).sort(function(a, b){ return b.wrong - a.wrong; }).slice(0, 3);
     sections += '<div class="col" style="gap:8px"><h2>Le domande più sbagliate</h2>'+stats.map(function(s){ var x = quiz.q[s.i]; return '<div class="card col" style="gap:4px;padding:14px 16px"><span style="font-weight:700">'+esc(qText(x))+'</span><span class="small mut">'+Math.round(s.wrong/plays.length*100)+'% ha sbagliato · la verità: '+esc(x.o[x.c])+'</span></div>'; }).join("")+'</div>';
   }
-  var lockItems = (duo ? [["wrong","Dove ti ha sbagliato","#FF5C93"],["compat","La vostra intesa","#C7B5FF"]] : [["board","La classifica con i titoli","#FF5C93"],["least","Chi ti conosce meno","#E5261C"],["wrong","Le domande più sbagliate","#FFFFFF"]]).filter(function(x){ return !U[x[0]]; });
+  var lockItems = (duo ? [["wrong","Dove ti ha sbagliato","#FF5C93"],["compat","La vostra intesa","#C7B5FF"]].concat(mineOnRev ? [["cross","Il verdetto incrociato","#FFFFFF"]] : [], quiz.msg !== false ? [["msgs","Il suo messaggio segreto","#E5261C"]] : [], [["card","La pagella dell'intesa","#FFB86B"],["bonus","La domanda bonus","#FF5C93"]]) : [["board","La classifica con i titoli","#FF5C93"],["least","Chi ti conosce meno","#E5261C"],["wrong","Le domande più sbagliate","#FFFFFF"]]).filter(function(x){ return !U[x[0]]; });
   var gold = (!duo && plays.length >= 5 && !U.gold && lockItems.length) ? '<div style="border-radius:26px;padding:16px 18px;background:linear-gradient(135deg,#F7D774,#E9A93B);color:#0A0A0C;display:flex;align-items:center;gap:14px"><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">CHIAVE D\'ORO</span><span style="font-weight:800;font-size:17px">5 amici hanno giocato</span><span style="font-size:13px;font-weight:600">Una verità te la regaliamo noi</span></span><button class="btn s" id="uGold" style="background:#0A0A0C;color:#fff;padding:0 16px;flex-shrink:0">Svelala</button></div>' : (!duo && !U.gold && lockItems.length ? '<p class="small mut center" style="margin:-4px 0 0">Con 5 amici che giocano, una verità è in regalo: la <b>Chiave d\'oro</b>.</p>' : '');
   var lockHtml = lockItems.length ? '<div class="row between"><span style="font-weight:800;font-size:18px">Ancora '+lockItems.length+' verità</span><span class="mut small" style="font-size:13px">bloccate</span></div><div class="lock">'+lockItems.map(function(x){ return '<div class="lockitem"><div class="lockbox"><span class="blob" style="background:'+x[2]+'"></span><span class="pad">'+LOCK+'</span></div><span>'+x[1]+'</span></div>'; }).join("")+'</div>'+
-    gold+'<button class="btn p" id="uAll">Svela '+(lockItems.length>1?'tutte e '+lockItems.length:'l\'ultima')+' · 1 €</button>'+(CONFIG.TEST_MODE?'<button class="btn o" id="uAd">'+PLAY+' Guarda un breve video e svelane una</button>':'') : "";
-  var msgs = R.messages.length;
+    gold+(duo?'<p class="small mut center" style="margin:-4px 0 0">Solo nel gioco a due: <b>Svela tutto in due</b></p>':'')+'<button class="btn p" id="uAll">Svela '+(lockItems.length>1?'tutte e '+lockItems.length:'l\'ultima')+' · 1 €</button>'+(CONFIG.TEST_MODE?'<button class="btn o" id="uAd">'+PLAY+' Guarda un breve video e svelane una</button>':'') : "";
+  var msgs = R.messages.filter(function(m){ return !isBonus(m); }).length;
   render('<div class="screen">'+head+free+sections+lockHtml+missingBlock(id, quiz, plays)+
-    '<a class="li" href="#/segreti/'+esc(id)+'" style="text-decoration:none;padding:12px 14px;border:1px solid var(--line)"><span style="width:40px;height:40px;border-radius:50%;background:var(--g1);padding:8px;flex-shrink:0">'+KEY("#fff")+'</span><span class="col grow"><span style="font-size:15px;font-weight:800">Altri segreti</span><span class="small mut">'+(duo?(msgs?'Un messaggio segreto ti aspetta':'Messaggio segreto, ritratto, pacchetti'):(msgs?msgs+' '+(msgs===1?'messaggio anonimo ti aspetta':'messaggi anonimi ti aspettano'):'Messaggi anonimi, ritratto, pacchetti'))+'</span></span>'+CHEV+'</a>'+
+    '<a class="li" href="#/segreti/'+esc(id)+'" style="text-decoration:none;padding:12px 14px;border:1px solid var(--line)"><span style="width:40px;height:40px;border-radius:50%;background:var(--g1);padding:8px;flex-shrink:0">'+KEY("#fff")+'</span><span class="col grow"><span style="font-size:15px;font-weight:800">Altri segreti</span><span class="small mut">'+(duo?'Ritratto e pacchetti di domande':(msgs?msgs+' '+(msgs===1?'messaggio anonimo ti aspetta':'messaggi anonimi ti aspettano'):'Messaggi anonimi, ritratto, pacchetti'))+'</span></span>'+CHEV+'</a>'+
     (duo?'<a class="btn w" href="#/">Sfida un\'altra persona</a>':'<a class="btn w" href="#/condividi/'+esc(id)+'">Invita altri amici</a>')+
     '<p class="center small" style="color:var(--mut2)">Pagamento unico con Google Play</p>'+
   '</div>', function(){
-    if ($("uAll")) $("uAll").onclick = function(){ pay("Svela le verità", function(){ setUnlock(id, duo ? ["wrong","compat"] : ["board","least","wrong"]); drawResults(); }); };
+    if ($("uAll")) $("uAll").onclick = function(){ pay(duo ? "Svela tutto in due" : "Svela le verità", function(){ setUnlock(id, duo ? DUO_KEYS : ["board","least","wrong"]); drawResults(); }); };
+    if ($("uCard")) $("uCard").onclick = function(){ var p1 = pct(best.score); sharePagella(quiz.creator, best.name, mineOnRev ? Math.round((p1+pct(mineOnRev.score))/2) : p1, mineOnRev ? [p1, pct(mineOnRev.score)] : null); };
+    if ($("uBonus")) $("uBonus").onclick = function(){
+      var q = $("uBonusQ").value.trim(); if (q.length < 5) { toast("Scrivi la tua domanda"); $("uBonusQ").focus(); return; } if (isOffensive(q)) { kindBlock(); return; }
+      window.open(waLink(best.name+", ho una domanda solo per te. Rispondi con la verità e scopri dove hai sbagliato nel mio quiz: "+appBase()+"#/bonus/"+enc({k:quizKeyFor(quiz), q:q})), "_blank");
+    };
     if ($("uGold")) $("uGold").onclick = function(){ setUnlock(id, [lockItems[0][0], "gold"]); toast("Chiave d'oro usata!"); drawResults(); };
     if ($("uAd")) $("uAd").onclick = function(){ rewarded(function(){ setUnlock(id, [lockItems[0][0]]); drawResults(); }); };
   });
@@ -786,9 +902,11 @@ function screenSecrets(id){
     if (!R) return go("#/");
     var quiz = R.quiz, plays = R.plays, U = unlocks(id), packs = lsGet("pc_packs", []);
     var duo = quiz.size === "due", hid = lsGet("pc_hidden_"+id, []), mkey = function(m){ return String(m.at)+"|"+String(m.body).slice(0,20); };
-    var shown = R.messages.filter(function(m){ return hid.indexOf(mkey(m)) < 0 && !isOffensive(m.body); }), blocked = R.messages.filter(function(m){ return isOffensive(m.body); }).length;
+    var allMsgs = R.messages.filter(function(m){ return !isBonus(m); });
+    var shown = allMsgs.filter(function(m){ return hid.indexOf(mkey(m)) < 0 && !isOffensive(m.body); }), blocked = allMsgs.filter(function(m){ return isOffensive(m.body); }).length;
     var msgHtml = U.msgs ? '<div class="col" style="gap:8px"><h2>'+(duo?'Il suo messaggio segreto':'Messaggi anonimi')+'</h2>'+(shown.length ? shown.map(function(m){ return '<div class="col" style="gap:4px"><div class="bubble">'+esc(m.body)+'</div><span class="row" style="gap:14px;padding-left:6px"><button class="link small" style="padding:4px 0" data-hide="'+esc(mkey(m))+'">Nascondi</button><button class="link small" style="padding:4px 0;color:#FF5C93" data-rep="'+esc(mkey(m))+'">Segnala</button></span></div>'; }).join("") : '<p class="mut">Ancora nessun messaggio. I nuovi compariranno qui.</p>')+(blocked ? '<p class="small mut">'+blocked+' '+(blocked===1?'messaggio nascosto perché poteva ferire':'messaggi nascosti perché potevano ferire')+'.</p>' : '')+'</div>'
-      : '<div style="border-radius:30px;background:var(--g1);padding:18px;display:flex;flex-direction:column;gap:12px"><div class="row between"><span style="font-weight:800;font-size:19px">'+(duo ? 'Il suo messaggio segreto' : (R.messages.length||"I tuoi")+' messaggi anonimi')+'</span>'+(R.messages.length?'<span class="badge" style="background:#0A0A0C">NUOVI</span>':'')+'</div><div aria-hidden="true" class="col" style="gap:6px;filter:blur(5px)"><span style="align-self:flex-start;background:#fff;color:#0A0A0C;font-size:13px;padding:9px 12px;border-radius:16px 16px 16px 4px">Non te l\'ho mai detto, ma da quella sera…</span><span style="align-self:flex-start;background:rgba(255,255,255,.75);color:#0A0A0C;font-size:13px;padding:9px 12px;border-radius:16px 16px 16px 4px">Ti stimo più di quanto pensi</span></div><button class="btn w s" id="xMsgs" style="align-self:flex-start;padding:0 18px">Leggili · 1 €</button></div>';
+      : '<div style="border-radius:30px;background:var(--g1);padding:18px;display:flex;flex-direction:column;gap:12px"><div class="row between"><span style="font-weight:800;font-size:19px">'+(duo ? 'Il suo messaggio segreto' : (allMsgs.length||"I tuoi")+' messaggi anonimi')+'</span>'+(allMsgs.length?'<span class="badge" style="background:#0A0A0C">NUOVI</span>':'')+'</div><div aria-hidden="true" class="col" style="gap:6px;filter:blur(5px)"><span style="align-self:flex-start;background:#fff;color:#0A0A0C;font-size:13px;padding:9px 12px;border-radius:16px 16px 16px 4px">Non te l\'ho mai detto, ma da quella sera…</span><span style="align-self:flex-start;background:rgba(255,255,255,.75);color:#0A0A0C;font-size:13px;padding:9px 12px;border-radius:16px 16px 16px 4px">Ti stimo più di quanto pensi</span></div><button class="btn w s" id="xMsgs" style="align-self:flex-start;padding:0 18px">Leggili · 1 €</button></div>';
+    if (duo) msgHtml = "";
     var por = plays.length ? portrait(quiz, plays) : null;
     var porHtml = !por ? "" : (U.portrait ? '<div class="col" style="gap:8px"><h2>Come ti vedono gli altri</h2><div class="bubble">'+esc(por.intro)+'</div>'+por.lines.map(function(l){ return '<div class="card col" style="gap:4px;padding:14px 16px"><span style="font-weight:700">'+esc(l.t)+'</span><span class="small mut">Il '+l.share+'% pensa «'+esc(l.think)+'». In realtà: «'+esc(l.real)+'».</span></div>'; }).join("")+'<span class="small" style="color:var(--mut2)">Ritratto generato automaticamente dalle risposte</span></div>'
       : '<div style="border-radius:30px;background:var(--g2);color:#0A0A0C;padding:16px 18px;display:flex;align-items:center;gap:14px"><span class="col grow" style="gap:4px"><span style="font-weight:800;font-size:18px">Come ti vedono gli altri</span><span style="font-size:13px;font-weight:600;line-height:1.35">Il tuo ritratto costruito con tutte le risposte</span></span><button class="btn s" id="xPor" style="background:#0A0A0C;color:#fff;padding:0 16px;white-space:nowrap;flex-shrink:0">1 €</button></div>');
@@ -865,7 +983,7 @@ function screenHelp(){
   '<h3 style="margin-top:8px">Domande frequenti</h3>'+
   faq("Devo installare l\'app?","No, chi è invitato può giocare anche dal link. Ma con l\'app ricevi gli avvisi quando qualcuno ti sfida o risponde, e trovi tutti i tuoi quiz in un posto solo.")+
   faq("Funziona da computer?","Sì, il link si apre anche da computer. Peperino però è pensato per il telefono.")+
-  faq("Gli amici vedono il mio nome?","Chi crea il quiz vede nome e punteggio di chi gioca. I messaggi anonimi restano sempre anonimi.")+
+  faq("Gli amici vedono il mio nome?","Chi crea il quiz vede nome e punteggio di chi gioca. I messaggi anonimi restano sempre anonimi. Nel gioco a due il messaggio è segreto: lo legge solo chi ha creato il quiz.")+
   faq("Le domande piccanti sono volgari?","No: sono allusive, mai volgari. Puoi anche spegnerle prima di creare il quiz.")+
   faq("Come funzionano i pagamenti?","Ogni sblocco costa 1 € ed è un pagamento singolo con Google Play. Nessun abbonamento.")+
   '<h3 style="margin-top:8px">Regolamento</h3>'+
@@ -880,7 +998,7 @@ function screenHelp(){
 function screenInfo(){
   render('<div class="screen"><header class="row"><a class="icon-btn" href="#/" aria-label="Indietro">'+BACK+'</a><h2>Privacy e regole</h2></header>'+
   '<div class="card col" style="gap:10px;font-size:14px;line-height:1.55"><p><b>Solo maggiorenni.</b> Peperino è riservato a chi ha almeno 18 anni.</p>'+
-  '<p><b>Cosa vede chi crea il quiz.</b> Il nome e il punteggio di chi gioca e le risposte date. I messaggi anonimi arrivano senza nome e non vengono mai collegati a chi li scrive.</p>'+
+  '<p><b>Cosa vede chi crea il quiz.</b> Il nome e il punteggio di chi gioca e le risposte date. I messaggi anonimi arrivano senza nome e non vengono mai collegati a chi li scrive. Nel gioco a due il messaggio è segreto, non anonimo: lo legge solo chi ha creato il quiz.</p>'+
   '<p><b>Contenuti automatici.</b> Risposte false, verdetti e ritratti sono generati automaticamente: sono un gioco, non un giudizio sulle persone.</p>'+
   '<p><b>Rispetto.</b> I messaggi con insulti vengono bloccati. Non usare l\'app per prendere in giro o ferire qualcuno.</p>'+
   '<p><b>Pagamenti.</b> Gli sblocchi da 1 € avvengono tramite Google Play.</p>'+
@@ -910,6 +1028,8 @@ function route(){
   if (page === "risultati") return screenResults(arg);
   if (page === "segreti") return screenSecrets(arg);
   if (page === "import") return screenImport(arg);
+  if (page === "rivincita") return screenRevenge(arg);
+  if (page === "bonus") return screenBonus(arg);
   return screenHome();
 }
 window.addEventListener("hashchange", route);
