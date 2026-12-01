@@ -117,6 +117,8 @@ var CONFIG = {
   APP_URL: "",                 /* indirizzo pubblico, es. https://peperino.app/ */
   PLAY_URL: "",                /* link alla scheda Google Play, quando esiste */
   PLAY_SKU: "sblocco_1euro",   /* prodotto da 1 € creato in Play Console (consumabile) */
+  PLAY_SKU_3X2: "sblocco_3x2", /* offerta lancio: 3 sblocchi a 2 €, prodotto consumabile in Play Console */
+  OFFER_3X2_UNTIL: "2027-01-06T23:59:59+01:00", /* fine dell'offerta lancio; "" = spenta */
   TEST_MODE: true,             /* true = pagamenti e video simulati. Mettere false alla pubblicazione */
   WEB_CAN_CREATE: true,        /* true = si può creare un quiz anche dal browser */
   SPONSOR: { title: "StrongHer · il docufilm", sub: "Con Alessia D'Andrea", cta: "Trailer", url: "https://strongher.it" },
@@ -318,7 +320,7 @@ function devOS(){ var u = navigator.userAgent||""; if (/iPhone|iPad|iPod/.test(u
 function isIOS(){ return devOS() === "ios"; }
 var DB = {
   report: function(quizId, body){ var h = lsGet("pc_reports", []); h.push({q:quizId, b:String(body).slice(0,400), at:Date.now()}); lsSet("pc_reports", h); if (!online()) return Promise.resolve(); return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "reports"), {quiz:String(quizId).slice(0,40), body:String(body).slice(0,400), at:F.serverTimestamp()}); }).catch(function(){}); },
-  logSale: function(what){ if (!online()) return; fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "sales"), {what:String(what||"").slice(0,60), eur:1, ref:(window.pepRef?window.pepRef():""), os:devOS(), at:F.serverTimestamp()}); }).catch(function(){}); },
+  logSale: function(what, eur){ if (!online()) return; fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "sales"), {what:String(what||"").slice(0,60), eur:(eur===2?2:1), kind:(eur===2?"3x2":"1"), ref:(window.pepRef?window.pepRef():""), os:devOS(), at:F.serverTimestamp()}); }).catch(function(){}); },
   loadPublicConfig: function(){ if (!online()) return; fb().then(function(x){ return x.F.getDoc(x.F.doc(x.db, "config", "public")); }).then(function(d){ if (d && d.exists()) { var c = d.data(); if (c.sponsor) CONFIG.SPONSOR = c.sponsor.active === false ? {} : c.sponsor; } }).catch(function(){}); },
   iosWait: function(email){
     lsSet("pc_ioswait", true);
@@ -742,7 +744,7 @@ function fillCross(quiz, myScore){
     var other = quiz.creator, theirs = R.plays.filter(function(p){ return same(p.name, other); })[0] || R.plays.slice().sort(function(a, b){ return b.score - a.score; })[0];
     if (!theirs) return;
     if (unlocks(quiz.rev).cross) { box.outerHTML = crossHtml(other, theirs.score, myScore); return; }
-    box.outerHTML = '<div style="border-radius:30px;background:var(--g1);padding:18px;display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">IL VERDETTO INCROCIATO</span><span style="font-weight:800;font-size:20px;line-height:1.2">Chi conosce meglio l\'altro, tu o '+esc(other)+'?</span><span style="font-size:13px;font-weight:600">Con il pacchetto «Svela tutto in due» del tuo quiz</span><button class="btn w s" id="pCrossBuy" style="align-self:flex-start;padding:0 18px">Scoprilo · 1 €</button></div>';
+    box.outerHTML = '<div style="border-radius:30px;background:var(--g1);padding:18px;display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">IL VERDETTO INCROCIATO</span><span style="font-weight:800;font-size:20px;line-height:1.2">Chi conosce meglio l\'altro, tu o '+esc(other)+'?</span><span style="font-size:13px;font-weight:600">Con il pacchetto «Svela tutto in due» del tuo quiz</span><button class="btn w s" id="pCrossBuy" style="align-self:flex-start;padding:0 18px">Scoprilo · '+(credits()?'usa 1 sblocco':'1 €')+'</button></div>';
     $("pCrossBuy").onclick = function(){ pay("Svela tutto in due", function(){ setUnlock(quiz.rev, DUO_KEYS); playStep(); }); };
   });
 }
@@ -800,23 +802,44 @@ function screenImport(payload){
 /* ---------- Pagamenti: Google Play (nell'app) o simulati (test) ---------- */
 function unlocks(id){ return lsGet("pc_unlock_"+id, {}); }
 function setUnlock(id, keys){ var u = unlocks(id); keys.forEach(function(k){ u[k] = true; }); lsSet("pc_unlock_"+id, u); }
-function playBillingBuy(){
+function credits(){ var n = lsGet("pc_credits", 0); return n > 0 ? n : 0; }
+function setCredits(n){ lsSet("pc_credits", Math.max(0, n)); }
+function offer3x2(){ var u = CONFIG.OFFER_3X2_UNTIL; return !!u && Date.now() <= new Date(u).getTime(); }
+function creditsLabel(n){ return n === 1 ? "1 sblocco" : n+" sblocchi"; }
+function playBillingBuy(sku, value){
   return window.getDigitalGoodsService("https://play.google.com/billing").then(function(svc){
-    var req = new PaymentRequest([{supportedMethods:"https://play.google.com/billing", data:{sku:CONFIG.PLAY_SKU}}], {total:{label:"Totale", amount:{currency:"EUR", value:"1"}}});
+    var req = new PaymentRequest([{supportedMethods:"https://play.google.com/billing", data:{sku:sku||CONFIG.PLAY_SKU}}], {total:{label:"Totale", amount:{currency:"EUR", value:value||"1"}}});
     return req.show().then(function(resp){ var token = resp.details && resp.details.purchaseToken; return (token ? svc.consume(token) : Promise.resolve()).then(function(){ return resp.complete("success"); }); });
   });
 }
 function pay(label, onOk){
-  if (CONFIG.TEST_MODE) {
-    return sheet('<span class="badge" style="background:var(--g2);color:#0A0A0C">PAGAMENTO DI PROVA</span><h2>'+esc(label)+' · 1 €</h2><p class="mut" style="font-size:14px;line-height:1.5">Nell\'app pubblicata qui si apre il pagamento di Google Play. In questa versione di prova lo sblocco è gratuito.</p><button class="btn p" id="payOk">Paga 1 €</button><button class="link" id="payNo">Annulla</button>', function(o){
+  var test = CONFIG.TEST_MODE, play = ("getDigitalGoodsService" in window) && !!window.PaymentRequest;
+  /* Ha già sblocchi dall'offerta: ne usa uno, senza pagare */
+  if (credits() > 0) {
+    var c = credits();
+    return sheet('<span class="badge" style="background:var(--g2);color:#0A0A0C">HAI '+creditsLabel(c).toUpperCase()+'</span><h2>'+esc(label)+'</h2><p class="mut" style="font-size:14px;line-height:1.5">Usa uno degli sblocchi che hai già. '+(c-1 ? 'Te ne resterà '+(c-1===1?'ancora 1':'ancora '+(c-1))+'.' : 'È l\'ultimo che ti resta.')+'</p><button class="btn p" id="payUse">Usa 1 sblocco</button><button class="link" id="payNo">Annulla</button>', function(o){
       $("payNo").onclick = function(){ o.remove(); };
-      $("payOk").onclick = function(){ o.remove(); onOk(); toast("Sbloccato!"); };
+      $("payUse").onclick = function(){ o.remove(); setCredits(credits()-1); onOk(); toast(credits() ? "Sbloccato! Te ne restano "+credits() : "Sbloccato!"); };
     });
   }
-  if ("getDigitalGoodsService" in window && window.PaymentRequest) {
-    return playBillingBuy().then(function(){ onOk(); DB.logSale(label); toast("Sbloccato!"); }).catch(function(){ toast("Pagamento annullato"); });
+  if (!test && !play) {
+    return sheet('<h2>Sblocca dall\'app</h2><p class="mut" style="font-size:14px;line-height:1.5">I segreti si sbloccano a 1 € dall\'app per Android, con il pagamento sicuro di Google Play.'+(offer3x2()?' Fino al 6 gennaio c\'è l\'offerta lancio: 3 sblocchi a 2 €.':'')+'</p>'+(CONFIG.PLAY_URL?'<a class="btn p" href="'+esc(CONFIG.PLAY_URL)+'" target="_blank" rel="noopener">Apri Google Play</a>':'<span class="btn p" style="opacity:.6">Presto su Google Play</span>')+'<button class="link" id="payNo">Chiudi</button>', function(o){ $("payNo").onclick = function(){ o.remove(); }; });
   }
-  sheet('<h2>Sblocca dall\'app</h2><p class="mut" style="font-size:14px;line-height:1.5">I segreti si sbloccano a 1 € dall\'app per Android, con il pagamento sicuro di Google Play.</p>'+(CONFIG.PLAY_URL?'<a class="btn p" href="'+esc(CONFIG.PLAY_URL)+'" target="_blank" rel="noopener">Apri Google Play</a>':'<span class="btn p" style="opacity:.6">Presto su Google Play</span>')+'<button class="link" id="payNo">Chiudi</button>', function(o){ $("payNo").onclick = function(){ o.remove(); }; });
+  var buy = function(bundle){
+    var done = function(){ if (bundle) setCredits(credits()+2); onOk(); toast(bundle ? "Sbloccato! Te ne restano 2" : "Sbloccato!"); };
+    if (test) return done();
+    return playBillingBuy(bundle ? CONFIG.PLAY_SKU_3X2 : CONFIG.PLAY_SKU, bundle ? "2" : "1").then(function(){ DB.logSale(bundle ? "Offerta 3x2 · "+label : label, bundle ? 2 : 1); done(); }).catch(function(){ toast("Pagamento annullato"); });
+  };
+  var deal = offer3x2() ? '<button id="pay3" style="border:none;border-radius:24px;background:var(--g1);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;font:inherit"><span class="col grow" style="gap:3px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">OFFERTA LANCIO · FINO AL 6 GENNAIO</span><span style="font-weight:800;font-size:20px">3 sblocchi</span><span style="font-size:12.5px;font-weight:600;opacity:.92;line-height:1.35">Questo sblocco più altri 2 da usare quando vuoi</span></span><span style="font-weight:800;font-size:22px;white-space:nowrap">2 €</span></button>' : '';
+  sheet((test?'<span class="badge" style="background:var(--g2);color:#0A0A0C">PAGAMENTO DI PROVA</span>':'')+'<h2>'+esc(label)+'</h2>'+
+    deal+'<button class="btn '+(deal?'o':'p')+'" id="pay1">1 sblocco · 1 €</button>'+
+    (deal?'<p class="small mut" style="font-size:12px;line-height:1.45;margin:0">Gli sblocchi in più restano su questo telefono: se disinstalli l\'app o cancelli i dati si perdono.</p>':'')+
+    (test?'<p class="small mut" style="font-size:12px;line-height:1.45;margin:0">Nell\'app pubblicata qui si apre il pagamento di Google Play. In questa versione di prova è gratis.</p>':'')+
+    '<button class="link" id="payNo">Annulla</button>', function(o){
+    $("payNo").onclick = function(){ o.remove(); };
+    $("pay1").onclick = function(){ o.remove(); buy(false); };
+    if ($("pay3")) $("pay3").onclick = function(){ o.remove(); buy(true); };
+  });
 }
 function rewarded(onOk){
   var n = 5;
@@ -870,7 +893,7 @@ function drawResults(){
   var lockItems = (duo ? [["wrong","Dove ha sbagliato su di te","#FF5C93"],["compat","La vostra intesa","#C7B5FF"]].concat(mineOnRev ? [["cross","Il verdetto incrociato","#FFFFFF"]] : [], quiz.msg !== false ? [["msgs","Il suo messaggio segreto","#E5261C"]] : [], [["card","La pagella dell'intesa","#FFB86B"],["bonus","La domanda bonus","#FF5C93"]]) : [["board","La classifica con i titoli","#FF5C93"],["least","Chi ti conosce meno","#E5261C"],["wrong","Le domande più sbagliate","#FFFFFF"]]).filter(function(x){ return !U[x[0]]; });
   var gold = (!duo && plays.length >= 5 && !U.gold && lockItems.length) ? '<div style="border-radius:26px;padding:16px 18px;background:linear-gradient(135deg,#F7D774,#E9A93B);color:#0A0A0C;display:flex;align-items:center;gap:14px"><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">CHIAVE D\'ORO</span><span style="font-weight:800;font-size:17px">5 amici hanno giocato</span><span style="font-size:13px;font-weight:600">Una verità te la regaliamo noi</span></span><button class="btn s" id="uGold" style="background:#0A0A0C;color:#fff;padding:0 16px;flex-shrink:0">Svelala</button></div>' : (!duo && !U.gold && lockItems.length ? '<p class="small mut center" style="margin:-4px 0 0">Con 5 amici che giocano, una verità è in regalo: la <b>Chiave d\'oro</b>.</p>' : '');
   var lockHtml = lockItems.length ? '<div class="row between"><span style="font-weight:800;font-size:18px">Ancora '+lockItems.length+' verità</span><span class="mut small" style="font-size:13px">bloccate</span></div><div class="lock">'+lockItems.map(function(x){ return '<div class="lockitem"><div class="lockbox"><span class="blob" style="background:'+x[2]+'"></span><span class="pad">'+LOCK+'</span></div><span>'+x[1]+'</span></div>'; }).join("")+'</div>'+
-    gold+(duo?'<p class="small mut center" style="margin:-4px 0 0">Solo nel gioco a due: <b>Svela tutto in due</b></p>':'')+'<button class="btn p" id="uAll">Svela '+(lockItems.length>1?'tutte e '+lockItems.length:'l\'ultima')+' · 1 €</button>'+(CONFIG.TEST_MODE?'<button class="btn o" id="uAd">'+PLAY+' Guarda un breve video e svelane una</button>':'') : "";
+    gold+(duo?'<p class="small mut center" style="margin:-4px 0 0">Solo nel gioco a due: <b>Svela tutto in due</b></p>':'')+'<button class="btn p" id="uAll">Svela '+(lockItems.length>1?'tutte e '+lockItems.length:'l\'ultima')+(credits()?' · hai '+creditsLabel(credits()):' · 1 €')+'</button>'+(CONFIG.TEST_MODE?'<button class="btn o" id="uAd">'+PLAY+' Guarda un breve video e svelane una</button>':'') : "";
   var msgs = R.messages.filter(function(m){ return !isBonus(m); }).length;
   render('<div class="screen">'+head+free+sections+lockHtml+missingBlock(id, quiz, plays)+
     '<a class="li" href="#/segreti/'+esc(id)+'" style="text-decoration:none;padding:12px 14px;border:1px solid var(--line)"><span style="width:40px;height:40px;border-radius:50%;background:var(--g1);padding:8px;flex-shrink:0">'+KEY("#fff")+'</span><span class="col grow"><span style="font-size:15px;font-weight:800">Altri segreti</span><span class="small mut">'+(duo?'Ritratto e pacchetti di domande':(msgs?msgs+' '+(msgs===1?'messaggio anonimo ti aspetta':'messaggi anonimi ti aspettano'):'Messaggi anonimi, ritratto, pacchetti'))+'</span></span>'+CHEV+'</a>'+
@@ -917,7 +940,7 @@ function screenSecrets(id){
       var has = packs.indexOf(pk.id) >= 0;
       return '<button data-pack="'+pk.id+'" style="height:96px;border-radius:22px;border:'+(pk.spicy?'none':'1.5px solid var(--line)')+';background:'+(pk.spicy?'var(--red)':'var(--g2)')+';color:'+(pk.spicy?'#fff':'#0A0A0C')+';padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer">'+(pk.spicy?PEP(20):LAUGH)+'<span style="font-size:14px;font-weight:800;line-height:1.2">'+pk.name+'<br><span style="font-weight:600;opacity:.85">'+(has?'Sbloccato':'1 €')+'</span></span></button>';
     }).join("")+'</div></div>';
-    render('<div class="screen"><header class="row"><a class="icon-btn" href="#/risultati/'+esc(id)+'" aria-label="Indietro">'+BACK+'</a><span class="col"><span style="font-weight:800;font-size:26px;letter-spacing:-.03em">Altri segreti</span><span class="small mut" style="font-size:13px">Ognuno costa 1 €</span></span></header>'+
+    render('<div class="screen"><header class="row"><a class="icon-btn" href="#/risultati/'+esc(id)+'" aria-label="Indietro">'+BACK+'</a><span class="col"><span style="font-weight:800;font-size:26px;letter-spacing:-.03em">Altri segreti</span><span class="small mut" style="font-size:13px">Ognuno costa 1 €'+(credits()?' · ti restano '+creditsLabel(credits()):(offer3x2()?' · offerta lancio 3 a 2 €':''))+'</span></span></header>'+
       msgHtml+porHtml+compHtml+packHtml+'<p class="center small mt-auto" style="color:var(--mut2)">Pagamento unico con Google Play</p></div>', function(){
       each("[data-hide]", function(b){ b.onclick = function(){ var h = lsGet("pc_hidden_"+id, []); h.push(b.getAttribute("data-hide")); lsSet("pc_hidden_"+id, h); toast("Messaggio nascosto"); screenSecrets(id); }; });
       each("[data-rep]", function(b){ b.onclick = function(){ var k = b.getAttribute("data-rep"), m = R.messages.filter(function(x){ return mkey(x) === k; })[0];
@@ -985,7 +1008,7 @@ function screenHelp(){
   faq("Funziona da computer?","Sì, il link si apre anche da computer. Peperino però è pensato per il telefono.")+
   faq("Gli amici vedono il mio nome?","Chi crea il quiz vede nome e punteggio di chi gioca. I messaggi anonimi restano sempre anonimi. Nel gioco a due il messaggio è segreto: lo legge solo chi ha creato il quiz.")+
   faq("Le domande piccanti sono volgari?","No: sono allusive, mai volgari. Puoi anche spegnerle prima di creare il quiz.")+
-  faq("Come funzionano i pagamenti?","Ogni sblocco costa 1 € ed è un pagamento singolo con Google Play. Nessun abbonamento.")+
+  faq("Come funzionano i pagamenti?","Ogni sblocco costa 1 € ed è un pagamento singolo con Google Play. Nessun abbonamento."+(offer3x2()?" Fino al 6 gennaio c\'è l\'offerta lancio: 3 sblocchi a 2 €. I 2 sblocchi in più restano su questo telefono e li usi quando vuoi; se disinstalli l\'app o cancelli i dati si perdono.":""))+
   '<h3 style="margin-top:8px">Regolamento</h3>'+
   '<div class="card col" style="gap:8px;font-size:14px;line-height:1.5"><p>Solo maggiorenni. Niente insulti, minacce o contenuti che possano ferire qualcuno: vengono bloccati. Non usare l\'app per prendere in giro una persona. Verdetti e commenti sono generati automaticamente: sono un gioco, non un giudizio.</p><a class="link small" href="#/info" style="align-self:flex-start;padding:0">Privacy e dati</a></div>'+
   '<h3 style="margin-top:8px">Segnala un problema</h3>'+
@@ -1001,7 +1024,7 @@ function screenInfo(){
   '<p><b>Cosa vede chi crea il quiz.</b> Il nome e il punteggio di chi gioca e le risposte date. I messaggi anonimi arrivano senza nome e non vengono mai collegati a chi li scrive. Nel gioco a due il messaggio è segreto, non anonimo: lo legge solo chi ha creato il quiz.</p>'+
   '<p><b>Contenuti automatici.</b> Risposte false, verdetti e ritratti sono generati automaticamente: sono un gioco, non un giudizio sulle persone.</p>'+
   '<p><b>Rispetto.</b> I messaggi con insulti vengono bloccati. Non usare l\'app per prendere in giro o ferire qualcuno.</p>'+
-  '<p><b>Pagamenti.</b> Gli sblocchi da 1 € avvengono tramite Google Play.</p>'+
+  '<p><b>Pagamenti.</b> Gli sblocchi da 1 € (e l\'offerta lancio 3 sblocchi a 2 €) avvengono tramite Google Play. Gli sblocchi non usati restano su questo telefono e si perdono se disinstalli l\'app o cancelli i dati.</p>'+
   '<p><b>Pubblicità.</b> I contenuti sponsorizzati sono sempre indicati come tali.</p>'+
   '<p><b>Contatti.</b> '+esc(CONFIG.SUPPORT_EMAIL)+'</p>'+
   '<p class="mut small">Modalità: '+(online()?'online':'senza server')+(CONFIG.TEST_MODE?' · versione di prova':'')+'</p></div>'+
