@@ -119,6 +119,7 @@ var CONFIG = {
   PLAY_SKU: "sblocco_1euro",   /* prodotto da 1 € creato in Play Console (consumabile) */
   PLAY_SKU_3X2: "sblocco_3x2", /* offerta lancio: 3 sblocchi a 2 €, prodotto consumabile in Play Console */
   OFFER_3X2_UNTIL: "2027-01-06T23:59:59+01:00", /* fine dell'offerta lancio; "" = spenta */
+  FESTE_UNTIL: "2027-01-06T23:59:59+01:00", /* fino a quando i pacchetti delle feste sono in vetrina */
   TEST_MODE: true,             /* true = pagamenti e video simulati. Mettere false alla pubblicazione */
   WEB_CAN_CREATE: true,        /* true = si può creare un quiz anche dal browser */
   SPONSOR: { title: "StrongHer · il docufilm", sub: "Con Alessia D'Andrea", cta: "Trailer", url: "https://strongher.it" },
@@ -216,10 +217,50 @@ var RAW = [
  ["fg5","figuracce","La mia gaffe più grande a tavola?",["Rovesciare il vino","Criticare il cuoco presente","Ridere al momento sbagliato","Addormentarmi a cena"]],
  ["fg6","figuracce","Ho mai risposto a un saluto che non era per me?",["Sì, più volte","Una volta, indimenticabile","Sì, e ho finto di salutare","Mai"]],
  ["fg7","figuracce","La cosa più imbarazzante che mi ha visto fare un vicino?",["Ballare in casa","Cantare a squarciagola","Uscire in pigiama","Litigare con la lavatrice"]],
- ["fg8","figuracce","Il correttore automatico mi ha tradito scrivendo a…",["Il capo","Mia madre","Una persona che mi piaceva","Un gruppo intero"]]
+ ["fg8","figuracce","Il correttore automatico mi ha tradito scrivendo a…",["Il capo","Mia madre","Una persona che mi piaceva","Un gruppo intero"]],
+ ["nt1", "natale", "La vigilia la passo…", ["A casa dei miei", "Dai suoceri", "Con gli amici", "In viaggio, lontano da tutti"]],
+ ["nt2", "natale", "Il 24 a tavola, cosa non può mancare per me?", ["Baccalà o capitone", "Spaghetti alle vongole", "Le frittelle", "Solo il dolce"]],
+ ["nt3", "natale", "Panettone o pandoro?", ["Panettone con i canditi", "Panettone senza canditi", "Pandoro con lo zucchero a velo", "Nessuno dei due"]],
+ ["nt4", "natale", "Il regalo che riciclo senza vergogna?", ["Il profumo", "Il maglione", "La candela profumata", "Il cesto di prodotti tipici"]],
+ ["nt5", "natale", "A tombola io…", ["Tengo il banco", "Grido «ambo» per sbaglio", "Gioco dieci cartelle insieme", "Mi addormento al primo giro"]],
+ ["nt6", "natale", "Quando ho pronti i regali?", ["A novembre, già incartati", "La settimana prima", "Il 24 pomeriggio", "Arrivano dopo Natale"]],
+ ["nt7", "natale", "A tavola, chi mi fa le domande più scomode?", ["La zia del «e il fidanzato?»", "La nonna del «mangia, {sei sciupato|sei sciupata|ti vedo giù}»", "Il cugino che vuole sapere quanto guadagno", "Nessuno, le faccio io"]],
+ ["nt8", "natale", "Il mio film di Natale?", ["Mamma ho perso l'aereo", "Una poltrona per due", "Un cinepanettone", "Love Actually"]],
+ ["nt9", "natale", "Il mio maglione di Natale?", ["Con la renna, {e ne vado fiero|e ne vado fiera|ed è il mio vanto}", "Elegante, tinta unita", "Lo metto solo per la nonna", "Non ce l'ho"]],
+ ["nt10", "natale", "Quanti chili prendo durante le feste?", ["Zero, mi controllo", "Un paio", "Tre o più", "Non mi peso fino a febbraio"]],
+ ["nt11", "natale", "L'albero a casa mia lo fa…", ["Io, l'8 dicembre", "Mia madre, senza chiedere a nessuno", "Nessuno, c'è solo il presepe", "È quello finto, già addobbato"]],
+ ["nt12", "natale", "Il momento delle feste che preferisco?", ["La vigilia a tavola", "Aprire i regali", "La tombola", "Dormire fino a tardi"]],
+ ["cd1", "capodanno", "A mezzanotte dove sono?", ["In piazza al concerto", "A cena con gli amici", "A casa sul divano", "Già a letto"]],
+ ["cd2", "capodanno", "Il buon proposito che mi dura meno?", ["La palestra", "La dieta", "Meno telefono", "Risparmiare"]],
+ ["cd3", "capodanno", "Le lenticchie a mezzanotte?", ["Un piatto intero, per scaramanzia", "Una forchettata, giusto per", "Le odio", "Non so di cosa parli"]],
+ ["cd4", "capodanno", "L'intimo rosso?", ["Sempre, è sacro", "Solo se me lo regalano", "Mai, non ci credo", "Dipende dalla serata"]],
+ ["cd5", "capodanno", "A che ora torno a casa?", ["Prima delle due", "Verso le quattro", "All'alba", "Il pomeriggio del primo"]],
+ ["cd6", "capodanno", "Durante il conto alla rovescia io…", ["Bacio qualcuno", "Brindo e urlo", "Faccio il video per le storie", "Esprimo un desiderio in silenzio"]],
+ ["cd7", "capodanno", "Il primo messaggio dell'anno lo mando a…", ["Mia madre", "La mia persona del cuore", "Il gruppo degli amici", "Un ex"]],
+ ["cd8", "capodanno", "Il primo gennaio?", ["A letto fino a tardi", "Pranzo dai parenti", "Il concerto in TV", "Passeggiata per smaltire"]],
+ ["cd9", "capodanno", "Come mi vesto a Capodanno?", ["{Elegantissimo|Elegantissima|In abito da sera}", "Paillettes e brillantini", "Tuta e calzini", "Qualcosa di rosso"]],
+ ["cd10", "capodanno", "I botti?", ["Accendo tutto io", "Guardo da lontano", "Li odio", "Scappo con il cane"]],
+ ["cd11", "capodanno", "A mezzanotte brindo con…", ["Spumante", "Champagne", "Una birra", "Un analcolico"]],
+ ["cd12", "capodanno", "Il mio desiderio per l'anno nuovo?", ["Viaggiare di più", "Trovare l'amore", "Cambiare lavoro", "Che non cambi niente"]],
+ ["fp1", "festepiccanti", "Sotto il vischio io…", ["Bacio senza pensarci", "Aspetto la prima mossa", "Faccio finta di non vederlo", "Ci porto qualcuno apposta"], "", "natale"],
+ ["fp2", "festepiccanti", "Il regalo più audace che ho fatto o ricevuto?", ["Lingerie", "Un weekend per due", "Un gioco «per adulti»", "Niente di audace, purtroppo"], "", "natale"],
+ ["fp3", "festepiccanti", "Alla cena di Natale con chi flirterei?", ["Con chi è amico di mio cugino", "Con chi serve ai tavoli", "Con nessuno, c'è la nonna", "Con la mia persona, sotto il tavolo"], "", "natale"],
+ ["fp4", "festepiccanti", "Se fossi un regalo sotto l'albero sarei…", ["Da scartare piano", "Con il fiocco e basta", "Una sorpresa inaspettata", "Da cambiare il 7 gennaio"], "", "natale"],
+ ["fp5", "festepiccanti", "Dopo il cenone, la notte di Natale…", ["Crollo sul divano", "Esco con gli amici", "La passo in buona compagnia", "Lavo i piatti fino all'alba"], "", "natale"],
+ ["fp6", "festepiccanti", "Ho mai baciato durante le feste chi non dovevo?", ["Sì, e me ne pento", "Sì, e lo rifarei", "Quasi", "Mai"], "", "natale"],
+ ["fp7", "festepiccanti", "A mezzanotte chi bacio?", ["La mia persona", "Chi mi capita vicino", "Nessuno", "Più di una persona"], "", "capodanno"],
+ ["fp8", "festepiccanti", "Il primo gennaio mi sveglio…", ["Nel mio letto, {da solo|da sola|senza compagnia}", "Nel mio letto, in compagnia", "In un letto non mio", "Sul divano di qualcuno"], "", "capodanno"],
+ ["fp9", "festepiccanti", "{A Capodanno di cosa mi sono pentito?|A Capodanno di cosa mi sono pentita?|Di cosa mi pento del mio ultimo Capodanno?}", ["Ho scritto a un ex", "Ho baciato la persona sbagliata", "Ho ballato sul tavolo", "Di niente, {sono un santo|sono una santa|ho la coscienza pulita}"], "", "capodanno"],
+ ["fp10", "festepiccanti", "Il mio proposito piccante per l'anno nuovo?", ["Osare di più", "Conoscere qualcuno di nuovo", "Riprovarci con un ex", "Restare {tranquillo|tranquilla|in pace}"], "", "capodanno"],
+ ["fp11", "festepiccanti", "{Alla festa sono quello che…|Alla festa sono quella che…|Alla festa sono chi…}", ["Sparisce a mezzanotte con qualcuno", "Balla fino all'alba", "Fa da paciere", "{Torna a casa per primo|Torna a casa per prima|Torna a casa prima di tutti}"], "", "capodanno"],
+ ["fp12", "festepiccanti", "Il conto alla rovescia che non scordo?", ["Un bacio", "Una lite", "Una dichiarazione", "Non me lo ricordo, per fortuna"], "", "capodanno"]
 ];
-var BANK = {}; RAW.forEach(function(r){ BANK[r[0]] = {id:r[0], cat:r[1], t:r[2], o:r[3], sx:r[4]||"", spicy:(r[1]==="piccanti"||r[1]==="mezzanotte"||r[1]==="ex"||r[1]==="primevolte")}; });
-var PACKS = [{id:"mezzanotte", name:"Dopo mezzanotte", spicy:true},{id:"ex", name:"Ex e segreti", spicy:true},{id:"primevolte", name:"Prime volte", spicy:true},{id:"figuracce", name:"Figuracce", spicy:false}];
+
+var BANK = {}; RAW.forEach(function(r){ BANK[r[0]] = {id:r[0], cat:r[1], t:r[2], o:r[3], sx:r[4]||"", th:r[5]||"", spicy:(r[1]==="piccanti"||r[1]==="mezzanotte"||r[1]==="ex"||r[1]==="primevolte"||r[1]==="festepiccanti")}; });
+var PACKS = [{id:"mezzanotte", name:"Dopo mezzanotte", spicy:true},{id:"ex", name:"Ex e segreti", spicy:true},{id:"primevolte", name:"Prime volte", spicy:true},{id:"figuracce", name:"Figuracce", spicy:false},{id:"natale", name:"Cena di Natale", spicy:false, theme:true},{id:"capodanno", name:"Capodanno", spicy:false, theme:true},{id:"festepiccanti", name:"Feste piccanti", spicy:true, theme:true}];
+var THEMES = [["natale","🎄 Natale"],["capodanno","🥂 Capodanno"]];
+function isThemePack(id){ return PACKS.some(function(p){ return p.id === id && p.theme; }); }
+function festeOn(){ var u = CONFIG.FESTE_UNTIL; return !!u && Date.now() <= new Date(u).getTime(); }
 var MODES = [["amici","Amici"],["coppia","Coppia"],["colleghi","Colleghi"],["famiglia","Famiglia"]];
 
 /* ================== UTILITÀ ================== */
@@ -433,22 +474,30 @@ function playedInvite(plays, inv){ return plays.some(function(p){ return p.inv =
 
 /* ================== LOGICA DI GIOCO ================== */
 function allQ(){ return Object.keys(BANK).map(function(k){ return BANK[k]; }); }
-function pickQuestions(mode, spicy, gn){
-  var packs = lsGet("pc_packs", []), ok = function(q){ return gn === "n" ? (!q.sx && !needsGender(q.t) && !q.o.some(needsGender)) : (!q.sx || q.sx === gn); };
+function pickQuestions(mode, spicy, gn, theme){
+  var packs = lsGet("pc_packs", []).filter(function(id){ return !isThemePack(id); }), ok = function(q){ return gn === "n" ? (!q.sx && !needsGender(q.t) && !q.o.some(needsGender)) : (!q.sx || q.sx === gn); };
   var gen = allQ().filter(ok).filter(function(q){ return q.cat === "gen"; });
   var modeQ = allQ().filter(ok).filter(function(q){ return q.cat === mode; });
   var spicyQ = allQ().filter(ok).filter(function(q){ return q.cat === "piccanti" || (q.spicy && packs.indexOf(q.cat) >= 0); });
   var extra = allQ().filter(ok).filter(function(q){ return !q.spicy && packs.indexOf(q.cat) >= 0; });
   var out = [];
+  if (theme) {
+    var base = allQ().filter(ok).filter(function(q){ return q.cat === theme; });
+    var hot = (spicy && lsGet("pc_packs", []).indexOf("festepiccanti") >= 0) ? allQ().filter(ok).filter(function(q){ return q.cat === "festepiccanti" && q.th === theme; }) : [];
+    out = shuffle(hot).slice(0, 4); out = out.concat(shuffle(base).slice(0, 12 - out.length));
+    var fill = shuffle(gen); while (out.length < 12 && fill.length) out.push(fill.shift());
+    return shuffle(out).map(function(q){ return q.id; });
+  }
   if (spicy) out = out.concat(shuffle(spicyQ).slice(0, 4));
   out = out.concat(shuffle(modeQ).slice(0, 4)).concat(shuffle(extra).slice(0, 2));
   var rest = shuffle(gen); while (out.length < 12 && rest.length) out.push(rest.shift());
   return shuffle(out).map(function(q){ return q.id; });
 }
 function swapQuestion(state, idx){
-  var cur = BANK[state.qids[idx]], packs = lsGet("pc_packs", []);
+  var cur = BANK[state.qids[idx]], all = lsGet("pc_packs", []), packs = all.filter(function(id){ return !isThemePack(id); });
   var pool = allQ().filter(function(q){
     if (state.qids.indexOf(q.id) >= 0 || (state.gn === "n" ? (q.sx || needsGender(q.t) || q.o.some(needsGender)) : (q.sx && q.sx !== state.gn))) return false;
+    if (state.theme) return cur.cat === "festepiccanti" ? (q.cat === "festepiccanti" && q.th === state.theme) : q.cat === state.theme;
     if (cur.spicy) return q.cat === "piccanti" || (q.spicy && packs.indexOf(q.cat) >= 0);
     return q.cat === "gen" || q.cat === state.mode || (!q.spicy && packs.indexOf(q.cat) >= 0);
   });
@@ -532,6 +581,16 @@ function getAppBlock(){
   return '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Crea il tuo quiz dall\'app</span><span class="mut" style="font-size:14px;line-height:1.45">Per creare un quiz e scoprire i risultati serve l\'app.</span>'+play+'</div>';
 }
 
+function themeHtml(c){
+  var own = lsGet("pc_packs", []);
+  var list = THEMES.filter(function(t){ return festeOn() || own.indexOf(t[0]) >= 0; });
+  if (!list.length) return "";
+  var hotNote = (c.theme && c.spicy && own.indexOf("festepiccanti") < 0 && festeOn()) ? '<button class="link" id="cHot" style="align-self:flex-start;padding:0;min-height:32px;color:var(--pink);text-align:left;line-height:1.35">'+PEP(14)+' Aggiungi «Feste piccanti»: 4 domande audaci a tema · 1 €</button>' : '';
+  return '<div class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Quiz a tema delle feste</span><div class="row" style="flex-wrap:wrap;gap:8px" role="group" aria-label="Quiz a tema">'+
+    '<button class="chip'+(!c.theme?' on':'')+'" data-theme="" aria-pressed="'+(!c.theme)+'">Nessuno</button>'+
+    list.map(function(t){ var on = c.theme === t[0], has = own.indexOf(t[0]) >= 0; return '<button class="chip'+(on?' on':'')+'" data-theme="'+t[0]+'" aria-pressed="'+on+'">'+t[1]+(has?'':' · 1 €')+'</button>'; }).join("")+
+    '</div>'+(c.theme?'<span class="small mut" style="font-size:12.5px">12 domande tutte sulle feste'+(own.indexOf("festepiccanti") >= 0 && c.spicy?', 4 piccanti':'')+'</span>':'')+hotNote+'</div>';
+}
 function gnChips(gn, key){
   return '<div class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Sei…</span><div class="row" style="gap:8px;flex-wrap:wrap" role="group" aria-label="Uomo, donna o preferisco non dirlo">'+
     [["m","Uomo"],["f","Donna"],["n","Preferisco non dirlo"]].map(function(x){ return '<button class="chip'+(gn===x[0]?' on':'')+'" data-'+key+'="'+x[0]+'" aria-pressed="'+(gn===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
@@ -547,7 +606,7 @@ function screenHome(){
     }).join("")+'</div>' : "";
   var form = canCreate() ?
     seg+'<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Come ti chiami?</span><input class="field" id="cName" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(c.name)+'"></label>'+gnChips(c.gn, "cGn")+
-    '<div class="row" style="flex-wrap:wrap;gap:8px" role="group" aria-label="Per chi è il quiz">'+chips+'</div>'+
+    '<div class="row" style="flex-wrap:wrap;gap:8px" role="group" aria-label="Per chi è il quiz">'+chips+'</div>'+themeHtml(c)+
     '<button class="switch" id="cSpicy" role="switch" aria-checked="'+c.spicy+'"><span class="avatar" style="width:38px;height:38px;background:var(--red)">'+PEP(22)+'</span><span class="col grow"><span style="font-size:15px;font-weight:700">Domande piccanti</span><span class="small mut">Allusive, mai volgari</span></span><span class="track'+(c.spicy?' on':'')+'"><i></i></span></button>'+
     '<button class="switch" id="cMsg" role="switch" aria-checked="'+c.msg+'"><span class="avatar" style="width:38px;height:38px;background:var(--g1)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span class="col grow"><span style="font-size:15px;font-weight:700">'+(c.size==="due"?'Messaggio segreto':'Messaggi anonimi')+'</span><span class="small mut">Filtrati: niente insulti</span></span><span class="track'+(c.msg?' on':'')+'"><i></i></span></button>'+
     '<div class="col" style="gap:6px"><button class="btn p" id="cGo">Crea il tuo quiz</button><p class="center small" style="color:var(--mut2)">Gratis · 2 minuti · Scrivi tu le risposte vere</p></div>'
@@ -571,12 +630,17 @@ function screenHome(){
     each("[data-size]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.size = b.getAttribute("data-size"); if (c.size === "due" && c.mode === "amici") c.mode = "coppia"; if (c.size === "gruppo" && c.mode === "coppia") c.mode = "amici"; screenHome(); }; });
     $("cMsg").onclick = function(){ c.name = $("cName").value; c.msg = !c.msg; screenHome(); };
     $("cSpicy").onclick = function(){ c.name = $("cName").value; c.spicy = !c.spicy; screenHome(); };
+    each("[data-theme]", function(b){ b.onclick = function(){ c.name = $("cName").value; var t = b.getAttribute("data-theme");
+      if (!t || lsGet("pc_packs", []).indexOf(t) >= 0) { c.theme = t; screenHome(); return; }
+      pay("Pacchetto «"+PACKS.filter(function(p){ return p.id === t; })[0].name+"»", function(){ var cur = lsGet("pc_packs", []); cur.push(t); lsSet("pc_packs", cur); c.theme = t; screenHome(); });
+    }; });
+    if ($("cHot")) $("cHot").onclick = function(){ c.name = $("cName").value; pay("Pacchetto «Feste piccanti»", function(){ var cur = lsGet("pc_packs", []); cur.push("festepiccanti"); lsSet("pc_packs", cur); screenHome(); }); };
     each("[data-cGn]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.gn = b.getAttribute("data-cGn"); lsSet("pc_gn", c.gn); screenHome(); }; });
     $("cGo").onclick = function(){
       var n = $("cName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("cName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; }
       if (!c.gn) { toast("Scegli una risposta: uomo, donna o preferisco non dirlo"); return; }
       c.name = n; lsSet("pc_name", n);
-      S.build = {mode:c.mode, size:c.size, msg:c.msg, spicy:c.spicy, name:n, gn:c.gn, qids:pickQuestions(c.mode, c.spicy, c.gn), truth:[], i:0};
+      S.build = {mode:c.mode, size:c.size, msg:c.msg, spicy:c.spicy, name:n, gn:c.gn, qids:pickQuestions(c.mode, c.spicy, c.gn, c.theme||""), theme:c.theme||"", truth:[], i:0};
       go("#/crea");
     };
   });
@@ -947,7 +1011,7 @@ function screenSecrets(id){
     var compHtml = "";
     if (quiz.mode === "coppia" && !duo) compHtml = (U.compat && plays.length) ? '<div class="col" style="gap:8px"><h2>Compatibilità di coppia</h2>'+plays.map(function(p){ var pct = Math.round(p.score/12*100); return '<div class="li"><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(p.name)+'</span><span class="col grow"><span style="font-weight:700">Tu e '+esc(p.name)+'</span><span class="small mut">'+(pct>=80?"Intesa rara: vi capite al volo.":pct>=50?"Buona intesa, con qualche sorpresa ancora da scoprire.":"Vi state ancora scoprendo.")+'</span></span><span style="font-weight:800">'+pct+'%</span></div>'; }).join("")+'</div>'
       : '<div class="card row" style="gap:14px"><span class="col grow" style="gap:2px"><span style="font-weight:800;font-size:17px">Compatibilità di coppia</span><span class="small mut" style="font-size:13px">La vostra intesa in percentuale</span></span><button class="btn p s" id="xComp" style="padding:0 16px;white-space:nowrap;flex-shrink:0">1 €</button></div>';
-    var packHtml = '<div class="col" style="gap:10px"><span style="font-weight:800;font-size:17px">Pacchetti di domande</span><span class="small mut">Si aggiungono ai tuoi prossimi quiz</span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'+PACKS.map(function(pk){
+    var packHtml = '<div class="col" style="gap:10px"><span style="font-weight:800;font-size:17px">Pacchetti di domande</span><span class="small mut">Si aggiungono ai tuoi prossimi quiz · quelli delle feste creano un quiz a tema</span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">'+PACKS.filter(function(pk){ return !pk.theme || festeOn() || packs.indexOf(pk.id) >= 0; }).map(function(pk){
       var has = packs.indexOf(pk.id) >= 0;
       return '<button data-pack="'+pk.id+'" style="height:96px;border-radius:22px;border:'+(pk.spicy?'none':'1.5px solid var(--line)')+';background:'+(pk.spicy?'var(--red)':'var(--g2)')+';color:'+(pk.spicy?'#fff':'#0A0A0C')+';padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;cursor:pointer">'+(pk.spicy?PEP(20):LAUGH)+'<span style="font-size:14px;font-weight:800;line-height:1.2">'+pk.name+'<br><span style="font-weight:600;opacity:.85">'+(has?'Sbloccato':'1 €')+'</span></span></button>';
     }).join("")+'</div></div>';
@@ -963,7 +1027,7 @@ function screenSecrets(id){
       if ($("xPor")) $("xPor").onclick = function(){ pay("Come ti vedono gli altri", function(){ setUnlock(id, ["portrait"]); screenSecrets(id); }); };
       if ($("xComp")) $("xComp").onclick = function(){ pay("Compatibilità di coppia", function(){ setUnlock(id, ["compat"]); screenSecrets(id); }); };
       each("[data-pack]", function(b){ b.onclick = function(){
-        var pid = b.getAttribute("data-pack"), cur = lsGet("pc_packs", []); if (cur.indexOf(pid) >= 0) { toast("Già sbloccato: lo trovi nei prossimi quiz"); return; }
+        var pid = b.getAttribute("data-pack"), cur = lsGet("pc_packs", []); if (cur.indexOf(pid) >= 0) { toast(isThemePack(pid) && pid !== "festepiccanti" ? "Già sbloccato: sceglilo come tema quando crei un quiz" : "Già sbloccato: lo trovi nei prossimi quiz"); return; }
         pay("Pacchetto «"+PACKS.filter(function(p){ return p.id === pid; })[0].name+"»", function(){ cur.push(pid); lsSet("pc_packs", cur); screenSecrets(id); });
       }; });
     });
