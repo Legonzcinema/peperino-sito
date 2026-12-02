@@ -299,7 +299,9 @@ function sponsorCard(){
 
 /* Quiz: {id, secret, creator, mode, spicy, q:[{id, o:[4 testi], c:indice giusto}], created} */
 function upgradeQuiz(q){ if (q && q.q && q.q.length && Array.isArray(q.q[0])) q.q = q.q.map(function(x){ var b = BANK[x[0]]; return {id:x[0], o:b ? b.o.slice() : ["A","B","C","D"], c:x[1]}; }); return q; }
-function qText(item){ var b = BANK[item.id]; return b ? b.t : "Domanda"; }
+/* Testi al maschile o al femminile: nelle domande si scrive {fiero|fiera}; g = "m" o "f" */
+function G(t, g){ return String(t||"").replace(/\{([^{}|]*)\|([^{}|]*)\}/g, function(_, m, f){ return g === "f" ? f : m; }); }
+function qText(item){ if (item.t) return item.t; var b = BANK[item.id]; return b ? G(b.t, "m") : "Domanda"; }
 function qSpicy(item){ var b = BANK[item.id]; return !!(b && b.spicy); }
 
 /* ================== DATI: locale + Firebase ================== */
@@ -338,17 +340,17 @@ var DB = {
     var local = DB.localQuiz(key);
     if (local) return Promise.resolve({id:local.id, creator:local.creator, mode:local.mode, spicy:local.spicy, size:local.size||"gruppo", msg:local.msg!==false, q:local.q, rev:local.rev||"", revBy:local.revBy||"", source:"local"});
     var p = dec(key);
-    if (p && p.i && p.q) return Promise.resolve(upgradeQuiz({id:p.i, creator:p.n, mode:p.m, spicy:!!p.s, size:p.g===2?"due":"gruppo", msg:p.a!==0, q:p.q.map(function(x){ return Array.isArray(x) && x.length === 3 ? {id:x[0], o:x[1], c:x[2]} : x; }), rev:p.v||"", revBy:p.vb||"", source:"link"}));
+    if (p && p.i && p.q) return Promise.resolve(upgradeQuiz({id:p.i, creator:p.n, mode:p.m, spicy:!!p.s, size:p.g===2?"due":"gruppo", msg:p.a!==0, q:p.q.map(function(x){ return Array.isArray(x) && x.length >= 3 ? (x[3] ? {id:x[0], o:x[1], c:x[2], t:x[3]} : {id:x[0], o:x[1], c:x[2]}) : x; }), rev:p.v||"", revBy:p.vb||"", source:"link"}));
     if (online()) return fb().then(function(x){ return x.F.getDoc(x.F.doc(x.db, "quizzes", key)); }).then(function(s){ if (!s.exists()) return null; var d = s.data(); return {id:key, creator:d.creator, mode:d.mode, spicy:d.spicy, size:d.size||"gruppo", msg:d.msg!==false, q:d.q, rev:d.rev||"", revBy:d.revBy||"", source:"online"}; });
     return Promise.resolve(null);
   },
-  submitPlay: function(quiz, name, answers, inv){
+  submitPlay: function(quiz, name, answers, inv, gn){
     var correct = answers.map(function(a, i){ return a === quiz.q[i].c; });
     var score = correct.filter(Boolean).length;
-    var rec = {name:name, answers:answers, score:score, inv:inv||"", at:Date.now()};
+    var rec = {name:name, answers:answers, score:score, inv:inv||"", gn:gn||"", at:Date.now()};
     savePlayed(quiz.id, {score:score, answers:answers, creator:quiz.creator, at:Date.now()});
     if (quiz.source === "local") { var plays = lsGet("pc_plays_"+quiz.id, []); plays.push(rec); lsSet("pc_plays_"+quiz.id, plays); }
-    if (quiz.source === "online") return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "quizzes", quiz.id, "plays"), {name:name, answers:answers, score:score, inv:inv||"", os:devOS(), at:F.serverTimestamp()}); }).then(function(){ return {score:score, correct:correct}; });
+    if (quiz.source === "online") return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "quizzes", quiz.id, "plays"), {name:name, answers:answers, score:score, inv:inv||"", gn:gn||"", os:devOS(), at:F.serverTimestamp()}); }).then(function(){ return {score:score, correct:correct}; });
     return Promise.resolve({score:score, correct:correct});
   },
   submitMessage: function(quiz, text, bonusQ){
@@ -363,7 +365,7 @@ var DB = {
     var lp = lsGet("pc_plays_"+id, []), lm = lsGet("pc_msgs_"+id, []);
     if (!online()) return Promise.resolve({quiz:quiz, plays:lp, messages:lm});
     return fb().then(function(x){ var F = x.F; return Promise.all([F.getDocs(F.collection(x.db, "quizzes", id, "plays")), F.getDocs(F.collection(x.db, "quizzes", id, "messages"))]); }).then(function(r){
-      var plays = r[0].docs.map(function(d){ var v = d.data(); return {name:v.name, answers:v.answers, score:v.score, inv:v.inv||"", at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
+      var plays = r[0].docs.map(function(d){ var v = d.data(); return {name:v.name, answers:v.answers, score:v.score, inv:v.inv||"", gn:v.gn||"", at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
       var msgs = r[1].docs.map(function(d){ var v = d.data(); return {body:v.body, k:v.k||"", q:v.q||"", at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
       return {quiz:quiz, plays:plays.concat(lp), messages:msgs.concat(lm)};
     }).catch(function(){ return {quiz:quiz, plays:lp, messages:lm, offline:true}; });
@@ -373,7 +375,7 @@ var DB = {
     if (p.b) { var lm = lsGet("pc_msgs_"+p.i, []); if (!lm.some(function(m){ return m.body === p.b; })) { lm.push({body:String(p.b).slice(0,400), k:"bonus", q:String(p.bq||"").slice(0,140), at:Date.now()}); lsSet("pc_msgs_"+p.i, lm); } return true; }
     var score = p.a.filter(function(a, i){ return a === quiz.q[i].c; }).length;
     var plays = lsGet("pc_plays_"+p.i, []);
-    if (!plays.some(function(x){ return x.name === p.p && JSON.stringify(x.answers) === JSON.stringify(p.a); })) { plays.push({name:p.p, answers:p.a, score:score, inv:p.v||"", at:Date.now()}); lsSet("pc_plays_"+p.i, plays); }
+    if (!plays.some(function(x){ return x.name === p.p && JSON.stringify(x.answers) === JSON.stringify(p.a); })) { plays.push({name:p.p, answers:p.a, score:score, inv:p.v||"", gn:p.x||"", at:Date.now()}); lsSet("pc_plays_"+p.i, plays); }
     return true;
   }
 };
@@ -381,7 +383,7 @@ var DB = {
 /* ================== INVITI ================== */
 function invites(id){ return lsGet("pc_inv_"+id, []); }
 function saveInvites(id, list){ lsSet("pc_inv_"+id, list); }
-function quizKeyFor(quiz){ if (online()) return quiz.id; var o = {i:quiz.id, n:quiz.creator, m:quiz.mode, s:quiz.spicy?1:0, g:quiz.size==="due"?2:0, a:quiz.msg===false?0:1, q:quiz.q.map(function(x){ return [x.id, x.o, x.c]; })}; if (quiz.rev) { o.v = quiz.rev; o.vb = quiz.revBy||""; } return enc(o); }
+function quizKeyFor(quiz){ if (online()) return quiz.id; var o = {i:quiz.id, n:quiz.creator, m:quiz.mode, s:quiz.spicy?1:0, g:quiz.size==="due"?2:0, a:quiz.msg===false?0:1, q:quiz.q.map(function(x){ return x.t ? [x.id, x.o, x.c, x.t] : [x.id, x.o, x.c]; })}; if (quiz.rev) { o.v = quiz.rev; o.vb = quiz.revBy||""; } return enc(o); }
 /* ---------- Gioco a due: rivincita, pagella, domanda bonus ---------- */
 var DUO_KEYS = ["wrong","compat","msgs","card","bonus","cross"];
 function myPlayed(id){ return lsGet("pc_played", {})[id] || null; }
@@ -451,36 +453,36 @@ function swapQuestion(state, idx){
   if (!pool.length) return false; state.qids[idx] = shuffle(pool)[0].id; return true;
 }
 /* Lunghezza consigliata della risposta vera, per non farla riconoscere */
-function lenRange(qid){ var lens = BANK[qid].o.map(function(o){ return o.length; }); return {min:Math.max(2, Math.min.apply(null, lens) - 3), max:Math.min(40, Math.max.apply(null, lens) + 6)}; }
+function lenRange(qid){ var lens = BANK[qid].o.map(function(o){ return G(o, "m").length; }); return {min:Math.max(2, Math.min.apply(null, lens) - 3), max:Math.min(40, Math.max.apply(null, lens) + 6)}; }
 /* Costruisce le 4 risposte: la vera + 3 false dell'archivio con lunghezza simile */
-function buildOptions(qid, truth){
-  var t = norm(truth), bank = BANK[qid].o.map(norm);
+function buildOptions(qid, truth, g){
+  var t = norm(truth), bank = BANK[qid].o.map(function(o){ return norm(G(o, g)); });
   var fakes = bank.filter(function(o){ return !same(o, t); });
   fakes.sort(function(a, b){ return Math.abs(a.length - t.length) - Math.abs(b.length - t.length); });
   var opts = shuffle([t].concat(fakes.slice(0, 3)));
   return {o:opts, c:opts.indexOf(t)};
 }
-function titleFor(score){
+function titleFor(score, g){
   if (score >= 12) return "Anima gemella";
-  if (score >= 10) return "Il Confidente";
+  if (score >= 10) return g === "f" ? "La Confidente" : "Il Confidente";
   if (score >= 8) return "Cuore fidato";
-  if (score >= 6) return "Buon conoscente";
+  if (score >= 6) return g === "f" ? "Buona conoscente" : "Buon conoscente";
   if (score >= 4) return "Conoscenza di facciata";
-  return "Perfetto sconosciuto";
+  return g === "f" ? "Perfetta sconosciuta" : "Perfetto sconosciuto";
 }
-function commentFor(score, N, quiz, correct){
+function commentFor(score, N, quiz, correct, g){
   var bands = [
-    [12, ["Nessun segreto di "+N+" ti è sfuggito. A questo punto conviene tenerti buono.", "Dodici su dodici: conosci "+N+" meglio del suo specchio."]],
+    [12, ["Nessun segreto di "+N+" ti è sfuggito. A questo punto conviene tenerti {buono|buona}.", "Dodici su dodici: conosci "+N+" meglio del suo specchio."]],
     [10, ["Conosci le abitudini di "+N+" e perfino qualche segreto. Ma su una cosa ti ha tenuto all'oscuro.", "Ti manca pochissimo per leggere nel pensiero di "+N+"."]],
     [8, ["Con "+N+" c'è confidenza vera: sai molto, ma non tutto.", "Sei nella cerchia stretta di "+N+". Quasi."]],
     [6, ["Conosci "+N+" bene in superficie. Sotto, c'è ancora parecchio da scoprire.", "Metà la sai, metà la indovini. Un caffè in più con "+N+" non guasterebbe."]],
     [4, ["Con "+N+" vi salutate, vi sorridete… e poco altro.", "Conosci la versione da ufficio di "+N+". Quella vera ti manca."]],
-    [0, ["Siete perfetti sconosciuti. Ma ogni grande amicizia è cominciata così.", N+" per te è ancora un mistero. Forse è il momento di chiedere."]]
+    [0, ["Vi conoscete appena. Ma ogni grande amicizia è cominciata così.", N+" per te è ancora un mistero. Forse è il momento di chiedere."]]
   ];
   var arr = bands.filter(function(b){ return score >= b[0]; })[0][1], txt = arr[Math.floor(Math.random()*arr.length)];
   var sp = quiz.q.map(function(x, i){ return qSpicy(x) ? i : -1; }).filter(function(i){ return i >= 0; });
   if (sp.length && correct) { var ok = sp.filter(function(i){ return correct[i]; }).length; txt += ok >= Math.ceil(sp.length/2) ? " E sui segreti piccanti sai più di quanto dovresti." : " Sui segreti piccanti, però, sei ancora all'oscuro."; }
-  return txt;
+  return G(txt, g);
 }
 /* ---------- Protezione: niente insulti, body shaming, minacce, molestie ---------- */
 var BAD_WORDS = ["stronz","coglion","troia","puttan","bagasci","zoccol","vaffanc","cazz","merd","frocio","froci","ricchion","finocchi","ritardat","mongolo","handicappat","subnormal","cesso","cessa","racchi","sfigat","idiot","deficient","imbecill","cretin","bastard","suicid","ucciditi","ammazzati","impiccati","sparati","buttati","crepa","schifos","ciccion","scrofa","maiala","fallit","verme","pezzente","scopami","pompin","tette","culon","segaiol"];
@@ -528,8 +530,12 @@ function getAppBlock(){
   return '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Crea il tuo quiz dall\'app</span><span class="mut" style="font-size:14px;line-height:1.45">Per creare un quiz e scoprire i risultati serve l\'app.</span>'+play+'</div>';
 }
 
+function gnChips(gn, key){
+  return '<div class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Ti scriviamo al…</span><div class="row" style="gap:8px" role="group" aria-label="Maschile o femminile">'+
+    [["m","Maschile"],["f","Femminile"]].map(function(x){ return '<button class="chip'+(gn===x[0]?' on':'')+'" data-'+key+'="'+x[0]+'" aria-pressed="'+(gn===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
+}
 function screenHome(){
-  if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", "")};
+  if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", ""), gn:lsGet("pc_gn", "")};
   var c = S.create, my = lsGet("pc_my", []);
   var LBL = c.size === "due" ? {amici:"Un amico", coppia:"Partner", colleghi:"Un collega", famiglia:"Un parente"} : {amici:"Amici", coppia:"Coppia", colleghi:"Colleghi", famiglia:"Famiglia"};
   var chips = MODES.filter(function(m){ return !(c.size === "gruppo" && m[0] === "coppia"); }).map(function(m){ return '<button class="chip'+(c.mode===m[0]?' on':'')+'" data-mode="'+m[0]+'" aria-pressed="'+(c.mode===m[0])+'">'+LBL[m[0]]+'</button>'; }).join("");
@@ -538,7 +544,7 @@ function screenHome(){
       return '<a class="li" href="#/risultati/'+esc(m.id)+'" style="text-decoration:none"><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(m.creator)+'</span><span class="col grow"><span style="font-weight:700;font-size:14px">Quiz di '+esc(m.creator)+'</span><span class="small mut">'+new Date(m.created).toLocaleDateString("it-IT")+'</span></span>'+CHEV+'</a>';
     }).join("")+'</div>' : "";
   var form = canCreate() ?
-    seg+'<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Come ti chiami?</span><input class="field" id="cName" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(c.name)+'"></label>'+
+    seg+'<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Come ti chiami?</span><input class="field" id="cName" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(c.name)+'"></label>'+gnChips(c.gn, "cGn")+
     '<div class="row" style="flex-wrap:wrap;gap:8px" role="group" aria-label="Per chi è il quiz">'+chips+'</div>'+
     '<button class="switch" id="cSpicy" role="switch" aria-checked="'+c.spicy+'"><span class="avatar" style="width:38px;height:38px;background:var(--red)">'+PEP(22)+'</span><span class="col grow"><span style="font-size:15px;font-weight:700">Domande piccanti</span><span class="small mut">Allusive, mai volgari</span></span><span class="track'+(c.spicy?' on':'')+'"><i></i></span></button>'+
     '<button class="switch" id="cMsg" role="switch" aria-checked="'+c.msg+'"><span class="avatar" style="width:38px;height:38px;background:var(--g1)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span class="col grow"><span style="font-size:15px;font-weight:700">'+(c.size==="due"?'Messaggio segreto':'Messaggi anonimi')+'</span><span class="small mut">Filtrati: niente insulti</span></span><span class="track'+(c.msg?' on':'')+'"><i></i></span></button>'+
@@ -563,10 +569,12 @@ function screenHome(){
     each("[data-size]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.size = b.getAttribute("data-size"); if (c.size === "due" && c.mode === "amici") c.mode = "coppia"; if (c.size === "gruppo" && c.mode === "coppia") c.mode = "amici"; screenHome(); }; });
     $("cMsg").onclick = function(){ c.name = $("cName").value; c.msg = !c.msg; screenHome(); };
     $("cSpicy").onclick = function(){ c.name = $("cName").value; c.spicy = !c.spicy; screenHome(); };
+    each("[data-cGn]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.gn = b.getAttribute("data-cGn"); lsSet("pc_gn", c.gn); screenHome(); }; });
     $("cGo").onclick = function(){
       var n = $("cName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("cName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; }
+      if (!c.gn) { toast("Scegli: ti scriviamo al maschile o al femminile?"); return; }
       c.name = n; lsSet("pc_name", n);
-      S.build = {mode:c.mode, size:c.size, msg:c.msg, spicy:c.spicy, name:n, qids:pickQuestions(c.mode, c.spicy), truth:[], i:0};
+      S.build = {mode:c.mode, size:c.size, msg:c.msg, spicy:c.spicy, name:n, gn:c.gn, qids:pickQuestions(c.mode, c.spicy), truth:[], i:0};
       go("#/crea");
     };
   });
@@ -578,13 +586,13 @@ function screenBuild(){
   var bars = b.qids.map(function(_, k){ return '<span class="'+(k<=b.i?'on':'')+'"></span>'; }).join("");
   render('<div class="screen">'+
     '<header class="row"><button class="icon-btn" id="bBack" aria-label="Indietro">'+BACK+'</button><span class="col grow"><span style="font-weight:800;font-size:16px">Rispondi per te</span><span class="small mut">Scrivi la verità: gli amici dovranno indovinarla</span></span><span style="font-weight:800;font-size:14px;background:var(--s1);padding:8px 12px;border-radius:999px">'+(b.i+1)+'/12</span></header>'+
-    '<div class="qcard"><div class="bars" aria-hidden="true">'+bars+'</div>'+(q.spicy?'<span class="spicy" style="box-shadow:0 0 0 2px #fff">'+PEP(14)+'PICCANTE</span>':'')+'<h1 style="font-size:28px;line-height:1.12">'+esc(q.t)+'</h1></div>'+
+    '<div class="qcard"><div class="bars" aria-hidden="true">'+bars+'</div>'+(q.spicy?'<span class="spicy" style="box-shadow:0 0 0 2px #fff">'+PEP(14)+'PICCANTE</span>':'')+'<h1 style="font-size:28px;line-height:1.12">'+esc(G(q.t, b.gn))+'</h1></div>'+
     '<label class="col" style="gap:6px"><span style="font-weight:700;font-size:14px">La tua risposta vera</span><input class="field" id="bTruth" maxlength="'+r.max+'" autocomplete="off" placeholder="Scrivi qui…" value="'+esc(cur)+'"></label>'+
     '<div class="counter" id="bCount"></div>'+
     '<p class="small mut" style="line-height:1.45;margin-top:-6px">Tienila tra '+r.min+' e '+r.max+' caratteri: così si confonde tra 3 risposte false e nessuno la riconosce dalla lunghezza.</p>'+
     '<button class="btn p" id="bOk">Conferma</button>'+
     '<span style="font-weight:700;font-size:13px" class="mut">Oppure scegli una risposta pronta</span>'+
-    '<div class="readyopts">'+q.o.map(function(o, k){ return '<button class="readyopt" data-k="'+k+'">'+esc(o)+'</button>'; }).join("")+'</div>'+
+    '<div class="readyopts">'+q.o.map(function(o, k){ return '<button class="readyopt" data-k="'+k+'">'+esc(G(o, b.gn))+'</button>'; }).join("")+'</div>'+
     '<button class="link" id="bSwap">Cambia domanda</button>'+
   '</div>', function(){
     var inp = $("bTruth"), cnt = $("bCount"), okb = $("bOk");
@@ -593,7 +601,7 @@ function screenBuild(){
     inp.onkeydown = function(e){ if (e.key === "Enter" && !okb.disabled) okb.click(); };
     function next(val){ b.truth[b.i] = norm(val); if (b.i < 11) { b.i++; screenBuild(); } else finishBuild(); }
     okb.onclick = function(){ if (isOffensive(inp.value)) { kindBlock(); return; } next(inp.value); };
-    each(".readyopt", function(el){ el.onclick = function(){ next(q.o[+el.getAttribute("data-k")]); }; });
+    each(".readyopt", function(el){ el.onclick = function(){ next(G(q.o[+el.getAttribute("data-k")], b.gn)); }; });
     $("bBack").onclick = function(){ b.truth[b.i] = inp.value; if (b.i > 0) { b.i--; screenBuild(); } else go("#/"); };
     $("bSwap").onclick = function(){ if (swapQuestion(b, b.i)) { b.truth[b.i] = ""; screenBuild(); } else toast("Nessun'altra domanda disponibile"); };
   });
@@ -602,7 +610,7 @@ function screenBuild(){
 function finishBuild(){
   var b = S.build;
   var quiz = {id:rid(8), secret:rid(18), creator:b.name, mode:b.mode, size:b.size||"gruppo", msg:b.msg!==false, spicy:b.spicy, created:Date.now(),
-    q:b.qids.map(function(id, i){ var o = buildOptions(id, b.truth[i]); return {id:id, o:o.o, c:o.c}; })};
+    gn:b.gn||"m", q:b.qids.map(function(id, i){ var o = buildOptions(id, b.truth[i], b.gn), it = {id:id, o:o.o, c:o.c}, bt = BANK[id].t; if (/\{[^}]*\|/.test(bt)) it.t = G(bt, b.gn); return it; })};
   if (S.rev && quiz.size === "due") { quiz.rev = S.rev.r; quiz.revBy = S.rev.n; if (quiz.revBy) saveInvites(quiz.id, [{id:rid(6), name:quiz.revBy, sent:false}]); }
   S.rev = null;
   render('<div class="screen" style="justify-content:center"><p class="center mut">Preparo il tuo quiz…</p></div>');
@@ -654,7 +662,7 @@ function screenPlay(arg){
   render('<div class="screen" style="justify-content:center"><p class="center mut">Apro il quiz…</p></div>');
   DB.getQuiz(key).then(function(quiz){
     if (!quiz) return render('<div class="screen" style="justify-content:center;gap:18px"><h2 class="center">Quiz non trovato</h2><p class="mut center">Il link potrebbe essere incompleto. Chiedi a chi te l\'ha mandato di inviarlo di nuovo.</p><a class="btn p" href="#/">Vai alla home</a></div>');
-    S.play = {quiz:quiz, key:key, inv:inv, i:0, ans:[], name:inv ? inv.name : "", step:"intro"};
+    S.play = {quiz:quiz, key:key, inv:inv, i:0, ans:[], name:inv ? inv.name : "", gn:lsGet("pc_gn", ""), step:"intro"};
     playStep();
   }).catch(function(){ render('<div class="screen" style="justify-content:center"><h2 class="center">Connessione assente</h2><p class="mut center">Riprova tra poco.</p></div>'); });
 }
@@ -666,11 +674,12 @@ function playStep(){
       '<div class="row" style="justify-content:center;margin-top:20px"><span class="avatar" style="width:110px;height:110px;font-size:44px;background:var(--g2);color:#0A0A0C;transform:rotate(-6deg)">'+initial(N)+'</span></div>'+
       '<h1 class="center">'+(P.inv && P.inv.name ? esc(P.inv.name)+', '+esc(N)+'<br>ti mette alla <span class="hl">prova</span>' : esc(N)+' ti mette<br>alla <span class="hl">prova</span>')+'</h1>'+
       '<p class="center mut" style="font-size:15px;line-height:1.5">12 domande'+(quiz.spicy?' (alcune piccanti)':'')+'. Una sola risposta è quella vera di '+esc(N)+': le altre sono false.</p>'+
-      '<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Il tuo nome</span><input class="field" id="pName" maxlength="24" autocomplete="given-name" placeholder="Come ti chiami?" value="'+esc(P.name)+'"></label>'+
+      '<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Il tuo nome</span><input class="field" id="pName" maxlength="24" autocomplete="given-name" placeholder="Come ti chiami?" value="'+esc(P.name)+'"></label>'+gnChips(P.gn, "pGn")+
       '<p class="small mut center" style="line-height:1.5">'+esc(N)+' vedrà il tuo nome e il tuo punteggio.<br>'+(quiz.size==="due"?'Il messaggio segreto lo leggerà solo '+esc(N)+'.':'I messaggi anonimi restano anonimi.')+'</p>'+
       webNudge("intro")+'<button class="btn '+(!inApp() && /^https:\/\//.test(CONFIG.PLAY_URL||"") && !isIOS() ? 'o' : 'p')+' mt-auto" id="pGo">'+(inApp()?'Inizia':'Gioca senza app')+'</button>'+
     '</div>', function(){
-      $("pGo").onclick = function(){ var n = $("pName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("pName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } P.name = n; P.step = "q"; playStep(); };
+      each("[data-pGn]", function(b){ b.onclick = function(){ P.name = $("pName").value; P.gn = b.getAttribute("data-pGn"); lsSet("pc_gn", P.gn); playStep(); }; });
+      $("pGo").onclick = function(){ var n = $("pName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("pName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } if (!P.gn) { toast("Scegli: ti scriviamo al maschile o al femminile?"); return; } P.name = n; P.step = "q"; playStep(); };
     });
     return;
   }
@@ -714,14 +723,14 @@ function playStep(){
   }
   if (P.step === "submit") {
     render('<div class="screen" style="justify-content:center"><p class="center mut">Calcolo il verdetto…</p></div>');
-    DB.submitPlay(quiz, P.name, P.ans, P.inv ? P.inv.id : "").then(function(r){ P.result = r; P.step = "verdict"; playStep(); }).catch(function(){ toast("Connessione assente, riprova"); P.step = "q"; P.i = quiz.q.length-1; playStep(); });
+    DB.submitPlay(quiz, P.name, P.ans, P.inv ? P.inv.id : "", P.gn).then(function(r){ P.result = r; P.step = "verdict"; playStep(); }).catch(function(){ toast("Connessione assente, riprova"); P.step = "q"; P.i = quiz.q.length-1; playStep(); });
     return;
   }
   if (P.step === "verdict") {
-    var r = P.result, title = titleFor(r.score), comment = commentFor(r.score, N, quiz, r.correct);
+    var r = P.result, title = titleFor(r.score, P.gn), comment = commentFor(r.score, N, quiz, r.correct, P.gn);
     var link = appBase()+"#/g/"+P.key;
     var shareMsg = "Ho fatto "+r.score+"/12 nel quiz di "+N+" su Peperino: sono «"+title+"». Tu quanto lo conosci? "+link;
-    var sendBack = quiz.source === "link" ? '<a class="btn w" target="_blank" rel="noopener" href="'+esc(waLink("Ho fatto il tuo quiz su Peperino! Apri questo link per vedere il mio risultato: "+appBase()+"#/import/"+enc({i:quiz.id, p:P.name, a:P.ans, v:P.inv ? P.inv.id : ""})))+'">Manda il risultato a '+esc(N)+'</a>' : "";
+    var sendBack = quiz.source === "link" ? '<a class="btn w" target="_blank" rel="noopener" href="'+esc(waLink("Ho fatto il tuo quiz su Peperino! Apri questo link per vedere il mio risultato: "+appBase()+"#/import/"+enc({i:quiz.id, p:P.name, a:P.ans, v:P.inv ? P.inv.id : "", x:P.gn||""})))+'">Manda il risultato a '+esc(N)+'</a>' : "";
     render('<div class="screen">'+glow("left:50%;top:40px;margin-left:-170px;width:340px;height:340px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.55")+
       '<header class="row between"><span class="small mut" style="font-weight:700;font-size:13px">Il quiz di '+esc(N)+'</span><a class="icon-btn" href="#/" aria-label="Chiudi">'+CLOSE+'</a></header>'+
       '<div class="col" style="align-items:center;gap:10px">'+
@@ -751,7 +760,7 @@ function fillCross(quiz, myScore){
 function screenRevenge(arg){
   var p = dec(arg); if (!p || !p.r) return go("#/");
   S.rev = {r:p.r, n:String(p.n||"").slice(0,24)};
-  S.create = {mode:p.m || "coppia", size:"due", spicy:true, msg:true, name:p.p || lsGet("pc_name", "")};
+  S.create = {mode:p.m || "coppia", size:"due", spicy:true, msg:true, name:p.p || lsGet("pc_name", ""), gn:lsGet("pc_gn", "")};
   go("#/");
 }
 function screenBonus(arg){
@@ -866,10 +875,10 @@ function drawResults(){
   var R = S.R, quiz = R.quiz, id = quiz.id, U = unlocks(id);
   var plays = R.plays.slice().sort(function(a, b){ return b.score - a.score || a.at - b.at; });
   var duo = quiz.size === "due";
-  var head = '<header class="row"><a class="icon-btn" href="#/" aria-label="Home">'+BACK+'</a><span class="col grow"><span style="font-size:13px;font-weight:700" class="gtext">'+(duo?'Il vostro quiz in due':'Il tuo quiz')+'</span><h1 style="font-size:28px">'+(duo ? (plays.length ? esc(plays[0].name)+' ha giocato' : 'In attesa') : plays.length+' '+(plays.length===1?'amico ha':'amici hanno')+' giocato')+'</h1></span></header>';
+  var head = '<header class="row"><a class="icon-btn" href="#/" aria-label="Home">'+BACK+'</a><span class="col grow"><span style="font-size:13px;font-weight:700" class="gtext">'+(duo?'Il vostro quiz in due':'Il tuo quiz')+'</span><h1 style="font-size:28px">'+(duo ? (plays.length ? esc(plays[0].name)+' ha giocato' : 'In attesa') : plays.length+' '+(plays.length===1?(plays[0].gn==='f'?'amica ha':'amico ha'):(plays.every(function(p){ return p.gn==='f'; })?'amiche hanno':'amici hanno'))+' giocato')+'</h1></span></header>';
   if (!plays.length) return render('<div class="screen">'+head+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a><a class="btn o" href="#/g/'+esc(id)+'">Provalo come amico</a></div>');
   var best = plays[0], sections = "";
-  var free = '<div style="position:relative;border-radius:30px;background:var(--g2);color:#0A0A0C;padding:18px;display:flex;align-items:center;gap:14px;overflow:hidden"><span class="avatar" style="width:64px;height:64px;font-size:26px;background:#0A0A0C;color:#fff;transform:rotate(-6deg)">'+initial(best.name)+'</span><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">SVELATO GRATIS</span><span style="font-weight:800;font-size:22px">'+esc(best.name)+'</span><span style="font-size:13px;font-weight:600">'+esc(titleFor(best.score))+(duo?'':' · ti conosce meglio di tutti')+'</span></span><span style="font-weight:800;font-size:22px">'+best.score+'/12</span></div>';
+  var free = '<div style="position:relative;border-radius:30px;background:var(--g2);color:#0A0A0C;padding:18px;display:flex;align-items:center;gap:14px;overflow:hidden"><span class="avatar" style="width:64px;height:64px;font-size:26px;background:#0A0A0C;color:#fff;transform:rotate(-6deg)">'+initial(best.name)+'</span><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">SVELATO GRATIS</span><span style="font-weight:800;font-size:22px">'+esc(best.name)+'</span><span style="font-size:13px;font-weight:600">'+esc(titleFor(best.score, best.gn))+(duo?'':' · ti conosce meglio di tutti')+'</span></span><span style="font-weight:800;font-size:22px">'+best.score+'/12</span></div>';
   var secretMsgs = R.messages.filter(function(m){ return !isBonus(m) && !isOffensive(m.body); }), bonusAns = R.messages.filter(isBonus);
   var mineOnRev = duo && quiz.rev ? myPlayed(quiz.rev) : null;
   if (duo) {
@@ -884,7 +893,7 @@ function drawResults(){
       '<label class="sr" for="uBonusQ">La tua domanda</label><input class="field" id="uBonusQ" maxlength="140" placeholder="Es. Cosa hai pensato la prima volta che mi hai visto?" style="padding:13px 16px"><button class="btn w s" id="uBonus" style="min-height:44px">Manda la domanda a '+esc(best.name)+'</button></div>';
     if (!quiz.rev) sections += '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">La rivincita</span><span class="small mut" style="font-size:13px;line-height:1.45">Ora tocca a '+esc(best.name)+': risponde su di sé e tu indovini. Scoprirete chi conosce meglio l\'altro.</span><a class="btn w s" style="min-height:44px" target="_blank" rel="noopener" href="'+esc(waLink(best.name+", tocca a te! Rispondi a 12 domande su di te e vediamo se ti conosco meglio io: "+revengeLink(quiz, quiz.creator, best.name)))+'">Proponi la rivincita</a></div>';
   }
-  if (!duo && U.board) sections += '<div class="col" style="gap:8px"><h2>Classifica con i titoli</h2><div class="list">'+plays.map(function(p, k){ return '<div class="li"><span style="font-weight:800;width:22px">'+(k+1)+'</span><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(p.name)+'</span><span class="col grow"><span style="font-weight:700">'+esc(p.name)+'</span><span class="small mut">'+esc(titleFor(p.score))+'</span></span><span style="font-weight:800">'+p.score+'/12</span></div>'; }).join("")+'</div></div>';
+  if (!duo && U.board) sections += '<div class="col" style="gap:8px"><h2>Classifica con i titoli</h2><div class="list">'+plays.map(function(p, k){ return '<div class="li"><span style="font-weight:800;width:22px">'+(k+1)+'</span><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(p.name)+'</span><span class="col grow"><span style="font-weight:700">'+esc(p.name)+'</span><span class="small mut">'+esc(titleFor(p.score, p.gn))+'</span></span><span style="font-weight:800">'+p.score+'/12</span></div>'; }).join("")+'</div></div>';
   if (!duo && U.least) { var w = plays[plays.length-1]; sections += '<div class="card col" style="gap:6px"><span class="small mut" style="font-weight:700">CHI TI CONOSCE MENO</span><span style="font-weight:800;font-size:22px">'+esc(w.name)+' · '+w.score+'/12</span><span class="mut" style="font-size:14px">'+esc(titleFor(w.score))+'</span></div>'; }
   if (!duo && U.wrong) {
     var stats = quiz.q.map(function(x, i){ return {i:i, wrong:plays.filter(function(p){ return p.answers[i] !== x.c; }).length}; }).sort(function(a, b){ return b.wrong - a.wrong; }).slice(0, 3);
