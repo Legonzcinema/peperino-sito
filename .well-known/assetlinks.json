@@ -1,8 +1,1 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "app.peperino.gioco",
-        "sha256_cert_fingerprints": ["A9:46:E8:EA:A3:45:0B:0B:73:48:5D:30:6D:52:F7:49:02:A4:DC:71:E9:14:92:5C:78:4D:C4:89:5B:C8:FA:5C"]
-      }
-    }]
+[]

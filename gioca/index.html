@@ -926,11 +926,16 @@ function pay(label, onOk){
   });
 }
 function rewarded(onOk){
-  var n = 5;
-  var o = sheet('<span class="small" style="font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--mut2)">VIDEO SPONSOR</span><div style="height:190px;border-radius:20px;background:#111;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px"><span style="font-weight:800">'+esc(CONFIG.SPONSOR.title)+'</span><span class="small mut">Video di prova</span></div><button class="btn w" id="rwBtn" disabled>Attendi <span id="rwN">5</span> secondi</button>');
-  var t = setInterval(function(){ n--; var s = $("rwN"); if (s) s.textContent = n; if (n <= 0) { clearInterval(t); var b = $("rwBtn"); b.disabled = false; b.textContent = "Chiudi e sblocca"; b.onclick = function(){ o.remove(); onOk(); toast("Sbloccato!"); }; } }, 1000);
+  var sp = CONFIG.SPONSOR || {}, n = sp.seconds || (sp.video ? 15 : 5);
+  var media = sp.video
+    ? '<div style="position:relative;border-radius:20px;overflow:hidden;background:#000"><video id="rwV" src="'+esc(sp.video)+'"'+(sp.poster?' poster="'+esc(sp.poster)+'"':'')+' playsinline autoplay muted style="display:block;width:100%;max-height:52vh;background:#000"></video><button id="rwSnd" class="chip" style="position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;border:none">🔊 Audio</button></div>'
+    : '<div style="height:190px;border-radius:20px;background:#111;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px"><span style="font-weight:800">'+esc(sp.title||"")+'</span><span class="small mut">'+esc(sp.sub||"")+'</span></div>';
+  var o = sheet('<span class="small" style="font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--mut2)">PUBBLICITÀ</span>'+media+
+    '<div class="row between" style="gap:10px"><span class="col" style="gap:2px"><span style="font-weight:800">'+esc(sp.title||"")+'</span><span class="small mut">'+esc(sp.sub||"")+'</span></span>'+(sp.url?'<a class="btn o s" href="'+esc(sp.url)+'" target="_blank" rel="noopener" style="padding:0 14px;white-space:nowrap">'+esc(sp.cta||"Scopri")+'</a>':'')+'</div>'+
+    '<button class="btn w" id="rwBtn" disabled>Svela tra <span id="rwN">'+n+'</span> secondi</button>');
+  var v = $("rwV"); if (v) { var p = v.play(); if (p && p.catch) p.catch(function(){}); $("rwSnd").onclick = function(){ v.muted = !v.muted; this.textContent = v.muted ? "🔊 Audio" : "🔇 Muto"; }; }
+  var t = setInterval(function(){ if (!document.body.contains(o)) { clearInterval(t); return; } n--; var s = $("rwN"); if (s) s.textContent = n; if (n <= 0) { clearInterval(t); var b = $("rwBtn"); b.disabled = false; b.textContent = "Chiudi e svela"; b.onclick = function(){ if (v) v.pause(); o.remove(); onOk(); toast("Sbloccato!"); }; } }, 1000);
 }
-
 /* ---------- Risultati del creatore ---------- */
 function screenResults(id){
   render('<div class="screen" style="justify-content:center"><p class="center mut">Carico i risultati…</p></div>');
