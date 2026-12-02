@@ -218,7 +218,7 @@ var RAW = [
  ["fg7","figuracce","La cosa più imbarazzante che mi ha visto fare un vicino?",["Ballare in casa","Cantare a squarciagola","Uscire in pigiama","Litigare con la lavatrice"]],
  ["fg8","figuracce","Il correttore automatico mi ha tradito scrivendo a…",["Il capo","Mia madre","Una persona che mi piaceva","Un gruppo intero"]]
 ];
-var BANK = {}; RAW.forEach(function(r){ BANK[r[0]] = {id:r[0], cat:r[1], t:r[2], o:r[3], spicy:(r[1]==="piccanti"||r[1]==="mezzanotte"||r[1]==="ex"||r[1]==="primevolte")}; });
+var BANK = {}; RAW.forEach(function(r){ BANK[r[0]] = {id:r[0], cat:r[1], t:r[2], o:r[3], sx:r[4]||"", spicy:(r[1]==="piccanti"||r[1]==="mezzanotte"||r[1]==="ex"||r[1]==="primevolte")}; });
 var PACKS = [{id:"mezzanotte", name:"Dopo mezzanotte", spicy:true},{id:"ex", name:"Ex e segreti", spicy:true},{id:"primevolte", name:"Prime volte", spicy:true},{id:"figuracce", name:"Figuracce", spicy:false}];
 var MODES = [["amici","Amici"],["coppia","Coppia"],["colleghi","Colleghi"],["famiglia","Famiglia"]];
 
@@ -431,12 +431,12 @@ function playedInvite(plays, inv){ return plays.some(function(p){ return p.inv =
 
 /* ================== LOGICA DI GIOCO ================== */
 function allQ(){ return Object.keys(BANK).map(function(k){ return BANK[k]; }); }
-function pickQuestions(mode, spicy){
-  var packs = lsGet("pc_packs", []);
-  var gen = allQ().filter(function(q){ return q.cat === "gen"; });
-  var modeQ = allQ().filter(function(q){ return q.cat === mode; });
-  var spicyQ = allQ().filter(function(q){ return q.cat === "piccanti" || (q.spicy && packs.indexOf(q.cat) >= 0); });
-  var extra = allQ().filter(function(q){ return !q.spicy && packs.indexOf(q.cat) >= 0; });
+function pickQuestions(mode, spicy, gn){
+  var packs = lsGet("pc_packs", []), ok = function(q){ return !q.sx || q.sx === gn; };
+  var gen = allQ().filter(ok).filter(function(q){ return q.cat === "gen"; });
+  var modeQ = allQ().filter(ok).filter(function(q){ return q.cat === mode; });
+  var spicyQ = allQ().filter(ok).filter(function(q){ return q.cat === "piccanti" || (q.spicy && packs.indexOf(q.cat) >= 0); });
+  var extra = allQ().filter(ok).filter(function(q){ return !q.spicy && packs.indexOf(q.cat) >= 0; });
   var out = [];
   if (spicy) out = out.concat(shuffle(spicyQ).slice(0, 4));
   out = out.concat(shuffle(modeQ).slice(0, 4)).concat(shuffle(extra).slice(0, 2));
@@ -446,7 +446,7 @@ function pickQuestions(mode, spicy){
 function swapQuestion(state, idx){
   var cur = BANK[state.qids[idx]], packs = lsGet("pc_packs", []);
   var pool = allQ().filter(function(q){
-    if (state.qids.indexOf(q.id) >= 0) return false;
+    if (state.qids.indexOf(q.id) >= 0 || (q.sx && q.sx !== state.gn)) return false;
     if (cur.spicy) return q.cat === "piccanti" || (q.spicy && packs.indexOf(q.cat) >= 0);
     return q.cat === "gen" || q.cat === state.mode || (!q.spicy && packs.indexOf(q.cat) >= 0);
   });
@@ -531,8 +531,8 @@ function getAppBlock(){
 }
 
 function gnChips(gn, key){
-  return '<div class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Ti scriviamo al…</span><div class="row" style="gap:8px" role="group" aria-label="Maschile o femminile">'+
-    [["m","Maschile"],["f","Femminile"]].map(function(x){ return '<button class="chip'+(gn===x[0]?' on':'')+'" data-'+key+'="'+x[0]+'" aria-pressed="'+(gn===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
+  return '<div class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Sei…</span><div class="row" style="gap:8px" role="group" aria-label="Uomo o donna">'+
+    [["m","Uomo"],["f","Donna"]].map(function(x){ return '<button class="chip'+(gn===x[0]?' on':'')+'" data-'+key+'="'+x[0]+'" aria-pressed="'+(gn===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
 }
 function screenHome(){
   if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", ""), gn:lsGet("pc_gn", "")};
@@ -572,9 +572,9 @@ function screenHome(){
     each("[data-cGn]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.gn = b.getAttribute("data-cGn"); lsSet("pc_gn", c.gn); screenHome(); }; });
     $("cGo").onclick = function(){
       var n = $("cName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("cName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; }
-      if (!c.gn) { toast("Scegli: ti scriviamo al maschile o al femminile?"); return; }
+      if (!c.gn) { toast("Dicci se sei uomo o donna"); return; }
       c.name = n; lsSet("pc_name", n);
-      S.build = {mode:c.mode, size:c.size, msg:c.msg, spicy:c.spicy, name:n, gn:c.gn, qids:pickQuestions(c.mode, c.spicy), truth:[], i:0};
+      S.build = {mode:c.mode, size:c.size, msg:c.msg, spicy:c.spicy, name:n, gn:c.gn, qids:pickQuestions(c.mode, c.spicy, c.gn), truth:[], i:0};
       go("#/crea");
     };
   });
@@ -679,7 +679,7 @@ function playStep(){
       webNudge("intro")+'<button class="btn '+(!inApp() && /^https:\/\//.test(CONFIG.PLAY_URL||"") && !isIOS() ? 'o' : 'p')+' mt-auto" id="pGo">'+(inApp()?'Inizia':'Gioca senza app')+'</button>'+
     '</div>', function(){
       each("[data-pGn]", function(b){ b.onclick = function(){ P.name = $("pName").value; P.gn = b.getAttribute("data-pGn"); lsSet("pc_gn", P.gn); playStep(); }; });
-      $("pGo").onclick = function(){ var n = $("pName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("pName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } if (!P.gn) { toast("Scegli: ti scriviamo al maschile o al femminile?"); return; } P.name = n; P.step = "q"; playStep(); };
+      $("pGo").onclick = function(){ var n = $("pName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("pName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } if (!P.gn) { toast("Dicci se sei uomo o donna"); return; } P.name = n; P.step = "q"; playStep(); };
     });
     return;
   }
