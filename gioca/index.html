@@ -597,12 +597,12 @@ function gnChips(gn, key){
   return '<div class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Sei…</span><div class="row" style="gap:8px;flex-wrap:wrap" role="group" aria-label="Uomo, donna o preferisco non dirlo">'+
     [["m","Uomo"],["f","Donna"],["n","Preferisco non dirlo"]].map(function(x){ return '<button class="chip'+(gn===x[0]?' on':'')+'" data-'+key+'="'+x[0]+'" aria-pressed="'+(gn===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
 }
-var HERO_Q = [["TRA AMICI","La mia pizza preferita?","#C7B5FF"],["IN FAMIGLIA","Il cartone che guardavo da piccolo?","#FFD966"],["IN COPPIA","Dove sogno di andare in vacanza?","#FFB0CB"],["TRA COLLEGHI","Cosa ordino sempre al bar?","#7CD992"]];
+var HERO_Q = [["TRA AMICI","La mia pizza preferita?","#C7B5FF"],["PICCANTE","Il posto più strano in cui…","#E5261C","#fff"],["IN FAMIGLIA","Il cartone che guardavo da piccolo?","#FFD966"],["IN COPPIA","Dove sogno di andare in vacanza?","#FFB0CB"],["TRA COLLEGHI","Cosa ordino sempre al bar?","#7CD992"]];
 setInterval(function(){
   var q = document.getElementById("heroQ"), t = document.getElementById("heroTag"); if (!q || !t) return;
   window.__heroI = ((window.__heroI||0) + 1) % HERO_Q.length; var h = HERO_Q[window.__heroI];
   q.style.opacity = 0; t.style.opacity = 0;
-  setTimeout(function(){ q.textContent = h[1]; t.textContent = h[0]; t.style.background = h[2]; q.style.opacity = 1; t.style.opacity = 1; }, 350);
+  setTimeout(function(){ q.textContent = h[1]; t.textContent = h[0]; t.style.background = h[2]; t.style.color = h[3] || "#0A0A0C"; q.style.opacity = 1; t.style.opacity = 1; }, 350);
 }, 3200);
 function screenHome(){
   if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", ""), gn:lsGet("pc_gn", "")};
