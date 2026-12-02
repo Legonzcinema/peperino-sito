@@ -6,7 +6,7 @@ window.PEP_CONFIG = {
   PLAY_URL: "",         /* link alla scheda Google Play, quando esiste */
   SUPPORT_EMAIL: "ciao@peperino.app",    /* es. ciao@peperino.app */
   /* Spazio pubblicitario (video prima di uno sblocco gratis). Per cambiare sponsor basta cambiare qui. */
-  SPONSOR: { title: "StrongHer · il docufilm", sub: "Con Alessia D'Andrea · regia di Massimo Ivan Falsetta", cta: "Scopri", url: "https://strongher.it", video: "/ads/strongher_15s.mp4", poster: "/ads/strongher_poster.jpg", seconds: 13 },
+  SPONSOR: { title: "StrongHer · il docufilm", sub: "Con Alessia D'Andrea · regia di Massimo Ivan Falsetta", cta: "Scopri", url: "https://strongher.it", video: "/ads/strongher_15s_v.mp4", poster: "/ads/strongher_poster_v.jpg", seconds: 13 },
   ADMINS: ["dottorfalsetta@gmail.com", "peperinoapp@gmail.com"]   /* account Google che possono entrare nell'area admin */
 };
 
