@@ -101,11 +101,11 @@ textarea.field{min-height:160px;resize:none;line-height:1.5}
 .st-done{background:#163826;color:#7CD992}
 .qrbox{background:#fff;border-radius:24px;padding:16px;align-self:center;width:min(300px,100%)}
 .qrbox svg{width:100%;height:auto;display:block}
-.pep-trust{display:block;padding:7px 12px;font-size:11.5px;font-weight:600;color:#C9C9D1;background:linear-gradient(90deg,rgba(232,21,95,.13),rgba(155,27,212,.13));border-bottom:1px solid rgba(255,255,255,.06);text-align:center;line-height:1.35;text-decoration:none;position:relative;z-index:5}.pep-trust b{color:#fff;font-weight:800}.pep-trust i{font-style:normal;opacity:.45}.pep-trust svg{vertical-align:-1px;margin-right:5px}.pep-trust span{white-space:nowrap}
+.pep-trust{display:block;padding:7px 12px;font-size:11.5px;font-weight:600;color:#C9C9D1;background:linear-gradient(90deg,rgba(199,181,255,.13),rgba(255,217,102,.10));border-bottom:1px solid rgba(255,255,255,.06);text-align:center;line-height:1.35;text-decoration:none;position:relative;z-index:5}.pep-trust b{color:#fff;font-weight:800}.pep-trust i{font-style:normal;opacity:.45}.pep-trust svg{vertical-align:-1px;margin-right:5px}.pep-trust span{white-space:nowrap}
 </style>
 </head>
 <body>
-<a class="pep-trust" href="#/aiuto"><span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FF5C93" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Gratis e senza iscrizione</b></span> <i>·</i> <span>paghi solo se vuoi</span> <i>·</i> <span>privacy protetta</span></a>
+<a class="pep-trust" href="#/aiuto"><span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7B5FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Gratis e senza iscrizione</b></span> <i>·</i> <span>paghi solo se vuoi</span> <i>·</i> <span>privacy protetta</span></a>
 <div id="app"></div>
 <script src="qrcode.js"></script>
 <script src="../config.js"></script>
@@ -597,6 +597,13 @@ function gnChips(gn, key){
   return '<div class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Sei…</span><div class="row" style="gap:8px;flex-wrap:wrap" role="group" aria-label="Uomo, donna o preferisco non dirlo">'+
     [["m","Uomo"],["f","Donna"],["n","Preferisco non dirlo"]].map(function(x){ return '<button class="chip'+(gn===x[0]?' on':'')+'" data-'+key+'="'+x[0]+'" aria-pressed="'+(gn===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
 }
+var HERO_Q = [["TRA AMICI","La mia pizza preferita?","#C7B5FF"],["IN FAMIGLIA","Il cartone che guardavo da piccolo?","#FFD966"],["IN COPPIA","Dove sogno di andare in vacanza?","#FFB0CB"],["TRA COLLEGHI","Cosa ordino sempre al bar?","#7CD992"]];
+setInterval(function(){
+  var q = document.getElementById("heroQ"), t = document.getElementById("heroTag"); if (!q || !t) return;
+  window.__heroI = ((window.__heroI||0) + 1) % HERO_Q.length; var h = HERO_Q[window.__heroI];
+  q.style.opacity = 0; t.style.opacity = 0;
+  setTimeout(function(){ q.textContent = h[1]; t.textContent = h[0]; t.style.background = h[2]; q.style.opacity = 1; t.style.opacity = 1; }, 350);
+}, 3200);
 function screenHome(){
   if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", ""), gn:lsGet("pc_gn", "")};
   var c = S.create, my = lsGet("pc_my", []);
@@ -614,15 +621,15 @@ function screenHome(){
     '<div class="col" style="gap:6px"><button class="btn p" id="cGo">Crea il tuo quiz</button><p class="center small" style="color:var(--mut2)">Gratis · 2 minuti · Scrivi tu le risposte vere</p></div>'
     : getAppBlock();
   render('<div class="screen">'+
-    glow("right:-90px;top:110px;width:260px;height:260px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.7")+
-    glow("left:-110px;top:300px;width:220px;height:220px;background:radial-gradient(circle,#9B1BD4 0%,rgba(0,0,0,0) 70%);opacity:.6")+
+    glow("right:-90px;top:110px;width:260px;height:260px;background:radial-gradient(circle,#8F7BFF 0%,rgba(0,0,0,0) 70%);opacity:.45")+
+    glow("left:-110px;top:300px;width:220px;height:220px;background:radial-gradient(circle,#FFB86B 0%,rgba(0,0,0,0) 70%);opacity:.3")+
     '<header class="row between">'+logo()+'<a class="icon-btn" href="#/aiuto" aria-label="Aiuto e regole">'+HELP+'</a></header>'+
     '<div aria-hidden="true" style="position:relative;height:230px">'+
-      '<div style="position:absolute;left:18%;top:16px;width:62%;height:186px;border-radius:30px;background:var(--g2);transform:rotate(9deg)"></div>'+
-      '<div style="position:absolute;left:10%;top:12px;width:62%;height:186px;border-radius:30px;background:var(--g1);transform:rotate(-7deg)"></div>'+
+      '<div style="position:absolute;left:18%;top:16px;width:62%;height:186px;border-radius:30px;background:#FFD966;transform:rotate(9deg)"></div>'+
+      '<div style="position:absolute;left:10%;top:12px;width:62%;height:186px;border-radius:30px;background:#C7B5FF;transform:rotate(-7deg)"></div>'+
       '<div style="position:absolute;left:14%;top:22px;width:66%;height:192px;border-radius:30px;background:var(--s1);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px">'+
-        '<span class="spicy">'+PEP(14)+'PICCANTE</span><span style="font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.02em">Il posto più strano in cui…</span>'+
-        '<span class="row" style="margin-top:auto;gap:0">'+faceAv("wink","#FF5C93",0)+faceAv("laugh","#C7B5FF",1)+faceAv("side","#FFFFFF",1)+faceAv("shh","#FFB86B",1)+'<span class="small mut" style="margin-left:8px">stanno rispondendo</span></span>'+
+        '<span id="heroTag" style="align-self:flex-start;background:#C7B5FF;color:#0A0A0C;font-weight:800;font-size:11px;letter-spacing:.08em;padding:6px 11px;border-radius:999px">'+HERO_Q[0][0]+'</span><span id="heroQ" style="font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.02em;transition:opacity .35s">'+HERO_Q[0][1]+'</span>'+
+        '<span class="row" style="margin-top:auto;gap:0">'+faceAv("laugh","#7CD992",0)+faceAv("wink","#C7B5FF",1)+faceAv("side","#FFFFFF",1)+faceAv("shh","#FFB86B",1)+'<span class="small mut" style="margin-left:8px">stanno indovinando</span></span>'+
       '</div></div>'+
     (S.rev && canCreate() ? '<div style="border-radius:26px;background:var(--g1);padding:16px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">LA RIVINCITA</span><span style="font-weight:800;font-size:18px">Ora tocca a te'+(S.rev.n?' sfidare '+esc(S.rev.n):'')+'</span><span style="font-size:13px;font-weight:600;line-height:1.4">Rispondi su di te: alla fine vedrete chi conosce meglio l\'altro.</span></div>' : '')+
     '<h1>Quanto ti conoscono <span class="hl">davvero?</span></h1>'+ form + mine +
