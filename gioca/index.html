@@ -300,7 +300,9 @@ function sponsorCard(){
 /* Quiz: {id, secret, creator, mode, spicy, q:[{id, o:[4 testi], c:indice giusto}], created} */
 function upgradeQuiz(q){ if (q && q.q && q.q.length && Array.isArray(q.q[0])) q.q = q.q.map(function(x){ var b = BANK[x[0]]; return {id:x[0], o:b ? b.o.slice() : ["A","B","C","D"], c:x[1]}; }); return q; }
 /* Testi al maschile o al femminile: nelle domande si scrive {fiero|fiera}; g = "m" o "f" */
-function G(t, g){ return String(t||"").replace(/\{([^{}|]*)\|([^{}|]*)\}/g, function(_, m, f){ return g === "f" ? f : m; }); }
+/* {maschile|femminile} oppure {maschile|femminile|neutro}; g = "m", "f" o "n" (preferisco non dirlo) */
+function G(t, g){ return String(t||"").replace(/\{([^{}|]*)\|([^{}|]*)(?:\|([^{}|]*))?\}/g, function(_, m, f, n){ return g === "f" ? f : (g === "n" && n !== undefined ? n : m); }); }
+function needsGender(t){ var r = /\{([^{}|]*)\|([^{}|]*)(\|[^{}|]*)?\}/g, x; while ((x = r.exec(String(t||"")))) { if (!x[3]) return true; } return false; }
 function qText(item){ if (item.t) return item.t; var b = BANK[item.id]; return b ? G(b.t, "m") : "Domanda"; }
 function qSpicy(item){ var b = BANK[item.id]; return !!(b && b.spicy); }
 
@@ -432,7 +434,7 @@ function playedInvite(plays, inv){ return plays.some(function(p){ return p.inv =
 /* ================== LOGICA DI GIOCO ================== */
 function allQ(){ return Object.keys(BANK).map(function(k){ return BANK[k]; }); }
 function pickQuestions(mode, spicy, gn){
-  var packs = lsGet("pc_packs", []), ok = function(q){ return !q.sx || q.sx === gn; };
+  var packs = lsGet("pc_packs", []), ok = function(q){ return gn === "n" ? (!q.sx && !needsGender(q.t) && !q.o.some(needsGender)) : (!q.sx || q.sx === gn); };
   var gen = allQ().filter(ok).filter(function(q){ return q.cat === "gen"; });
   var modeQ = allQ().filter(ok).filter(function(q){ return q.cat === mode; });
   var spicyQ = allQ().filter(ok).filter(function(q){ return q.cat === "piccanti" || (q.spicy && packs.indexOf(q.cat) >= 0); });
@@ -446,7 +448,7 @@ function pickQuestions(mode, spicy, gn){
 function swapQuestion(state, idx){
   var cur = BANK[state.qids[idx]], packs = lsGet("pc_packs", []);
   var pool = allQ().filter(function(q){
-    if (state.qids.indexOf(q.id) >= 0 || (q.sx && q.sx !== state.gn)) return false;
+    if (state.qids.indexOf(q.id) >= 0 || (state.gn === "n" ? (q.sx || needsGender(q.t) || q.o.some(needsGender)) : (q.sx && q.sx !== state.gn))) return false;
     if (cur.spicy) return q.cat === "piccanti" || (q.spicy && packs.indexOf(q.cat) >= 0);
     return q.cat === "gen" || q.cat === state.mode || (!q.spicy && packs.indexOf(q.cat) >= 0);
   });
@@ -464,15 +466,15 @@ function buildOptions(qid, truth, g){
 }
 function titleFor(score, g){
   if (score >= 12) return "Anima gemella";
-  if (score >= 10) return g === "f" ? "La Confidente" : "Il Confidente";
+  if (score >= 10) return g === "f" ? "La Confidente" : (g === "n" ? "Confidente d'oro" : "Il Confidente");
   if (score >= 8) return "Cuore fidato";
-  if (score >= 6) return g === "f" ? "Buona conoscente" : "Buon conoscente";
+  if (score >= 6) return g === "f" ? "Buona conoscente" : (g === "n" ? "Buona conoscenza" : "Buon conoscente");
   if (score >= 4) return "Conoscenza di facciata";
-  return g === "f" ? "Perfetta sconosciuta" : "Perfetto sconosciuto";
+  return g === "f" ? "Perfetta sconosciuta" : (g === "n" ? "Mistero totale" : "Perfetto sconosciuto");
 }
 function commentFor(score, N, quiz, correct, g){
   var bands = [
-    [12, ["Nessun segreto di "+N+" ti è sfuggito. A questo punto conviene tenerti {buono|buona}.", "Dodici su dodici: conosci "+N+" meglio del suo specchio."]],
+    [12, ["Nessun segreto di "+N+" ti è sfuggito. A questo punto conviene {tenerti buono|tenerti buona|trattarti bene}.", "Dodici su dodici: conosci "+N+" meglio del suo specchio."]],
     [10, ["Conosci le abitudini di "+N+" e perfino qualche segreto. Ma su una cosa ti ha tenuto all'oscuro.", "Ti manca pochissimo per leggere nel pensiero di "+N+"."]],
     [8, ["Con "+N+" c'è confidenza vera: sai molto, ma non tutto.", "Sei nella cerchia stretta di "+N+". Quasi."]],
     [6, ["Conosci "+N+" bene in superficie. Sotto, c'è ancora parecchio da scoprire.", "Metà la sai, metà la indovini. Un caffè in più con "+N+" non guasterebbe."]],
@@ -531,8 +533,8 @@ function getAppBlock(){
 }
 
 function gnChips(gn, key){
-  return '<div class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Sei…</span><div class="row" style="gap:8px" role="group" aria-label="Uomo o donna">'+
-    [["m","Uomo"],["f","Donna"]].map(function(x){ return '<button class="chip'+(gn===x[0]?' on':'')+'" data-'+key+'="'+x[0]+'" aria-pressed="'+(gn===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
+  return '<div class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Sei…</span><div class="row" style="gap:8px;flex-wrap:wrap" role="group" aria-label="Uomo, donna o preferisco non dirlo">'+
+    [["m","Uomo"],["f","Donna"],["n","Preferisco non dirlo"]].map(function(x){ return '<button class="chip'+(gn===x[0]?' on':'')+'" data-'+key+'="'+x[0]+'" aria-pressed="'+(gn===x[0])+'">'+x[1]+'</button>'; }).join("")+'</div></div>';
 }
 function screenHome(){
   if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", ""), gn:lsGet("pc_gn", "")};
@@ -572,7 +574,7 @@ function screenHome(){
     each("[data-cGn]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.gn = b.getAttribute("data-cGn"); lsSet("pc_gn", c.gn); screenHome(); }; });
     $("cGo").onclick = function(){
       var n = $("cName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("cName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; }
-      if (!c.gn) { toast("Dicci se sei uomo o donna"); return; }
+      if (!c.gn) { toast("Scegli una risposta: uomo, donna o preferisco non dirlo"); return; }
       c.name = n; lsSet("pc_name", n);
       S.build = {mode:c.mode, size:c.size, msg:c.msg, spicy:c.spicy, name:n, gn:c.gn, qids:pickQuestions(c.mode, c.spicy, c.gn), truth:[], i:0};
       go("#/crea");
@@ -679,7 +681,7 @@ function playStep(){
       webNudge("intro")+'<button class="btn '+(!inApp() && /^https:\/\//.test(CONFIG.PLAY_URL||"") && !isIOS() ? 'o' : 'p')+' mt-auto" id="pGo">'+(inApp()?'Inizia':'Gioca senza app')+'</button>'+
     '</div>', function(){
       each("[data-pGn]", function(b){ b.onclick = function(){ P.name = $("pName").value; P.gn = b.getAttribute("data-pGn"); lsSet("pc_gn", P.gn); playStep(); }; });
-      $("pGo").onclick = function(){ var n = $("pName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("pName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } if (!P.gn) { toast("Dicci se sei uomo o donna"); return; } P.name = n; P.step = "q"; playStep(); };
+      $("pGo").onclick = function(){ var n = $("pName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("pName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } if (!P.gn) { toast("Scegli una risposta: uomo, donna o preferisco non dirlo"); return; } P.name = n; P.step = "q"; playStep(); };
     });
     return;
   }
@@ -875,7 +877,7 @@ function drawResults(){
   var R = S.R, quiz = R.quiz, id = quiz.id, U = unlocks(id);
   var plays = R.plays.slice().sort(function(a, b){ return b.score - a.score || a.at - b.at; });
   var duo = quiz.size === "due";
-  var head = '<header class="row"><a class="icon-btn" href="#/" aria-label="Home">'+BACK+'</a><span class="col grow"><span style="font-size:13px;font-weight:700" class="gtext">'+(duo?'Il vostro quiz in due':'Il tuo quiz')+'</span><h1 style="font-size:28px">'+(duo ? (plays.length ? esc(plays[0].name)+' ha giocato' : 'In attesa') : plays.length+' '+(plays.length===1?(plays[0].gn==='f'?'amica ha':'amico ha'):(plays.every(function(p){ return p.gn==='f'; })?'amiche hanno':'amici hanno'))+' giocato')+'</h1></span></header>';
+  var head = '<header class="row"><a class="icon-btn" href="#/" aria-label="Home">'+BACK+'</a><span class="col grow"><span style="font-size:13px;font-weight:700" class="gtext">'+(duo?'Il vostro quiz in due':'Il tuo quiz')+'</span><h1 style="font-size:28px">'+(duo ? (plays.length ? esc(plays[0].name)+' ha giocato' : 'In attesa') : plays.length+' '+(plays.length===1?(plays[0].gn==='f'?'amica ha':(plays[0].gn==='n'?'persona ha':'amico ha')):(plays.every(function(p){ return p.gn==='f'; })?'amiche hanno':'amici hanno'))+' giocato')+'</h1></span></header>';
   if (!plays.length) return render('<div class="screen">'+head+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a><a class="btn o" href="#/g/'+esc(id)+'">Provalo come amico</a></div>');
   var best = plays[0], sections = "";
   var free = '<div style="position:relative;border-radius:30px;background:var(--g2);color:#0A0A0C;padding:18px;display:flex;align-items:center;gap:14px;overflow:hidden"><span class="avatar" style="width:64px;height:64px;font-size:26px;background:#0A0A0C;color:#fff;transform:rotate(-6deg)">'+initial(best.name)+'</span><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">SVELATO GRATIS</span><span style="font-weight:800;font-size:22px">'+esc(best.name)+'</span><span style="font-size:13px;font-weight:600">'+esc(titleFor(best.score, best.gn))+(duo?'':' · ti conosce meglio di tutti')+'</span></span><span style="font-weight:800;font-size:22px">'+best.score+'/12</span></div>';
