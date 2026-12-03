@@ -977,8 +977,31 @@ function creditsLabel(n){ return n === 1 ? "1 sblocco" : n+" sblocchi"; }
 function playBillingBuy(sku, value){
   return window.getDigitalGoodsService("https://play.google.com/billing").then(function(svc){
     var req = new PaymentRequest([{supportedMethods:"https://play.google.com/billing", data:{sku:sku||CONFIG.PLAY_SKU}}], {total:{label:"Totale", amount:{currency:"EUR", value:value||"1"}}});
-    return req.show().then(function(resp){ var token = resp.details && resp.details.purchaseToken; return (token ? svc.consume(token) : Promise.resolve()).then(function(){ return resp.complete("success"); }); });
+    return req.show().then(function(resp){
+      var token = resp.details && resp.details.purchaseToken;
+      /* prima chiudo la schermata di Google, poi consumo: se il consumo fallisce lo recupera recoverPurchases() */
+      return Promise.resolve(resp.complete("success")).catch(function(){}).then(function(){
+        if (!token) return;
+        return Promise.race([svc.consume(token), new Promise(function(r){ setTimeout(r, 8000); })]).catch(function(){ lsSet("pc_pending_"+token.slice(-12), 1); });
+      });
+    });
   });
+}
+/* Acquisti pagati ma non consumati (app chiusa a metà, errore di rete): li consumo e li trasformo in sblocchi */
+function recoverPurchases(){
+  if (CONFIG.TEST_MODE || !("getDigitalGoodsService" in window)) return;
+  window.getDigitalGoodsService("https://play.google.com/billing").then(function(svc){
+    if (!svc || !svc.listPurchases) return;
+    return svc.listPurchases().then(function(list){
+      var add = 0, chain = Promise.resolve();
+      (list||[]).forEach(function(p){
+        var n = p.itemId === CONFIG.PLAY_SKU_3X2 ? 3 : (p.itemId === CONFIG.PLAY_SKU_ALL ? 4 : 1);
+        var key = "pc_pending_"+String(p.purchaseToken||"").slice(-12), given = lsGet(key, 0);
+        chain = chain.then(function(){ return svc.consume(p.purchaseToken).then(function(){ if (given) { lsSet(key, 0); return; } add += n; DB.logSale("Recuperato · "+p.itemId, n === 1 ? 1 : (n === 3 ? 2 : 3)); }).catch(function(){}); });
+      });
+      return chain.then(function(){ if (add) { setCredits(credits()+add); toast("Hai "+creditsLabel(credits())+" da usare: tocca una verità bloccata"); } });
+    });
+  }).catch(function(){});
 }
 /* Prezzi: 1 verità = 1 € · 3 verità = 2 € (questa + 2 sblocchi da usare dopo) · tutte quelle del quiz = 3 €
    opt.all = {n: quante verità bloccate restano, onAll: apre tutte} */
@@ -1254,6 +1277,7 @@ function route(){
   return screenHome();
 }
 window.addEventListener("hashchange", route);
+setTimeout(recoverPurchases, 1500);
 inApp(); DB.loadPublicConfig(); route();
 if ("serviceWorker" in navigator && location.protocol === "https:" && !/claude|claudeusercontent/.test(location.hostname)) { try { navigator.serviceWorker.register("sw.js"); } catch(e){} }
 </script>
