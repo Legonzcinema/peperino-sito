@@ -762,7 +762,7 @@ function screenShare(id){
       (inv.length ? '<div class="list">'+invHtml+'</div>' : '')+'</div>'+
     '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:17px">QR a tavola</span><span class="small mut" style="font-size:13px">Siete insieme? Mostra il codice: lo inquadrano con la fotocamera e giocano subito.</span><button class="btn o" id="sQr">Mostra il codice QR</button></div>'+
     '<div class="row" style="gap:8px"><input class="field" id="sLink" readonly value="'+esc(link)+'" aria-label="Link del quiz" style="font-size:13px;padding:14px"><button class="btn w s" id="sCopy">Copia</button></div>'+
-    '<div class="col" style="gap:8px"><a class="btn o" href="#/g/'+esc(quiz.id)+'">Provalo come se fossi un amico</a><a class="btn w" href="#/risultati/'+esc(id)+'">Vai ai tuoi risultati</a></div>'+
+    '<div class="col" style="gap:8px"><a class="btn w" href="#/risultati/'+esc(id)+'">Vai ai tuoi risultati</a><p class="small mut center" style="line-height:1.45;margin:0">Da ora le domande restano segrete anche per te: così nessuno può fartele rifare a voce.</p></div>'+
   '</div>', function(){
     function add(){ var n = $("sName").value.trim(); if (!n) { $("sName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } var l = invites(id); if (l.some(function(x){ return same(x.name, n); })) { toast(n+" è già nella lista"); return; } l.push({id:rid(6), name:n.slice(0,24), sent:false}); saveInvites(id, l); screenShare(id); setTimeout(function(){ var f = $("sName"); if (f) f.focus(); }, 50); }
     if ($("sAdd")) { $("sAdd").onclick = add; $("sName").onkeydown = function(e){ if (e.key === "Enter") add(); }; }
@@ -786,7 +786,8 @@ function screenPlay(arg){
   DB.getQuiz(key).then(function(quiz){
     if (!quiz) return render('<div class="screen" style="justify-content:center;gap:18px"><h2 class="center">Quiz non trovato</h2><p class="mut center">Il link potrebbe essere incompleto. Chiedi a chi te l\'ha mandato di inviarlo di nuovo.</p><a class="btn p" href="#/">Vai alla home</a></div>');
     var done = myPlayed(quiz.id);
-    if (done && !DB.localQuiz(quiz.id)) return playedAlready(quiz, done);
+    if (DB.localQuiz(quiz.id)) return ownQuizLocked(quiz);
+    if (done) return playedAlready(quiz, done);
     S.play = {quiz:quiz, key:key, inv:inv, i:0, ans:[], name:inv ? inv.name : "", gn:lsGet("pc_gn", ""), step:"intro"};
     playStep();
   }).catch(function(){ render('<div class="screen" style="justify-content:center"><h2 class="center">Connessione assente</h2><p class="mut center">Riprova tra poco.</p></div>'); });
@@ -803,6 +804,16 @@ function playedAlready(quiz, rec){
     '<a class="btn p" href="#/">Crea il tuo quiz</a>'+
     '<div class="mt-auto">'+sponsorCard()+'</div>'+
   '</div>', function(){ wireSponsor(); });
+}
+/* Anche chi ha creato il quiz non rivede le domande dal link: niente «te le rifaccio al telefono» */
+function ownQuizLocked(quiz){
+  render('<div class="screen">'+
+    '<header class="row between">'+logo()+'<a class="icon-btn" href="#/" aria-label="Chiudi">'+CLOSE+'</a></header>'+
+    '<span class="badge" style="background:var(--g2);color:#0A0A0C;align-self:flex-start">È IL TUO QUIZ</span>'+
+    '<h1>Le domande restano segrete</h1>'+
+    '<p class="mut" style="font-size:15px;line-height:1.5">Una volta creato, il quiz si apre solo per chi lo riceve. Così nessuno può fartelo rifare a voce e le risposte restano vere.</p>'+
+    '<a class="btn p" href="#/condividi/'+esc(quiz.id)+'">Invita gli amici</a><a class="btn w" href="#/risultati/'+esc(quiz.id)+'">Vedi i risultati</a>'+
+  '</div>');
 }
 function playStep(){
   var P = S.play, quiz = P.quiz, N = quiz.creator;
@@ -1028,7 +1039,7 @@ function drawResults(){
   var plays = R.plays.slice().sort(function(a, b){ return b.score - a.score || a.at - b.at; });
   var duo = quiz.size === "due";
   var head = '<header class="row"><a class="icon-btn" href="#/" aria-label="Home">'+BACK+'</a><span class="col grow"><span style="font-size:13px;font-weight:700" class="gtext">'+(duo?'Il vostro quiz in due':'Il tuo quiz')+'</span><h1 style="font-size:28px">'+(duo ? (plays.length ? esc(plays[0].name)+' ha giocato' : 'In attesa') : plays.length+' '+(plays.length===1?(plays[0].gn==='f'?'amica ha':(plays[0].gn==='n'?'persona ha':'amico ha')):(plays.every(function(p){ return p.gn==='f'; })?'amiche hanno':'amici hanno'))+' giocato')+'</h1></span></header>';
-  if (!plays.length) return render('<div class="screen">'+head+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a><a class="btn o" href="#/g/'+esc(id)+'">Provalo come amico</a></div>');
+  if (!plays.length) return render('<div class="screen">'+head+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a></div>');
   var best = plays[0], sections = "";
   var free = '<div style="position:relative;border-radius:30px;background:var(--g2);color:#0A0A0C;padding:18px;display:flex;align-items:center;gap:14px;overflow:hidden"><span class="avatar" style="width:64px;height:64px;font-size:26px;background:#0A0A0C;color:#fff;transform:rotate(-6deg)">'+initial(best.name)+'</span><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">SVELATO GRATIS</span><span style="font-weight:800;font-size:22px">'+esc(best.name)+'</span><span style="font-size:13px;font-weight:600">'+esc(titleFor(best.score, best.gn))+(duo?'':' · ti conosce meglio di tutti')+'</span></span><span style="font-weight:800;font-size:22px">'+best.score+'/12</span></div>';
   var secretMsgs = R.messages.filter(function(m){ return !isBonus(m) && !isOffensive(m.body); }), bonusAns = R.messages.filter(isBonus);
