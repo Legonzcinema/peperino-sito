@@ -762,7 +762,7 @@ function screenShare(id){
       (inv.length ? '<div class="list">'+invHtml+'</div>' : '')+'</div>'+
     '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:17px">QR a tavola</span><span class="small mut" style="font-size:13px">Siete insieme? Mostra il codice: lo inquadrano con la fotocamera e giocano subito.</span><button class="btn o" id="sQr">Mostra il codice QR</button></div>'+
     '<div class="row" style="gap:8px"><input class="field" id="sLink" readonly value="'+esc(link)+'" aria-label="Link del quiz" style="font-size:13px;padding:14px"><button class="btn w s" id="sCopy">Copia</button></div>'+
-    '<div class="col" style="gap:8px"><a class="btn w" href="#/risultati/'+esc(id)+'">Vai ai tuoi risultati</a><p class="small mut center" style="line-height:1.45;margin:0">Da ora le domande restano segrete anche per te: così nessuno può fartele rifare a voce.</p></div>'+
+    '<div class="col" style="gap:8px"><a class="btn w" href="#/risultati/'+esc(id)+'">Vai ai tuoi risultati</a><p class="small mut center" style="line-height:1.45;margin:0">Da ora le domande restano segrete anche per te.</p></div>'+
   '</div>', function(){
     function add(){ var n = $("sName").value.trim(); if (!n) { $("sName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } var l = invites(id); if (l.some(function(x){ return same(x.name, n); })) { toast(n+" è già nella lista"); return; } l.push({id:rid(6), name:n.slice(0,24), sent:false}); saveInvites(id, l); screenShare(id); setTimeout(function(){ var f = $("sName"); if (f) f.focus(); }, 50); }
     if ($("sAdd")) { $("sAdd").onclick = add; $("sName").onkeydown = function(e){ if (e.key === "Enter") add(); }; }
@@ -811,7 +811,7 @@ function ownQuizLocked(quiz){
     '<header class="row between">'+logo()+'<a class="icon-btn" href="#/" aria-label="Chiudi">'+CLOSE+'</a></header>'+
     '<span class="badge" style="background:var(--g2);color:#0A0A0C;align-self:flex-start">È IL TUO QUIZ</span>'+
     '<h1>Le domande restano segrete</h1>'+
-    '<p class="mut" style="font-size:15px;line-height:1.5">Una volta creato, il quiz si apre solo per chi lo riceve. Così nessuno può fartelo rifare a voce e le risposte restano vere.</p>'+
+    '<p class="mut" style="font-size:15px;line-height:1.5">Una volta creato, il quiz si apre solo per chi lo riceve.</p>'+
     '<a class="btn p" href="#/condividi/'+esc(quiz.id)+'">Invita gli amici</a><a class="btn w" href="#/risultati/'+esc(quiz.id)+'">Vedi i risultati</a>'+
   '</div>');
 }
