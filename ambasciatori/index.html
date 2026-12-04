@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diventa ambasciatore Peperino</title>
+<meta name="description" content="Fai giocare i tuoi follower a Peperino, il quiz piccante tra amici: ricevi 0,10 € per ogni euro speso da chi arriva dal tuo link, più i premi produzione.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="canonical" href="https://peperino.app/ambasciatori/">
+<meta property="og:title" content="Diventa ambasciatore Peperino">
+<meta property="og:description" content="Fai giocare i tuoi follower al quiz piccante tra amici e guadagna su ogni sblocco.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peperino.app/ambasciatori/">
+<meta property="og:image" content="https://peperino.app/img/icon.png">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="amb.css">
+</head>
+<body>
+<main class="wrap">
+  <a class="top" href="/">🌶️ peperino</a>
+  <div class="eyebrow">Programma ambasciatori</div>
+  <h1>Fai giocare i tuoi follower. <span class="gtext">Ti paghiamo noi.</span></h1>
+  <p class="lead">Peperino è il quiz piccante tra amici: crei il tuo quiz, i tuoi amici devono indovinare la verità su di te tra tre bugie. Se lo racconti sui social con il tuo link, ricevi <b>0,10 € per ogni euro</b> speso nell'app da chi arriva da te, per 60 giorni, più i <b>premi produzione</b>.</p>
+
+  <div class="steps">
+    <div><b>1. Ti iscrivi</b>Compili il modulo qui sotto. Guardiamo ogni profilo a mano e ti rispondiamo per email entro due giorni lavorativi.</div>
+    <div><b>2. Ricevi il tuo link</b>Un link al test «Che peperoncino sei?» e uno all'app, entrambi con il tuo codice. Chi li apre resta collegato a te per 60 giorni.</div>
+    <div><b>3. Guadagni</b>0,10 € per ogni euro speso: 0,10 € per uno sblocco da 1 €, 0,20 € per il pacchetto da 2 €, 0,30 € per «tutte le verità» a 3 €. Vedi tutto nella tua pagina personale.</div>
+  </div>
+
+  <h2>I premi produzione</h2>
+  <ul class="levels">
+    <li><b>100 acquisti</b>dai tuoi link: <span>+5 €</span></li>
+    <li><b>500 acquisti</b>dai tuoi link: <span>+25 €</span></li>
+    <li><b>1.000 acquisti</b>dai tuoi link: <span>+50 €</span></li>
+  </ul>
+  <p class="note">I premi si sommano alle commissioni. Pagamento con bonifico una volta al mese, quando il totale supera 25 €. Senza partita IVA ti mandiamo una ricevuta per prestazione occasionale e versiamo noi la ritenuta d'acconto del 20%. Tutte le regole sono nell'<a href="accordo.html">accordo ambasciatori</a>. Sei già ambasciatore? <a href="io/">Entra nella tua pagina</a>.</p>
+
+  <form class="box" id="f" novalidate>
+    <h2 style="margin-top:0">Iscriviti</h2>
+    <p class="hp"><label>Non compilare: <input name="sito" tabindex="-1" autocomplete="off"></label></p>
+    <fieldset><legend>Chi sei</legend>
+      <div class="grid">
+        <label>Nome<input name="nome" required maxlength="40" autocomplete="given-name"></label>
+        <label>Cognome<input name="cognome" required maxlength="40" autocomplete="family-name"></label>
+        <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"><small>Meglio un indirizzo Gmail: con quello entri nella tua pagina personale.</small></label>
+        <label>Telefono (facoltativo)<input name="tel" type="tel" maxlength="20" autocomplete="tel"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="magg" required> Ho almeno 18 anni.</label>
+    </fieldset>
+    <fieldset><legend>Dove ti seguono</legend>
+      <div class="grid">
+        <label>Social principale<select name="p1"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>YouTube</option><option>Altro</option></select></label>
+        <label>Link al profilo<input name="u1" type="url" required maxlength="200" placeholder="https://instagram.com/tuonome"></label>
+        <label>Altro social (facoltativo)<select name="p2"><option></option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>YouTube</option><option>Altro</option></select></label>
+        <label>Link (facoltativo)<input name="u2" type="url" maxlength="200" placeholder="https://tiktok.com/@tuonome"></label>
+        <label>Quanti follower, più o meno<input name="follower" maxlength="20" placeholder="per esempio 8.000"></label>
+      </div>
+      <label>Due righe su di te e su come racconteresti Peperino (facoltativo)<textarea name="msg" rows="3" maxlength="600"></textarea></label>
+    </fieldset>
+    <fieldset><legend>Dati per i pagamenti</legend>
+      <p class="note" style="margin-top:0">Servono per pagarti e per la ricevuta o la fattura. Li vediamo solo noi.</p>
+      <label class="check"><input type="radio" name="fiscale" value="privato" checked> Sono un privato, senza partita IVA</label>
+      <label class="check"><input type="radio" name="fiscale" value="piva"> Ho la partita IVA e mando fattura</label>
+      <div class="grid">
+        <label>Codice fiscale<input name="cf" required maxlength="16" class="up" autocomplete="off"></label>
+        <label class="piva" hidden>Partita IVA<input name="piva" maxlength="13" inputmode="numeric"></label>
+        <label class="piva" hidden>Nome dell'attività (se c'è)<input name="rs" maxlength="100"></label>
+        <label>Indirizzo di residenza<input name="via" required maxlength="100" autocomplete="street-address" placeholder="Via Roma 1"></label>
+        <label>CAP<input name="cap" required maxlength="5" inputmode="numeric" autocomplete="postal-code"></label>
+        <label>Città<input name="citta" required maxlength="60" autocomplete="address-level2"></label>
+        <label>Provincia (sigla)<input name="prov" required maxlength="2" class="up" placeholder="RM"></label>
+        <label>IBAN<input name="iban" required maxlength="40" class="up" autocomplete="off"></label>
+        <label>Intestatario del conto<input name="intest" maxlength="70" placeholder="se diverso da te"></label>
+      </div>
+    </fieldset>
+    <label class="check"><input type="checkbox" name="accordo" required> Ho letto e accetto l'<a href="accordo.html" target="_blank">accordo ambasciatori</a>, compreso l'obbligo di scrivere “ADV” o “Pubblicità” in ogni contenuto su Peperino.</label>
+    <label class="check"><input type="checkbox" name="privacy" required> Ho letto l'<a href="../privacy/#ambasciatori" target="_blank">informativa privacy</a>.</label>
+    <button class="btn" type="submit">Invia la richiesta</button>
+    <p class="msg" role="status"></p>
+  </form>
+</main>
+<script src="../config.js"></script>
+<script type="module">
+const C = window.PEP_CONFIG || {};
+const f = document.getElementById('f'), msg = f.querySelector('.msg');
+const isPiva = () => f.fiscale.value === 'piva';
+f.querySelectorAll('[name="fiscale"]').forEach((r) => r.addEventListener('change', () => f.querySelectorAll('.piva').forEach((el) => { el.hidden = !isPiva(); })));
+const v = (n) => (f.elements[n]?.value || '').trim();
+const cfOk = (s) => /^[A-Z]{6}[0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{2}[A-Z][0-9LMNPQRSTUV]{3}[A-Z]$/.test(s);
+function ibanOk(s) {
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(s)) return false;
+  const r = (s.slice(4) + s.slice(0, 4)).replace(/[A-Z]/g, (c) => c.charCodeAt(0) - 55);
+  let m = 0; for (const d of r) m = (m * 10 + +d) % 97; return m === 1;
+}
+const urlOk = (u) => /^https?:\/\/[^\s]+\.[^\s]+$/i.test(u);
+function fail(t) { msg.className = 'msg err'; msg.textContent = t; }
+f.addEventListener('submit', async (e) => {
+  e.preventDefault(); msg.className = 'msg'; msg.textContent = '';
+  if (v('sito')) return;
+  if (!f.reportValidity()) return;
+  const cf = v('cf').toUpperCase().replace(/\s/g, ''), iban = v('iban').toUpperCase().replace(/\s/g, ''), piva = v('piva').replace(/\s/g, '');
+  if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v('email'))) return fail('L’email non sembra valida.');
+  if (!urlOk(v('u1')) || (v('u2') && !urlOk(v('u2')))) return fail('Inserisci il link completo al profilo, per esempio https://instagram.com/tuonome.');
+  if (!cfOk(cf)) return fail('Il codice fiscale non è valido: controlla lettere e numeri.');
+  if (isPiva() && !/^\d{11}$/.test(piva)) return fail('La partita IVA deve avere 11 cifre.');
+  if (!/^\d{5}$/.test(v('cap')) || !/^[A-Za-z]{2}$/.test(v('prov'))) return fail('Controlla CAP (5 cifre) e provincia (sigla di 2 lettere).');
+  if (!ibanOk(iban)) return fail('L’IBAN non è valido: controllalo cifra per cifra.');
+  const social = [{ p: v('p1'), u: v('u1') }, { p: v('p2'), u: v('u2') }].filter((s) => s.u);
+  const d = {
+    nome: v('nome'), cognome: v('cognome'), email: v('email').toLowerCase(), tel: v('tel'), social, follower: v('follower'), msg: v('msg'),
+    fiscale: isPiva() ? 'piva' : 'privato', cf, piva: isPiva() ? piva : '', rs: isPiva() ? v('rs') : '',
+    via: v('via'), cap: v('cap'), citta: v('citta'), prov: v('prov').toUpperCase(), iban, intest: v('intest') || (v('nome') + ' ' + v('cognome')),
+    accordo: true, privacy: true, ver: '2026-12-04', stato: 'attesa',
+  };
+  const btn = f.querySelector('[type="submit"]'); btn.disabled = true;
+  try {
+    const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    const [A, F] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-firestore-lite.js')]);
+    const db = F.getFirestore(A.initializeApp(C.FIREBASE, 'amb'));
+    d.at = F.serverTimestamp();
+    await F.addDoc(F.collection(db, 'amb_requests'), d);
+    f.innerHTML = '<h2 style="margin-top:0">Grazie, richiesta ricevuta!</h2><p class="lead">Guardiamo il tuo profilo e ti scriviamo entro due giorni lavorativi. Se va tutto bene, nella stessa email trovi il tuo codice e i tuoi link.</p>';
+    f.scrollIntoView({ behavior: 'smooth' });
+  } catch (x) {
+    fail('Invio non riuscito. Riprova tra poco o scrivi a ' + (C.SUPPORT_EMAIL || 'ciao@peperino.app') + '.');
+  } finally { btn.disabled = false; }
+});
+</script>
+</body>
+</html>

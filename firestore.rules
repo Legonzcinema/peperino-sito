@@ -47,9 +47,23 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow update, delete: if false;
     }
-    // Influencer: solo l'admin
+    // Influencer: l'admin gestisce tutto; l'ambasciatore legge solo la propria scheda (stessa email Google)
     match /influencers/{code} {
       allow read, write: if isAdmin();
+      allow get, list: if request.auth != null && request.auth.token.email_verified == true
+        && resource.data.email == request.auth.token.email;
+    }
+    // Richieste dalla pagina /ambasciatori: chiunque può inviarne una, solo l'admin le legge
+    match /amb_requests/{rid} {
+      function s(k, max) { return request.resource.data[k] is string && request.resource.data[k].size() <= max; }
+      allow create: if request.resource.data.keys().hasOnly(['nome','cognome','email','tel','social','follower','msg','fiscale','cf','piva','rs','via','cap','citta','prov','iban','intest','accordo','privacy','ver','stato','at'])
+        && s('nome', 40) && request.resource.data.nome.size() > 0 && s('cognome', 40) && s('email', 120) && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$')
+        && s('tel', 20) && request.resource.data.social is list && request.resource.data.social.size() >= 1 && request.resource.data.social.size() <= 2
+        && s('follower', 20) && s('msg', 600) && request.resource.data.fiscale in ['privato','piva']
+        && s('cf', 16) && s('piva', 13) && s('rs', 100) && s('via', 100) && s('cap', 5) && s('citta', 60) && s('prov', 2) && s('iban', 40) && s('intest', 70)
+        && request.resource.data.accordo == true && request.resource.data.privacy == true && s('ver', 12)
+        && request.resource.data.stato == 'attesa' && request.resource.data.at == request.time;
+      allow read, update, delete: if isAdmin();
     }
     match /quizzes/{qid} {
       allow get: if true;

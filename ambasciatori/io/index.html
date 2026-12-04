@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La tua pagina ambasciatore · Peperino</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../amb.css">
+</head>
+<body>
+<main class="wrap">
+  <a class="top" href="/">🌶️ peperino</a>
+  <div class="eyebrow">Area ambasciatori</div>
+  <div id="root"><p class="note">Carico…</p></div>
+</main>
+<script src="../../config.js"></script>
+<script type="module">
+const C = window.PEP_CONFIG || {};
+const RATE = 0.10, BONUS = [[100, 5], [500, 25], [1000, 50]];
+const root = document.getElementById('root');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = (n) => Number(n || 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+const fmt = (n) => Number(n || 0).toLocaleString('it-IT');
+const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const [A, F, AU] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-firestore.js'), import(b + 'firebase-auth.js')]);
+const app = A.initializeApp(C.FIREBASE, 'amb-io'), db = F.getFirestore(app), auth = AU.getAuth(app);
+
+function login(err) {
+  root.innerHTML = '<h1>La tua pagina</h1><p class="lead">Entra con l’account Google che hai usato per iscriverti: qui trovi i tuoi link, gli acquisti, le commissioni e i premi.</p>' +
+    '<button class="btn" id="g">Accedi con Google</button><p class="msg err">' + esc(err || '') + '</p>' +
+    '<p class="note">Non sei ancora ambasciatore? <a href="../">Iscriviti qui</a>.</p>';
+  document.getElementById('g').onclick = () => AU.signInWithPopup(auth, new AU.GoogleAuthProvider()).catch(() => login('Accesso non riuscito. Riprova.'));
+}
+async function show(u) {
+  const email = (u.email || '').toLowerCase();
+  let it;
+  try {
+    const q = await F.getDocs(F.query(F.collection(db, 'influencers'), F.where('email', '==', email)));
+    if (!q.empty) { it = q.docs[0].data(); it.code = q.docs[0].id; }
+  } catch (e) {}
+  if (!it) {
+    root.innerHTML = '<h1>Ciao!</h1><p class="lead">Con <b>' + esc(email) + '</b> non troviamo ancora un ambasciatore attivo. Se ti sei iscritto da poco, la tua richiesta è in valutazione: ti scriviamo entro due giorni lavorativi.</p>' +
+      '<p class="note">Ti sei iscritto con un’altra email? <a href="#" id="out">Esci</a> ed entra con quella. Per qualsiasi dubbio scrivi a ' + esc(C.SUPPORT_EMAIL || 'ciao@peperino.app') + '.</p>';
+    document.getElementById('out').onclick = (e) => { e.preventDefault(); AU.signOut(auth); };
+    return;
+  }
+  const sales = it.sales || 0, euros = sales + (it.bundles || 0) + 2 * (it.alls || 0);
+  const comm = euros * RATE, bonus = BONUS.filter(([n]) => sales >= n).reduce((a, [, e]) => a + e, 0);
+  const tot = comm + bonus, owe = Math.max(0, tot - (it.paid || 0));
+  const next = BONUS.find(([n]) => sales < n);
+  const lt = 'https://peperino.app/peperoncino/?ref=' + it.code, la = 'https://peperino.app/gioca/?ref=' + it.code;
+  const when = it.statsAt && it.statsAt.toDate ? it.statsAt.toDate().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' }) : '';
+  root.innerHTML = '<h1>Ciao ' + esc((it.name || '').split(' ')[0] || it.code) + '!</h1>' +
+    '<p class="lead">Il tuo codice è <b>' + esc(it.code) + '</b>. Chi apre uno dei tuoi link resta collegato a te per 60 giorni.</p>' +
+    '<div class="card"><b style="color:#fff">I tuoi link</b>' +
+      '<p style="margin:8px 0 4px">Test «Che peperoncino sei?» (il più adatto alle storie):<br><a href="' + lt + '">' + lt + '</a></p>' +
+      '<p style="margin:8px 0 0">App:<br><a href="' + la + '">' + la + '</a></p>' +
+      '<button class="btn o" data-c="' + lt + '">Copia link test</button> <button class="btn o" data-c="' + la + '">Copia link app</button></div>' +
+    '<div class="kpis">' +
+      '<div class="card kpi">Test fatti<b>' + fmt(it.pepe) + '</b></div>' +
+      '<div class="card kpi">Quiz creati<b>' + fmt(it.quizzes) + '</b></div>' +
+      '<div class="card kpi">Acquisti<b>' + fmt(sales) + '</b>' + eur(euros) + ' spesi</div>' +
+      '<div class="card kpi">Commissioni<b>' + eur(comm) + '</b>0,10 € per ogni euro</div>' +
+      '<div class="card kpi">Premi produzione<b>' + eur(bonus) + '</b>' + (next ? 'prossimo: +' + next[1] + ' € a ' + fmt(next[0]) + ' acquisti' : 'tutti raggiunti!') + '</div>' +
+      '<div class="card kpi">Da ricevere<b>' + eur(owe) + '</b>già ricevuti ' + eur(it.paid) + '</div>' +
+    '</div>' +
+    (next ? '<div class="card">Verso il premio da ' + next[1] + ' €: ' + fmt(sales) + ' / ' + fmt(next[0]) + ' acquisti<div class="bar"><i style="width:' + Math.min(100, sales / next[0] * 100).toFixed(1) + '%"></i></div></div>' : '') +
+    '<p class="note">Bonifico una volta al mese quando il totale supera 25 €, dopo il controllo con i report di Google Play. ' + (when ? 'Numeri aggiornati al ' + when + '. ' : '') +
+    'Ricorda di scrivere “ADV” o “Pubblicità” in ogni contenuto. <a href="../accordo.html">Accordo</a> · <a href="#" id="out">Esci</a></p>';
+  document.querySelectorAll('[data-c]').forEach((x) => { x.onclick = () => navigator.clipboard.writeText(x.dataset.c).then(() => { x.textContent = 'Copiato!'; }).catch(() => prompt('Copia il link', x.dataset.c)); });
+  document.getElementById('out').onclick = (e) => { e.preventDefault(); AU.signOut(auth); };
+}
+AU.onAuthStateChanged(auth, (u) => { if (u && u.email) show(u); else login(); });
+</script>
+</body>
+</html>
