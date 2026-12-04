@@ -12,7 +12,7 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
     match /sales/{sid} {
-      allow create: if request.auth != null && request.resource.data.eur == 1
+      allow create: if request.auth != null && request.resource.data.eur in [1, 2, 3]
         && (!('ref' in request.resource.data) || (request.resource.data.ref is string && request.resource.data.ref.size() <= 24));
       allow read: if isAdmin();
       allow update, delete: if false;
