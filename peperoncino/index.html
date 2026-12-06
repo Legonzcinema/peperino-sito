@@ -109,7 +109,7 @@ function pepSvg(r, big){
   return '<svg class="pep" viewBox="61 42 80 80"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+r.a+'"/><stop offset="1" stop-color="'+r.b+'"/></linearGradient></defs><path d="'+PATH+'" fill="url(#'+id+')" stroke="#fff" stroke-width="'+(big?1.2:0)+'"/><path d="'+STEM+'" fill="none" stroke="'+r.stem+'" stroke-width="4.5" stroke-linecap="round"/></svg>';
 }
 function head(){ return '<header><a class="logo" href="../">'+LOGO+'<span>peperino</span></a><span class="small mut" style="font-weight:700">Che peperoncino sei?</span></header>'; }
-function foot(){ return '<footer>Un gioco di <a href="../" style="font-weight:700">Peperino</a> · Legonz Cinema S.r.l.s. · <a href="../#privacy">Privacy</a></footer>'; }
+function foot(){ return '<footer>Un gioco di <a href="../" style="font-weight:700">Peperino</a> · © 2026 Legonz Cinema S.r.l.s. · Tutti i diritti riservati · <a href="../#privacy">Privacy</a></footer>'; }
 function draw(html){ $("app").innerHTML = html; window.scrollTo(0,0); }
 
 function intro(){
