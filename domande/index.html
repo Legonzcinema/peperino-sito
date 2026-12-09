@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scrivi una domanda per Peperino</title>
+<meta name="description" content="Inventa una domanda per Peperino, il quiz tra amici: le migliori entrano nel gioco con il tuo nome.">
+<meta name="theme-color" content="#0A0A0C">
+<link rel="canonical" href="https://peperino.app/domande/">
+<meta property="og:title" content="La tua domanda dentro Peperino 🌶️">
+<meta property="og:description" content="Inventa una domanda: le migliori entrano nel gioco con il tuo nome.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peperino.app/domande/">
+<meta property="og:image" content="https://peperino.app/peperoncino/og/test.jpg">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ambasciatori/amb.css">
+<style>
+.prev{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:18px}
+.prev h3{color:#fff;font-size:22px;line-height:1.2;margin:0 0 6px}
+.prev .by{color:var(--lil);font-weight:700;font-size:13px}
+.prev ol{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.prev li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:#E4E4EA;font-weight:600}
+.prev li b{color:var(--pink);margin-right:8px}
+.cnt{color:var(--mut2);font-weight:500;font-size:12px;align-self:flex-end}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="top" href="/">🌶️ peperino</a>
+  <div class="eyebrow">Le domande dei giocatori</div>
+  <h1>Inventa una domanda. <span class="gtext">Se è bella, entra nel gioco con il tuo nome.</span></h1>
+  <p class="lead">In Peperino rispondi a domande su di te e i tuoi amici devono indovinare. Scrivine una tu, con quattro risposte possibili: le migliori le mettiamo nell'app con la firma «✍️ domanda di» e il tuo nome.</p>
+
+  <div class="steps">
+    <div><b>Funziona se…</b>parla di abitudini, gusti, piccoli segreti: cose che un amico dovrebbe sapere di te.</div>
+    <div><b>Le 4 risposte</b>devono essere tutte credibili: così indovinare è difficile e si ride di più.</div>
+    <div><b>Piccante sì, volgare no</b>Un doppio senso va benissimo. Niente insulti, niente persone vere, niente sesso esplicito.</div>
+  </div>
+
+  <form class="box" id="f" novalidate>
+    <h2 style="margin-top:0">La tua domanda</h2>
+    <p class="hp"><label>Non compilare: <input name="sito" tabindex="-1" autocomplete="off"></label></p>
+    <label>Domanda, scritta in prima persona<input name="t" required maxlength="110" placeholder="Cosa faccio appena entro in casa?"><span class="cnt" id="ct">0/110</span></label>
+    <div class="grid">
+      <label>Risposta A<input name="o0" required maxlength="45" placeholder="Tolgo le scarpe"></label>
+      <label>Risposta B<input name="o1" required maxlength="45" placeholder="Apro il frigo"></label>
+      <label>Risposta C<input name="o2" required maxlength="45" placeholder="Mi butto sul divano"></label>
+      <label>Risposta D<input name="o3" required maxlength="45" placeholder="Accendo la musica"></label>
+    </div>
+    <label class="check"><input type="radio" name="cat" value="gen" checked> Normale, per tutti</label>
+    <label class="check"><input type="radio" name="cat" value="piccanti"> Piccante 🌶️</label>
+    <label>Come vuoi essere firmato<input name="by" required maxlength="24" placeholder="@tuonome oppure Giulia da Bari"><small>Comparirà nell'app sotto la domanda. Se usi il nome del tuo profilo social, chi gioca può trovarti.</small></label>
+
+    <div class="prev" aria-live="polite">
+      <div class="by">ANTEPRIMA</div>
+      <h3 id="pt">Cosa faccio appena entro in casa?</h3>
+      <div class="by" id="pb">✍️ domanda di @tuonome</div>
+      <ol id="po"></ol>
+    </div>
+
+    <label class="check" style="margin-top:18px"><input type="checkbox" name="magg" required> Ho almeno 18 anni.</label>
+    <label class="check"><input type="checkbox" name="ok" required> La domanda l'ho inventata io. Peperino può correggerla, usarla gratis nell'app e sui suoi canali con la firma che ho scritto, oppure non usarla.</label>
+    <button class="btn" type="submit">Invia la domanda</button>
+    <p class="msg" role="status"></p>
+  </form>
+  <p class="note" style="margin-top:20px">Non chiediamo email né altri dati: salviamo solo la domanda, le risposte e la firma. Per farla togliere scrivi a <a href="mailto:ciao@peperino.app">ciao@peperino.app</a>. <a href="../privacy/">Privacy</a> · <a href="../gioca/">Gioca a Peperino</a></p>
+</main>
+<script src="../config.js"></script>
+<script type="module">
+const C = window.PEP_CONFIG || {};
+const f = document.getElementById('f'), msg = f.querySelector('.msg');
+const v = (n) => (f.elements[n]?.value || '').trim().replace(/\s+/g, ' ');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PH = ['Tolgo le scarpe', 'Apro il frigo', 'Mi butto sul divano', 'Accendo la musica'];
+function prev() {
+  document.getElementById('ct').textContent = v('t').length + '/110';
+  document.getElementById('pt').textContent = v('t') || 'Cosa faccio appena entro in casa?';
+  document.getElementById('pb').textContent = '✍️ domanda di ' + (v('by') || '@tuonome');
+  document.getElementById('po').innerHTML = [0, 1, 2, 3].map((k) => '<li><b>' + 'ABCD'[k] + '</b>' + esc(v('o' + k) || PH[k]) + '</li>').join('');
+}
+f.addEventListener('input', prev); prev();
+const BAD = /\b(cazz|figa|fica|scop|troi|puttan|frocio|negr|ricchion|pompin|stupr|pedof)/i;
+function fail(t) { msg.className = 'msg err'; msg.textContent = t; }
+f.addEventListener('submit', async (e) => {
+  e.preventDefault(); msg.className = 'msg'; msg.textContent = '';
+  if (v('sito')) return;
+  if (!f.reportValidity()) return;
+  const t = v('t'), o = [0, 1, 2, 3].map((k) => v('o' + k)), by = v('by');
+  if (t.length < 8) return fail('La domanda è troppo corta.');
+  if (new Set(o.map((x) => x.toLowerCase())).size < 4) return fail('Le quattro risposte devono essere diverse.');
+  if (by.length < 2) return fail('Scrivi come vuoi essere firmato.');
+  if (BAD.test([t, ...o, by].join(' '))) return fail('Qualche parola è troppo pesante per Peperino: prova a dirla con un doppio senso.');
+  const btn = f.querySelector('[type="submit"]'); btn.disabled = true;
+  try {
+    const b = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    const [A, F] = await Promise.all([import(b + 'firebase-app.js'), import(b + 'firebase-firestore-lite.js')]);
+    const db = F.getFirestore(A.initializeApp(C.FIREBASE, 'dom'));
+    await F.addDoc(F.collection(db, 'proposte'), { t, o, cat: f.cat.value, by, magg: true, ok: true, stato: 'attesa', at: F.serverTimestamp() });
+    f.innerHTML = '<h2 style="margin-top:0">Ricevuta, grazie! 🌶️</h2><p class="lead">La leggiamo noi, una per una. Se entra nel gioco, la trovi nell\'app con la tua firma.</p><a class="btn" href="./">Scrivine un\'altra</a> <a class="btn o" href="../gioca/">Gioca adesso</a>';
+    f.scrollIntoView({ behavior: 'smooth' });
+  } catch (x) {
+    fail('Invio non riuscito. Riprova tra poco.');
+  } finally { btn.disabled = false; }
+});
+</script>
+<p style="text-align:center;margin:30px 16px;font-size:12px;opacity:.6">© 2026 Legonz Cinema S.r.l.s. · Tutti i diritti riservati.</p>
+</body>
+</html>

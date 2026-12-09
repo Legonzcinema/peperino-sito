@@ -108,10 +108,11 @@ var I = {
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>',
   ios:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
   ad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3"/></svg>',
+  dom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M10 8.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2"/><path d="M12 14h.01"/></svg>',
   inf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M17 4l1.5 3 3 .5-2.2 2 .6 3-2.9-1.6"/></svg>',
   set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
-var TABS = [["home","Panoramica"],["inf","Influencer"],["ios","iPhone"],["ad","Sponsor"],["set","Impostazioni"]];
+var TABS = [["home","Panoramica"],["inf","Influencer"],["dom","Domande"],["ios","iPhone"],["ad","Sponsor"],["set","Impostazioni"]];
 var RATE = 0.10; /* commissione per ogni euro incassato da un cliente portato da un influencer (1 € → 0,10; offerta 3x2 da 2 € → 0,20) */
 var BONUS = [[100,5],[500,25],[1000,50]]; /* premi produzione: acquisti portati -> euro una tantum */
 function bonusOf(it){ return BONUS.filter(function(b){ return (it.sales||0) >= b[0]; }).reduce(function(a,b){ return a+b[1]; }, 0); }
@@ -151,6 +152,7 @@ function demoData(){
   var names = ["giulia.r","marco88","sara.b","luca.v","elena.m","davide.p","chiara.f","andrea.s"];
   return {quizzes:sum(q)+64, quizzes7:days.slice(7).reduce(function(a,d){return a+q[d];},0), plays:sum(p)+290, playsIos:Math.round((sum(p)+290)*0.34), sales:sum(s)+9, days:days, qDay:q, pDay:p, sDay:s,
     wait:names.map(function(n,i){ return {email:(i%3===2?"":n+"@esempio.it"), from:(i%2?"invito":"sito"), at:new Date(Date.now()-i*86400000*1.7)}; }), pepe:2840, pepeCta:611, inf:[{code:"giulia",name:"Giulia R.",handle:"@giulia.ride",paid:0,pepe:1240,quizzes:212,sales:96},{code:"marco",name:"Marco B.",handle:"@marcobattute",paid:5,pepe:880,quizzes:150,sales:71}], sponsor:{title:"StrongHer · il docufilm", sub:"Con Alessia D'Andrea", cta:"Trailer", url:"https://strongher.it", active:true},
+    prop:[{id:"p1", stato:"attesa", t:"Cosa faccio appena entro in casa?", o:["Tolgo le scarpe","Apro il frigo","Mi butto sul divano","Accendo la musica"], cat:"gen", by:"@giulia.ride", at:new Date()}],
     req:[{id:"demo1", stato:"attesa", nome:"Elena", cognome:"Marini", email:"elena.m@gmail.com", social:[{p:"Instagram",u:"https://instagram.com/elena.ride"}], follower:"12.000", msg:"Faccio video di coppia e serate tra amici.", fiscale:"privato", cf:"MRNLNE90A41H501X", iban:"IT00X0000000000000000000000", intest:"Elena Marini", via:"Via Roma 1", cap:"00100", citta:"Roma", prov:"RM"}]};
 }
 function load(){
@@ -176,12 +178,13 @@ function load(){
       F.getDocs(F.collection(db,"influencers")).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.code = d.id; return v; }); }).catch(function(){ return []; }),
       cnt(F.query(F.collection(db,"sales"), F.where("eur","==",2))),
       cnt(F.query(F.collection(db,"sales"), F.where("eur","==",3))),
-      F.getDocs(F.collection(db,"amb_requests")).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; return v; }); }).catch(function(){ return []; })
+      F.getDocs(F.collection(db,"amb_requests")).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; return v; }); }).catch(function(){ return []; }),
+      F.getDocs(F.query(F.collection(db,"proposte"), F.orderBy("at","desc"))).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; return v; }); }).catch(function(){ return []; })
     ]).then(function(r){
       var days = last14(), by = function(list, field){ var o = {}; days.forEach(function(d){ o[d] = 0; }); list.forEach(function(x){ var t = x[field] && x[field].toDate ? x[field].toDate() : null; if (t) { var k = dayKey(new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12)); if (k in o) o[k]++; } }); return o; };
       S.data = {quizzes:r[0], quizzes7:r[1], plays:r[2], playsIos:r[3], sales:r[4], days:days, qDay:by(r[5],"created"), pDay:by(r[6],"at"), sDay:by(r[7],"at"),
         wait:r[8].map(function(w){ return {email:w.email, from:w.from, at:w.at && w.at.toDate ? w.at.toDate() : null}; }), bundles:r[13], alls:r[14],
-        sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false}), pepe:r[10], pepeCta:r[11], inf:r[12], req:r[15]};
+        sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false}), pepe:r[10], pepeCta:r[11], inf:r[12], req:r[15], prop:r[16]};
       return Promise.all(S.data.inf.map(function(it){ return Promise.all([cnt(F.query(F.collection(db,"pepe"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"quizzes"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",2))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",3)))]).then(function(c){ it.pepe = c[0]; it.quizzes = c[1]; it.sales = c[2]; it.bundles = c[3]; it.alls = c[4];
         /* copia dei numeri nella scheda: l'ambasciatore li vede nella sua pagina /ambasciatori/io/ */
         return F.setDoc(F.doc(db,"influencers",it.code), {pepe:c[0], quizzes:c[1], sales:c[2], bundles:c[3], alls:c[4], statsAt:F.serverTimestamp()}, {merge:true}).catch(function(){}); }); })).then(view);
@@ -212,7 +215,7 @@ function shell(content){
 function view(){
   if (!S.user) return loginView();
   if (!S.data) return shell('<p style="color:var(--mut)">Carico i numeri…</p>');
-  ({home:vHome, inf:vInf, ios:vIos, ad:vSponsor, set:vSettings})[S.tab]();
+  ({home:vHome, inf:vInf, dom:vDom, ios:vIos, ad:vSponsor, set:vSettings})[S.tab]();
 }
 function kpi(lab, val, hint){ return '<div class="card kpi"><div class="lab">'+lab+'</div><div class="val">'+val+'</div><div class="hint">'+(hint||"&nbsp;")+'</div></div>'; }
 function vHome(){
@@ -235,6 +238,27 @@ function vHome(){
       '<div class="row between" style="font-size:14px;font-weight:700"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ok);margin-right:6px"></i>Android e PC '+(100-iosPct)+'%</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#fff;margin-right:6px"></i>iPhone '+iosPct+'%</span></div>'+
       '<p style="color:var(--mut);font-size:14px;line-height:1.5;margin:16px 0 0">'+(iosPct>=30 || waitN>=2000 ? '<b style="color:#fff">L\'app per iPhone conviene:</b> le partite da iPhone sono almeno il 30% o le prenotazioni sono tante.' : 'Regola: l\'app per iPhone conviene quando le partite da iPhone arrivano al 30% o le prenotazioni superano qualche migliaio.')+'</p></div></div>'+
     '<p style="color:var(--mut2);font-size:12px;margin-top:14px">Incassi: il netto stima la commissione di Google Play del 15%. Le cifre ufficiali sono nella Play Console.</p>');
+}
+function vDom(){
+  var P = S.data.prop || [], wait = P.filter(function(p){ return p.stato === "attesa"; }), ok = P.filter(function(p){ return p.stato === "ok"; });
+  var line = function(p){ return '["u'+p.id.slice(0,6)+'","'+(p.cat==="piccanti"?"piccanti":"gen")+'",'+JSON.stringify(p.t)+','+JSON.stringify(p.o)+',"","",'+JSON.stringify(p.by)+'],'; };
+  var card = function(p){ return '<div class="card" style="margin-top:10px"><div style="font-weight:800;font-size:17px">'+esc(p.t)+'</div>'+
+    '<div style="color:var(--mut);font-size:14px;margin:6px 0">'+p.o.map(function(o,k){ return "ABCD"[k]+') '+esc(o); }).join(" · ")+'</div>'+
+    '<div style="color:var(--mut2);font-size:13px">'+(p.cat==="piccanti"?"🌶️ piccante":"generale")+' · firma: <b>'+esc(p.by)+'</b>'+(p.at&&p.at.toDate?' · '+p.at.toDate().toLocaleDateString("it-IT"):'')+'</div>'+
+    (p.stato==="attesa" ? '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn p" data-pok="'+p.id+'" style="min-height:40px">Approva</button><button class="btn o" data-pno="'+p.id+'" style="min-height:40px">Scarta</button></div>'
+      : '<div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn o" data-pcp="'+p.id+'" style="min-height:40px">Copia riga per l\'app</button></div>')+'</div>'; };
+  shell('<h1>Domande dei follower</h1><p class="sub">Arrivano da peperino.app/domande/. Quelle approvate entrano nell\'app con la firma «✍️ domanda di …» al prossimo aggiornamento.</p>'+
+    '<div class="kpis">'+kpi("Da valutare", fmt(wait.length))+kpi("Approvate", fmt(ok.length))+kpi("Arrivate in tutto", fmt(P.length))+'</div>'+
+    '<h2 style="margin-top:20px">Da valutare</h2>'+(wait.length ? wait.map(card).join("") : '<p style="color:var(--mut)">Nessuna domanda in attesa.</p>')+
+    '<h2 style="margin-top:20px">Approvate</h2>'+(ok.length ? ok.map(card).join("") : '<p style="color:var(--mut)">Ancora nessuna.</p>'));
+  var set = function(id, st){ var p = P.filter(function(x){ return x.id === id; })[0]; if (!p) return;
+    var done = function(){ p.stato = st; toast(st==="ok"?"Approvata":"Scartata"); vDom(); };
+    if (S.demo || !online()) return done();
+    fb().then(function(x){ return x.F.updateDoc(x.F.doc(x.db,"proposte",id), {stato:st}); }).then(done).catch(function(){ toast("Salvataggio non riuscito"); }); };
+  document.querySelectorAll("[data-pok]").forEach(function(b){ b.onclick = function(){ set(b.getAttribute("data-pok"), "ok"); }; });
+  document.querySelectorAll("[data-pno]").forEach(function(b){ b.onclick = function(){ if (confirm("Scarti questa domanda?")) set(b.getAttribute("data-pno"), "no"); }; });
+  document.querySelectorAll("[data-pcp]").forEach(function(b){ b.onclick = function(){ var p = P.filter(function(x){ return x.id === b.getAttribute("data-pcp"); })[0], t = line(p);
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ toast("Riga copiata"); }).catch(function(){ prompt("Copia la riga", t); }); }; });
 }
 function vIos(){
   var W = S.data.wait, withMail = W.filter(function(w){ return w.email; }).length;

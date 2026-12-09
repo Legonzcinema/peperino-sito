@@ -65,6 +65,21 @@ service cloud.firestore {
         && request.resource.data.stato == 'attesa' && request.resource.data.at == request.time;
       allow read, update, delete: if isAdmin();
     }
+    // Domande proposte dai follower (pagina /domande): chiunque invia, solo l'admin legge e approva
+    match /proposte/{pid} {
+      allow create: if request.resource.data.keys().hasOnly(['t','o','cat','by','magg','ok','stato','at'])
+        && request.resource.data.t is string && request.resource.data.t.size() >= 8 && request.resource.data.t.size() <= 110
+        && request.resource.data.o is list && request.resource.data.o.size() == 4
+        && request.resource.data.o[0] is string && request.resource.data.o[0].size() > 0 && request.resource.data.o[0].size() <= 45
+        && request.resource.data.o[1] is string && request.resource.data.o[1].size() > 0 && request.resource.data.o[1].size() <= 45
+        && request.resource.data.o[2] is string && request.resource.data.o[2].size() > 0 && request.resource.data.o[2].size() <= 45
+        && request.resource.data.o[3] is string && request.resource.data.o[3].size() > 0 && request.resource.data.o[3].size() <= 45
+        && request.resource.data.cat in ['gen','piccanti']
+        && request.resource.data.by is string && request.resource.data.by.size() >= 2 && request.resource.data.by.size() <= 24
+        && request.resource.data.magg == true && request.resource.data.ok == true
+        && request.resource.data.stato == 'attesa' && request.resource.data.at == request.time;
+      allow read, update, delete: if isAdmin();
+    }
     match /quizzes/{qid} {
       allow get: if true;
       allow list: if isAdmin();
