@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kit ambasciatori · Peperino</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../amb.css">
+<style>
+.code{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.code label{flex:1;min-width:200px;margin:0}
+.links p{margin:10px 0 4px;word-break:break-all}
+.qr{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.qr canvas,.qr img{background:#fff;border-radius:14px;padding:10px;width:150px;height:150px}
+.txt{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;color:#E4E4EA;font-size:15px;margin:8px 0 0}
+.card+.card{margin-top:12px}
+.card h3{color:#fff;margin:0 0 4px;font-size:17px}
+.media{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.media .card{padding:10px;text-align:center}
+.media img{width:100%;border-radius:12px;display:block;aspect-ratio:9/16;object-fit:cover}
+.media a.btn{min-height:42px;font-size:14px;padding:0 14px;margin-top:10px;width:100%}
+.do li{margin:6px 0}
+.ok{color:var(--ok);font-weight:800}.no{color:var(--pink);font-weight:800}
+.empty .needcode{display:block}.needcode{display:none;color:var(--pink);font-weight:700}
+@media (max-width:700px){.media{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main class="wrap" id="w">
+  <a class="top" href="/">🌶️ peperino</a>
+  <div class="eyebrow">Kit ambasciatori</div>
+  <h1>Tutto quello che ti serve per <span class="gtext">raccontare Peperino</span></h1>
+  <p class="lead">Link con il tuo codice, QR, testi pronti da copiare, video e storie da scaricare. Scrivi il tuo codice una volta: tutti i testi qui sotto si aggiornano da soli.</p>
+
+  <div class="card code">
+    <label>Il tuo codice ambasciatore<input id="code" maxlength="24" autocomplete="off" placeholder="per esempio giulia"></label>
+    <a class="btn o" href="../io/">Non lo ricordi? Entra nella tua pagina</a>
+  </div>
+  <p class="needcode">Scrivi il tuo codice qui sopra: senza codice i link non ti fanno guadagnare.</p>
+
+  <h2>1. I tuoi link e il QR</h2>
+  <div class="card links">
+    <p><b style="color:#fff">Test «Che peperoncino sei?»</b> · il migliore per storie e TikTok<br><a id="lt" href="#"></a></p>
+    <button class="btn o" data-copy="lt">Copia</button>
+    <p style="margin-top:16px"><b style="color:#fff">Crea il tuo quiz</b> · per chi vuole giocare subito con gli amici<br><a id="la" href="#"></a></p>
+    <button class="btn o" data-copy="la">Copia</button>
+    <div class="qr"><div id="qrbox"></div><div><b style="color:#fff">QR del test</b><br><span class="note">Da mettere in un video, su un cartellone o al tavolo di una festa.</span><br><a class="btn o" id="qrdl" download="peperino-qr.png" href="#">Scarica il QR</a></div></div>
+  </div>
+
+  <h2>2. Testi pronti</h2>
+  <p class="note">Tocca «Copia» e incolla. Puoi cambiarli come vuoi, ma lascia sempre <b>ADV</b> all'inizio e il tuo link. Il messaggio privato agli amici non ne ha bisogno.</p>
+  <div id="texts"></div>
+
+  <h2>3. Video e storie da scaricare</h2>
+  <p class="note">Video verticali 9:16 già sottotitolati. Funzionano meglio se li usi come base e ci metti la tua faccia: una reazione, un duetto, un commento in sovrimpressione.</p>
+  <div class="media">
+    <div class="card"><img src="media/storia_test.jpg" alt="Storia Che peperoncino sei"><a class="btn o" href="media/storia_test.jpg" download>Storia test</a></div>
+    <div class="card"><img src="media/storia_quiz.jpg" alt="Storia Quanto mi conoscete"><a class="btn o" href="media/storia_quiz.jpg" download>Storia quiz</a></div>
+    <div class="card"><img src="media/bottiglia.jpg" alt="Video La bottiglia"><a class="btn o" href="media/bottiglia.mp4" download="peperino-bottiglia.mp4">Video «La bottiglia»</a></div>
+    <div class="card"><img src="media/spunta.jpg" alt="Video La spunta"><a class="btn o" href="media/spunta.mp4" download="peperino-spunta.mp4">Video «La spunta»</a></div>
+    <div class="card"><img src="media/tacchi.jpg" alt="Video I tacchi"><a class="btn o" href="media/tacchi.mp4" download="peperino-tacchi.mp4">Video «I tacchi»</a></div>
+    <div class="card"><img src="media/u6.jpg" alt="Video Sottovoce"><a class="btn o" href="media/u6.mp4" download="peperino-sottovoce.mp4">Video «Sottovoce»</a></div>
+    <div class="card"><img src="../../peperoncino/og/test.jpg" alt="Anteprima test" style="aspect-ratio:auto"><a class="btn o" href="../../peperoncino/og/test.jpg" download>Immagine post</a></div>
+  </div>
+  <p class="note">Nelle storie: carica l'immagine, poi aggiungi lo sticker «Link» sopra il riquadro bianco e incolla il tuo link del test.</p>
+
+  <h2>4. Cinque video da girare tu (vanno meglio di tutto)</h2>
+  <div class="card"><h3>«Ho fatto il test e…»</h3>Fai il test davanti alla camera, leggi il risultato e commentalo: «Carolina Reaper?! Io?». Chiudi con «Voi che peperoncino siete? Link in bio». 15-20 secondi.</div>
+  <div class="card"><h3>«Chi mi conosce meno?»</h3>Crei il tuo quiz, lo mandi ai tuoi amici, dopo qualche ora mostri la classifica (senza le risposte private). «Il mio migliore amico è ultimo. Ne parliamo.»</div>
+  <div class="card"><h3>Versione coppia</h3>Tu rispondi, il/la partner indovina. Riprendete la reazione alla pagella dell'intesa. Solo con il consenso di chi compare.</div>
+  <div class="card"><h3>«Indovinate il mio peperoncino»</h3>Storia con sondaggio: «Secondo voi sono Jalapeño o Habanero?». Il giorno dopo il risultato e il link.</div>
+  <div class="card"><h3>Reazione a uno spot</h3>Scarica uno dei video qui sopra e fai un duetto o una reazione: «Questa è esattamente la mia amica».</div>
+
+  <h2>5. Regole (dall'accordo)</h2>
+  <ul class="do card">
+    <li><span class="ok">Sì</span> scrivi sempre <b>ADV</b> o <b>Pubblicità</b>: all'inizio della didascalia, in sovrimpressione nei primi secondi dei video e su ogni storia.</li>
+    <li><span class="ok">Sì</span> parla a un pubblico adulto: Peperino è un gioco per maggiorenni (18+).</li>
+    <li><span class="ok">Sì</span> di' le cose come stanno: creare il quiz e rispondere è <b>gratis</b>; si pagano solo gli extra, da 1 €.</li>
+    <li><span class="no">No</span> contenuti rivolti a minorenni, né minorenni nei video.</li>
+    <li><span class="no">No</span> spam: niente link nei commenti di altri o in gruppi che lo vietano, niente messaggi in massa.</li>
+    <li><span class="no">No</span> promesse false («vinci soldi», «scopri chi ti tradisce») e niente prese in giro su aspetto, origine o orientamento.</li>
+    <li><span class="no">No</span> sponsorizzate a pagamento con il marchio Peperino, link su siti di coupon, profili che sembrino ufficiali.</li><li><span class="no">No</span> acquisti con il tuo stesso link: non danno commissione.</li>
+  </ul>
+
+  <h2>6. Se i tuoi follower ti chiedono…</h2>
+  <div class="card prose">
+    <p><b style="color:#fff">«È gratis?»</b> Sì: crei il quiz e i tuoi amici rispondono gratis. A pagamento ci sono solo gli extra, come i messaggi anonimi o chi ti conosce meno (da 1 €).</p>
+    <p><b style="color:#fff">«Serve l'app?»</b> No, si gioca anche dal link nel browser. L'app Android arriva su Google Play a breve; su iPhone si gioca dal link.</p>
+    <p><b style="color:#fff">«Gli altri vedono le mie risposte?»</b> No, le domande e le risposte restano segrete: si vede solo come è andata.</p>
+    <p><b style="color:#fff">«C'è qualcosa di volgare?»</b> No. Il peperoncino si accende solo se vuoi domande un po' più piccanti, sempre postabili.</p>
+  </div>
+  <p class="note" style="margin-top:24px">Dubbi o idee? Scrivi a <a href="mailto:ciao@peperino.app">ciao@peperino.app</a> · <a href="../accordo.html">Accordo ambasciatori</a> · <a href="../io/">La tua pagina</a></p>
+</main>
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  var K = 'pep_amb_code', inp = document.getElementById('code'), w = document.getElementById('w');
+  var TEXTS = [
+    ['Storia Instagram (sticker link)', 'ADV · Ho appena scoperto che peperoncino sono 🌶️\nVoi? 6 domande, 1 minuto 👇\n{LT}'],
+    ['Post o reel Instagram', 'ADV · Ok, sono un ______ 🌶️ e ci sta tutto.\nIl test si chiama «Che peperoncino sei?» ed è di Peperino, il quiz in cui rispondi su di te e i tuoi amici devono indovinare. Spoiler: chi pensavi ti conoscesse meglio sbaglia tutto 😅\nLink in bio (o qui: {LT})\n#peperino #chepeperoncinosei #quiztraamici'],
+    ['TikTok', 'ADV · Chi dei tuoi amici ti conosce davvero? 👀🌶️ Fai il test, poi il quiz con il gruppo. Link in bio #peperino #quiz #amici'],
+    ['Bio (link in bio)', '🌶️ Che peperoncino sei? 👉 {LT}'],
+    ['Messaggio per i tuoi amici (WhatsApp)', 'Ho fatto il mio quiz su Peperino 🌶️ 12 domande su di me: vediamo chi mi conosce davvero. Chi arriva ultimo offre 😄\n{LA}'],
+    ['Coppia', 'ADV · Abbiamo fatto il quiz di coppia su Peperino 💞 Io rispondo, lui/lei indovina. Il verdetto? Ne parliamo… Provatelo anche voi 👉 {LA}']
+  ];
+  function get() { try { return (new URLSearchParams(location.search).get('c') || localStorage.getItem(K) || '').toLowerCase().replace(/[^a-z0-9_-]/g, ''); } catch (e) { return ''; } }
+  function render() {
+    var c = inp.value.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+    try { if (c) localStorage.setItem(K, c); } catch (e) {}
+    w.classList.toggle('empty', !c);
+    var suf = c ? '?ref=' + c : '', lt = 'https://peperino.app/peperoncino/' + suf, la = 'https://peperino.app/gioca/' + suf;
+    var a1 = document.getElementById('lt'), a2 = document.getElementById('la');
+    a1.textContent = a1.href = lt; a2.textContent = a2.href = la;
+    var box = document.getElementById('texts'); box.innerHTML = '';
+    TEXTS.forEach(function (t, i) {
+      var d = document.createElement('div'); d.className = 'card';
+      var body = t[1].replace(/\{LT\}/g, lt).replace(/\{LA\}/g, la);
+      d.innerHTML = '<h3></h3><div class="txt" id="t' + i + '"></div><button class="btn o" data-copy="t' + i + '">Copia</button>';
+      d.querySelector('h3').textContent = t[0]; d.querySelector('.txt').textContent = body; box.appendChild(d);
+    });
+    if (window.qrcode) {
+      var q = qrcode(0, 'M'); q.addData(lt); q.make();
+      var src = q.createDataURL(10, 2); document.getElementById('qrbox').innerHTML = '<img alt="QR" src="' + src + '">';
+      var dl = document.getElementById('qrdl'); dl.href = src; dl.download = 'peperino-qr' + (c ? '-' + c : '') + '.png';
+    }
+  }
+  inp.value = get(); inp.addEventListener('input', render); render();
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]'); if (!b) return;
+    var t = document.getElementById(b.dataset.copy).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Copiato!'; setTimeout(function () { b.textContent = 'Copia'; }, 1500); }).catch(function () { prompt('Copia il testo', t); });
+  });
+})();
+</script>
+<p style="text-align:center;margin:30px 16px;font-size:12px;opacity:.6">© 2026 Legonz Cinema S.r.l.s. · Tutti i diritti riservati.</p>
+</body>
+</html>
