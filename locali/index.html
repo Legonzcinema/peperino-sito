@@ -21,16 +21,19 @@ body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI'
 .btn{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:999px;padding:13px 22px;cursor:pointer}
 .btn.p{background:#E8155F;color:#fff}.btn.w{background:#fff;color:#0A0A0C;border:1.5px solid #d9cfd5}
 .sheet{width:210mm;height:297mm;margin:0 auto 30px;background:#fff;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;box-shadow:0 4px 30px rgba(0,0,0,.12)}
-.card{border:0.3mm dashed #c9c0c5;padding:8mm 8mm 7mm;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;left:50%;top:38mm;width:90mm;height:90mm;margin-left:-45mm;border-radius:50%;background:radial-gradient(circle,rgba(232,21,95,.13) 0%,rgba(232,21,95,0) 70%)}
+.card{border:0.3mm dashed #c9c0c5;padding:6mm 6mm 5mm;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
 .brand{font-weight:800;font-size:11pt;letter-spacing:.12em;color:#E8155F;position:relative}
 .loc{font-weight:700;font-size:10pt;color:#555;margin-top:1.5mm;position:relative;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tit{font-weight:800;font-size:21pt;line-height:1.05;margin:4mm 0 2.5mm;position:relative}
+.tit{font-weight:800;font-size:19pt;line-height:1.05;margin:2.5mm 0 2.5mm;position:relative}
+.pic{position:relative;width:84mm;margin:0 0 2.5mm;border-radius:3mm;overflow:hidden}
+.pic img{display:block;width:100%;height:auto}
+.pic .qrin{position:absolute;left:34.95%;top:47.85%;width:31.16%;height:35.41%;background:#fff}
+.pic .qrin svg{width:100%;height:100%;display:block}
 .tit span{color:#E8155F}
 .sub{font-weight:600;font-size:10pt;color:#333;line-height:1.35;position:relative}
 .qr{width:44mm;height:44mm;margin:5mm 0 4mm;position:relative;background:#fff;padding:1.5mm;border-radius:3mm;border:0.6mm solid #0A0A0C}
 .qr svg{width:100%;height:100%;display:block}
-.steps{font-size:8.6pt;line-height:1.45;color:#222;text-align:left;position:relative;margin:0;padding:0;list-style:none;width:100%}
+.steps{font-size:8.6pt;line-height:1.45;color:#222;text-align:left;position:relative;margin:2.5mm 0 0;padding:0;list-style:none;width:100%}
 .steps li{display:flex;gap:2mm;margin-bottom:.8mm}
 .steps b{color:#E8155F;min-width:3.5mm}
 .tag{margin-top:auto;font-size:8.2pt;font-weight:700;color:#444;position:relative;line-height:1.35}
@@ -64,7 +67,7 @@ body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI'
   var fN = document.getElementById("fN"), fI = document.getElementById("fI");
   fN.value = P.get("n") || ""; fI.value = P.get("ig") || "";
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
-  function qrSvg(){ try { var q = qrcode(0, "M"); q.addData(link); q.make(); return q.createSvgTag({cellSize:4, margin:0, scalable:true}); } catch(e){ return ""; } }
+  function qrSvg(){ try { var q = qrcode(0, "M"); q.addData(link); q.make(); return q.createSvgTag({cellSize:4, margin:2, scalable:true}); } catch(e){ return ""; } }
   function build(){
     var n = fN.value.trim(), ig = fI.value.trim().replace(/^@?/, "@"), qr = qrSvg();
     if (ig === "@") ig = "";
@@ -72,9 +75,9 @@ body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI'
     var card = '<div class="card">' +
       '<div class="brand">PEPERINO 🌶</div>' +
       (n ? '<div class="loc">' + esc(n) + ' presenta</div>' : '<div class="loc">&nbsp;</div>') +
-      '<div class="tit">Il quiz<br>del <span>cenone</span></div>' +
-      '<div class="sub">Chi conosce meglio chi,<br>a questo tavolo?</div>' +
-      '<div class="qr">' + qr + '</div>' +
+      '<div class="tit">Il quiz del <span>cenone</span></div>' +
+      '<div class="pic"><img src="/locali/personaggi.jpg" alt=""><div class="qrin">' + qr + '</div></div>' +
+      '<div class="sub">Chi conosce meglio chi, a questo tavolo?</div>' +
       '<ul class="steps"><li><b>1</b><span>Inquadra il QR con la fotocamera</span></li><li><b>2</b><span>Uno risponde a 12 domande su di sé</span></li><li><b>3</b><span>Gli altri indovinano: la classifica dice chi ti conosce davvero</span></li></ul>' +
       '<div class="tag">' + tagLine + '</div>' +
       '<div class="mini">Gratis, dal telefono · le domande piccanti solo se accendi il peperoncino · peperino.app</div>' +
