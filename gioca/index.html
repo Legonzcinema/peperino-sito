@@ -623,6 +623,54 @@ function sharePagella(me, other, p, cross){
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "pagella-peperino.png"; document.body.appendChild(a); a.click(); a.remove(); toast("Pagella salvata: pubblicala nelle storie");
   }, "image/png");
 }
+/* ---- Storie Instagram (11/12/2026): cartoline 1080x1920 con QR ---- */
+function storyBase(){
+  var c = document.createElement("canvas"); c.width = 1080; c.height = 1920; var x = c.getContext("2d");
+  x.fillStyle = "#0A0A0C"; x.fillRect(0, 0, 1080, 1920);
+  var g = x.createRadialGradient(540, 760, 40, 540, 760, 820); g.addColorStop(0, "rgba(232,21,95,.85)"); g.addColorStop(.55, "rgba(155,27,212,.35)"); g.addColorStop(1, "rgba(10,10,12,0)"); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  x.textAlign = "center"; x.fillStyle = "#fff"; x.font = "800 52px system-ui,sans-serif"; x.fillText("PEPERINO 🌶", 540, 190);
+  return {c:c, x:x};
+}
+function drawQR(x, link, cx, y, size){
+  try {
+    var q = qrcode(0, "M"); q.addData(link); q.make();
+    var n = q.getModuleCount(), m = 3, cell = size/(n+m*2), x0 = cx-size/2;
+    x.fillStyle = "#fff"; x.fillRect(x0, y, size, size); x.fillStyle = "#0A0A0C";
+    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (q.isDark(r, k)) x.fillRect(Math.floor(x0+(k+m)*cell), Math.floor(y+(r+m)*cell), Math.ceil(cell), Math.ceil(cell));
+    return true;
+  } catch(e){ return false; }
+}
+function inviteStoryCanvas(name, link){
+  var b = storyBase(), x = b.x;
+  x.fillStyle = "rgba(255,255,255,.75)"; fitText(x, "IL QUIZ DI "+String(name).toUpperCase(), 960, 44, 700); x.fillText("IL QUIZ DI "+String(name).toUpperCase(), 540, 290);
+  x.fillStyle = "#fff"; x.font = "900 128px system-ui,sans-serif"; x.fillText("Quanto mi", 540, 560); x.fillText("conosci", 540, 700); x.fillText("davvero?", 540, 840);
+  x.fillStyle = "#FFD6E5"; x.font = "700 50px system-ui,sans-serif"; x.fillText("12 domande su di me.", 540, 980); x.fillText("Alcune piccanti 🌶", 540, 1050);
+  var ok = drawQR(x, link, 540, 1150, 420);
+  x.fillStyle = "rgba(255,255,255,.85)"; x.font = "600 42px system-ui,sans-serif";
+  x.fillText(ok ? "Inquadra il codice o tocca il link 👇" : "Tocca il link 👇", 540, ok ? 1650 : 1300);
+  x.fillStyle = "rgba(255,255,255,.6)"; x.font = "600 36px system-ui,sans-serif"; x.fillText("peperino.app", 540, 1820);
+  return b.c;
+}
+function verdictStoryCanvas(name, score, title){
+  var b = storyBase(), x = b.x, link = "https://peperino.app/gioca/?ref=storia-voto";
+  x.fillStyle = "rgba(255,255,255,.75)"; fitText(x, "HO FATTO IL QUIZ DI "+String(name).toUpperCase(), 960, 44, 700); x.fillText("HO FATTO IL QUIZ DI "+String(name).toUpperCase(), 540, 290);
+  x.fillStyle = "#fff"; x.font = "900 300px system-ui,sans-serif"; x.fillText(score+"/12", 540, 700);
+  x.fillStyle = "#FFD6E5"; fitText(x, "«"+title+"»", 980, 84, 800); x.fillText("«"+title+"»", 540, 860);
+  x.fillStyle = "#fff"; x.font = "800 64px system-ui,sans-serif"; x.fillText("E i tuoi amici,", 540, 1040); x.fillText("quanto ti conoscono?", 540, 1120);
+  var ok = drawQR(x, link, 540, 1210, 380);
+  x.fillStyle = "rgba(255,255,255,.85)"; x.font = "600 42px system-ui,sans-serif";
+  x.fillText("Crea il tuo quiz gratis su peperino.app", 540, ok ? 1680 : 1300);
+  return b.c;
+}
+function shareStory(c, text, link, fname){
+  try { navigator.clipboard.writeText(link).catch(function(){}); } catch(e){}
+  var tip = "Link copiato: nella storia aggiungi l'adesivo «Link» e incollalo";
+  c.toBlob(function(blob){
+    var f = null; try { f = new File([blob], fname, {type:"image/png"}); } catch(e){}
+    if (f && navigator.canShare && navigator.canShare({files:[f]})) { toast(tip); navigator.share({files:[f], text:text}).catch(function(){}); return; }
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); toast("Storia salvata. "+tip);
+  }, "image/png");
+}
 function shareLinkFor(quiz, inv){ var l = appBase()+"#/g/"+quizKeyFor(quiz); if (inv) l += "/i/"+inv.id+"/"+encodeURIComponent(inv.name); return l; }
 function playedInvite(plays, inv){ return plays.some(function(p){ return p.inv === inv.id || (!p.inv && same(p.name, inv.name)); }); }
 
@@ -865,6 +913,7 @@ function screenShare(id){
     '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:17px">'+(duo?'Invita la persona':'Inviti con il nome')+'</span><span class="small mut" style="font-size:13px">'+(duo?'Un invito personale, con il suo nome già scritto.':'Un invito personale per ognuno, con il nome già scritto. E vedi chi manca.')+'</span>'+
       ((duo && inv.length) ? '' : '<div class="row" style="gap:8px"><input class="field" id="sName" maxlength="24" placeholder="'+(duo?'Il suo nome':'Nome dell\'amico')+'" style="padding:13px 16px"><button class="btn w s" id="sAdd">Aggiungi</button></div>')+
       (inv.length ? '<div class="list">'+invHtml+'</div>' : '')+'</div>'+
+    '<div class="card col" style="gap:10px;border:1px solid rgba(232,21,95,.6)"><span style="font-weight:800;font-size:17px">Nelle tue storie Instagram</span><span class="small mut" style="font-size:13px">Una storia pronta con il tuo quiz: chi la vede gioca. Il link si copia da solo: aggiungi l\'adesivo «Link» e incollalo.</span><button class="btn p" id="sStory">Crea la storia</button></div>'+
     '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:17px">QR a tavola</span><span class="small mut" style="font-size:13px">Siete insieme? Mostra il codice: lo inquadrano con la fotocamera e giocano subito.</span><button class="btn o" id="sQr">Mostra il codice QR</button></div>'+
     '<div class="row" style="gap:8px"><input class="field" id="sLink" readonly value="'+esc(link)+'" aria-label="Link del quiz" style="font-size:13px;padding:14px"><button class="btn w s" id="sCopy">Copia</button></div>'+
     '<div class="col" style="gap:8px"><a class="btn w" href="#/risultati/'+esc(id)+'">Vai ai tuoi risultati</a><p class="small mut center" style="line-height:1.45;margin:0">Da ora le domande restano segrete anche per te.</p></div>'+
@@ -875,6 +924,7 @@ function screenShare(id){
     $("sCopy").onclick = function(){ copyText(link); };
     $("sLink").onclick = function(){ this.select(); };
     $("sQr").onclick = function(){ showQR(link, quiz.creator); };
+    $("sStory").onclick = function(){ shareStory(inviteStoryCanvas(quiz.creator, link), "Quanto mi conosci davvero? "+link, link, "quiz-peperino.png"); };
   });
 }
 function showQR(link, name){
@@ -1001,10 +1051,11 @@ function playStep(){
       (quiz.source === "link" ? '' : '<div class="li"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7CD992" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6L9 17l-5-5"/></svg><span class="small" style="font-size:13.5px;line-height:1.4">Il tuo risultato è già arrivato a <b>'+esc(N)+'</b>: lo vede nella sua app, in «I tuoi quiz».</span></div>')+
       sendBack+(quiz.rev && DB.localQuiz(quiz.rev) ? '<div id="pCross"></div>' : '')+
       (quiz.size === "due" && !quiz.rev ? '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">Vuoi la rivincita?</span><span class="small mut" style="font-size:13px;line-height:1.45">Ora tocca a te: rispondi su di te e sfida '+esc(N)+'. Scoprirete chi conosce meglio l\'altro.</span><a class="btn w" href="'+esc(revengeLink(quiz, N, P.name))+'">Crea la rivincita</a></div>' : '')+
-      '<div class="row" style="gap:10px"><a class="btn p" target="_blank" rel="noopener" href="'+esc(waLink(shareMsg))+'" style="flex:1.3">Condividi</a><a class="btn w" href="#/" style="flex:1">Crea il tuo</a></div>'+
+      '<button class="btn p" id="pStory">Metti il tuo voto nelle storie</button>'+
+      '<div class="row" style="gap:10px"><a class="btn w" target="_blank" rel="noopener" href="'+esc(waLink(shareMsg))+'" style="flex:1.3">Condividi</a><a class="btn o" href="#/" style="flex:1">Crea il tuo</a></div>'+
       webNudge("verdict")+
       '<div class="mt-auto">'+sponsorCard()+'</div>'+
-    '</div>', function(){ wireSponsor(); if ($("pCross")) fillCross(quiz, r.score); });
+    '</div>', function(){ wireSponsor(); if ($("pCross")) fillCross(quiz, r.score); $("pStory").onclick = function(){ shareStory(verdictStoryCanvas(N, r.score, title), "Ho fatto "+r.score+"/12 nel quiz di "+N+" su Peperino! E tu? https://peperino.app/gioca/?ref=storia-voto", "https://peperino.app/gioca/?ref=storia-voto", "voto-peperino.png"); }; });
   }
 }
 function fillCross(quiz, myScore){
