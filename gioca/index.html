@@ -770,7 +770,7 @@ function ageGate(next){
   '<div style="width:96px;height:96px;border-radius:28px;background:#0d0b12;border:1px solid var(--line);padding:14px;align-self:center">'+KEY("grad")+'</div>'+
   '<h1 class="center">peperino</h1><p class="center" style="margin-top:-12px;font-weight:700"><span class="gtext">Quanto ti conoscono davvero?</span></p>'+
   '<p class="mut center" style="font-size:15px;line-height:1.5">Dolci bugie e scomode verità: metti alla prova chi dice di conoscerti.</p><p class="mut center small" style="margin-top:-10px">Per giocare conferma la tua età.</p>'+
-  '<button class="btn p" id="ageYes">Ho almeno 18 anni</button><button class="link" id="ageNo">Ho meno di 18 anni</button><a class="link small" href="#/info">Privacy e regole</a></div>', function(){
+  '<button class="btn p" id="ageYes">Ho almeno 18 anni · Gioca gratis</button><button class="link" id="ageNo">Ho meno di 18 anni</button><a class="link small" href="#/info">Privacy e regole</a></div>', function(){
     $("ageYes").onclick = function(){ lsSet("pc_age", true); next(); };
     $("ageNo").onclick = function(){ render('<div class="screen" style="justify-content:center"><h2 class="center">Ci vediamo più avanti</h2><p class="mut center">Peperino è riservato ai maggiorenni.</p></div>'); };
   });
