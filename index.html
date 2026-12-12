@@ -151,13 +151,22 @@ details{background:var(--s1);border:1px solid var(--line);border-radius:22px;pad
 }
 @media (max-width:480px){ .navlinks{gap:14px} .btn{width:100%} .ctas .store{width:100%;justify-content:center} .bubble{font-size:13px} }
 .pep-trust{display:block;padding:7px 12px;font-size:11.5px;font-weight:600;color:#C9C9D1;background:linear-gradient(90deg,rgba(199,181,255,.13),rgba(255,217,102,.10));border-bottom:1px solid rgba(255,255,255,.06);text-align:center;line-height:1.35;text-decoration:none;position:relative;z-index:5}.pep-trust b{color:#fff;font-weight:800}.pep-trust i{font-style:normal;opacity:.45}.pep-trust svg{vertical-align:-1px;margin-right:5px}.pep-trust span{white-space:nowrap}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:34px;margin-top:30px}
+.vids figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+.vids .phone{width:100%}.vids figure:nth-child(1) .phone{transform:rotate(-2deg)}.vids figure:nth-child(2) .phone{transform:rotate(2deg)}
+.vids video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;background:#0A0A0C}
+.vids figcaption{font-size:18px;text-align:center}
+.navlinks a.amb{font-weight:700;font-size:14px;color:#fff;background:#18181D;border:1px solid #2E2E36;border-radius:999px;padding:7px 13px;text-decoration:none;white-space:nowrap}
+@media (max-width:900px){.vids{grid-template-columns:minmax(0,280px);gap:30px}.vids .phone{transform:none!important;max-width:none}}
+.ambcta{height:auto;min-height:48px;padding:12px 20px;white-space:normal;line-height:1.3}
+@media (max-width:480px){.navlinks{gap:8px}.navlinks a.amb{font-size:12px;padding:6px 10px}.navlinks a.amb .lg{display:none}.navlinks .btn.s{width:auto;padding:0 14px}}
 </style>
 </head>
 <body>
 <a class="pep-trust" href="#faq"><span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7B5FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Gratis e senza iscrizione</b></span> <i>·</i> <span>paghi solo se vuoi</span> <i>·</i> <span>privacy protetta</span></a>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="Peperino"><svg id="logoNav" aria-hidden="true"></svg>peperino</a>
-  <div class="navlinks"><a class="hide" href="#come">Come si gioca</a><a class="hide" href="#faq">Domande</a><a class="btn p s" href="gioca/index.html">Gioca ora</a></div>
+  <div class="navlinks"><a class="hide" href="#come">Come si gioca</a><a class="hide" href="#video">Video</a><a class="amb" href="ambasciatori/">🌶️ <span class="lg">Diventa </span>ambasciatore</a><a class="btn p s" href="gioca/index.html">Gioca ora</a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -186,6 +195,18 @@ details{background:var(--s1);border:1px solid var(--line);border-radius:22px;pad
       <figure><div class="phone s"><img src="img/05_question.jpg" alt="Una domanda" loading="lazy"></div><figcaption><b>2</b>Gli amici indovinano</figcaption></figure>
       <figure><div class="phone s"><img src="img/07_results.jpg" alt="I risultati" loading="lazy"></div><figcaption><b>3</b>Scopri chi ti conosce</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section id="video" style="padding-top:20px">
+  <div class="wrap">
+    <h2 class="center">Te lo spiegano loro</h2>
+    <p class="center tiny" style="margin:-6px 0 0">Alza il volume e premi play</p>
+    <div class="vids">
+      <figure><div class="phone s"><video src="img/giulia-spiega.mp4" poster="img/giulia-spiega.jpg" controls playsinline preload="none"></video></div><figcaption>Giulia ti racconta Peperino</figcaption></figure>
+      <figure><div class="phone s"><video src="img/chiara-tre-passi.mp4" poster="img/chiara-tre-passi.jpg" controls playsinline preload="none"></video></div><figcaption>Chiara: Peperino in tre passi</figcaption></figure>
+    </div>
+    <p class="center" style="margin-top:28px"><a class="btn o ambcta" href="ambasciatori/">🌶️ Vuoi spiegarlo anche tu? Diventa ambasciatore</a></p>
   </div>
 </section>
 
