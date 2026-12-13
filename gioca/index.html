@@ -557,8 +557,8 @@ var DB = {
     if (quiz.source === "online") return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "quizzes", quiz.id, "plays"), {name:name, answers:answers, score:score, inv:inv||"", gn:gn||"", tm:tm, ch:ch, os:devOS(), at:F.serverTimestamp()}); }).then(function(){ return {score:score, correct:correct}; });
     return Promise.resolve({score:score, correct:correct});
   },
-  submitMessage: function(quiz, text, bonusQ){
-    var extra = bonusQ ? {k:"bonus", q:String(bonusQ).slice(0,140)} : {};
+  submitMessage: function(quiz, text, bonusQ, more){
+    var extra = bonusQ ? {k:"bonus", q:String(bonusQ).slice(0,140)} : (more || {});
     if (quiz.source === "online") return fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "quizzes", quiz.id, "messages"), Object.assign({body:text, at:F.serverTimestamp()}, extra)); });
     var m = lsGet("pc_msgs_"+quiz.id, []); m.push(Object.assign({body:text, at:Date.now()}, extra)); lsSet("pc_msgs_"+quiz.id, m); return Promise.resolve();
   },
@@ -570,7 +570,7 @@ var DB = {
     if (!online()) return Promise.resolve({quiz:quiz, plays:lp, messages:lm});
     return fb().then(function(x){ var F = x.F; return Promise.all([F.getDocs(F.collection(x.db, "quizzes", id, "plays")), F.getDocs(F.collection(x.db, "quizzes", id, "messages"))]); }).then(function(r){
       var plays = r[0].docs.map(function(d){ var v = d.data(); return {name:v.name, answers:v.answers, score:v.score, inv:v.inv||"", gn:v.gn||"", tm:v.tm||[], ch:v.ch||[], at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
-      var msgs = r[1].docs.map(function(d){ var v = d.data(); return {body:v.body, k:v.k||"", q:v.q||"", at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
+      var msgs = r[1].docs.map(function(d){ var v = d.data(); return {body:v.body, k:v.k||"", q:v.q||"", a:v.a||"", v:v.v||"", at:v.at && v.at.toMillis ? v.at.toMillis() : Date.now()}; });
       return {quiz:quiz, plays:plays.concat(lp), messages:msgs.concat(lm)};
     }).catch(function(){ return {quiz:quiz, plays:lp, messages:lm, offline:true}; });
   },
@@ -598,6 +598,7 @@ function savePlayed(id, rec){ var m = lsGet("pc_played", {}); m[id] = rec; lsSet
 function pct(score){ return Math.round(score/12*100); }
 function intesaTitle(p){ return p>=92?"Anime gemelle":p>=75?"Complici di ferro":p>=58?"Coinquilini dell'anima":p>=40?"Amici a metà strada":p>=20?"Sconosciuti con le chiavi di casa":"Perfetti sconosciuti"; }
 function isBonus(m){ return m && m.k === "bonus"; }
+function isSecretM(m){ return m && m.k === "segreto"; }
 function revengeLink(quiz, from, to){ return appBase()+"#/rivincita/"+enc({r:quiz.id, n:from, p:to||"", m:quiz.mode}); }
 function crossHtml(nameOther, theyKnowMe, iKnowThem){
   var a = pct(theyKnowMe), b = pct(iKnowThem), avg = Math.round((a+b)/2);
@@ -1021,6 +1022,7 @@ function betOutcome(id, plays, quiz){
 function betCard(id, quiz, plays){
   if (!quiz || quiz.size === "due") return "";
   var o = betOutcome(id, plays, quiz);
+  if (!o && plays.length) return "";
   if (!o) return '<a class="card col" href="#/scommessa/'+esc(id)+'" style="gap:8px;text-decoration:none;color:inherit;border:1px solid rgba(199,181,255,.55)"><span class="row between"><span style="font-weight:800;font-size:19px">🎲 Scommetti sui tuoi amici</span><span class="status st-done">Gratis</span></span><span class="mut" style="font-size:15px;line-height:1.45">Mentre aspetti: indovina chi vince, chi arriva ultimo e su quale domanda sbaglia ognuno. Se vuoi, aggiungi una penitenza per chi arriva ultimo.</span><span class="btn w" style="margin-top:4px">Fai la tua scommessa</span></a>';
   var locked = plays.length > 0, g = o.guess;
   var gHtml = g ? '<div class="col" style="gap:2px"><span style="font-weight:700">🎯 Cosa sbagliano</span><span class="small" style="font-size:13px;color:'+(g.done ? (g.won ? '#7CD992' : '#FF8FA3') : 'var(--mut2)')+'">'+(g.done ? 'Hai indovinato '+g.won+' '+(g.won === 1 ? 'previsione' : 'previsioni')+' su '+g.done+(g.done < g.n ? ' · '+(g.n-g.done)+' in attesa' : '') : '⏳ Nessuno di loro ha ancora giocato')+'</span>'+
@@ -1166,13 +1168,37 @@ function playStep(){
       '<div class="col mt-auto" style="gap:4px"><button class="btn p" id="mSend">'+(quiz.size==="due"?'Invia':'Invia in anonimo')+'</button><button class="link" id="mSkip">Salta e vedi il verdetto</button></div>'+
     '</div>', function(){
       each("[data-s]", function(b){ b.onclick = function(){ var t = $("mText"); t.value = b.getAttribute("data-s"); t.focus(); }; });
-      $("mSkip").onclick = function(){ P.step = "submit"; playStep(); };
+      $("mSkip").onclick = function(){ P.step = quiz.size==="due" ? "submit" : "sec"; playStep(); };
       $("mSend").onclick = function(){
         var t = $("mText").value.trim();
         if (t.length < 3) { toast("Scrivi qualcosa, oppure salta"); return; }
         if (isOffensive(t)) { kindBlock(); return; }
         $("mSend").disabled = true;
-        DB.submitMessage(quiz, t).then(function(){ toast(quiz.size==="due"?"Messaggio segreto inviato":"Messaggio inviato in anonimo"); P.step = "submit"; playStep(); }).catch(function(){ toast("Invio non riuscito, riprova"); $("mSend").disabled = false; });
+        DB.submitMessage(quiz, t).then(function(){ toast(quiz.size==="due"?"Messaggio segreto inviato":"Messaggio inviato in anonimo"); P.step = quiz.size==="due" ? "submit" : "sec"; playStep(); }).catch(function(){ toast("Invio non riuscito, riprova"); $("mSend").disabled = false; });
+      };
+    });
+    return;
+  }
+  if (P.step === "sec") {
+    render('<div class="screen">'+glow("right:-80px;top:40px;width:280px;height:280px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.55")+
+      '<header class="row between"><span style="width:44px"></span><span class="small mut" style="font-weight:700;font-size:13px">Facoltativo</span><span style="width:44px"></span></header>'+
+      '<span class="badge" style="background:#fff;color:#0A0A0C">🤫 SEGRETO INCONFESSABILE</span>'+
+      '<h1 style="font-size:31px">Una cosa che sai di '+esc(N)+'</h1>'+
+      '<p class="mut" style="font-size:15px;line-height:1.45">Qualcosa che '+esc(N)+' crede che nessuno sappia. Meglio se fa sorridere.</p>'+
+      '<div style="border-radius:18px;padding:12px 14px;background:rgba(232,21,95,.14);border:1px solid rgba(232,21,95,.55);font-size:14px;line-height:1.45"><b>Attenzione: questo non è anonimo come il messaggio.</b> '+esc(N)+' proverà a indovinare chi l\'ha scritto e potrebbe scoprire che sei tu.</div>'+
+      '<label class="sr" for="sText">Il segreto</label><textarea class="field" id="sText" maxlength="300" placeholder="So che…"></textarea>'+
+      '<div class="row" style="flex-wrap:wrap;gap:8px"><button class="chip" data-s="So che di nascosto ">Una cosa di nascosto</button><button class="chip" data-s="So chi ti piaceva quando ">Una vecchia cotta</button><button class="chip" data-s="So che hai paura di ">Una paura</button></div>'+
+      '<div class="li"><span style="font-size:20px">🛡️</span><span class="small mut" style="font-size:13px;line-height:1.4">Niente salute, soldi, relazioni private o cose che possono ferire: solo segreti simpatici. Lo legge solo '+esc(N)+'.</span></div>'+
+      '<div class="col mt-auto" style="gap:4px"><button class="btn p" id="sSend">Invia, accetto di poter essere scoperto</button><button class="link" id="sSkip">Salta e vedi il verdetto</button></div>'+
+    '</div>', function(){
+      each("[data-s]", function(b){ b.onclick = function(){ var t = $("sText"); t.value = b.getAttribute("data-s"); t.focus(); }; });
+      $("sSkip").onclick = function(){ P.step = "submit"; playStep(); };
+      $("sSend").onclick = function(){
+        var t = $("sText").value.trim();
+        if (t.length < 3) { toast("Scrivi il segreto, oppure salta"); return; }
+        if (isOffensive(t)) { kindBlock(); return; }
+        $("sSend").disabled = true;
+        DB.submitMessage(quiz, t, null, {k:"segreto", a:String(P.name||"").slice(0,24), v:P.inv ? P.inv.id : ""}).then(function(){ toast("Segreto inviato 🤫"); P.step = "submit"; playStep(); }).catch(function(){ toast("Invio non riuscito, riprova"); $("sSend").disabled = false; });
       };
     });
     return;
@@ -1374,7 +1400,7 @@ function drawResults(){
   if (!plays.length) return render('<div class="screen">'+head+pushCard()+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+(duo?'':betCard(id, quiz, plays))+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a>'+sponsorCard()+'</div>', function(){ wireSponsor(); });
   var best = plays[0], sections = "";
   var free = '<div style="position:relative;border-radius:30px;background:var(--g2);color:#0A0A0C;padding:18px;display:flex;align-items:center;gap:14px;overflow:hidden"><span class="avatar" style="width:64px;height:64px;font-size:26px;background:#0A0A0C;color:#fff;transform:rotate(-6deg)">'+initial(best.name)+'</span><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">SVELATO GRATIS</span><span style="font-weight:800;font-size:22px">'+esc(best.name)+'</span><span style="font-size:13px;font-weight:600">'+esc(titleFor(best.score, best.gn))+(duo?'':' · ti conosce meglio di tutti')+'</span></span><span style="font-weight:800;font-size:22px">'+best.score+'/12</span></div>';
-  var secretMsgs = R.messages.filter(function(m){ return !isBonus(m) && !isOffensive(m.body); }), bonusAns = R.messages.filter(isBonus);
+  var secretMsgs = R.messages.filter(function(m){ return !isBonus(m) && !isSecretM(m) && !isOffensive(m.body); }), bonusAns = R.messages.filter(isBonus);
   var mineOnRev = duo && quiz.rev ? myPlayed(quiz.rev) : null;
   if (duo) {
     if (U.wrong) { var wr = quiz.q.map(function(x, i){ return {x:x, i:i}; }).filter(function(o){ return best.answers[o.i] !== o.x.c; });
@@ -1417,13 +1443,13 @@ function drawResults(){
   var allKeys = duo ? DUO_KEYS : ["board","least","wrong","esit","msgs","portrait"], allN = allKeys.filter(function(k){ return !U[k] && (k !== "cross" || mineOnRev) && (k !== "msgs" || (!duo && quiz.msg !== false)); }).length;
   var lockHtml = lockItems.length ? '<div class="row between"><span style="font-weight:800;font-size:18px">Ancora '+lockItems.length+' verità</span><span class="mut small" style="font-size:13px">bloccate</span></div><div class="lock">'+lockItems.map(function(x){ return '<button class="lockitem" data-lock="'+x[0]+'" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0"><div class="lockbox"><span class="blob" style="background:'+x[2]+'"></span><span class="pad">'+LOCK+'</span></div><span>'+x[1]+'</span><span style="font-size:11px;color:var(--mut)">1 €</span></button>'; }).join("")+'</div>'+
     gold+'<button class="btn p" id="uAll">'+(allN>=4?'Svela tutte e '+allN+' · 3 €':(allN>=2?'Svela tutte e '+allN+' · 2 €':'Svela l\'ultima · 1 €'))+'</button><p class="small mut center" style="margin:-4px 0 0">Tocca una verità per svelare solo quella a 1 €. Tre a 2 €.</p>'+(CONFIG.TEST_MODE?'<button class="btn o" id="uAd">'+PLAY+' Guarda un breve video e svelane una</button>':'') : "";
-  var msgs = R.messages.filter(function(m){ return !isBonus(m); }).length;
-  render('<div class="screen">'+head+free+(duo?'':betCard(id, quiz, plays))+teaser+sections+lockHtml+missingBlock(id, quiz, plays)+
+  var msgs = R.messages.filter(function(m){ return !isBonus(m) && !isSecretM(m); }).length;
+  render('<div class="screen">'+head+free+(duo?'':betCard(id, quiz, plays))+(duo?'':secretsBlock(id, R, plays))+teaser+sections+lockHtml+missingBlock(id, quiz, plays)+
     '<a class="li" href="#/segreti/'+esc(id)+'" style="text-decoration:none;padding:12px 14px;border:1px solid var(--line)"><span style="width:40px;height:40px;border-radius:50%;background:var(--g1);padding:8px;flex-shrink:0">'+KEY("#fff")+'</span><span class="col grow"><span style="font-size:15px;font-weight:800">'+(duo?'Altri segreti':'Pacchetti e altro')+'</span><span class="small mut">'+(duo?'Ritratto e pacchetti di domande':'Pacchetti di domande e altro')+'</span></span>'+CHEV+'</a>'+
     (duo?'<a class="btn w" href="#/">Sfida un\'altra persona</a>':'<a class="btn w" href="#/condividi/'+esc(id)+'">Invita altri amici</a>')+
     '<p class="center small" style="color:var(--mut2)">Pagamento unico con Google Play</p>'+
     sponsorCard()+fbLink("risultati")+
-  '</div>', function(){ maybeAskRating(plays.length); wireSponsor(); 
+  '</div>', function(){ maybeAskRating(plays.length); wireSponsor(); if (!duo) wireSecrets(id, R, plays); 
     var allOpt = {all:{n:allN, onAll:function(){ setUnlock(id, allKeys); drawResults(); }}};
     if ($("uAll")) $("uAll").onclick = function(){ if (allN >= 2) return pay("Tutte le verità", function(){ setUnlock(id, [lockItems[0][0]]); drawResults(); }, allOpt); pay(lockItems[0][1], function(){ setUnlock(id, [lockItems[0][0]]); drawResults(); }); };
     if ($("tMsgs")) $("tMsgs").onclick = function(){ pay("Messaggi anonimi", function(){ setUnlock(id, ["msgs"]); drawResults(); }, allOpt); };
@@ -1436,6 +1462,49 @@ function drawResults(){
     if ($("uGold")) $("uGold").onclick = function(){ setUnlock(id, [lockItems[0][0], "gold"]); toast("Chiave d'oro usata!"); drawResults(); };
     if ($("uAd")) $("uAd").onclick = function(){ rewarded(function(){ setUnlock(id, [lockItems[0][0]]); drawResults(); }); };
   });
+}
+
+/* ---------- «Il segreto inconfessabile»: un amico scrive un segreto, chi ha creato il quiz indovina chi è stato (1 € = 3 tentativi per ogni segreto; svelare chi è stato = 1 €) ---------- */
+var SG_TRIES = 3, SG_MAX_SUS = 20;
+function sgKey(m){ return String(m.at)+"|"+String(m.body).slice(0,20); }
+function sgList(id, R){ var hid = lsGet("pc_hidden_"+id, []); return R.messages.filter(function(m){ return isSecretM(m) && !isOffensive(m.body) && hid.indexOf(sgKey(m)) < 0; }); }
+function sgState(id){ return lsGet("pc_sg_"+id, {}); }
+function sgSave(id, st){ lsSet("pc_sg_"+id, st); }
+function sgSuspects(id){ return lsGet("pc_sus_"+id, []); }
+function sgCandidates(id, plays){
+  var out = [];
+  function add(n){ n = norm(String(n||"")).slice(0,24); if (n && !out.some(function(x){ return same(x, n); })) out.push(n); }
+  plays.forEach(function(p){ add(p.name); }); invites(id).forEach(function(x){ add(x.name); }); sgSuspects(id).forEach(add);
+  return out.sort(function(a, b){ return a.localeCompare(b, "it"); });
+}
+function secretsBlock(id, R, plays){
+  var list = sgList(id, R); if (!list.length) return "";
+  var U = unlocks(id), st = sgState(id), cands = sgCandidates(id, plays), sus = sgSuspects(id);
+  var cards = list.map(function(m, i){
+    var k = sgKey(m), s0 = st[k] || {tries:[]}, author = m.a || "", solved = s0.ok, left = SG_TRIES - s0.tries.length, out = "";
+    if (!U.segreti) out = '<button class="btn p s" data-sgbuy="1" style="align-self:stretch">Indovina chi l\'ha scritto · 1 €</button>';
+    else if (solved) out = '<span style="font-weight:800;color:#7CD992">✅ Indovinato: l\'ha scritto '+esc(author)+'!</span>';
+    else if (s0.rev) out = '<span style="font-weight:800">🔓 L\'ha scritto '+esc(author)+'</span>';
+    else if (left <= 0) out = '<span class="small" style="font-size:13px;color:#FF8FA3">Tentativi finiti.</span><button class="btn w s" data-sgrev="'+esc(k)+'">Svela chi è stato · 1 €</button>';
+    else out = '<span class="small mut" style="font-size:13px">Chi l\'ha scritto? Ti restano <b style="color:#fff">'+left+'</b> '+(left === 1 ? 'tentativo' : 'tentativi')+'.</span><div class="row" style="flex-wrap:wrap;gap:8px">'+cands.map(function(n){ var no = s0.tries.some(function(t){ return same(t, n); });
+        return '<button class="btn s '+(no ? 'o' : 'w')+'" data-sgk="'+esc(k)+'" data-sgn="'+esc(n)+'" style="min-height:40px;padding:0 14px'+(no ? ';opacity:.35;text-decoration:line-through' : '')+'"'+(no ? ' disabled' : '')+'>'+esc(n)+'</button>'; }).join("")+'</div>';
+    return '<div class="card col" style="gap:10px;border:1px solid rgba(255,255,255,.35)"><span class="small mut" style="font-weight:700;font-size:11px;letter-spacing:.1em">SEGRETO '+(list.length > 1 ? (i+1)+' DI '+list.length : 'INCONFESSABILE')+'</span><div class="bubble" style="font-size:16px">«'+esc(m.body)+'»</div>'+out+'</div>';
+  }).join("");
+  var susHtml = U.segreti ? '<div class="card col" style="gap:8px"><span style="font-weight:700">Aggiungi i tuoi sospettati</span><span class="small mut" style="font-size:13px;line-height:1.4">Tra i nomi ci sono già tutti quelli che hanno giocato e quelli che hai invitato. Puoi aggiungerne fino a '+SG_MAX_SUS+' per confonderti le idee.</span><div class="row" style="gap:8px"><input class="field" id="sgName" maxlength="24" placeholder="Nome" style="padding:12px 14px"><button class="btn w s" id="sgAdd"'+(sus.length >= SG_MAX_SUS ? ' disabled' : '')+'>Aggiungi</button></div>'+(sus.length ? '<span class="small mut" style="font-size:12.5px">'+sus.length+'/'+SG_MAX_SUS+': '+sus.map(esc).join(", ")+'</span>' : '')+'</div>' : '';
+  return '<div class="col" style="gap:10px"><div class="row between"><h2 style="font-size:21px">🤫 '+(list.length > 1 ? 'I segreti inconfessabili' : 'Il segreto inconfessabile')+'</h2><span class="small mut">'+list.length+'</span></div>'+
+    '<p class="mut" style="font-size:14px;line-height:1.45;margin:0">'+(list.length > 1 ? 'Qualcuno sa cose su di te.' : 'Qualcuno sa una cosa su di te.')+' Leggerlo è gratis: indovinare chi l\'ha scritto costa 1 €, con 3 tentativi per ogni segreto.</p>'+cards+susHtml+'</div>';
+}
+function wireSecrets(id, R, plays){
+  each("[data-sgbuy]", function(b){ b.onclick = function(){ pay("Il segreto inconfessabile", function(){ setUnlock(id, ["segreti"]); drawResults(); }); }; });
+  each("[data-sgrev]", function(b){ b.onclick = function(){ var k = b.getAttribute("data-sgrev"); pay("Chi ha scritto il segreto", function(){ var st = sgState(id); st[k] = st[k] || {tries:[]}; st[k].rev = true; sgSave(id, st); drawResults(); }); }; });
+  each("[data-sgk]", function(b){ b.onclick = function(){
+    var k = b.getAttribute("data-sgk"), n = b.getAttribute("data-sgn"), m = sgList(id, R).filter(function(x){ return sgKey(x) === k; })[0]; if (!m) return;
+    var st = sgState(id), s0 = st[k] = st[k] || {tries:[]}; if (s0.ok || s0.tries.length >= SG_TRIES) return;
+    var hit = (m.a && same(m.a, n)) || (m.v && invites(id).some(function(x){ return x.id === m.v && same(x.name, n); }));
+    if (hit) { s0.ok = true; toast("🎯 Indovinato!"); } else { s0.tries.push(n); toast(SG_TRIES - s0.tries.length > 0 ? "No, non è "+n : "Niente da fare: tentativi finiti"); }
+    sgSave(id, st); drawResults();
+  }; });
+  if ($("sgAdd")) { var add = function(){ var n = $("sgName").value.trim(); if (!n) { $("sgName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } var l = sgSuspects(id); if (l.length >= SG_MAX_SUS) { toast("Massimo "+SG_MAX_SUS+" sospettati"); return; } if (sgCandidates(id, plays).some(function(x){ return same(x, n); })) { toast(n+" c'è già"); return; } l.push(n.slice(0,24)); lsSet("pc_sus_"+id, l); drawResults(); }; $("sgAdd").onclick = add; $("sgName").onkeydown = function(e){ if (e.key === "Enter") add(); }; }
 }
 function portrait(quiz, plays){
   var avg = plays.reduce(function(s, p){ return s + p.score; }, 0) / plays.length, lines = [];
