@@ -152,6 +152,7 @@ function demoData(){
   var names = ["giulia.r","marco88","sara.b","luca.v","elena.m","davide.p","chiara.f","andrea.s"];
   return {quizzes:sum(q)+64, quizzes7:days.slice(7).reduce(function(a,d){return a+q[d];},0), plays:sum(p)+290, playsIos:Math.round((sum(p)+290)*0.34), sales:sum(s)+9, days:days, qDay:q, pDay:p, sDay:s,
     wait:names.map(function(n,i){ return {email:(i%3===2?"":n+"@esempio.it"), from:(i%2?"invito":"sito"), at:new Date(Date.now()-i*86400000*1.7)}; }), pepe:2840, pepeCta:611, inf:[{code:"giulia",name:"Giulia R.",handle:"@giulia.ride",paid:0,pepe:1240,quizzes:212,sales:96},{code:"marco",name:"Marco B.",handle:"@marcobattute",paid:5,pepe:880,quizzes:150,sales:71}], sponsor:{title:"StrongHer · il docufilm", sub:"Con Alessia D'Andrea", cta:"Trailer", url:"https://strongher.it", active:true},
+    fb:[{id:"f1", tipo:"bug", t:"Ho mandato il link nel gruppo ma a una mia amica dice quiz non trovato.", mail:"giulia.r@esempio.it", dove:"quiz-non-trovato", os:"ios", stato:"nuova", at:new Date()}],
     prop:[{id:"p1", stato:"attesa", t:"Cosa faccio appena entro in casa?", o:["Tolgo le scarpe","Apro il frigo","Mi butto sul divano","Accendo la musica"], cat:"gen", by:"@giulia.ride", at:new Date()}],
     req:[{id:"demo1", stato:"attesa", nome:"Elena", cognome:"Marini", email:"elena.m@gmail.com", social:[{p:"Instagram",u:"https://instagram.com/elena.ride"}], follower:"12.000", msg:"Faccio video di coppia e serate tra amici.", fiscale:"privato", cf:"MRNLNE90A41H501X", iban:"IT00X0000000000000000000000", intest:"Elena Marini", via:"Via Roma 1", cap:"00100", citta:"Roma", prov:"RM"}]};
 }
@@ -181,14 +182,15 @@ function load(){
       cnt(F.query(F.collection(db,"sales"), F.where("eur","==",3))),
       F.getDocs(F.collection(db,"amb_requests")).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; return v; }); }).catch(function(){ return []; }),
       F.getDocs(F.query(F.collection(db,"proposte"), F.orderBy("at","desc"))).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; return v; }); }).catch(function(){ return []; }),
-      F.getDocs(F.collection(db,"ev")).then(function(q){ return q.docs.map(function(d){ return d.data(); }); }).catch(function(){ return null; })
+      F.getDocs(F.collection(db,"ev")).then(function(q){ return q.docs.map(function(d){ return d.data(); }); }).catch(function(){ return null; }),
+      F.getDocs(F.query(F.collection(db,"segnalazioni"), F.orderBy("at","desc"), F.limit(40))).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; v.at = v.at && v.at.toDate ? v.at.toDate() : null; return v; }); }).catch(function(){ return []; })
     ]).then(function(r){
       var allPlays = r[3], recent = r[6], evs = r[17];
       var days = last14(), by = function(list, field){ var o = {}; days.forEach(function(d){ o[d] = 0; }); list.forEach(function(x){ var t = x[field] && x[field].toDate ? x[field].toDate() : null; if (t) { var k = dayKey(new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12)); if (k in o) o[k]++; } }); return o; };
       var perQ = {}; allPlays.forEach(function(p){ perQ[p.quiz] = (perQ[p.quiz]||0) + 1; });
       var funnel = null; if (evs) { funnel = {share:{}, open:{}, start:{}, finish:{}}; evs.forEach(function(e){ if (funnel[e.a]) funnel[e.a][e.q||"?"] = (funnel[e.a][e.q||"?"]||0) + 1; }); }
       S.data = {quizzes:r[0], quizzes7:r[1], plays:Math.max(r[2], allPlays.length), playsIos:allPlays.filter(function(p){ return p.os === "ios"; }).length, sales:r[4], days:days, qDay:by(r[5],"created"), pDay:by(allPlays,"at"), sDay:by(r[7],"at"),
-        recent:recent.map(function(q){ q.plays = perQ[q.id]||0; q.shares = funnel ? (funnel.share[q.id]||0) : null; q.opens = funnel ? (funnel.open[q.id]||0) : null; q.starts = funnel ? (funnel.start[q.id]||0) : null; return q; }), funnel:funnel, noDate:allPlays.filter(function(p){ return !(p.at && p.at.toDate); }).length,
+        recent:recent.map(function(q){ q.plays = perQ[q.id]||0; q.shares = funnel ? (funnel.share[q.id]||0) : null; q.opens = funnel ? (funnel.open[q.id]||0) : null; q.starts = funnel ? (funnel.start[q.id]||0) : null; return q; }), fb:r[18], funnel:funnel, noDate:allPlays.filter(function(p){ return !(p.at && p.at.toDate); }).length,
         wait:r[8].map(function(w){ return {email:w.email, from:w.from, at:w.at && w.at.toDate ? w.at.toDate() : null}; }), bundles:r[13], alls:r[14],
         sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false}), pepe:r[10], pepeCta:r[11], inf:r[12], req:r[15], prop:r[16]};
       return Promise.all(S.data.inf.map(function(it){ return Promise.all([cnt(F.query(F.collection(db,"pepe"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"quizzes"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",2))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",3)))]).then(function(c){ it.pepe = c[0]; it.quizzes = c[1]; it.sales = c[2]; it.bundles = c[3]; it.alls = c[4];
@@ -220,6 +222,28 @@ function recentHtml(D){
   return '<div class="card" style="margin-top:14px;overflow-x:auto"><h2>Ultimi quiz</h2><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="color:var(--mut);text-align:left"><th>Creato</th><th>Chi</th><th>Tipo</th><th style="text-align:right">Link aperti</th><th style="text-align:right">Amici</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     (D.noDate ? '<p style="color:#FFD966;font-size:12px;margin:8px 0 0">'+D.noDate+' partite senza data (non compaiono nel grafico).</p>' : '')+'</div>';
 }
+
+
+/* Segnalazioni «Qualcosa non va?» dall'app */
+function fbHtml(D){
+  var L = D.fb || [], open = L.filter(function(x){ return x.stato !== "chiusa"; });
+  if (!L.length) return '';
+  var TL = {bug:"Non funziona", pagamento:"Pagamento", contenuto:"Contenuto offensivo", idea:"Idea"};
+  var row = function(x){ var d = x.at ? x.at.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit"})+" "+x.at.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}) : "";
+    return '<div style="border-top:1px solid var(--line);padding:12px 0'+(x.stato==="chiusa"?';opacity:.5':'')+'"><div class="row between" style="font-size:12px;color:var(--mut)"><span><b style="color:'+(x.tipo==="pagamento"?"#FFD966":"#FF5C93")+'">'+(TL[x.tipo]||x.tipo)+'</b> · '+esc(x.dove||"")+' · '+esc(x.os||"")+'</span><span>'+d+'</span></div>'+
+      '<div style="font-size:15px;line-height:1.45;margin:6px 0">'+esc(x.t)+'</div>'+
+      '<div class="row between" style="font-size:13px">'+(x.mail?'<a href="mailto:'+esc(x.mail)+'?subject='+encodeURIComponent("Peperino: la tua segnalazione")+'" style="color:#C7B5FF">Rispondi a '+esc(x.mail)+'</a>':'<span style="color:var(--mut2)">Senza email</span>')+
+      (x.stato!=="chiusa"?'<button class="btn o s" data-fbclose="'+esc(x.id)+'" style="min-height:34px;padding:0 12px">Risolta</button>':'<span style="color:var(--mut2)">Risolta</span>')+'</div></div>'; };
+  return '<div class="card" style="margin-bottom:14px;'+(open.length?'border:1px solid #FF5C93':'')+'"><h2 style="margin:0 0 4px">Segnalazioni '+(open.length?'<span style="background:#FF5C93;color:#0A0A0C;border-radius:999px;padding:2px 10px;font-size:14px">'+open.length+' da vedere</span>':'')+'</h2>'+
+    open.concat(L.filter(function(x){ return x.stato === "chiusa"; }).slice(0,5)).map(row).join("")+'</div>';
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("[data-fbclose]"); if (!b) return;
+  var id = b.getAttribute("data-fbclose"), it = (S.data.fb||[]).filter(function(x){ return x.id === id; })[0]; if (!it) return;
+  b.disabled = true;
+  if (S.demo || !online()) { it.stato = "chiusa"; return view(); }
+  fb().then(function(x){ return x.F.updateDoc(x.F.doc(x.db, "segnalazioni", id), {stato:"chiusa"}); }).then(function(){ it.stato = "chiusa"; view(); }).catch(function(){ b.disabled = false; toast("Non riesco a salvarla"); });
+});
 
 /* ---------- Viste ---------- */
 function loginView(msg){
@@ -253,6 +277,7 @@ function vHome(){
   var bars = D.days.map(function(d){ var dd = new Date(d+"T12:00:00"); return '<div class="bar" title="'+dd.toLocaleDateString("it-IT")+': '+D.qDay[d]+' quiz, '+D.pDay[d]+' partite"><span style="height:'+Math.round(D.pDay[d]/max*140)+'px;background:#C7B5FF"></span><span style="height:'+Math.round(D.qDay[d]/max*140)+'px;background:#FF5C93"></span><em>'+dd.getDate()+'</em></div>'; }).join("");
   var conv = D.plays ? (D.sales/D.quizzes*100) : 0;
   shell('<h1>Panoramica</h1><p class="sub">Come sta andando Peperino.</p>'+
+    fbHtml(D)+
     '<div class="kpis">'+
       kpi("Quiz creati", fmt(D.quizzes), fmt(D.quizzes7)+" negli ultimi 7 giorni")+
       kpi("Partite giocate", fmt(D.plays), "amici che hanno risposto")+

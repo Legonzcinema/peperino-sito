@@ -772,7 +772,7 @@ function kindBlock(){
 
 /* ================== SCHERMATE ================== */
 var app = $("app"), S = {};
-function render(html, after){ app.innerHTML = html; window.scrollTo(0,0); if (after) after(); bindIosWait(); }
+function render(html, after){ app.innerHTML = html; window.scrollTo(0,0); if (after) after(); bindIosWait(); bindFb(); }
 function sheet(html, onReady){ var o = document.createElement("div"); o.className = "overlay"; o.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>'; document.body.appendChild(o); o.addEventListener("click", function(e){ if (e.target === o) o.remove(); }); if (onReady) onReady(o); return o; }
 
 function ageGate(next){
@@ -964,7 +964,7 @@ function screenPlay(arg){
   if (parts[1] === "i" && parts[2]) inv = {id:parts[2], name:decodeURIComponent(parts.slice(3).join("/") || "")};
   render('<div class="screen" style="justify-content:center"><p class="center mut">Apro il quiz…</p></div>');
   DB.getQuiz(key).then(function(quiz){
-    if (!quiz) return render('<div class="screen" style="justify-content:center;gap:18px"><h2 class="center">Quiz non trovato</h2><p class="mut center">Il link potrebbe essere incompleto. Chiedi a chi te l\'ha mandato di inviarlo di nuovo.</p><a class="btn p" href="#/">Vai alla home</a></div>');
+    if (!quiz) return render('<div class="screen" style="justify-content:center;gap:18px"><h2 class="center">Quiz non trovato</h2><p class="mut center">Il link potrebbe essere incompleto. Chiedi a chi te l\'ha mandato di inviarlo di nuovo.</p><a class="btn p" href="#/">Vai alla home</a>'+fbLink("quiz-non-trovato", "Il link è giusto ma non si apre? Diccelo")+'</div>');
     var done = myPlayed(quiz.id);
     var force = parts.indexOf("prova") >= 0 && CONFIG.TEST_MODE;
     if (!force && DB.localQuiz(quiz.id)) return ownQuizLocked(quiz);
@@ -972,7 +972,7 @@ function screenPlay(arg){
     ev("open", quiz.id, inv ? "nome" : "");
     S.play = {quiz:quiz, key:key, inv:inv, i:0, ans:[], tm:[], ch:[], name:inv ? inv.name : "", gn:lsGet("pc_gn", ""), step:"intro"};
     playStep();
-  }).catch(function(){ render('<div class="screen" style="justify-content:center"><h2 class="center">Connessione assente</h2><p class="mut center">Riprova tra poco.</p></div>'); });
+  }).catch(function(){ render('<div class="screen" style="justify-content:center"><h2 class="center">Connessione assente</h2><p class="mut center">Riprova tra poco.</p>'+fbLink("apertura-quiz")+'</div>'); });
 }
 /* Chi ha già giocato non rivede domande e risposte: solo il risultato */
 function playedAlready(quiz, rec){
@@ -1079,7 +1079,7 @@ function playStep(){
       (quiz.size === "due" && !quiz.rev ? '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">Vuoi la rivincita?</span><span class="small mut" style="font-size:13px;line-height:1.45">Ora tocca a te: rispondi su di te e sfida '+esc(N)+'. Scoprirete chi conosce meglio l\'altro.</span><a class="btn w" href="'+esc(revengeLink(quiz, N, P.name))+'">Crea la rivincita</a></div>' : '')+
       '<button class="btn p" id="pStory">Metti il tuo voto nelle storie</button>'+
       '<div class="row" style="gap:10px"><a class="btn w" target="_blank" rel="noopener" href="'+esc(waLink(shareMsg))+'" style="flex:1.3">Condividi</a><a class="btn o" href="#/" style="flex:1">Crea il tuo</a></div>'+
-      webNudge("verdict")+
+      webNudge("verdict")+fbLink("fine-partita")+
       '<div class="mt-auto">'+sponsorCard()+'</div>'+
     '</div>', function(){ wireSponsor(); if ($("pCross")) fillCross(quiz, r.score); $("pStory").onclick = function(){ shareStory(verdictStoryCanvas(N, r.score, title), "Ho fatto "+r.score+"/12 nel quiz di "+N+" su Peperino! E tu? https://peperino.app/gioca/?ref=storia-voto", "https://peperino.app/gioca/?ref=storia-voto", "voto-peperino.png"); }; });
   }
@@ -1198,7 +1198,7 @@ function pay(label, onOk, opt){
     };
     if (test) return done();
     var sku = kind === "all" ? CONFIG.PLAY_SKU_ALL : (kind === "3" ? CONFIG.PLAY_SKU_3X2 : CONFIG.PLAY_SKU), eur = kind === "all" ? 3 : (kind === "3" ? 2 : 1);
-    return playBillingBuy(sku, String(eur)).then(function(){ DB.logSale((kind === "all" ? "Tutte · " : (kind === "3" ? "3 verità · " : ""))+label, eur); done(); }).catch(function(){ toast("Pagamento annullato"); });
+    return playBillingBuy(sku, String(eur)).then(function(){ DB.logSale((kind === "all" ? "Tutte · " : (kind === "3" ? "3 verità · " : ""))+label, eur); done(); }).catch(function(e){ var n = e && e.name; if (n === "AbortError") return toast("Pagamento annullato"); sheet('<h2>Il pagamento non è andato</h2><p class="mut" style="font-size:14px;line-height:1.5;margin:0">Se ti è stato addebitato ma la verità resta chiusa, diccelo: controlliamo e la sblocchiamo.</p><button class="btn p" id="pfFb">Segnala il problema</button><button class="link" id="pfX">Chiudi</button>', function(o){ $("pfX").onclick = function(){ o.remove(); }; $("pfFb").onclick = function(){ o.remove(); feedback("pagamento-"+eur, "pagamento"); }; }); });
   };
   var c = credits();
   var useCr = c > 0 ? '<button class="btn p" id="payUse">Usa 1 dei tuoi '+creditsLabel(c)+'</button>' : '';
@@ -1300,7 +1300,8 @@ function drawResults(){
     '<a class="li" href="#/segreti/'+esc(id)+'" style="text-decoration:none;padding:12px 14px;border:1px solid var(--line)"><span style="width:40px;height:40px;border-radius:50%;background:var(--g1);padding:8px;flex-shrink:0">'+KEY("#fff")+'</span><span class="col grow"><span style="font-size:15px;font-weight:800">'+(duo?'Altri segreti':'Pacchetti e altro')+'</span><span class="small mut">'+(duo?'Ritratto e pacchetti di domande':'Pacchetti di domande e altro')+'</span></span>'+CHEV+'</a>'+
     (duo?'<a class="btn w" href="#/">Sfida un\'altra persona</a>':'<a class="btn w" href="#/condividi/'+esc(id)+'">Invita altri amici</a>')+
     '<p class="center small" style="color:var(--mut2)">Pagamento unico con Google Play</p>'+
-  '</div>', function(){
+    fbLink("risultati")+
+  '</div>', function(){ maybeAskRating(plays.length); 
     var allOpt = {all:{n:allN, onAll:function(){ setUnlock(id, allKeys); drawResults(); }}};
     if ($("uAll")) $("uAll").onclick = function(){ if (allN >= 2) return pay("Tutte le verità", function(){ setUnlock(id, [lockItems[0][0]]); drawResults(); }, allOpt); pay(lockItems[0][1], function(){ setUnlock(id, [lockItems[0][0]]); drawResults(); }); };
     if ($("tMsgs")) $("tMsgs").onclick = function(){ pay("Messaggi anonimi", function(){ setUnlock(id, ["msgs"]); drawResults(); }, allOpt); };
@@ -1397,6 +1398,50 @@ function webNudge(where){
   var txt = where === "intro" ? "Meglio dall'app: ti avvisa quando ti sfidano e ti tiene le rivincite. Da qui puoi giocare lo stesso, ma <b>poi ci perdiamo di vista</b>." : "Ci stiamo già perdendo di vista? Con l'app ti avvisiamo quando un amico ti sfida e quando escono i risultati.";
   return '<div class="card col" style="gap:10px;border:1px solid var(--line)"><span style="font-size:14px;line-height:1.5">'+txt+'</span>'+dl+'</div>';
 }
+/* ---------- Segnalazioni «Qualcosa non va?» (raccolta «segnalazioni», si leggono in admin) ---------- */
+function fbLink(where, label){ return '<button class="link small" data-fb="'+esc(where||"")+'" style="align-self:center;padding:6px 0;color:var(--mut2)">'+(label||"Qualcosa non va? Diccelo")+'</button>'; }
+function bindFb(){ each("[data-fb]", function(b){ if (b._fb) return; b._fb = 1; b.addEventListener("click", function(e){ e.preventDefault(); feedback(b.getAttribute("data-fb")); }); }); }
+function feedback(where, tipo){
+  var T = [["bug","Non funziona"],["pagamento","Pagamento"],["contenuto","Contenuto offensivo"],["idea","Un'idea"]], cur = tipo || "bug";
+  var chips = function(){ return T.map(function(t){ return '<button class="chip'+(cur===t[0]?' on':'')+'" data-ft="'+t[0]+'" aria-pressed="'+(cur===t[0])+'">'+t[1]+'</button>'; }).join(""); };
+  sheet('<span class="badge" style="background:var(--g2);color:#0A0A0C">CI AIUTI A MIGLIORARE</span><h2>Qualcosa non va?</h2>'+
+    '<p class="mut" style="font-size:14px;line-height:1.5;margin:0">Raccontaci cosa è successo: lo legge una persona vera e lo sistemiamo.</p>'+
+    '<div class="row" id="fbT" style="flex-wrap:wrap;gap:8px">'+chips()+'</div>'+
+    '<label class="sr" for="fbText">Cosa è successo</label><textarea class="field" id="fbText" maxlength="600" placeholder="Es. il link del quiz non si apre, il pagamento è andato ma la verità resta chiusa…" style="min-height:110px"></textarea>'+
+    '<label class="col" style="gap:6px"><span class="small mut">La tua email, se vuoi una risposta (facoltativa)</span><input class="field" id="fbMail" type="email" maxlength="120" autocomplete="email" placeholder="nome@esempio.it" style="padding:13px 16px"></label>'+
+    '<button class="btn p" id="fbSend">Invia</button><button class="link" id="fbNo">Annulla</button>', function(o){
+    var wire = function(){ each("[data-ft]", function(b){ b.onclick = function(){ cur = b.getAttribute("data-ft"); $("fbT").innerHTML = chips(); wire(); }; }); }; wire();
+    $("fbNo").onclick = function(){ o.remove(); };
+    $("fbSend").onclick = function(){
+      var t = $("fbText").value.trim(), m = $("fbMail").value.trim();
+      if (t.length < 5) { toast("Scrivi due parole su cosa è successo"); $("fbText").focus(); return; }
+      if (m && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(m)) { toast("Controlla l'email, oppure lasciala vuota"); return; }
+      $("fbSend").disabled = true;
+      var rec = {tipo:cur, t:t.slice(0,600), mail:m.slice(0,120), dove:String(where||location.hash||"/").slice(0,60), os:(inApp()?"app":devOS()), ua:String(navigator.userAgent||"").slice(0,200), stato:"nuova"};
+      var h = lsGet("pc_fb", []); h.push({t:rec.t, at:Date.now()}); lsSet("pc_fb", h.slice(-10));
+      var ok = function(){ o.remove(); sheet('<h2>Grazie!</h2><p class="mut" style="font-size:14px;line-height:1.5;margin:0">Ci è arrivato. '+(m?'Ti rispondiamo a '+esc(m)+'.':'Se ci lasci l\'email la prossima volta, ti rispondiamo anche.')+'</p><button class="btn w" id="fbOk">Chiudi</button>', function(o2){ $("fbOk").onclick = function(){ o2.remove(); }; }); };
+      if (!online()) { location.href = 'mailto:'+encodeURIComponent(CONFIG.SUPPORT_EMAIL)+'?subject='+encodeURIComponent("Peperino · "+cur)+'&body='+encodeURIComponent(t); return ok(); }
+      fb().then(function(x){ var F = x.F; rec.at = F.serverTimestamp(); return F.addDoc(F.collection(x.db, "segnalazioni"), rec); }).then(ok).catch(function(){ $("fbSend").disabled = false; toast("Invio non riuscito: riprova, oppure scrivi a "+CONFIG.SUPPORT_EMAIL); });
+    };
+  });
+}
+/* Prima della recensione: chi è contento va su Google Play, chi no ci scrive */
+function maybeAskRating(nPlays){
+  if (nPlays < 1 || lsGet("pc_rate", 0)) return;
+  var n = (lsGet("pc_rate_seen", 0) || 0) + 1; lsSet("pc_rate_seen", n); if (n < 2) return; /* alla seconda visita dei risultati */
+  lsSet("pc_rate", Date.now());
+  setTimeout(function(){
+    sheet('<h2>Ti sta piacendo Peperino? 🌶️</h2><p class="mut" style="font-size:14px;line-height:1.5;margin:0">Una risposta veloce ci aiuta tantissimo.</p>'+
+      '<div class="row" style="gap:10px"><button class="btn p" id="rtYes" style="flex:1">Sì, mi piace</button><button class="btn o" id="rtNo" style="flex:1">Non tanto</button></div><button class="link" id="rtLater">Non ora</button>', function(o){
+      $("rtLater").onclick = function(){ o.remove(); };
+      $("rtNo").onclick = function(){ o.remove(); feedback("voto", "idea"); };
+      $("rtYes").onclick = function(){ o.remove();
+        if (CONFIG.PLAY_URL && !isIOS()) sheet('<h2>Grazie! ❤️</h2><p class="mut" style="font-size:14px;line-height:1.5;margin:0">Ci lasci 5 stelline su Google Play? Bastano 10 secondi e aiutano altre persone a trovarci.</p><a class="btn p" id="rtGo" href="'+esc(CONFIG.PLAY_URL)+'" target="_blank" rel="noopener">Lascia una recensione</a><button class="link" id="rtX">Magari dopo</button>', function(o2){ $("rtX").onclick = function(){ o2.remove(); }; $("rtGo").addEventListener("click", function(){ setTimeout(function(){ o2.remove(); }, 300); }); });
+        else toast("Grazie! ❤️");
+      };
+    });
+  }, 1800);
+}
 function screenHelp(){
   var mail = function(subj){ return 'mailto:'+encodeURIComponent(CONFIG.SUPPORT_EMAIL)+'?subject='+encodeURIComponent("Peperino · "+subj)+'&body='+encodeURIComponent("Racconta cosa è successo:\n\n\n---\nDispositivo: "+navigator.userAgent+"\nVersione: "+(inApp()?"app":"web")+"\nPagina: "+location.hash); };
   var step = function(n, t, d){ return '<div class="row" style="gap:12px;align-items:flex-start"><span class="avatar" style="width:30px;height:30px;font-size:14px;background:var(--g1);flex-shrink:0">'+n+'</span><span class="col" style="gap:2px"><span style="font-weight:800;font-size:15px">'+t+'</span><span class="mut" style="font-size:14px;line-height:1.45">'+d+'</span></span></div>'; };
@@ -1418,10 +1463,10 @@ function screenHelp(){
   '<div class="card col" style="gap:8px;font-size:14px;line-height:1.5"><p>Solo maggiorenni. Niente insulti, minacce o contenuti che possano ferire qualcuno: vengono bloccati. Non usare l\'app per prendere in giro una persona. Verdetti e commenti sono generati automaticamente: sono un gioco, non un giudizio.</p><a class="link small" href="#/info" style="align-self:flex-start;padding:0">Privacy e dati</a></div>'+
   '<h3 style="margin-top:8px">Segnala un problema</h3>'+
   '<div class="col" style="gap:10px">'+
-    '<a class="btn o" href="'+mail("Qualcosa non funziona")+'">Qualcosa non funziona</a>'+
-    '<a class="btn o" href="'+mail("Contenuto offensivo")+'">Segnala un contenuto offensivo</a>'+
-    '<a class="btn o" href="'+mail("Problema con un pagamento")+'">Problema con un pagamento</a>'+
-  '</div><p class="small mut center">Ti rispondiamo a '+esc(CONFIG.SUPPORT_EMAIL)+'</p></div>');
+    '<button class="btn p" id="hFb1">Qualcosa non funziona</button>'+
+    '<button class="btn o" id="hFb2">Problema con un pagamento</button>'+
+    '<button class="btn o" id="hFb3">Segnala un contenuto offensivo</button>'+
+  '</div><p class="small mut center">Oppure scrivi a <a href="'+mail("Segnalazione")+'" style="color:inherit">'+esc(CONFIG.SUPPORT_EMAIL)+'</a></p></div>', function(){ $("hFb1").onclick = function(){ feedback("aiuto", "bug"); }; $("hFb2").onclick = function(){ feedback("aiuto", "pagamento"); }; $("hFb3").onclick = function(){ feedback("aiuto", "contenuto"); }; });
 }
 function screenInfo(){
   render('<div class="screen"><header class="row"><a class="icon-btn" href="#/" aria-label="Indietro">'+BACK+'</a><h2>Privacy e regole</h2></header>'+

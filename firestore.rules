@@ -91,6 +91,18 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow update, delete: if false;
     }
+    // Segnalazioni «Qualcosa non va?»: chiunque invia, solo l'admin legge e chiude
+    match /segnalazioni/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['tipo','t','mail','dove','os','ua','stato','at'])
+        && request.resource.data.tipo in ['bug','pagamento','contenuto','idea']
+        && request.resource.data.t is string && request.resource.data.t.size() >= 5 && request.resource.data.t.size() <= 600
+        && request.resource.data.mail is string && request.resource.data.mail.size() <= 120
+        && request.resource.data.dove is string && request.resource.data.dove.size() <= 60
+        && request.resource.data.os is string && request.resource.data.os.size() <= 10
+        && request.resource.data.ua is string && request.resource.data.ua.size() <= 200
+        && request.resource.data.stato == 'nuova' && request.resource.data.at == request.time;
+      allow read, update, delete: if isAdmin();
+    }
     match /quizzes/{qid} {
       allow get: if true;
       allow list: if isAdmin();
