@@ -937,6 +937,7 @@ function screenShare(id){
   var duo = quiz.size === "due";
   var groupMsg = "Ho fatto un quiz su di me 🌶️ Vediamo chi di voi mi conosce davvero: chi fa più punti vince, chi ne fa meno… lo scopriamo tutti. Due minuti, si gioca dal link senza scaricare niente: "+link;
   var inv = invites(id), plays = lsGet("pc_plays_"+id, []);
+  if (!duo && getBet(id) && getBet(id).pen) groupMsg = groupMsg.replace(": "+link, "."+penLine(getBet(id))+" 👉 "+link);
   var invHtml = inv.map(function(x){
     var done = playedInvite(plays, x), st = done ? '<span class="status st-done">Ha giocato</span>' : (x.sent ? '<span class="status st-sent">Invitato</span>' : '<span class="status st-new">Da invitare</span>');
     return '<div class="li"><span class="avatar" style="width:34px;height:34px;background:var(--g1)">'+initial(x.name)+'</span><span class="col grow" style="gap:3px"><span style="font-weight:700">'+esc(x.name)+'</span>'+st+'</span>'+(done ? '' : '<a class="btn s '+(x.sent?'o':'w')+'" style="min-height:40px;padding:0 14px" href="'+esc(waLink(inviteText(quiz, x)))+'" target="_blank" rel="noopener" data-inv="'+esc(x.id)+'">'+(x.sent?'Ricorda':'Invia')+'</a>')+'</div>';
@@ -973,20 +974,23 @@ function screenShare(id){
   });
 }
 
-/* ---------- «Scommetti sui tuoi amici»: chi crea il quiz prevede chi vince e chi arriva ultimo ---------- */
+/* ---------- «Scommetti sui tuoi amici» (gratis): chi vince, chi arriva ultimo, cosa sbaglia ognuno, penitenza facoltativa ---------- */
+var PENANCES = ["Paga il caffè ☕", "Offre l'aperitivo 🍹", "Canta in un vocale 🎤", "Mette la mia foto profilo per un giorno 📸"];
 function knownPlays(id){ var a = lsGet("pc_seen_"+id, []); return a.length ? a : lsGet("pc_plays_"+id, []); }
 function getBet(id){ return lsGet("pc_bet_"+id, null); }
 function playOf(plays, inv){ for (var i = 0; i < plays.length; i++) { var p = plays[i]; if (p.inv === inv.id || (!p.inv && same(p.name, inv.name))) return p; } return null; }
 function betInv(id, invId){ var l = invites(id); for (var i = 0; i < l.length; i++) if (l[i].id === invId) return l[i]; return null; }
+function penLine(bet){ return bet && bet.pen ? " Chi arriva ultimo: "+(function(t){ return t.charAt(0).toLowerCase()+t.slice(1); })(bet.pen.replace(/[.!]+$/, ""))+" 😈" : ""; }
 function betInviteText(quiz, x, bet){
-  var tail = " Due minuti, niente da scaricare: "+shareLinkFor(quiz, x);
-  if (bet && bet.w === x.id) return x.name+", ho scommesso che il mio quiz lo vinci tu 🏆 Non farmi perdere la scommessa!"+tail;
-  if (bet && bet.l === x.id) return x.name+", ho scommesso che nel mio quiz arrivi ultimo 😏 Dimostrami che sbaglio."+tail;
-  return x.name+", ho fatto una scommessa su chi mi conosce davvero e tu sei in gara 🌶️ Vediamo dove arrivi."+tail;
+  var tail = penLine(bet)+" Due minuti, niente da scaricare: "+shareLinkFor(quiz, x);
+  var g = bet && bet.g && bet.g[x.id] != null ? " E so già su quale domanda sbaglierai 🎯" : "";
+  if (bet && bet.w === x.id) return x.name+", ho scommesso che il mio quiz lo vinci tu 🏆 Non farmi perdere la scommessa!"+g+tail;
+  if (bet && bet.l === x.id) return x.name+", ho scommesso che nel mio quiz arrivi ultimo 😏 Dimostrami che sbaglio."+g+tail;
+  return x.name+", ho fatto una scommessa su chi mi conosce davvero e tu sei in gara 🌶️ Vediamo dove arrivi."+g+tail;
 }
-function betOutcome(id, plays){
-  var b = getBet(id); if (!b || (!b.w && !b.l)) return null;
-  var U0 = unlocks(id) || {}, seeLast = !!(U0.least || U0.board);
+function betOutcome(id, plays, quiz){
+  var b = getBet(id); if (!b || (!b.w && !b.l && !b.pen && !(b.g && Object.keys(b.g).length))) return null;
+  var U0 = unlocks(id) || {}, seeLast = !!(U0.least || U0.board), seeWrong = !!(U0.wrong || U0.board);
   var max = plays.length ? Math.max.apply(null, plays.map(function(p){ return p.score; })) : -1;
   var min = plays.length ? Math.min.apply(null, plays.map(function(p){ return p.score; })) : -1;
   var top = plays.filter(function(p){ return p.score === max; }), bot = plays.filter(function(p){ return p.score === min; });
@@ -1001,38 +1005,58 @@ function betOutcome(id, plays){
     return {label:(kind === "w" ? "🏆 Vince " : "🐢 Ultimo ")+x.name, st:st, ok:ok};
   }
   var rows = [b.w ? row("w", b.w) : null, b.l ? row("l", b.l) : null].filter(Boolean);
-  if (!rows.length) return null;
+  /* «Indovina cosa sbaglia»: per ogni amico, la domanda su cui secondo te sbaglia */
+  var gs = [], gDone = 0, gWon = 0;
+  Object.keys(b.g || {}).forEach(function(invId){ var x = betInv(id, invId), qi = b.g[invId]; if (!x || qi == null || !quiz || !quiz.q[qi]) return;
+    var p = playOf(plays, x), r = {name:x.name, q:qText(quiz.q[qi]), ok:null};
+    if (p && p.answers) { r.ok = p.answers[qi] !== quiz.q[qi].c; gDone++; if (r.ok) gWon++; }
+    gs.push(r); });
+  var guess = null;
+  if (gs.length) guess = {n:gs.length, done:gDone, won:gWon, rows:gs, open:seeWrong};
   var done = rows.filter(function(r){ return r.ok !== null; }), won = done.filter(function(r){ return r.ok; }).length, verdict = "";
-  if (done.length === rows.length && rows.length === 2) verdict = won === 2 ? "Due su due: i tuoi amici li conosci meglio di quanto loro conoscano te 😏" : (won === 1 ? "Metà scommessa vinta. Non male." : "Zero su due: forse sei tu a non conoscere loro 🙈");
-  else if (done.length === rows.length) verdict = won ? "Scommessa vinta 🎉" : "Scommessa persa 🙈";
-  return {rows:rows, verdict:verdict};
+  if (rows.length && done.length === rows.length && rows.length === 2) verdict = won === 2 ? "Due su due: i tuoi amici li conosci meglio di quanto loro conoscano te 😏" : (won === 1 ? "Metà scommessa vinta. Non male." : "Zero su due: forse sei tu a non conoscere loro 🙈");
+  else if (rows.length && done.length === rows.length) verdict = won ? "Scommessa vinta 🎉" : "Scommessa persa 🙈";
+  return {rows:rows, verdict:verdict, guess:guess, pen:b.pen||"", seeLast:seeLast, lastName:(seeLast && plays.length >= 2) ? bot.map(function(t){ return t.name; }).join(" e ") : ""};
 }
 function betCard(id, quiz, plays){
   if (!quiz || quiz.size === "due") return "";
-  var o = betOutcome(id, plays);
-  if (!o) return '<a class="card col" href="#/scommessa/'+esc(id)+'" style="gap:8px;text-decoration:none;color:inherit;border:1px solid rgba(199,181,255,.55)"><span style="font-weight:800;font-size:19px">🎲 Scommetti sui tuoi amici</span><span class="mut" style="font-size:15px;line-height:1.45">Mentre aspetti: indovina chi vincerà e chi ti conosce meno. Ogni amico riceve una sfida con il suo nome.</span><span class="btn w" style="margin-top:4px">Fai la tua scommessa</span></a>';
-  var locked = plays.length > 0;
-  return '<div class="card col" style="gap:10px;border:1px solid rgba(199,181,255,.55)"><div class="row between"><span style="font-weight:800;font-size:19px">🎲 La tua scommessa</span>'+(locked ? '' : '<a class="small" href="#/scommessa/'+esc(id)+'" style="color:#C7B5FF;font-weight:700">Modifica</a>')+'</div>'+
-    o.rows.map(function(r){ return '<div class="col" style="gap:2px"><span style="font-weight:700">'+esc(r.label)+'</span><span class="small" style="font-size:13px;color:'+(r.ok === true ? '#7CD992' : (r.ok === false ? '#FF8FA3' : 'var(--mut2)'))+'">'+esc(r.st)+'</span></div>'; }).join("")+
+  var o = betOutcome(id, plays, quiz);
+  if (!o) return '<a class="card col" href="#/scommessa/'+esc(id)+'" style="gap:8px;text-decoration:none;color:inherit;border:1px solid rgba(199,181,255,.55)"><span class="row between"><span style="font-weight:800;font-size:19px">🎲 Scommetti sui tuoi amici</span><span class="status st-done">Gratis</span></span><span class="mut" style="font-size:15px;line-height:1.45">Mentre aspetti: indovina chi vince, chi arriva ultimo e su quale domanda sbaglia ognuno. Se vuoi, aggiungi una penitenza per chi arriva ultimo.</span><span class="btn w" style="margin-top:4px">Fai la tua scommessa</span></a>';
+  var locked = plays.length > 0, g = o.guess;
+  var gHtml = g ? '<div class="col" style="gap:2px"><span style="font-weight:700">🎯 Cosa sbagliano</span><span class="small" style="font-size:13px;color:'+(g.done ? (g.won ? '#7CD992' : '#FF8FA3') : 'var(--mut2)')+'">'+(g.done ? 'Hai indovinato '+g.won+' '+(g.won === 1 ? 'previsione' : 'previsioni')+' su '+g.done+(g.done < g.n ? ' · '+(g.n-g.done)+' in attesa' : '') : '⏳ Nessuno di loro ha ancora giocato')+'</span>'+
+    (g.done && g.open ? g.rows.filter(function(r){ return r.ok !== null; }).map(function(r){ return '<span class="small mut" style="font-size:12.5px">'+(r.ok ? '✅ ' : '❌ ')+esc(r.name)+' · «'+esc(r.q)+'»</span>'; }).join("") : (g.done ? '<span class="small mut" style="font-size:12.5px">🔒 Chi ha sbagliato cosa lo vedi sbloccando «La classifica» o «Il segreto meglio custodito»</span>' : ''))+'</div>' : '';
+  var penHtml = o.pen ? '<div class="col" style="gap:2px"><span style="font-weight:700">😈 Penitenza per l\'ultimo</span><span class="small mut" style="font-size:13px">'+esc(o.pen)+(o.lastName ? ' → tocca a '+esc(o.lastName) : (locked && !o.seeLast ? ' · chi la paga lo scopri sbloccando «Chi ti conosce meno»' : ''))+'</span></div>' : '';
+  return '<div class="card col" style="gap:10px;border:1px solid rgba(199,181,255,.55)"><div class="row between"><span style="font-weight:800;font-size:19px">🎲 La tua scommessa</span>'+(locked ? '<span class="status st-done">Gratis</span>' : '<a class="small" href="#/scommessa/'+esc(id)+'" style="color:#C7B5FF;font-weight:700">Modifica</a>')+'</div>'+
+    o.rows.map(function(r){ return '<div class="col" style="gap:2px"><span style="font-weight:700">'+esc(r.label)+'</span><span class="small" style="font-size:13px;color:'+(r.ok === true ? '#7CD992' : (r.ok === false ? '#FF8FA3' : 'var(--mut2)'))+'">'+esc(r.st)+'</span></div>'; }).join("")+gHtml+penHtml+
     (o.verdict ? '<span style="font-weight:800;font-size:15px;line-height:1.4">'+esc(o.verdict)+'</span>' : (locked ? '' : '<a class="btn w s" href="#/scommessa/'+esc(id)+'">Manda le sfide</a>'))+'</div>';
 }
 function screenBet(id){
   var quiz = DB.localQuiz(id); if (!quiz) return go("#/");
   if (quiz.size === "due") return go("#/risultati/"+id);
-  var inv = invites(id), bet = getBet(id) || {}, plays = knownPlays(id);
-  if (bet.w && !betInv(id, bet.w)) bet.w = ""; if (bet.l && !betInv(id, bet.l)) bet.l = "";
+  var inv = invites(id), bet = getBet(id) || {}, plays = knownPlays(id), locked = plays.length > 0;
+  if (bet.w && !betInv(id, bet.w)) bet.w = ""; if (bet.l && !betInv(id, bet.l)) bet.l = ""; bet.g = bet.g || {};
+  function save(){ bet.at = Date.now(); lsSet("pc_bet_"+id, bet); }
   function chips(kind){ return '<div class="row" style="flex-wrap:wrap;gap:8px">'+inv.map(function(x){ var on = bet[kind] === x.id, off = bet[kind === "w" ? "l" : "w"] === x.id;
     return '<button class="btn s '+(on ? 'p' : 'o')+'" data-pick="'+kind+'" data-id="'+esc(x.id)+'" style="min-height:42px;padding:0 16px'+(off ? ';opacity:.35' : '')+'"'+(off ? ' disabled' : '')+'>'+esc(x.name)+'</button>'; }).join("")+'</div>'; }
-  var ready = inv.length >= 2, chosen = bet.w && bet.l;
+  var ready = inv.length >= 2, isCustom = bet.pen && PENANCES.indexOf(bet.pen) < 0;
+  var qOpts = quiz.q.map(function(x, i){ return '<option value="'+i+'">'+(i+1)+'. '+esc(qText(x))+'</option>'; }).join("");
+  var guessHtml = inv.map(function(x){ var v = bet.g[x.id]; return '<div class="col" style="gap:6px"><span style="font-weight:700">'+esc(x.name)+' sbaglia…</span><select class="field" data-gq="'+esc(x.id)+'" style="padding:12px 14px;font-size:14px"'+(locked?' disabled':'')+'><option value="">Nessuna previsione</option>'+qOpts.replace('value="'+v+'"', 'value="'+v+'" selected')+'</select></div>'; }).join("");
+  var penHtml = '<div class="row" style="flex-wrap:wrap;gap:8px">'+['']. concat(PENANCES).map(function(t){ var on = (bet.pen||"") === t;
+    return '<button class="btn s '+(on ? 'p' : 'o')+'" data-pen="'+esc(t)+'" style="min-height:42px;padding:0 14px">'+(t ? esc(t) : 'Nessuna')+'</button>'; }).join("")+'</div>'+
+    '<div class="row" style="gap:8px"><input class="field" id="bPen" maxlength="50" placeholder="Oppure scrivi la tua" value="'+(isCustom ? esc(bet.pen) : '')+'" style="padding:13px 16px"><button class="btn w s" id="bPenOk">Usa</button></div>';
+  var step = 1;
   render('<div class="screen">'+
-    '<header class="row"><a class="icon-btn" href="#/condividi/'+esc(id)+'" aria-label="Indietro">'+BACK+'</a><span class="col grow"><span style="font-size:13px;font-weight:700" class="gtext">Il gioco di chi aspetta</span><h1 style="font-size:28px">Scommetti sui tuoi amici</h1></span></header>'+
-    '<p class="mut" style="font-size:15px;line-height:1.5;margin:0">Scegli chi secondo te vince e chi ti conosce meno. Quando giocano, scopri se avevi ragione. Puoi cambiare idea solo finché non gioca nessuno.</p>'+
-    '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">1 · Chi sfidi?</span><span class="mut small" style="font-size:13px">Scrivi almeno 2 nomi.</span>'+
+    '<header class="row"><a class="icon-btn" href="#/condividi/'+esc(id)+'" aria-label="Indietro">'+BACK+'</a><span class="col grow"><span style="font-size:13px;font-weight:700" class="gtext">Il gioco di chi aspetta · gratis</span><h1 style="font-size:28px">Scommetti sui tuoi amici</h1></span></header>'+
+    '<div style="border-radius:20px;padding:12px 16px;background:rgba(124,217,146,.14);border:1px solid rgba(124,217,146,.45);font-size:14px;line-height:1.45"><b>È tutto gratis</b>, per te e per i tuoi amici: la scommessa, le previsioni e la penitenza non costano niente.</div>'+
+    '<p class="mut" style="font-size:15px;line-height:1.5;margin:0">Quando giocano, scopri se avevi ragione. Puoi cambiare idea solo finché non gioca nessuno.</p>'+
+    '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">'+(step++)+' · Chi sfidi?</span><span class="mut small" style="font-size:13px">Scrivi almeno 2 nomi.</span>'+
       '<div class="row" style="gap:8px"><input class="field" id="bName" maxlength="24" placeholder="Nome dell\'amico" style="padding:13px 16px"><button class="btn w s" id="bAdd">Aggiungi</button></div>'+
       (inv.length ? '<div class="row" style="flex-wrap:wrap;gap:6px">'+inv.map(function(x){ return '<span class="status st-new">'+esc(x.name)+'</span>'; }).join("")+'</div>' : '')+'</div>'+
-    (ready ? '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">2 · 🏆 Chi vince?</span><span class="mut small" style="font-size:13px">Chi ti conosce meglio di tutti.</span>'+chips("w")+'</div>'+
-      '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">3 · 🐢 Chi arriva ultimo?</span><span class="mut small" style="font-size:13px">Chi ti conosce meno.</span>'+chips("l")+'</div>' : '')+
-    (chosen ? '<div class="card col" style="gap:10px;border:2px solid #fff"><span style="font-weight:800;font-size:18px">4 · Manda le sfide</span><span class="mut small" style="font-size:13px;line-height:1.45">Ognuno riceve un messaggio diverso, con il suo nome e la tua scommessa.</span><div class="list">'+inv.map(function(x){
+    (ready ? '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">'+(step++)+' · 🏆 Chi vince?</span><span class="mut small" style="font-size:13px">Chi ti conosce meglio di tutti.</span>'+chips("w")+'</div>'+
+      '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">'+(step++)+' · 🐢 Chi arriva ultimo?</span><span class="mut small" style="font-size:13px">Chi ti conosce meno.</span>'+chips("l")+'</div>'+
+      '<div class="card col" style="gap:12px"><span style="font-weight:800;font-size:18px">'+(step++)+' · 🎯 Indovina cosa sbaglia</span><span class="mut small" style="font-size:13px;line-height:1.45">Per ogni amico, la domanda su cui secondo te sbaglierà. Facoltativo: scegli solo quelli che vuoi.</span>'+guessHtml+'</div>'+
+      '<div class="card col" style="gap:10px"><span class="row between"><span style="font-weight:800;font-size:18px">'+(step++)+' · 😈 Penitenza per l\'ultimo</span><span class="status st-new">Facoltativa</span></span><span class="mut small" style="font-size:13px;line-height:1.45">Se vuoi, una penitenza leggera per chi arriva ultimo. La scrivi tu, la mettiamo nell\'invito. È solo un gioco tra amici: nessuno è obbligato.</span>'+penHtml+'</div>' : '')+
+    ((bet.w || bet.l) ? '<div class="card col" style="gap:10px;border:2px solid #fff"><span style="font-weight:800;font-size:18px">'+(step++)+' · Manda le sfide</span><span class="mut small" style="font-size:13px;line-height:1.45">Ognuno riceve un messaggio diverso, con il suo nome e la tua scommessa'+(bet.pen ? ' (e la penitenza)' : '')+'.</span><div class="list">'+inv.map(function(x){
         var done = !!playOf(plays, x), tag = bet.w === x.id ? '🏆 ' : (bet.l === x.id ? '🐢 ' : '');
         return '<div class="li"><span class="avatar" style="width:34px;height:34px;background:var(--g1)">'+initial(x.name)+'</span><span class="col grow" style="gap:3px"><span style="font-weight:700">'+tag+esc(x.name)+'</span>'+(done ? '<span class="status st-done">Ha giocato</span>' : (x.sent ? '<span class="status st-sent">Sfidato</span>' : '<span class="status st-new">Da sfidare</span>'))+'</span>'+(done ? '' : '<a class="btn s '+(x.sent ? 'o' : 'w')+'" style="min-height:40px;padding:0 14px" target="_blank" rel="noopener" href="'+esc(waLink(betInviteText(quiz, x, bet)))+'" data-binv="'+esc(x.id)+'">'+(x.sent ? 'Ricorda' : 'Sfida')+'</a>')+'</div>';
       }).join("")+'</div></div>' : '')+
@@ -1040,7 +1064,11 @@ function screenBet(id){
   '</div>', function(){
     function add(){ var n = $("bName").value.trim(); if (!n) { $("bName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } var l = invites(id); if (l.some(function(x){ return same(x.name, n); })) { toast(n+" è già nella lista"); return; } l.push({id:rid(6), name:n.slice(0,24), sent:false}); saveInvites(id, l); screenBet(id); setTimeout(function(){ var f = $("bName"); if (f) f.focus(); }, 50); }
     $("bAdd").onclick = add; $("bName").onkeydown = function(e){ if (e.key === "Enter") add(); };
-    each("[data-pick]", function(b){ b.onclick = function(){ if (plays.length) { toast("Qualcuno ha già giocato: la scommessa è chiusa"); return; } var k = b.getAttribute("data-pick"), v = b.getAttribute("data-id"); bet[k] = bet[k] === v ? "" : v; bet.at = Date.now(); lsSet("pc_bet_"+id, bet); screenBet(id); }; });
+    function closed(){ if (locked) { toast("Qualcuno ha già giocato: la scommessa è chiusa"); return true; } return false; }
+    each("[data-pick]", function(b){ b.onclick = function(){ if (closed()) return; var k = b.getAttribute("data-pick"), v = b.getAttribute("data-id"); bet[k] = bet[k] === v ? "" : v; save(); screenBet(id); }; });
+    each("[data-gq]", function(sel){ sel.onchange = function(){ if (closed()) return; var k = sel.getAttribute("data-gq"); if (sel.value === "") delete bet.g[k]; else bet.g[k] = +sel.value; save(); }; });
+    each("[data-pen]", function(b){ b.onclick = function(){ bet.pen = b.getAttribute("data-pen"); save(); screenBet(id); }; });
+    if ($("bPenOk")) { var usePen = function(){ var t = $("bPen").value.trim(); if (!t) { $("bPen").focus(); return; } if (isOffensive(t)) { kindBlock(); return; } bet.pen = t.slice(0,50); save(); screenBet(id); }; $("bPenOk").onclick = usePen; $("bPen").onkeydown = function(e){ if (e.key === "Enter") usePen(); }; }
     each("[data-binv]", function(a){ a.addEventListener("click", function(){ ev("share", id, "scommessa"); var l = invites(id); l.forEach(function(x){ if (x.id === a.getAttribute("data-binv")) x.sent = true; }); saveInvites(id, l); setTimeout(function(){ screenBet(id); }, 400); }); });
   });
 }
@@ -1341,7 +1369,7 @@ function drawResults(){
   var R = S.R, quiz = R.quiz, id = quiz.id, U = unlocks(id);
   var plays = R.plays.slice().sort(function(a, b){ return b.score - a.score || a.at - b.at; });
   var duo = quiz.size === "due";
-  lsSet("pc_seen_"+id, plays.map(function(p){ return {name:p.name, inv:p.inv||"", score:p.score}; }));
+  lsSet("pc_seen_"+id, plays.map(function(p){ return {name:p.name, inv:p.inv||"", score:p.score, answers:p.answers||[]}; }));
   var head = '<header class="row"><a class="icon-btn" href="#/" aria-label="Home">'+BACK+'</a><span class="col grow"><span style="font-size:13px;font-weight:700" class="gtext">'+(duo?'Il vostro quiz in due':'Il tuo quiz')+'</span><h1 style="font-size:28px">'+(duo ? (plays.length ? esc(plays[0].name)+' ha giocato' : 'In attesa') : (!plays.length ? 'Ancora nessuno ha giocato' : plays.length+' '+(plays.length===1?(plays[0].gn==='f'?'amica ha':(plays[0].gn==='n'?'persona ha':'amico ha')):(plays.every(function(p){ return p.gn==='f'; })?'amiche hanno':'amici hanno'))+' giocato'))+'</h1></span></header>';
   if (!plays.length) return render('<div class="screen">'+head+pushCard()+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+(duo?'':betCard(id, quiz, plays))+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a>'+sponsorCard()+'</div>', function(){ wireSponsor(); });
   var best = plays[0], sections = "";
