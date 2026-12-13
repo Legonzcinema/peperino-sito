@@ -822,7 +822,7 @@ function screenHome(){
   var chips = MODES.filter(function(m){ return !(c.size === "gruppo" && m[0] === "coppia"); }).map(function(m){ return '<button class="chip'+(c.mode===m[0]?' on':'')+'" data-mode="'+m[0]+'" aria-pressed="'+(c.mode===m[0])+'">'+LBL[m[0]]+'</button>'; }).join("");
   var seg = '<div class="seg" role="group" aria-label="Come giocate"><button data-size="due" class="'+(c.size==="due"?'on':'')+'" aria-pressed="'+(c.size==="due")+'"><b>In due</b><span>Tu e una persona</span></button><button data-size="gruppo" class="'+(c.size==="gruppo"?'on':'')+'" aria-pressed="'+(c.size==="gruppo")+'"><b>In gruppo</b><span>Tu e i tuoi amici</span></button></div>';
   var mine = my.length ? '<div class="col" style="gap:8px"><span style="font-weight:800;font-size:15px">I tuoi quiz</span>'+my.slice(0,5).map(function(m){
-      return '<a class="li" href="#/risultati/'+esc(m.id)+'" style="text-decoration:none"><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(m.creator)+'</span><span class="col grow"><span style="font-weight:700;font-size:14px">Quiz di '+esc(m.creator)+'</span><span class="small mut">'+new Date(m.created).toLocaleDateString("it-IT")+' · tocca per vedere chi ha giocato</span></span>'+CHEV+'</a><div data-pc="'+esc(m.id)+'" data-at="'+(m.created||0)+'"></div>';
+      return '<div class="row" style="gap:8px;align-items:stretch"><a class="li grow" href="#/risultati/'+esc(m.id)+'" style="text-decoration:none;min-width:0"><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(m.creator)+'</span><span class="col grow"><span style="font-weight:700;font-size:14px">Quiz di '+esc(m.creator)+'</span><span class="small mut">'+new Date(m.created).toLocaleDateString("it-IT")+' · tocca per vedere chi ha giocato</span></span>'+CHEV+'</a><button class="icon-btn" data-trash="'+esc(m.id)+'" aria-label="Elimina questo quiz" style="flex-shrink:0;align-self:center;font-size:18px">🗑</button></div><div data-pc="'+esc(m.id)+'" data-at="'+(m.created||0)+'"></div>';
     }).join("")+'</div>' : "";
   var form = canCreate() ?
     seg+'<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Come ti chiami?</span><input class="field" id="cName" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(c.name)+'"></label>'+gnChips(c.gn, "cGn")+
@@ -846,7 +846,7 @@ function screenHome(){
     (S.rev && canCreate() ? '<div style="border-radius:26px;background:var(--g1);padding:16px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">LA RIVINCITA</span><span style="font-weight:800;font-size:18px">Ora tocca a te'+(S.rev.n?' sfidare '+esc(S.rev.n):'')+'</span><span style="font-size:13px;font-weight:600;line-height:1.4">Rispondi su di te: alla fine vedrete chi conosce meglio l\'altro.</span></div>' : '')+
     '<h1>Quanto ti conoscono <span class="hl">davvero?</span></h1>'+ form + mine + pasteCard() +
   '</div>', function(){
-    homeCounts(); bindPaste();
+    homeCounts(); bindPaste(); bindTrash();
     if (!canCreate()) return;
     each("[data-mode]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.mode = b.getAttribute("data-mode"); screenHome(); }; });
     each("[data-size]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.size = b.getAttribute("data-size"); if (c.size === "due" && c.mode === "amici") c.mode = "coppia"; if (c.size === "gruppo" && c.mode === "coppia") c.mode = "amici"; screenHome(); }; });
@@ -880,6 +880,14 @@ function homeCounts(){
       else box.innerHTML = '<div class="small" style="color:#7CD992;font-weight:700;margin:-4px 0 0 6px">'+n+' amici hanno giocato</div>';
     }).catch(function(){}); }); }).catch(function(){});
 }
+/* Cestino dei quiz in home: toglie il quiz da questo telefono (sul server resta: chi ha il link può ancora giocare) */
+function bindTrash(){ each("[data-trash]", function(b){ b.onclick = function(e){ e.preventDefault(); var id = b.getAttribute("data-trash");
+  sheet('<h2>Eliminare questo quiz?</h2><p class="mut" style="font-size:14px;line-height:1.5">Il quiz sparisce da «I tuoi quiz» su questo telefono. <b style="color:#fff">Non vedrai più i risultati</b> e perderai le verità sbloccate per questo quiz. Non si può annullare.</p><p class="mut" style="font-size:14px;line-height:1.5">Chi ha già il link può ancora giocarci, ma i risultati non arriveranno più a te.</p><button class="btn p" id="tOk">Elimina il quiz</button><button class="link" id="tNo">Annulla</button>', function(o){
+    $("tNo").onclick = function(){ o.remove(); };
+    $("tOk").onclick = function(){ o.remove(); lsSet("pc_my", lsGet("pc_my", []).filter(function(m){ return m.id !== id; }));
+      ["pc_quiz_","pc_unlock_","pc_inv_","pc_bet_","pc_seen_","pc_sg_","pc_sus_","pc_plays_","pc_msgs_","pc_hidden_"].forEach(function(k){ try { localStorage.removeItem(k+id); } catch(e){} delete MEM[k+id]; });
+      toast("Quiz eliminato"); screenHome(); };
+  }); }; }); }
 /* In fondo alla home dell'app: recuperare un quiz ricevuto (riga piccola) */
 function pasteCard(){
   var p = lsGet("pc_pending", null);
