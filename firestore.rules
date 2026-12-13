@@ -103,6 +103,15 @@ service cloud.firestore {
         && request.resource.data.stato == 'nuova' && request.resource.data.at == request.time;
       allow read, update, delete: if isAdmin();
     }
+    // Notifiche: ogni telefono salva solo il proprio token; lo legge solo il programma di invio (accesso amministrativo)
+    match /push/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['t','at'])
+        && request.resource.data.t is string && request.resource.data.t.size() <= 400
+        && request.resource.data.at == request.time;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow read: if false;
+    }
     match /quizzes/{qid} {
       allow get: if true;
       allow list: if isAdmin();

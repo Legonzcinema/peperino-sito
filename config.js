@@ -4,7 +4,8 @@ window.PEP_CONFIG = {
   FIREBASE: { apiKey: "AIzaSyD5rfH-y5u0FIUtQUNDSByfjCVAL2VesuY", authDomain: "peperino-gioco.firebaseapp.com", projectId: "peperino-gioco", appId: "1:52426121837:web:e18ccc3a37214399751564" },  /* Firebase > Impostazioni progetto > App web */
   APP_URL: "https://peperino.app/gioca/",          /* es. https://peperino.app/gioca/ */
   PLAY_URL: "https://play.google.com/store/apps/details?id=app.peperino.gioco",         /* link alla scheda Google Play, quando esiste */
-  SUPPORT_EMAIL: "ciao@peperino.app",    /* es. ciao@peperino.app */
+  SUPPORT_EMAIL: "ciao@peperino.app",
+  VAPID_KEY: "",   /* Firebase > Impostazioni progetto > Cloud Messaging > Certificati push web (chiave PUBBLICA). Vuota = notifiche spente */    /* es. ciao@peperino.app */
   /* Spazio pubblicitario (video prima di uno sblocco gratis). Per cambiare sponsor basta cambiare qui. */
   SPONSOR: { title: "StrongHer · il docufilm", sub: "Con Alessia D'Andrea · regia di Massimo Ivan Falsetta", cta: "Scopri", url: "https://strongher.it", video: "/ads/strongher_15s_v.mp4", poster: "/ads/strongher_poster_v.jpg", seconds: 13 },
   ADMINS: ["dottorfalsetta@gmail.com", "peperinoapp@gmail.com"]   /* account Google che possono entrare nell'area admin */

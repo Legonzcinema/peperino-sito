@@ -512,7 +512,7 @@ function fb(){
   FB = Promise.all([import(base+"firebase-app.js"), import(base+"firebase-firestore.js"), import(base+"firebase-auth.js")]).then(function(m){
     var app = m[0].initializeApp(CONFIG.FIREBASE), F = m[1], A = m[2];
     var db = F.getFirestore(app), auth = A.getAuth(app);
-    return A.signInAnonymously(auth).then(function(){ return {F:F, db:db, uid:auth.currentUser.uid}; });
+    return A.signInAnonymously(auth).then(function(){ return {F:F, db:db, uid:auth.currentUser.uid, app:app}; });
   });
   FB.catch(function(){ FB = null; });
   return FB;
@@ -772,7 +772,7 @@ function kindBlock(){
 
 /* ================== SCHERMATE ================== */
 var app = $("app"), S = {};
-function render(html, after){ app.innerHTML = html; window.scrollTo(0,0); if (after) after(); bindIosWait(); bindFb(); }
+function render(html, after){ app.innerHTML = html; window.scrollTo(0,0); if (after) after(); bindIosWait(); bindFb(); bindPush(); }
 function sheet(html, onReady){ var o = document.createElement("div"); o.className = "overlay"; o.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>'; document.body.appendChild(o); o.addEventListener("click", function(e){ if (e.target === o) o.remove(); }); if (onReady) onReady(o); return o; }
 
 function ageGate(next){
@@ -937,6 +937,7 @@ function screenShare(id){
     '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:17px">'+(duo?'Invita la persona':'Inviti con il nome')+'</span><span class="small mut" style="font-size:13px">'+(duo?'Un invito personale, con il suo nome già scritto.':'Un invito personale per ognuno, con il nome già scritto. E vedi chi manca.')+'</span>'+
       ((duo && inv.length) ? '' : '<div class="row" style="gap:8px"><input class="field" id="sName" maxlength="24" placeholder="'+(duo?'Il suo nome':'Nome dell\'amico')+'" style="padding:13px 16px"><button class="btn w s" id="sAdd">Aggiungi</button></div>')+
       (inv.length ? '<div class="list">'+invHtml+'</div>' : '')+'</div>'+
+    pushCard()+
     '<div class="card col" style="gap:10px;border:1px solid rgba(232,21,95,.6)"><span style="font-weight:800;font-size:17px">Nelle tue storie Instagram</span><span class="small mut" style="font-size:13px">Una storia pronta con il tuo quiz: chi la vede gioca. Il link si copia da solo: aggiungi l\'adesivo «Link» e incollalo.</span><button class="btn p" id="sStory">Crea la storia</button></div>'+
     '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:17px">QR a tavola</span><span class="small mut" style="font-size:13px">Siete insieme? Mostra il codice: lo inquadrano con la fotocamera e giocano subito.</span><button class="btn o" id="sQr">Mostra il codice QR</button></div>'+
     '<div class="row" style="gap:8px"><input class="field" id="sLink" readonly value="'+esc(link)+'" aria-label="Link del quiz" style="font-size:13px;padding:14px"><button class="btn w s" id="sCopy">Copia</button></div>'+
@@ -1249,7 +1250,7 @@ function drawResults(){
   var plays = R.plays.slice().sort(function(a, b){ return b.score - a.score || a.at - b.at; });
   var duo = quiz.size === "due";
   var head = '<header class="row"><a class="icon-btn" href="#/" aria-label="Home">'+BACK+'</a><span class="col grow"><span style="font-size:13px;font-weight:700" class="gtext">'+(duo?'Il vostro quiz in due':'Il tuo quiz')+'</span><h1 style="font-size:28px">'+(duo ? (plays.length ? esc(plays[0].name)+' ha giocato' : 'In attesa') : plays.length+' '+(plays.length===1?(plays[0].gn==='f'?'amica ha':(plays[0].gn==='n'?'persona ha':'amico ha')):(plays.every(function(p){ return p.gn==='f'; })?'amiche hanno':'amici hanno'))+' giocato')+'</h1></span></header>';
-  if (!plays.length) return render('<div class="screen">'+head+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a></div>');
+  if (!plays.length) return render('<div class="screen">'+head+pushCard()+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a></div>');
   var best = plays[0], sections = "";
   var free = '<div style="position:relative;border-radius:30px;background:var(--g2);color:#0A0A0C;padding:18px;display:flex;align-items:center;gap:14px;overflow:hidden"><span class="avatar" style="width:64px;height:64px;font-size:26px;background:#0A0A0C;color:#fff;transform:rotate(-6deg)">'+initial(best.name)+'</span><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">SVELATO GRATIS</span><span style="font-weight:800;font-size:22px">'+esc(best.name)+'</span><span style="font-size:13px;font-weight:600">'+esc(titleFor(best.score, best.gn))+(duo?'':' · ti conosce meglio di tutti')+'</span></span><span style="font-weight:800;font-size:22px">'+best.score+'/12</span></div>';
   var secretMsgs = R.messages.filter(function(m){ return !isBonus(m) && !isOffensive(m.body); }), bonusAns = R.messages.filter(isBonus);
@@ -1441,6 +1442,25 @@ function maybeAskRating(nPlays){
       };
     });
   }, 1800);
+}
+/* ---------- Notifiche: «Sara ha giocato al tuo quiz» (inviate da .github/workflows/notifiche.yml) ---------- */
+function pushOk(){ return !!(CONFIG.VAPID_KEY && online() && ("Notification" in window) && ("serviceWorker" in navigator) && ("PushManager" in window)); }
+function pushCard(){
+  if (!pushOk() || Notification.permission === "denied" || (Notification.permission === "granted" && lsGet("pc_push", 0))) return "";
+  return '<div class="card col" id="pushCard" style="gap:10px"><span style="font-weight:800;font-size:17px">🔔 Avvisami quando giocano</span><span class="small mut" style="font-size:13px;line-height:1.45">Ti mandiamo una notifica quando un amico finisce il tuo quiz. Niente pubblicità.</span><button class="btn w" id="pushOn">Attiva le notifiche</button></div>';
+}
+function bindPush(){ var b = $("pushOn"); if (!b || b._p) return; b._p = 1; b.onclick = function(){ b.disabled = true; enablePush().then(function(){ toast("Fatto: ti avvisiamo quando giocano"); var c = $("pushCard"); if (c) c.remove(); }).catch(function(e){ b.disabled = false; toast(e && e.message === "no" ? "Notifiche non permesse: puoi attivarle dalle impostazioni del telefono" : "Non sono riuscito ad attivarle, riprova più tardi"); }); }; }
+function enablePush(){
+  return Promise.resolve(Notification.requestPermission()).then(function(p){ if (p !== "granted") throw new Error("no"); return navigator.serviceWorker.register("sw.js"); })
+    .then(function(){ return navigator.serviceWorker.ready; })
+    .then(function(reg){ return Promise.all([fb(), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js")]).then(function(r){
+      var x = r[0], M = r[1];
+      return M.getToken(M.getMessaging(x.app), {vapidKey:CONFIG.VAPID_KEY, serviceWorkerRegistration:reg}).then(function(t){
+        if (!t) throw new Error("token");
+        return x.F.setDoc(x.F.doc(x.db, "push", x.uid), {t:t, at:x.F.serverTimestamp()});
+      });
+    }); })
+    .then(function(){ lsSet("pc_push", Date.now()); });
 }
 function screenHelp(){
   var mail = function(subj){ return 'mailto:'+encodeURIComponent(CONFIG.SUPPORT_EMAIL)+'?subject='+encodeURIComponent("Peperino · "+subj)+'&body='+encodeURIComponent("Racconta cosa è successo:\n\n\n---\nDispositivo: "+navigator.userAgent+"\nVersione: "+(inApp()?"app":"web")+"\nPagina: "+location.hash); };
