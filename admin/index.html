@@ -166,10 +166,11 @@ function load(){
       cnt(F.collection(db,"quizzes")),
       cnt(F.query(F.collection(db,"quizzes"), F.where("created",">=",t7))),
       cnt(F.collectionGroup(db,"plays")),
-      cnt(F.query(F.collectionGroup(db,"plays"), F.where("os","==","ios"))),
+      /* senza filtri: le query filtrate su «plays» (gruppo di raccolte) chiedono un indice che non c'è e tornavano vuote */
+      F.getDocs(F.collectionGroup(db,"plays")).then(function(r){ return r.docs.map(function(d){ var v = d.data(); v.quiz = d.ref.parent.parent ? d.ref.parent.parent.id : ""; return v; }); }).catch(function(){ return []; }),
       cnt(F.collection(db,"sales")),
       docs(F.query(F.collection(db,"quizzes"), F.where("created",">=",t14))),
-      docs(F.query(F.collectionGroup(db,"plays"), F.where("at",">=",t14))),
+      F.getDocs(F.query(F.collection(db,"quizzes"), F.orderBy("created","desc"), F.limit(30))).then(function(r){ return r.docs.map(function(d){ var v = d.data(); return {id:d.id, creator:v.creator, mode:v.mode, size:v.size, ref:v.ref||"", created:v.created && v.created.toDate ? v.created.toDate() : null}; }); }).catch(function(){ return []; }),
       docs(F.query(F.collection(db,"sales"), F.where("at",">=",t14))),
       docs(F.query(F.collection(db,"iphone_waitlist"), F.orderBy("at","desc"))),
       F.getDoc(F.doc(db,"config","public")).then(function(d){ return d.exists() ? d.data() : {}; }).catch(function(){ return {}; }),
@@ -179,10 +180,15 @@ function load(){
       cnt(F.query(F.collection(db,"sales"), F.where("eur","==",2))),
       cnt(F.query(F.collection(db,"sales"), F.where("eur","==",3))),
       F.getDocs(F.collection(db,"amb_requests")).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; return v; }); }).catch(function(){ return []; }),
-      F.getDocs(F.query(F.collection(db,"proposte"), F.orderBy("at","desc"))).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; return v; }); }).catch(function(){ return []; })
+      F.getDocs(F.query(F.collection(db,"proposte"), F.orderBy("at","desc"))).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; return v; }); }).catch(function(){ return []; }),
+      F.getDocs(F.collection(db,"ev")).then(function(q){ return q.docs.map(function(d){ return d.data(); }); }).catch(function(){ return null; })
     ]).then(function(r){
+      var allPlays = r[3], recent = r[6], evs = r[17];
       var days = last14(), by = function(list, field){ var o = {}; days.forEach(function(d){ o[d] = 0; }); list.forEach(function(x){ var t = x[field] && x[field].toDate ? x[field].toDate() : null; if (t) { var k = dayKey(new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12)); if (k in o) o[k]++; } }); return o; };
-      S.data = {quizzes:r[0], quizzes7:r[1], plays:r[2], playsIos:r[3], sales:r[4], days:days, qDay:by(r[5],"created"), pDay:by(r[6],"at"), sDay:by(r[7],"at"),
+      var perQ = {}; allPlays.forEach(function(p){ perQ[p.quiz] = (perQ[p.quiz]||0) + 1; });
+      var funnel = null; if (evs) { funnel = {share:{}, open:{}, start:{}, finish:{}}; evs.forEach(function(e){ if (funnel[e.a]) funnel[e.a][e.q||"?"] = (funnel[e.a][e.q||"?"]||0) + 1; }); }
+      S.data = {quizzes:r[0], quizzes7:r[1], plays:Math.max(r[2], allPlays.length), playsIos:allPlays.filter(function(p){ return p.os === "ios"; }).length, sales:r[4], days:days, qDay:by(r[5],"created"), pDay:by(allPlays,"at"), sDay:by(r[7],"at"),
+        recent:recent.map(function(q){ q.plays = perQ[q.id]||0; q.shares = funnel ? (funnel.share[q.id]||0) : null; q.opens = funnel ? (funnel.open[q.id]||0) : null; q.starts = funnel ? (funnel.start[q.id]||0) : null; return q; }), funnel:funnel, noDate:allPlays.filter(function(p){ return !(p.at && p.at.toDate); }).length,
         wait:r[8].map(function(w){ return {email:w.email, from:w.from, at:w.at && w.at.toDate ? w.at.toDate() : null}; }), bundles:r[13], alls:r[14],
         sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false}), pepe:r[10], pepeCta:r[11], inf:r[12], req:r[15], prop:r[16]};
       return Promise.all(S.data.inf.map(function(it){ return Promise.all([cnt(F.query(F.collection(db,"pepe"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"quizzes"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",2))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",3)))]).then(function(c){ it.pepe = c[0]; it.quizzes = c[1]; it.sales = c[2]; it.bundles = c[3]; it.alls = c[4];
@@ -190,6 +196,29 @@ function load(){
         return F.setDoc(F.doc(db,"influencers",it.code), {pepe:c[0], quizzes:c[1], sales:c[2], bundles:c[3], alls:c[4], statsAt:F.serverTimestamp()}, {merge:true}).catch(function(){}); }); })).then(view);
     });
   }).catch(function(){ toast("Non riesco a leggere i dati"); S.data = demoData(); S.demo = true; view(); });
+}
+
+
+/* Imbuto: dove si perdono le persone tra chi crea il quiz e chi gioca */
+function funnelHtml(D){
+  var F = D.funnel, tot = function(o){ return o ? Object.keys(o).reduce(function(a,k){ return a+o[k]; }, 0) : 0; }, qn = function(o){ return o ? Object.keys(o).length : 0; };
+  if (!F) return '<div class="card" style="margin-top:14px"><h2>Dove si perdono le persone</h2><p style="color:var(--mut);font-size:14px;line-height:1.5;margin:0">I contatori non sono ancora attivi: vanno pubblicate le regole aggiornate di Firestore (raccolta «ev»).</p></div>';
+  var steps = [["Quiz creati", D.quizzes], ["Quiz condivisi (almeno un tocco su Condividi)", qn(F.share)], ["Link aperti dagli amici", tot(F.open)], ["Partite iniziate", tot(F.start)], ["Partite finite", tot(F.finish)]];
+  var max = Math.max.apply(null, steps.map(function(x){ return x[1]; }).concat([1]));
+  return '<div class="card" style="margin-top:14px"><h2>Dove si perdono le persone</h2>'+steps.map(function(x, i){
+      var prev = i ? steps[i-1][1] : 0, drop = (i && prev) ? Math.round(x[1]/prev*100)+'% del passo prima' : '';
+      return '<div style="margin:10px 0"><div class="row between" style="font-size:14px;font-weight:700"><span>'+x[0]+'</span><span>'+fmt(x[1])+'</span></div><div style="height:10px;border-radius:6px;background:var(--s2);margin-top:6px;overflow:hidden"><span style="display:block;height:100%;width:'+Math.round(x[1]/max*100)+'%;background:#FF5C93"></span></div>'+(drop?'<div style="color:var(--mut2);font-size:12px;margin-top:4px">'+drop+'</div>':'')+'</div>';
+    }).join("")+'<p style="color:var(--mut2);font-size:12px;margin:8px 0 0">Contati dal 13/12/2026: i quiz creati prima non hanno i passaggi intermedi.</p></div>';
+}
+function recentHtml(D){
+  var R = D.recent || []; if (!R.length) return "";
+  var rows = R.map(function(q){
+    var d = q.created ? q.created.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit"})+" "+q.created.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}) : "–";
+    var st = q.plays ? '<b style="color:var(--ok)">'+q.plays+'</b>' : (q.shares ? '<span style="color:#FFD966">condiviso, 0</span>' : '<span style="color:var(--mut2)">0</span>');
+    return '<tr><td>'+d+'</td><td>'+esc(q.creator||"?")+'</td><td>'+(q.size==="due"?"in due":"gruppo")+'</td><td style="text-align:right">'+(q.opens==null?'–':q.opens)+'</td><td style="text-align:right">'+st+'</td></tr>';
+  }).join("");
+  return '<div class="card" style="margin-top:14px;overflow-x:auto"><h2>Ultimi quiz</h2><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="color:var(--mut);text-align:left"><th>Creato</th><th>Chi</th><th>Tipo</th><th style="text-align:right">Link aperti</th><th style="text-align:right">Amici</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    (D.noDate ? '<p style="color:#FFD966;font-size:12px;margin:8px 0 0">'+D.noDate+' partite senza data (non compaiono nel grafico).</p>' : '')+'</div>';
 }
 
 /* ---------- Viste ---------- */
@@ -237,6 +266,7 @@ function vHome(){
     '<div class="card"><h2>Da che telefono giocano</h2><div class="split"><span style="width:'+(100-iosPct)+'%;background:var(--ok)"></span><span style="width:'+iosPct+'%;background:#fff"></span></div>'+
       '<div class="row between" style="font-size:14px;font-weight:700"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ok);margin-right:6px"></i>Android e PC '+(100-iosPct)+'%</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#fff;margin-right:6px"></i>iPhone '+iosPct+'%</span></div>'+
       '<p style="color:var(--mut);font-size:14px;line-height:1.5;margin:16px 0 0">'+(iosPct>=30 || waitN>=2000 ? '<b style="color:#fff">L\'app per iPhone conviene:</b> le partite da iPhone sono almeno il 30% o le prenotazioni sono tante.' : 'Regola: l\'app per iPhone conviene quando le partite da iPhone arrivano al 30% o le prenotazioni superano qualche migliaio.')+'</p></div></div>'+
+    funnelHtml(D)+recentHtml(D)+
     '<p style="color:var(--mut2);font-size:12px;margin-top:14px">Incassi: il netto stima la commissione di Google Play del 15%. Le cifre ufficiali sono nella Play Console.</p>');
 }
 function vDom(){

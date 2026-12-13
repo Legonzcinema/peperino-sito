@@ -80,6 +80,17 @@ service cloud.firestore {
         && request.resource.data.stato == 'attesa' && request.resource.data.at == request.time;
       allow read, update, delete: if isAdmin();
     }
+    // Contatori anonimi dell'imbuto (condivisione → link aperto → partita iniziata → finita)
+    match /ev/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['a','q','c','os','at'])
+        && request.resource.data.a in ['share','open','start','finish']
+        && request.resource.data.q is string && request.resource.data.q.size() <= 40
+        && request.resource.data.c is string && request.resource.data.c.size() <= 12
+        && request.resource.data.os in ['ios','android','desktop','app']
+        && request.resource.data.at == request.time;
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
     match /quizzes/{qid} {
       allow get: if true;
       allow list: if isAdmin();
