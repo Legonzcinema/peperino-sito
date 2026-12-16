@@ -131,6 +131,7 @@ var CONFIG = {
   OFFER_3X2_UNTIL: "2027-01-06T23:59:59+01:00", /* fine dell'offerta lancio; "" = spenta */
   FESTE_UNTIL: "2027-01-06T23:59:59+01:00", /* fino a quando i pacchetti delle feste sono in vetrina */
   TEST_MODE: false,            /* true = pagamenti e video simulati. Mettere false alla pubblicazione */
+  BOOK: false,                 /* rubrica: spenta sul web (Chrome su molti Android restituisce vuoto), torna con il selettore della versione Android */
   APP_REF: false,              /* true solo quando su Google Play c'è la versione che legge l'Install Referrer */
   WEB_CAN_CREATE: true,        /* true = si può creare un quiz anche dal browser */
   SPONSOR: { title: "StrongHer · il docufilm", sub: "Con Alessia D'Andrea", cta: "Trailer", url: "https://strongher.it" },
@@ -839,7 +840,7 @@ function screenHome(){
     glow("right:-90px;top:110px;width:260px;height:260px;background:radial-gradient(circle,#8F7BFF 0%,rgba(0,0,0,0) 70%);opacity:.45")+
     glow("left:-110px;top:300px;width:220px;height:220px;background:radial-gradient(circle,#FFB86B 0%,rgba(0,0,0,0) 70%);opacity:.3")+
     '<header class="row between">'+logo()+'<a class="icon-btn" href="#/aiuto" aria-label="Aiuto e regole">'+HELP+'</a></header>'+
-    '<div class="col" id="inbox" style="gap:10px">'+inboxHtml()+'</div><div id="unsent">'+unsentHtml()+'</div>'+
+    '<div class="col" id="inbox" style="gap:10px">'+inboxHtml()+'</div><div id="unsent">'+(waitingHtml()||unsentHtml())+'</div>'+
     '<div aria-hidden="true" style="position:relative;height:230px">'+
       '<div style="position:absolute;left:18%;top:16px;width:62%;height:186px;border-radius:30px;background:#FFD966;transform:rotate(9deg)"></div>'+
       '<div style="position:absolute;left:10%;top:12px;width:62%;height:186px;border-radius:30px;background:#C7B5FF;transform:rotate(-7deg)"></div>'+
@@ -859,7 +860,20 @@ function screenHome(){
 }
 
 /* Home: quanti amici hanno giocato a ogni quiz, e un promemoria se non ha giocato nessuno */
-function newCreate(){ if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", ""), gn:lsGet("pc_gn", "")}; if (!S.create.who) S.create.who = []; if (!S.create.cir) S.create.cir = []; return S.create; }
+/* La sfida parte subito: il codice del quiz nasce prima delle domande, così il link si può mandare al passo 2. Chi lo apre troppo presto trova la sala d'attesa */
+function nextQ(){ var x = lsGet("pc_next", null); return x && Date.now() - x.at < 3*864e5 ? x : null; }
+function launchText(c){ var x = nextQ(); if (!x) { x = {id:rid(8), at:Date.now()}; } x.size = c.size; x.mode = c.mode; lsSet("pc_next", x);
+  return (c.size === "due" ? "Ti sfido 🌶️ Quanto mi conosci davvero?" : "Vi sfido 🌶️ Chi di voi mi conosce davvero?")+" Sto preparando un quiz su di me: 2 minuti, si gioca dal link senza scaricare niente 👉 "+appBase()+"#/g/"+x.id; }
+function launched(c){ var x = nextQ(); if (!x) return; x.sent = Date.now(); lsSet("pc_next", x); c.grp = true; ev("share", x.id, "subito"); }
+function waitingHtml(){
+  var x = nextQ(); if (!x || !x.sent) return "";
+  return '<div class="card col" style="gap:10px;border:2px solid #F7D774"><span style="font-weight:800;font-size:19px">⏳ Ti stanno aspettando</span><span class="mut" style="font-size:15px;line-height:1.45">Hai lanciato la sfida, ma mancano le tue risposte: finché non le dai il link non si può giocare.</span><div class="row" style="gap:8px"><a class="btn p" style="flex:2" href="#/tu">Rispondi ora</a><button class="btn o" style="flex:1" id="waNo">Lascia stare</button></div></div>';
+}
+function newCreate(){
+  if (!S.create) { var x = nextQ(); if (x && x.sent) S.create = {mode:x.mode||"amici", size:x.size||"gruppo", spicy:true, msg:true, name:lsGet("pc_name", ""), gn:lsGet("pc_gn", ""), grp:true}; }
+  return newCreate0();
+}
+function newCreate0(){ if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", ""), gn:lsGet("pc_gn", "")}; if (!S.create.who) S.create.who = []; if (!S.create.cir) S.create.cir = []; return S.create; }
 function stepHd(n, t){ return '<div class="row" style="gap:10px"><span class="avatar" style="width:30px;height:30px;font-size:15px;background:var(--g1);flex-shrink:0">'+n+'</span><h2 style="font-size:21px">'+t+'</h2></div>'; }
 function stepBars(n){ return '<span class="small mut" style="font-weight:800;font-size:14px;background:var(--s1);padding:8px 12px;border-radius:999px">'+n+' di 3</span>'; }
 /* Passo 2: chi sfidi. La sfida parte da qui: alla fine il messaggio per ognuno è già pronto */
@@ -868,18 +882,19 @@ function screenWho(){
   var c = newCreate(), duo = c.size === "due";
   if (S.rev && S.rev.n && !c.who.length) c.who = [{id:rid(6), name:S.rev.n, sent:false}];
   if (duo) { if (c.who.length + c.cir.length > 1) { c.who = c.who.slice(0, 1); c.cir = c.who.length ? [] : c.cir.slice(0, 1); } }
-  var cl = CIR.followers().filter(function(p){ return !p.b; }), n = c.who.length + c.cir.length + (c.grp ? 1 : 0) + (c.here ? 1 : 0), full = duo && c.who.length + c.cir.length > 0;
+  var cl = CIR.followers().filter(function(p){ return !p.b; }), n = c.who.length + c.cir.length + (c.grp ? 1 : 0) + (c.here ? 1 : 0), full = duo && c.who.length + c.cir.length + (c.grp ? 1 : 0) > 0;
   var LB = {amici:duo?"il tuo amico":"i tuoi amici", coppia:"il tuo partner", colleghi:duo?"il tuo collega":"i tuoi colleghi", famiglia:duo?"il tuo parente":"la tua famiglia"};
   render('<div class="screen"><header class="row between"><a class="icon-btn" href="#/" aria-label="Indietro">'+BACK+'</a>'+stepBars(2)+'</header>'+
-    '<h1>Chi vuoi <span class="hl">sfidare?</span></h1><p class="mut" style="font-size:16px;line-height:1.45;margin:0">'+(duo ? 'Scegli '+LB[c.mode]+': alla fine la sfida è già pronta da mandare.' : 'Scegli '+LB[c.mode]+': alla fine la sfida per ognuno è già pronta da mandare.')+'</p>'+
+    '<h1>Chi vuoi <span class="hl">sfidare?</span></h1><p class="mut" style="font-size:16px;line-height:1.45;margin:0">'+(duo ? 'Prima sfida '+LB[c.mode]+', poi rispondi alle domande.' : 'Prima sfida '+LB[c.mode]+', poi rispondi alle domande.')+'</p>'+
     (cl.length ? '<div class="card col" style="gap:10px;border:1px solid #C7B5FF"><span style="font-weight:800;font-size:17px">🫂 La tua cerchia</span><span class="small mut" style="font-size:14px">Ricevono il quiz direttamente in Peperino.</span><div class="row" style="flex-wrap:wrap;gap:8px">'+cl.map(function(p){ var on = c.cir.indexOf(p.u) >= 0; return '<button class="chip'+(on?' on':'')+'" data-wc="'+esc(p.u)+'" aria-pressed="'+on+'">'+esc(p.n)+'</button>'; }).join("")+'</div></div>' : '')+
     (c.who.length ? '<div class="list">'+c.who.map(function(x){ return '<div class="li"><span class="avatar" style="width:34px;height:34px;background:var(--g1)">'+initial(x.name)+'</span><span class="grow" style="font-weight:700;font-size:17px">'+esc(x.name)+'</span><button class="icon-btn" data-wx="'+esc(x.id)+'" aria-label="Togli '+esc(x.name)+'">✕</button></div>'; }).join("")+'</div>' : '')+
-    '<button class="switch" id="wGrp" role="switch" aria-checked="'+!!c.grp+'" style="border:1.5px solid '+(c.grp ? '#fff' : 'var(--line)')+'"><span class="avatar" style="width:38px;height:38px;font-size:18px">💬</span><span class="col grow"><span style="font-weight:700">'+(duo ? 'Lo scelgo' : 'Li scelgo')+' dentro WhatsApp</span><span class="small mut">'+(duo ? 'Alla fine si apre WhatsApp con le tue chat' : 'Alla fine si apre con le tue chat: amici o gruppi')+'</span></span><span class="track'+(c.grp?' on':'')+'"><i></i></span></button>'+
-    (bookBroken() ? '<div class="li" style="border:1px solid #F7D774"><span style="font-size:20px">📇</span><span class="small" style="font-size:14px;line-height:1.45">Su questo telefono Chrome non ci passa i contatti della rubrica. Nessun problema: usa <b>WhatsApp</b> qui sopra, ci trovi gli stessi amici, oppure scrivi il nome.</span></div>' : '')+
+    (c.grp ? '<div class="card col" style="gap:10px;border:2px solid #7CD992"><span style="font-weight:800;font-size:19px">✅ Sfida aperta su WhatsApp</span><span class="mut" style="font-size:15px;line-height:1.45">'+(duo ? 'Se l\'hai mandata, ora tocca a te: rispondi alle domande, ti aspetta.' : 'Se l\'hai mandata, ora tocca a te: rispondi alle domande, ti aspettano.')+'</span><div class="row" style="gap:8px"><a class="btn o s" style="flex:1" id="wWa" href="'+esc(waLink(launchText(c)))+'" target="_blank" rel="noopener">'+(duo ? 'Riapri WhatsApp' : 'Manda ad altri')+'</a><button class="btn o s" id="wNoWa">Annulla</button></div></div>'
+      : '<div class="card col" style="gap:10px;border:2px solid #fff"><span style="font-weight:800;font-size:19px">'+(duo ? 'Sfidalo adesso' : 'Sfidali adesso')+'</span><span class="mut" style="font-size:15px;line-height:1.45">Si apre WhatsApp: scegli '+(duo ? 'la persona' : 'gli amici o un gruppo')+', premi invia e torna qui.</span><a class="btn p" style="font-size:18px;min-height:60px" id="wWa" href="'+esc(waLink(launchText(c)))+'" target="_blank" rel="noopener">Apri WhatsApp</a>'+(navigator.share ? '<button class="link" id="wSh" style="min-height:36px">Non si apre? Usa un\'altra app</button>' : '')+'</div>')+
+    (CONFIG.BOOK && bookBroken() ? '<div class="li" style="border:1px solid #F7D774"><span style="font-size:20px">📇</span><span class="small" style="font-size:14px;line-height:1.45">Su questo telefono Chrome non ci passa i contatti della rubrica. Nessun problema: usa <b>WhatsApp</b> qui sopra, ci trovi gli stessi amici, oppure scrivi il nome.</span></div>' : '')+
     (full ? '' : '<div class="card col" style="gap:10px">'+(hasContacts() ? '<button class="btn w" id="wBook">📇 Scegli dalla rubrica</button><span class="small mut" style="font-size:12.5px;line-height:1.4">Facoltativo. Vediamo solo le persone che scegli tu, e i numeri non li salviamo.</span>' : '')+
-      '<div class="row" style="gap:8px"><input class="field" id="wName" maxlength="24" placeholder="'+(hasContacts() ? 'Oppure scrivi un nome' : 'Scrivi un nome')+'" aria-label="Nome" style="padding:13px 16px"><button class="btn o s" id="wAdd">Aggiungi</button></div></div>')+
+      '<div class="row" style="gap:8px"><input class="field" id="wName" maxlength="24" placeholder="'+('Oppure scrivi un nome')+'" aria-label="Nome" style="padding:13px 16px"><button class="btn o s" id="wAdd">Aggiungi</button></div><span class="small mut" style="font-size:12.5px;line-height:1.4">Per un invito con il suo nome: lo mandi alla fine.</span></div>')+
     '<button class="switch" id="wHere" role="switch" aria-checked="'+!!c.here+'"><span class="avatar" style="width:38px;height:38px;font-size:18px">📱</span><span class="col grow"><span style="font-weight:700">Siamo insieme adesso</span><span class="small mut">'+(duo ? 'Gioca sul tuo telefono, senza link' : 'Giocano a turno sul tuo telefono, senza link')+'</span></span><span class="track'+(c.here?' on':'')+'"><i></i></span></button>'+
-    '<button class="btn p" id="wGo"'+(n ? '' : ' disabled')+'>'+(n ? 'Avanti' : (duo ? 'Scegli una persona' : 'Scegli almeno un amico'))+'</button>'+
+    '<button class="btn p" id="wGo"'+(n ? '' : ' disabled')+'>'+(n ? (c.grp ? 'Ora rispondi tu' : 'Avanti') : (duo ? 'Scegli una persona' : 'Scegli almeno un amico'))+'</button>'+
   '</div>', function(){
     function add(nm){ nm = String(nm||"").trim(); if (!nm) { $("wName").focus(); return false; } if (isOffensive(nm)) { kindBlock(); return false; } if (c.who.some(function(x){ return same(x.name, nm); })) { toast(nm+" è già nella lista"); return false; } c.who.push({id:rid(6), name:nm.slice(0,24), sent:false}); return true; }
     each("[data-wx]", function(b){ b.onclick = function(){ c.who = c.who.filter(function(x){ return x.id !== b.getAttribute("data-wx"); }); screenWho(); }; });
@@ -887,18 +902,20 @@ function screenWho(){
     if ($("wAdd")) { $("wAdd").onclick = function(){ if (add($("wName").value)) { screenWho(); if (!duo) setTimeout(function(){ var f = $("wName"); if (f) f.focus(); }, 50); } }; $("wName").onkeydown = function(e){ if (e.key === "Enter") $("wAdd").click(); }; }
     if ($("wBook")) $("wBook").onclick = function(){ readContacts(c.who, duo).then(function(ok){ if (!ok) return; if (bookBroken() && !c.who.length) c.grp = true; screenWho(); }); };
     $("wHere").onclick = function(){ c.here = !c.here; screenWho(); };
-    if ($("wGrp")) $("wGrp").onclick = function(){ c.grp = !c.grp; screenWho(); };
+    $("wWa").addEventListener("click", function(){ launched(c); setTimeout(screenWho, 500); });
+    if ($("wSh")) $("wSh").onclick = function(){ navigator.share({text:launchText(c)}).then(function(){ launched(c); screenWho(); }).catch(function(){}); };
+    if ($("wNoWa")) $("wNoWa").onclick = function(){ lsSet("pc_next", null); c.grp = false; screenWho(); toast("Annullata: il link già mandato non funzionerà"); };
     $("wGo").onclick = function(){ if ($("wName") && $("wName").value.trim() && !add($("wName").value)) return; go("#/tu"); };
     if ($("wName")) $("wName").oninput = function(){ if (n) return; var ok = !!this.value.trim(); $("wGo").disabled = !ok; $("wGo").textContent = ok ? "Avanti" : (duo ? "Scegli una persona" : "Scegli almeno un amico"); };
   });
 }
-function whoLabel(c){ var l = c.who.map(function(x){ return x.name; }).concat(CIR.followers().filter(function(p){ return c.cir.indexOf(p.u) >= 0; }).map(function(p){ return p.n; })); if (c.grp) l.push(c.who.length || c.cir.length ? "chi scegli su WhatsApp" : (c.size === "due" ? "la persona che scegli su WhatsApp" : "gli amici che scegli su WhatsApp")); if (!l.length) return "chi è qui con te"; return l.length > 3 ? l.slice(0, 2).join(", ")+" e altri "+(l.length-2) : l.length > 1 ? l.slice(0, -1).join(", ")+" e "+l[l.length-1] : l[0]; }
+function whoLabel(c){ var l = c.who.map(function(x){ return x.name; }).concat(CIR.followers().filter(function(p){ return c.cir.indexOf(p.u) >= 0; }).map(function(p){ return p.n; })); if (c.grp) l.push(c.who.length || c.cir.length ? "chi hai sfidato su WhatsApp" : (c.size === "due" ? "la persona che hai sfidato su WhatsApp" : "gli amici che hai sfidato su WhatsApp")); if (!l.length) return "chi è qui con te"; return l.length > 3 ? l.slice(0, 2).join(", ")+" e altri "+(l.length-2) : l.length > 1 ? l.slice(0, -1).join(", ")+" e "+l[l.length-1] : l[0]; }
 /* Passo 3: chi sei e che domande vuoi */
 function screenMe(){
   if (!canCreate()) return go("#/");
   var c = newCreate(); if (!c.who.length && !c.cir.length && !c.grp && !c.here) return go("#/sfida");
   render('<div class="screen"><header class="row between"><a class="icon-btn" href="#/sfida" aria-label="Indietro">'+BACK+'</a>'+stepBars(3)+'</header>'+
-    '<h1>Ora tocca <span class="hl">a te</span></h1><p class="mut" style="font-size:16px;line-height:1.45;margin:0">Rispondi a 12 domande su di te. Poi la sfida parte per <b style="color:#fff">'+esc(whoLabel(c))+'</b>.</p>'+
+    '<h1>Ora tocca <span class="hl">a te</span></h1><p class="mut" style="font-size:16px;line-height:1.45;margin:0">Rispondi a 12 domande su di te. '+(c.grp ? 'Poi il quiz si apre' : 'Poi la sfida parte')+' per <b style="color:#fff">'+esc(whoLabel(c))+'</b>.</p>'+
     '<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Il tuo nome</span><input class="field" id="cName" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(c.name)+'"></label>'+gnChips(c.gn, "cGn")+
     themeHtml(c)+
     '<button class="switch" id="cSpicy" role="switch" aria-checked="'+c.spicy+'"><span class="avatar" style="width:38px;height:38px;background:var(--red)">'+PEP(22)+'</span><span class="col grow"><span style="font-size:15px;font-weight:700">Domande piccanti</span><span class="small mut">Allusive, mai volgari</span></span><span class="track'+(c.spicy?' on':'')+'"><i></i></span></button>'+
@@ -930,7 +947,7 @@ function unsentHtml(){
   var m = unsentQuiz(); if (!m) return ""; var l = invites(m.id), n = l.length === 1 ? l[0].name+" non sa" : l.length ? l[0].name+" e gli altri non sanno" : "Nessuno sa";
   return '<div class="card col" style="gap:10px;border:2px solid #F7D774"><span style="font-weight:800;font-size:19px">🚀 La tua sfida non è ancora partita</span><span class="mut" style="font-size:15px;line-height:1.45">'+esc(n)+' ancora che hai fatto un quiz. Manca solo un tocco.</span><div class="row" style="gap:8px"><a class="btn p" style="flex:2" href="#/condividi/'+esc(m.id)+'">Mandala ora</a><button class="btn o" style="flex:1" id="unNo" data-id="'+esc(m.id)+'">Lascia stare</button></div></div>';
 }
-function bindUnsent(){ var b = $("unNo"); if (b) b.onclick = function(){ lsSet("pc_unsent_no", lsGet("pc_unsent_no", []).concat([b.getAttribute("data-id")]).slice(-50)); $("unsent").innerHTML = ""; }; }
+function bindUnsent(){ var w = $("waNo"); if (w) w.onclick = function(){ lsSet("pc_next", null); S.create = null; $("unsent").innerHTML = ""; }; var b = $("unNo"); if (b) b.onclick = function(){ lsSet("pc_unsent_no", lsGet("pc_unsent_no", []).concat([b.getAttribute("data-id")]).slice(-50)); $("unsent").innerHTML = ""; }; }
 function homeCounts(){
   if (!online()) return;
   var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-pc]"), 0, 3); if (!boxes.length) return;
@@ -997,11 +1014,11 @@ function screenBuild(){
 
 function finishBuild(){
   var b = S.build;
-  var quiz = {id:rid(8), secret:rid(18), creator:b.name, mode:b.mode, size:b.size||"gruppo", msg:b.msg!==false, spicy:b.spicy, created:Date.now(),
+  var nx = nextQ(), quiz = {id:nx && nx.sent ? nx.id : rid(8), secret:rid(18), creator:b.name, mode:b.mode, size:b.size||"gruppo", msg:b.msg!==false, spicy:b.spicy, created:Date.now(),
     gn:b.gn||"m", q:b.qids.map(function(id, i){ var o = buildOptions(id, b.truth[i], b.gn), it = {id:id, o:o.o, c:o.c}, bt = BANK[id].t; if (/\{[^}]*\|/.test(bt)) it.t = G(bt, b.gn); return it; })};
   if (S.rev && quiz.size === "due") { quiz.rev = S.rev.r; quiz.revBy = S.rev.n; if (quiz.revBy) saveInvites(quiz.id, [{id:rid(6), name:quiz.revBy, sent:false}]); }
   S.rev = null;
-  var c = S.create || {}; if ((c.who||[]).length) saveInvites(quiz.id, c.who); if ((c.cir||[]).length) S.cir = {id:quiz.id, sel:c.cir.slice()}; if (c.grp) lsSet("pc_grp_"+quiz.id, 1); if (c.here) lsSet("pc_here_"+quiz.id, 1);
+  var c = S.create || {}; if ((c.who||[]).length) saveInvites(quiz.id, c.who); if ((c.cir||[]).length) S.cir = {id:quiz.id, sel:c.cir.slice()}; if (nx && nx.sent) { lsSet("pc_grp_"+quiz.id, 2); lsSet("pc_next", null); } else if (c.grp) lsSet("pc_grp_"+quiz.id, 1); if (c.here) lsSet("pc_here_"+quiz.id, 1);
   if (S.create) { S.create.who = []; S.create.cir = []; S.create.grp = false; S.create.here = false; }
   render('<div class="screen" style="justify-content:center"><p class="center mut">Preparo il tuo quiz…</p></div>');
   DB.createQuiz(quiz).then(function(){ S.build = null; go("#/condividi/"+quiz.id); }).catch(function(){ toast("Connessione assente: il quiz è salvato sul telefono"); S.build = null; go("#/condividi/"+quiz.id); });
@@ -1075,7 +1092,7 @@ var PHONES = {};
 function chromeV(){ return (/Chrome\/(\d+)/.exec(navigator.userAgent)||[])[1] || "0"; }
 /* Su alcuni Android recenti Chrome restituisce sempre un elenco vuoto: in quel caso il pulsante sparisce (si riprova con la versione dopo di Chrome) */
 function bookBroken(){ return lsGet("pc_norub", "") === chromeV(); }
-function hasContacts(){ return ("contacts" in navigator) && ("ContactsManager" in window) && !bookBroken(); }
+function hasContacts(){ return ("contacts" in navigator) && ("ContactsManager" in window) && CONFIG.BOOK && !bookBroken(); }
 function telNorm(t){
   var s = String(t||"").replace(/[^\d+]/g, ""); if (!s) return "";
   if (s.charAt(0) === "+") s = s.slice(1); else if (s.indexOf("00") === 0) s = s.slice(2);
@@ -1326,11 +1343,27 @@ function showQR(link, name){
 }
 
 /* ---------- Giocatore ---------- */
+/* Link arrivato prima che chi sfida abbia finito di rispondere: si aspetta qui, la pagina si apre da sola */
+function waitRoom(arg, key){
+  var h = location.hash, n = 0;
+  lsSet("pc_pending", {k:arg, id:key, n:"Un amico", at:Date.now()});
+  render('<div class="screen" style="justify-content:center;gap:18px">'+glow("left:50%;top:80px;margin-left:-170px;width:340px;height:340px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.5")+
+    '<span class="center" style="font-size:54px">⏳</span><h1 class="center">La sfida è<br><span class="hl">quasi pronta</span></h1>'+
+    '<p class="mut center" style="font-size:16px;line-height:1.5">Chi ti ha sfidato sta ancora rispondendo alle domande su di sé. Lascia aperta questa pagina: il quiz parte da solo.</p>'+
+    '<button class="btn p" id="wrTry">Controlla ora</button><a class="btn o" href="#/">Intanto crea il tuo quiz</a>'+
+    '<p class="small mut center" style="line-height:1.45">Se domani non si apre ancora, chiedi a chi ti ha mandato il link di finire il quiz.</p></div>', function(){
+    function look(hand){ if (location.hash !== h || !$("wrTry")) return; DB.getQuiz(key).then(function(q){ if (location.hash !== h) return; if (q) return screenPlay(arg); if (hand) toast("Non ancora: riprova tra poco"); }).catch(function(){ if (hand) toast("Connessione assente, riprova"); }); }
+    $("wrTry").onclick = function(){ look(true); };
+    var tm = setInterval(function(){ if (location.hash !== h || !$("wrTry") || ++n > 60) return clearInterval(tm); if (!document.hidden) look(); }, 10000);
+    document.addEventListener("visibilitychange", function f(){ if (location.hash !== h || !$("wrTry")) return document.removeEventListener("visibilitychange", f); if (!document.hidden) look(); });
+  });
+}
 function screenPlay(arg){
   var parts = arg.split("/"), key = parts[0], inv = null;
   if (parts[1] === "i" && parts[2]) inv = {id:parts[2], name:decodeURIComponent(parts.slice(3).join("/") || "")};
   render('<div class="screen" style="justify-content:center"><p class="center mut">Apro il quiz…</p></div>');
   DB.getQuiz(key).then(function(quiz){
+    if (!quiz && online() && /^[a-z0-9]{8}$/.test(key)) return waitRoom(arg, key);
     if (!quiz) return render('<div class="screen" style="justify-content:center;gap:18px"><h2 class="center">Quiz non trovato</h2><p class="mut center">Il link potrebbe essere incompleto. Chiedi a chi te l\'ha mandato di inviarlo di nuovo.</p><a class="btn p" href="#/">Vai alla home</a>'+fbLink("quiz-non-trovato", "Il link è giusto ma non si apre? Diccelo")+'</div>');
     var done = myPlayed(quiz.id);
     var force = parts.indexOf("prova") >= 0 && CONFIG.TEST_MODE;
