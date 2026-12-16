@@ -521,7 +521,7 @@ function fb(){
 }
 
 /* Contatori dell'imbuto: anonimi, una riga per evento (raccolta «ev») */
-function ev(a, q, c){ if (!online() || !q) return; var k = "pc_ev_"+a+"_"+q+"_"+(c||""); if (a !== "share") { try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){} }
+function ev(a, q, c){ if (a === "share" && q) markSent(q); if (!online() || !q) return; var k = "pc_ev_"+a+"_"+q+"_"+(c||""); if (a !== "share") { try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch(e){} }
   fb().then(function(x){ var F = x.F; return F.addDoc(F.collection(x.db, "ev"), {a:a, q:String(q).slice(0,40), c:String(c||"").slice(0,12), os:(inApp()?"app":devOS()), at:F.serverTimestamp()}); }).catch(function(){}); }
 function devOS(){ var u = navigator.userAgent||""; if (/iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return "ios"; if (/Android/.test(u)) return "android"; return "desktop"; }
 function isIOS(){ return devOS() === "ios"; }
@@ -824,8 +824,7 @@ setInterval(function(){
   setTimeout(function(){ q.textContent = h[1]; t.textContent = h[0]; t.style.background = h[2]; t.style.color = h[3] || "#0A0A0C"; q.style.opacity = 1; t.style.opacity = 1; }, 350);
 }, 3200);
 function screenHome(){
-  if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", ""), gn:lsGet("pc_gn", "")};
-  var c = S.create, my = lsGet("pc_my", []);
+  var c = newCreate(), my = lsGet("pc_my", []);
   var LBL = c.size === "due" ? {amici:"Un amico", coppia:"Partner", colleghi:"Un collega", famiglia:"Un parente"} : {amici:"Amici", coppia:"Coppia", colleghi:"Colleghi", famiglia:"Famiglia"};
   var chips = MODES.filter(function(m){ return !(c.size === "gruppo" && m[0] === "coppia"); }).map(function(m){ return '<button class="chip'+(c.mode===m[0]?' on':'')+'" data-mode="'+m[0]+'" aria-pressed="'+(c.mode===m[0])+'">'+LBL[m[0]]+'</button>'; }).join("");
   var seg = '<div class="seg" role="group" aria-label="Come giocate"><button data-size="due" class="'+(c.size==="due"?'on':'')+'" aria-pressed="'+(c.size==="due")+'"><b>In due</b><span>Tu e una persona</span></button><button data-size="gruppo" class="'+(c.size==="gruppo"?'on':'')+'" aria-pressed="'+(c.size==="gruppo")+'"><b>In gruppo</b><span>Tu e i tuoi amici</span></button></div>';
@@ -833,17 +832,14 @@ function screenHome(){
       return '<div class="row" style="gap:8px;align-items:stretch"><a class="li grow" href="#/risultati/'+esc(m.id)+'" style="text-decoration:none;min-width:0"><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(m.creator)+'</span><span class="col grow"><span style="font-weight:700;font-size:14px">Quiz di '+esc(m.creator)+'</span><span class="small mut">'+new Date(m.created).toLocaleDateString("it-IT")+' · tocca per vedere chi ha giocato</span></span>'+CHEV+'</a><button class="icon-btn" data-trash="'+esc(m.id)+'" aria-label="Elimina questo quiz" style="flex-shrink:0;align-self:center;font-size:18px">🗑</button></div><div data-pc="'+esc(m.id)+'" data-at="'+(m.created||0)+'"></div>';
     }).join("")+'</div>' : "";
   var form = canCreate() ?
-    seg+'<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Come ti chiami?</span><input class="field" id="cName" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(c.name)+'"></label>'+gnChips(c.gn, "cGn")+
-    '<div class="row" style="flex-wrap:wrap;gap:8px" role="group" aria-label="Per chi è il quiz">'+chips+'</div>'+themeHtml(c)+
-    '<button class="switch" id="cSpicy" role="switch" aria-checked="'+c.spicy+'"><span class="avatar" style="width:38px;height:38px;background:var(--red)">'+PEP(22)+'</span><span class="col grow"><span style="font-size:15px;font-weight:700">Domande piccanti</span><span class="small mut">Allusive, mai volgari</span></span><span class="track'+(c.spicy?' on':'')+'"><i></i></span></button>'+
-    '<button class="switch" id="cMsg" role="switch" aria-checked="'+c.msg+'"><span class="avatar" style="width:38px;height:38px;background:var(--g1)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span class="col grow"><span style="font-size:15px;font-weight:700">'+(c.size==="due"?'Messaggio segreto':'Messaggi anonimi')+'</span><span class="small mut">Filtrati: niente insulti</span></span><span class="track'+(c.msg?' on':'')+'"><i></i></span></button>'+
-    '<div class="col" style="gap:6px"><button class="btn p" id="cGo">Crea il tuo quiz</button><p class="center small" style="color:var(--mut2)">Gratis · 2 minuti · Scrivi tu le risposte vere</p></div>'
+    stepHd(1, "Come giochi?")+seg+'<div class="row" style="flex-wrap:wrap;gap:8px" role="group" aria-label="Per chi è il quiz">'+chips+'</div>'+
+    '<div class="col" style="gap:6px"><button class="btn p" id="cNext">Lancia la sfida</button><p class="center small" style="color:var(--mut2)">Gratis · Scegli chi, rispondi, manda</p></div>'
     : getAppBlock();
   render('<div class="screen">'+
     glow("right:-90px;top:110px;width:260px;height:260px;background:radial-gradient(circle,#8F7BFF 0%,rgba(0,0,0,0) 70%);opacity:.45")+
     glow("left:-110px;top:300px;width:220px;height:220px;background:radial-gradient(circle,#FFB86B 0%,rgba(0,0,0,0) 70%);opacity:.3")+
     '<header class="row between">'+logo()+'<a class="icon-btn" href="#/aiuto" aria-label="Aiuto e regole">'+HELP+'</a></header>'+
-    '<div class="col" id="inbox" style="gap:10px">'+inboxHtml()+'</div>'+
+    '<div class="col" id="inbox" style="gap:10px">'+inboxHtml()+'</div><div id="unsent">'+unsentHtml()+'</div>'+
     '<div aria-hidden="true" style="position:relative;height:230px">'+
       '<div style="position:absolute;left:18%;top:16px;width:62%;height:186px;border-radius:30px;background:#FFD966;transform:rotate(9deg)"></div>'+
       '<div style="position:absolute;left:10%;top:12px;width:62%;height:186px;border-radius:30px;background:#C7B5FF;transform:rotate(-7deg)"></div>'+
@@ -854,18 +850,66 @@ function screenHome(){
     (S.rev && canCreate() ? '<div style="border-radius:26px;background:var(--g1);padding:16px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">LA RIVINCITA</span><span style="font-weight:800;font-size:18px">Ora tocca a te'+(S.rev.n?' sfidare '+esc(S.rev.n):'')+'</span><span style="font-size:13px;font-weight:600;line-height:1.4">Rispondi su di te: alla fine vedrete chi conosce meglio l\'altro.</span></div>' : '')+
     '<h1>Quanto ti conoscono <span class="hl">davvero?</span></h1>'+ form + mine + '<div id="cirLink">'+cirLink()+'</div>' + pasteCard() +
   '</div>', function(){
-    homeCounts(); bindPaste(); bindTrash(); bindInbox(); refreshInbox();
+    homeCounts(); bindUnsent(); bindPaste(); bindTrash(); bindInbox(); refreshInbox();
     if (!canCreate()) return;
-    each("[data-mode]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.mode = b.getAttribute("data-mode"); screenHome(); }; });
-    each("[data-size]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.size = b.getAttribute("data-size"); if (c.size === "due" && c.mode === "amici") c.mode = "coppia"; if (c.size === "gruppo" && c.mode === "coppia") c.mode = "amici"; screenHome(); }; });
-    $("cMsg").onclick = function(){ c.name = $("cName").value; c.msg = !c.msg; screenHome(); };
-    $("cSpicy").onclick = function(){ c.name = $("cName").value; c.spicy = !c.spicy; screenHome(); };
+    each("[data-mode]", function(b){ b.onclick = function(){ c.mode = b.getAttribute("data-mode"); screenHome(); }; });
+    each("[data-size]", function(b){ b.onclick = function(){ c.size = b.getAttribute("data-size"); if (c.size === "due" && c.mode === "amici") c.mode = "coppia"; if (c.size === "gruppo" && c.mode === "coppia") c.mode = "amici"; screenHome(); }; });
+    $("cNext").onclick = function(){ go("#/sfida"); };
+  });
+}
+
+/* Home: quanti amici hanno giocato a ogni quiz, e un promemoria se non ha giocato nessuno */
+function newCreate(){ if (!S.create) S.create = {mode:"amici", size:"gruppo", spicy:true, msg:true, name:lsGet("pc_name", ""), gn:lsGet("pc_gn", "")}; if (!S.create.who) S.create.who = []; if (!S.create.cir) S.create.cir = []; return S.create; }
+function stepHd(n, t){ return '<div class="row" style="gap:10px"><span class="avatar" style="width:30px;height:30px;font-size:15px;background:var(--g1);flex-shrink:0">'+n+'</span><h2 style="font-size:21px">'+t+'</h2></div>'; }
+function stepBars(n){ return '<span class="small mut" style="font-weight:800;font-size:14px;background:var(--s1);padding:8px 12px;border-radius:999px">'+n+' di 3</span>'; }
+/* Passo 2: chi sfidi. La sfida parte da qui: alla fine il messaggio per ognuno è già pronto */
+function screenWho(){
+  if (!canCreate()) return go("#/");
+  var c = newCreate(), duo = c.size === "due";
+  if (S.rev && S.rev.n && !c.who.length) c.who = [{id:rid(6), name:S.rev.n, sent:false}];
+  if (duo) { if (c.who.length + c.cir.length > 1) { c.who = c.who.slice(0, 1); c.cir = c.who.length ? [] : c.cir.slice(0, 1); } c.grp = false; }
+  var cl = CIR.followers().filter(function(p){ return !p.b; }), n = c.who.length + c.cir.length + (c.grp ? 1 : 0), full = duo && n > 0;
+  var LB = {amici:duo?"il tuo amico":"i tuoi amici", coppia:"il tuo partner", colleghi:duo?"il tuo collega":"i tuoi colleghi", famiglia:duo?"il tuo parente":"la tua famiglia"};
+  render('<div class="screen"><header class="row between"><a class="icon-btn" href="#/" aria-label="Indietro">'+BACK+'</a>'+stepBars(2)+'</header>'+
+    '<h1>Chi vuoi <span class="hl">sfidare?</span></h1><p class="mut" style="font-size:16px;line-height:1.45;margin:0">'+(duo ? 'Scegli '+LB[c.mode]+': alla fine la sfida è già pronta da mandare.' : 'Scegli '+LB[c.mode]+': alla fine la sfida per ognuno è già pronta da mandare.')+'</p>'+
+    (cl.length ? '<div class="card col" style="gap:10px;border:1px solid #C7B5FF"><span style="font-weight:800;font-size:17px">🫂 La tua cerchia</span><span class="small mut" style="font-size:14px">Ricevono il quiz direttamente in Peperino.</span><div class="row" style="flex-wrap:wrap;gap:8px">'+cl.map(function(p){ var on = c.cir.indexOf(p.u) >= 0; return '<button class="chip'+(on?' on':'')+'" data-wc="'+esc(p.u)+'" aria-pressed="'+on+'">'+esc(p.n)+'</button>'; }).join("")+'</div></div>' : '')+
+    (c.who.length ? '<div class="list">'+c.who.map(function(x){ return '<div class="li"><span class="avatar" style="width:34px;height:34px;background:var(--g1)">'+initial(x.name)+'</span><span class="grow" style="font-weight:700;font-size:17px">'+esc(x.name)+'</span><button class="icon-btn" data-wx="'+esc(x.id)+'" aria-label="Togli '+esc(x.name)+'">✕</button></div>'; }).join("")+'</div>' : '')+
+    (full ? '' : '<div class="card col" style="gap:10px">'+(hasContacts() ? '<button class="btn w" id="wBook">📇 Scegli dalla rubrica</button><span class="small mut" style="font-size:12.5px;line-height:1.4">Facoltativo. Vediamo solo le persone che scegli tu, e i numeri non li salviamo.</span>' : '')+
+      '<div class="row" style="gap:8px"><input class="field" id="wName" maxlength="24" placeholder="'+(hasContacts() ? 'Oppure scrivi un nome' : 'Scrivi un nome')+'" aria-label="Nome" style="padding:13px 16px"><button class="btn o s" id="wAdd">Aggiungi</button></div></div>')+
+    (duo ? '' : '<button class="switch" id="wGrp" role="switch" aria-checked="'+!!c.grp+'"><span class="avatar" style="width:38px;height:38px;font-size:18px">💬</span><span class="col grow"><span style="font-weight:700">Un gruppo WhatsApp</span><span class="small mut">Un solo messaggio, gioca chi vuole</span></span><span class="track'+(c.grp?' on':'')+'"><i></i></span></button>')+
+    '<button class="btn p" id="wGo"'+(n ? '' : ' disabled')+'>'+(n ? 'Avanti' : (duo ? 'Scegli una persona' : 'Scegli almeno un amico'))+'</button>'+
+  '</div>', function(){
+    function add(nm){ nm = String(nm||"").trim(); if (!nm) { $("wName").focus(); return false; } if (isOffensive(nm)) { kindBlock(); return false; } if (c.who.some(function(x){ return same(x.name, nm); })) { toast(nm+" è già nella lista"); return false; } c.who.push({id:rid(6), name:nm.slice(0,24), sent:false}); return true; }
+    each("[data-wx]", function(b){ b.onclick = function(){ c.who = c.who.filter(function(x){ return x.id !== b.getAttribute("data-wx"); }); screenWho(); }; });
+    each("[data-wc]", function(b){ b.onclick = function(){ var u = b.getAttribute("data-wc"), k = c.cir.indexOf(u); if (k >= 0) c.cir.splice(k, 1); else if (duo) { c.cir = [u]; c.who = []; } else c.cir.push(u); screenWho(); }; });
+    if ($("wAdd")) { $("wAdd").onclick = function(){ if (add($("wName").value)) { screenWho(); if (!duo) setTimeout(function(){ var f = $("wName"); if (f) f.focus(); }, 50); } }; $("wName").onkeydown = function(e){ if (e.key === "Enter") $("wAdd").click(); }; }
+    if ($("wBook")) $("wBook").onclick = function(){ readContacts(c.who, duo).then(function(ok){ if (ok) screenWho(); }); };
+    if ($("wGrp")) $("wGrp").onclick = function(){ c.grp = !c.grp; screenWho(); };
+    $("wGo").onclick = function(){ if ($("wName") && $("wName").value.trim() && !add($("wName").value)) return; go("#/tu"); };
+    if ($("wName")) $("wName").oninput = function(){ if (n) return; var ok = !!this.value.trim(); $("wGo").disabled = !ok; $("wGo").textContent = ok ? "Avanti" : (duo ? "Scegli una persona" : "Scegli almeno un amico"); };
+  });
+}
+function whoLabel(c){ var l = c.who.map(function(x){ return x.name; }).concat(CIR.followers().filter(function(p){ return c.cir.indexOf(p.u) >= 0; }).map(function(p){ return p.n; })); if (c.grp) l.push("il gruppo WhatsApp"); return l.length > 3 ? l.slice(0, 2).join(", ")+" e altri "+(l.length-2) : l.length > 1 ? l.slice(0, -1).join(", ")+" e "+l[l.length-1] : l[0]; }
+/* Passo 3: chi sei e che domande vuoi */
+function screenMe(){
+  if (!canCreate()) return go("#/");
+  var c = newCreate(); if (!c.who.length && !c.cir.length && !c.grp) return go("#/sfida");
+  render('<div class="screen"><header class="row between"><a class="icon-btn" href="#/sfida" aria-label="Indietro">'+BACK+'</a>'+stepBars(3)+'</header>'+
+    '<h1>Ora tocca <span class="hl">a te</span></h1><p class="mut" style="font-size:16px;line-height:1.45;margin:0">Rispondi a 12 domande su di te. Poi la sfida parte per <b style="color:#fff">'+esc(whoLabel(c))+'</b>.</p>'+
+    '<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Il tuo nome</span><input class="field" id="cName" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(c.name)+'"></label>'+gnChips(c.gn, "cGn")+
+    themeHtml(c)+
+    '<button class="switch" id="cSpicy" role="switch" aria-checked="'+c.spicy+'"><span class="avatar" style="width:38px;height:38px;background:var(--red)">'+PEP(22)+'</span><span class="col grow"><span style="font-size:15px;font-weight:700">Domande piccanti</span><span class="small mut">Allusive, mai volgari</span></span><span class="track'+(c.spicy?' on':'')+'"><i></i></span></button>'+
+    '<button class="switch" id="cMsg" role="switch" aria-checked="'+c.msg+'"><span class="avatar" style="width:38px;height:38px;background:var(--g1)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span class="col grow"><span style="font-size:15px;font-weight:700">'+(c.size==="due"?'Messaggio segreto':'Messaggi anonimi')+'</span><span class="small mut">Filtrati: niente insulti</span></span><span class="track'+(c.msg?' on':'')+'"><i></i></span></button>'+
+    '<button class="btn p" id="cGo">Rispondi alle domande</button>'+
+  '</div>', function(){
+    $("cMsg").onclick = function(){ c.name = $("cName").value; c.msg = !c.msg; screenMe(); };
+    $("cSpicy").onclick = function(){ c.name = $("cName").value; c.spicy = !c.spicy; screenMe(); };
     each("[data-theme]", function(b){ b.onclick = function(){ c.name = $("cName").value; var t = b.getAttribute("data-theme");
-      if (!t || lsGet("pc_packs", []).indexOf(t) >= 0) { c.theme = t; screenHome(); return; }
-      pay("Pacchetto «"+PACKS.filter(function(p){ return p.id === t; })[0].name+"»", function(){ var cur = lsGet("pc_packs", []); cur.push(t); lsSet("pc_packs", cur); c.theme = t; screenHome(); });
+      if (!t || lsGet("pc_packs", []).indexOf(t) >= 0) { c.theme = t; screenMe(); return; }
+      pay("Pacchetto «"+PACKS.filter(function(p){ return p.id === t; })[0].name+"»", function(){ var cur = lsGet("pc_packs", []); cur.push(t); lsSet("pc_packs", cur); c.theme = t; screenMe(); });
     }; });
-    if ($("cHot")) $("cHot").onclick = function(){ c.name = $("cName").value; pay("Pacchetto «Feste piccanti»", function(){ var cur = lsGet("pc_packs", []); cur.push("festepiccanti"); lsSet("pc_packs", cur); screenHome(); }); };
-    each("[data-cGn]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.gn = b.getAttribute("data-cGn"); lsSet("pc_gn", c.gn); screenHome(); }; });
+    if ($("cHot")) $("cHot").onclick = function(){ c.name = $("cName").value; pay("Pacchetto «Feste piccanti»", function(){ var cur = lsGet("pc_packs", []); cur.push("festepiccanti"); lsSet("pc_packs", cur); screenMe(); }); };
+    each("[data-cGn]", function(b){ b.onclick = function(){ c.name = $("cName").value; c.gn = b.getAttribute("data-cGn"); lsSet("pc_gn", c.gn); screenMe(); }; });
     $("cGo").onclick = function(){
       var n = $("cName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("cName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; }
       if (!c.gn) { toast("Scegli una risposta: uomo, donna o preferisco non dirlo"); return; }
@@ -875,15 +919,22 @@ function screenHome(){
     };
   });
 }
-
-/* Home: quanti amici hanno giocato a ogni quiz, e un promemoria se non ha giocato nessuno */
+/* Quiz creato e mai mandato: un promemoria in home, si può chiudere e dopo 7 giorni sparisce da solo */
+function wasSent(id){ return lsGet("pc_sent", []).indexOf(id) >= 0 || lsGet("pc_csent_"+id, []).length > 0 || invites(id).some(function(x){ return x.sent; }) || knownPlays(id).length > 0; }
+function markSent(id){ var l = lsGet("pc_sent", []); if (l.indexOf(id) < 0) lsSet("pc_sent", l.concat([id]).slice(-50)); }
+function unsentQuiz(){ var no = lsGet("pc_unsent_no", []); return lsGet("pc_my", []).filter(function(m){ return Date.now() - m.created < 7*864e5 && no.indexOf(m.id) < 0 && !wasSent(m.id); })[0]; }
+function unsentHtml(){
+  var m = unsentQuiz(); if (!m) return ""; var l = invites(m.id), n = l.length === 1 ? l[0].name+" non sa" : l.length ? l[0].name+" e gli altri non sanno" : "Nessuno sa";
+  return '<div class="card col" style="gap:10px;border:2px solid #F7D774"><span style="font-weight:800;font-size:19px">🚀 La tua sfida non è ancora partita</span><span class="mut" style="font-size:15px;line-height:1.45">'+esc(n)+' ancora che hai fatto un quiz. Manca solo un tocco.</span><div class="row" style="gap:8px"><a class="btn p" style="flex:2" href="#/condividi/'+esc(m.id)+'">Mandala ora</a><button class="btn o" style="flex:1" id="unNo" data-id="'+esc(m.id)+'">Lascia stare</button></div></div>';
+}
+function bindUnsent(){ var b = $("unNo"); if (b) b.onclick = function(){ lsSet("pc_unsent_no", lsGet("pc_unsent_no", []).concat([b.getAttribute("data-id")]).slice(-50)); $("unsent").innerHTML = ""; }; }
 function homeCounts(){
   if (!online()) return;
   var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-pc]"), 0, 3); if (!boxes.length) return;
   fb().then(function(x){ var F = x.F; boxes.forEach(function(box){ var id = box.getAttribute("data-pc"), age = Date.now() - (+box.getAttribute("data-at") || 0);
     F.getDocs(F.collection(x.db, "quizzes", id, "plays")).then(function(r){ var n = r.size + lsGet("pc_plays_"+id, []).length;
       if (!document.body.contains(box)) return;
-      if (n === 0) box.innerHTML = '<a class="li" href="#/condividi/'+esc(id)+'" style="text-decoration:none;margin-top:-4px;border:1px solid rgba(232,21,95,.6)"><span style="font-size:20px">📣</span><span class="col grow"><span style="font-weight:700;font-size:14px">'+(age > 3600e3 ? 'Ancora nessuno ha giocato' : 'Nessuno ha ancora giocato')+'</span><span class="small mut">Mandalo nel gruppo WhatsApp: bastano 2 minuti a testa</span></span><span class="btn w s" style="min-height:38px;padding:0 12px">Invia</span></a>';
+      if (n === 0 && (unsentQuiz()||{}).id === id) return; if (n === 0) box.innerHTML = '<a class="li" href="#/condividi/'+esc(id)+'" style="text-decoration:none;margin-top:-4px;border:1px solid rgba(232,21,95,.6)"><span style="font-size:20px">📣</span><span class="col grow"><span style="font-weight:700;font-size:14px">'+(age > 3600e3 ? 'Ancora nessuno ha giocato' : 'Nessuno ha ancora giocato')+'</span><span class="small mut">Mandalo nel gruppo WhatsApp: bastano 2 minuti a testa</span></span><span class="btn w s" style="min-height:38px;padding:0 12px">Invia</span></a>';
       else if (n < 5) box.innerHTML = '<a class="li" href="#/condividi/'+esc(id)+'" style="text-decoration:none;margin-top:-4px"><span style="font-size:20px">🔑</span><span class="col grow"><span style="font-weight:700;font-size:14px">'+(n === 1 ? '1 amico ha giocato' : n+' amici hanno giocato')+'</span><span class="small mut">Ancora '+(5-n)+' per la chiave d\'oro: una verità gratis</span></span>'+CHEV+'</a>';
       else box.innerHTML = '<div class="small" style="color:#7CD992;font-weight:700;margin:-4px 0 0 6px">'+n+' amici hanno giocato</div>';
     }).catch(function(){}); }); }).catch(function(){});
@@ -893,7 +944,7 @@ function bindTrash(){ each("[data-trash]", function(b){ b.onclick = function(e){
   sheet('<h2>Eliminare questo quiz?</h2><p class="mut" style="font-size:14px;line-height:1.5">Il quiz sparisce da «I tuoi quiz» su questo telefono. <b style="color:#fff">Non vedrai più i risultati</b> e perderai le verità sbloccate per questo quiz. Non si può annullare.</p><p class="mut" style="font-size:14px;line-height:1.5">Chi ha già il link può ancora giocarci, ma i risultati non arriveranno più a te.</p><button class="btn p" id="tOk">Elimina il quiz</button><button class="link" id="tNo">Annulla</button>', function(o){
     $("tNo").onclick = function(){ o.remove(); };
     $("tOk").onclick = function(){ o.remove(); lsSet("pc_my", lsGet("pc_my", []).filter(function(m){ return m.id !== id; }));
-      ["pc_quiz_","pc_unlock_","pc_inv_","pc_bet_","pc_seen_","pc_sg_","pc_sus_","pc_plays_","pc_msgs_","pc_hidden_","pc_csent_"].forEach(function(k){ try { localStorage.removeItem(k+id); } catch(e){} delete MEM[k+id]; });
+      ["pc_quiz_","pc_unlock_","pc_inv_","pc_bet_","pc_seen_","pc_sg_","pc_sus_","pc_plays_","pc_msgs_","pc_hidden_","pc_csent_","pc_grp_"].forEach(function(k){ try { localStorage.removeItem(k+id); } catch(e){} delete MEM[k+id]; });
       toast("Quiz eliminato"); screenHome(); };
   }); }; }); }
 /* In fondo alla home dell'app: recuperare un quiz ricevuto (riga piccola) */
@@ -947,12 +998,23 @@ function finishBuild(){
     gn:b.gn||"m", q:b.qids.map(function(id, i){ var o = buildOptions(id, b.truth[i], b.gn), it = {id:id, o:o.o, c:o.c}, bt = BANK[id].t; if (/\{[^}]*\|/.test(bt)) it.t = G(bt, b.gn); return it; })};
   if (S.rev && quiz.size === "due") { quiz.rev = S.rev.r; quiz.revBy = S.rev.n; if (quiz.revBy) saveInvites(quiz.id, [{id:rid(6), name:quiz.revBy, sent:false}]); }
   S.rev = null;
+  var c = S.create || {}; if ((c.who||[]).length) saveInvites(quiz.id, c.who); if ((c.cir||[]).length) S.cir = {id:quiz.id, sel:c.cir.slice()}; if (c.grp) lsSet("pc_grp_"+quiz.id, 1);
+  if (S.create) { S.create.who = []; S.create.cir = []; S.create.grp = false; }
   render('<div class="screen" style="justify-content:center"><p class="center mut">Preparo il tuo quiz…</p></div>');
   DB.createQuiz(quiz).then(function(){ S.build = null; go("#/condividi/"+quiz.id); }).catch(function(){ toast("Connessione assente: il quiz è salvato sul telefono"); S.build = null; go("#/condividi/"+quiz.id); });
 }
 
 /* ---------- Condivisione e inviti ---------- */
 function inviteText(quiz, inv){ return inv.name+", ho fatto un quiz su di me e scommetto che non arrivi a 8 su 12 😏 Dura 2 minuti, niente app da scaricare: "+shareLinkFor(quiz, inv); }
+/* Il prossimo da sfidare ha il pulsante grande; chi è già stato invitato resta sotto, piccolo */
+function launchHtml(quiz, inv, plays, groupMsg){
+  var id = quiz.id, todo = inv.filter(function(x){ return !x.sent && !playedInvite(plays, x); }), g = lsGet("pc_grp_"+id, 0), done = inv.length - todo.length, cir = CIR.followers().some(function(p){ return !p.b; });
+  var h = "", nx = todo[0];
+  if (nx) h += '<span class="mut" style="font-size:16px;line-height:1.45">'+(inv.length > 1 ? 'Sfida '+(done+1)+' di '+inv.length+'. ' : '')+'Il messaggio è già scritto: si apre WhatsApp e premi invia.</span><a class="btn p" style="font-size:19px;min-height:64px" href="'+esc(waLink(inviteText(quiz, nx), PHONES[nx.id]))+'" target="_blank" rel="noopener" data-inv="'+esc(nx.id)+'">Sfida '+esc(nx.name)+' su WhatsApp</a>'+(todo.length > 1 ? '<span class="small mut center" style="font-size:14px">Poi: '+esc(todo.slice(1, 4).map(function(x){ return x.name; }).join(", "))+(todo.length > 4 ? ' e altri '+(todo.length-4) : '')+'</span>' : '');
+  if (g === 1 || (!inv.length && !cir && quiz.size !== "due" && g !== 2)) h += '<a class="btn '+(nx ? 'w' : 'p')+'" style="font-size:18px;min-height:60px" data-lgrp="1" href="'+esc(waLink(groupMsg))+'" target="_blank" rel="noopener">Manda al gruppo WhatsApp</a>';
+  if (!h && (done || g === 2)) h = '<span style="font-weight:800;font-size:19px">✅ '+(done > 1 ? 'Sfide mandate' : 'Sfida mandata')+'</span><span class="mut" style="font-size:15px;line-height:1.45">'+(g === 2 && !done ? 'Il gruppo ha il tuo quiz.' : esc(inv.map(function(x){ return x.name; }).join(", "))+'.')+' Trovi i risultati qui appena qualcuno gioca.</span>';
+  return h ? '<div class="card col" style="gap:12px;border:2px solid #fff;padding:20px">'+h+'</div>' : '';
+}
 function screenShare(id){
   var quiz = DB.localQuiz(id); if (!quiz) return go("#/");
   var link = shareLinkFor(quiz);
@@ -966,13 +1028,11 @@ function screenShare(id){
   }).join("");
   render('<div class="screen">'+glow("left:50%;top:20px;margin-left:-170px;width:340px;height:300px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.5")+
     '<header class="row between">'+logo()+'<a class="icon-btn" href="#/risultati/'+esc(id)+'" aria-label="Risultati">'+CHEV+'</a></header>'+
-    '<h1>Il tuo quiz è <span class="hl">pronto</span></h1>'+
+    '<h1>'+(wasSent(id) ? 'Sfida <span class="hl">lanciata</span>' : 'Lancia la <span class="hl">sfida</span>')+'</h1>'+
     '<div id="cirShare">'+circleShareHtml(id, quiz)+'</div>'+
-    '<div class="card col" style="gap:16px;border:2px solid #fff;padding:20px"><span style="font-weight:800;font-size:24px;line-height:1.2">Cosa devi fare ora?</span>'+
-      '<div class="row" style="gap:14px;align-items:flex-start"><span class="avatar" style="width:36px;height:36px;font-size:17px;background:var(--g1);flex-shrink:0">1</span><span style="font-size:17px;line-height:1.5"><b>Condividi il link o il codice QR</b> del tuo quiz per farlo arrivare agli amici. Usa i pulsanti qui sotto: '+(duo?'invito con il nome':'gruppo WhatsApp, invito con il nome')+', copia link, storia Instagram o QR.</span></div>'+
-      '<div class="row" style="gap:14px;align-items:flex-start"><span class="avatar" style="width:36px;height:36px;font-size:17px;background:var(--g1);flex-shrink:0">2</span><span style="font-size:17px;line-height:1.5">Chi lo riceve <b>tocca il link e gioca subito</b>, in 2 minuti, <b>senza scaricare niente</b>. Se ha già l\'app Peperino, il link si apre direttamente nell\'app.</span></div>'+
-      '<div class="row" style="gap:14px;align-items:flex-start"><span class="avatar" style="width:36px;height:36px;font-size:17px;background:var(--g1);flex-shrink:0">3</span><span style="font-size:17px;line-height:1.5">Tu vedi '+(duo?'quanto ti conosce':'chi ti conosce davvero')+' in <b>«I tuoi quiz»</b>. Attiva le notifiche in fondo alla pagina: ti avvisiamo appena '+(duo?'gioca':'qualcuno gioca')+'.</span></div>'+
-    '</div>'+
+    launchHtml(quiz, inv, plays, groupMsg)+
+    (wasSent(id) ? pushCard() : '')+
+    '<details id="more"'+(S.more === id ? ' open' : '')+'><summary class="btn o" style="cursor:pointer;list-style:none;text-align:center">Altri modi: link, QR, storia Instagram'+(duo ? '' : ', scommessa')+'</summary><div class="col" style="gap:16px;margin-top:16px">'+
     (duo ? '' : '<p class="mut" style="font-size:15px;line-height:1.5"><b style="color:#fff">Senza amici che giocano il quiz resta vuoto.</b> Più persone giocano, più verità scopri.</p>'+
     '<div style="border-radius:20px;padding:12px 16px;background:linear-gradient(135deg,#F7D774,#E9A93B);color:#0A0A0C;font-weight:700;font-size:14px;line-height:1.4">🔑 Chiave d\'oro: quando giocano 5 amici sblocchi gratis una verità.</div>'+betCard(id, quiz, knownPlays(id))+
     '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:19px">Un gruppo intero</span><span class="mut" style="font-size:15px;line-height:1.45">Un solo invio nel gruppo WhatsApp, gioca chi vuole.</span><a class="btn p" id="sGroup" href="'+esc(waLink(groupMsg))+'" target="_blank" rel="noopener">Invia a un gruppo WhatsApp</a></div>')+
@@ -983,11 +1043,13 @@ function screenShare(id){
       (inv.length ? '<div class="list">'+invHtml+'</div>' : '')+'</div>'+
     '<div class="card col" style="gap:10px;border:1px solid rgba(232,21,95,.6)"><span style="font-weight:800;font-size:19px">Nelle tue storie Instagram</span><span class="mut" style="font-size:15px;line-height:1.45">Una storia pronta con il tuo quiz: chi la vede gioca. Il link si copia da solo: aggiungi l\'adesivo «Link» e incollalo.</span><button class="btn p" id="sStory">Crea la storia</button></div>'+
     '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:19px">QR a tavola</span><span class="mut" style="font-size:15px;line-height:1.45">Siete insieme? Mostra il codice: lo inquadrano con la fotocamera e giocano subito.</span><button class="btn o" id="sQr">Mostra il codice QR</button></div>'+
-    pushCard()+
+    '</div></details>'+
     '<div class="col" style="gap:8px"><a class="btn w" href="#/risultati/'+esc(id)+'">Vai ai tuoi risultati</a><p class="small mut center" style="line-height:1.45;margin:0">Da ora le domande restano segrete anche per te.</p></div>'+
     sponsorCard()+
   '</div>', function(){ wireSponsor();
     function add(){ var n = $("sName").value.trim(); if (!n) { $("sName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } var l = invites(id); if (l.some(function(x){ return same(x.name, n); })) { toast(n+" è già nella lista"); return; } l.push({id:rid(6), name:n.slice(0,24), sent:false}); saveInvites(id, l); screenShare(id); setTimeout(function(){ var f = $("sName"); if (f) f.focus(); }, 50); }
+    $("more").ontoggle = function(){ S.more = this.open ? id : null; };
+    each("[data-lgrp]", function(a){ a.addEventListener("click", function(){ ev("share", id, "gruppo"); lsSet("pc_grp_"+id, 2); setTimeout(function(){ screenShare(id); }, 400); }); });
     bindCircleShare(id, quiz); if ($("sBook")) $("sBook").onclick = function(){ pickContacts(id, duo); };
     if ($("sAdd")) { $("sAdd").onclick = add; $("sName").onkeydown = function(e){ if (e.key === "Enter") add(); }; }
     if ($("sGroup")) $("sGroup").addEventListener("click", function(){ ev("share", id, "gruppo"); });
@@ -1012,25 +1074,24 @@ function shortName(n){
   var w = String(n||"").trim().split(/\s+/); if (!w[0]) return "";
   return (/^(zi[ao]|nonn[ao]|don|dott\.?|dottor|prof\.?|suor|de|di|la|il)$/i.test(w[0]) && w[1] ? w[0]+" "+w[1] : w[0]).slice(0, 24);
 }
-function pickContacts(id, one){
-  var p; try { p = navigator.contacts.select(["name","tel"], {multiple:!one}); } catch(e){ return toast("La rubrica non si apre: scrivi il nome qui sopra"); }
-  p.then(function(list){
-    if (!list || !list.length) return;
-    var l = invites(id), noTel = 0;
+function readContacts(l, one){
+  var p; try { p = navigator.contacts.select(["name","tel"], {multiple:!one}); } catch(e){ toast("La rubrica non si apre: scrivi il nome"); return Promise.resolve(false); }
+  return p.then(function(list){
+    if (!list || !list.length) return false; var noTel = 0;
     list.forEach(function(c){
       var full = String((c.name||[])[0]||"").trim(), n = shortName(full); if (!n) return;
       var tels = (c.tel||[]).map(telNorm).filter(Boolean), tel = tels.filter(function(t){ return /^393/.test(t); })[0] || tels[0] || "";
       if (!tel) noTel++;
-      if (l.some(function(x){ return same(x.name, n) && PHONES[x.id] !== tel; })) n = full.slice(0, 24);
+      if (l.some(function(x){ return same(x.name, n) && PHONES[x.id] && PHONES[x.id] !== tel; })) n = full.slice(0, 24);
       var x = l.filter(function(y){ return same(y.name, n); })[0];
       if (!x) { if (one && l.length) return; x = {id:rid(6), name:n, sent:false}; l.push(x); }
       if (tel) PHONES[x.id] = tel;
     });
-    saveInvites(id, l); screenShare(id);
-    setTimeout(function(){ var b = document.querySelector("[data-inv]"); if (b) b.scrollIntoView({block:"center"}); }, 60);
-    toast(noTel ? "Aggiunti. Per chi non ha il cellulare scegli la chat su WhatsApp" : "Ora tocca «Invia» accanto a ogni nome");
-  }).catch(function(){ toast("La rubrica non si apre: scrivi il nome qui sopra"); });
+    if (noTel) toast("Per chi non ha il cellulare scegli la chat su WhatsApp");
+    return true;
+  }).catch(function(){ toast("La rubrica non si apre: scrivi il nome"); return false; });
 }
+function pickContacts(id, one){ var l = invites(id); readContacts(l, one).then(function(ok){ if (ok) { saveInvites(id, l); screenShare(id); } }); }
 
 /* ---------- «La tua cerchia» ----------
    cerchia/{creatore_amico}: l'amico ha chiesto di ricevere i prossimi quiz del creatore. inviti/{quiz_amico}: quiz mandato dentro l'app. */
@@ -1105,7 +1166,7 @@ function bindFollow(quiz, me){
 /* Condivisione: chi è nella cerchia riceve il quiz nell'app. Sceglie sempre chi crea: un quiz a due non deve arrivare a tutti */
 function circleShareHtml(id, quiz){
   var l = CIR.followers().filter(function(p){ return !p.b; }), sent = lsGet("pc_csent_"+id, []), duo = quiz.size === "due"; if (!l.length) return "";
-  var sel = (S.cir && S.cir.id === id) ? S.cir.sel : (S.cir = {id:id, sel:duo ? [] : l.map(function(p){ return p.u; })}).sel;
+  var sel = (S.cir && S.cir.id === id) ? S.cir.sel : (S.cir = {id:id, sel:[]}).sel;
   var left = l.filter(function(p){ return sent.indexOf(p.u) < 0; }), over = duo && sent.length;
   var n = left.filter(function(p){ return sel.indexOf(p.u) >= 0; }).length;
   return '<div class="card col" style="gap:12px;border:2px solid #C7B5FF"><span style="font-weight:800;font-size:19px">🫂 La tua cerchia</span><span class="mut" style="font-size:15px;line-height:1.45">'+(duo ? 'Scegli a chi mandarlo' : 'Scegli chi sfidare')+': lo trova direttamente in Peperino, senza link.</span>'+
@@ -1881,6 +1942,8 @@ function route(){
   if (page === "bonus") return screenBonus(arg);
   if (page === "scommessa") return screenBet(arg);
   if (page === "cerchia") return screenCircle();
+  if (page === "sfida") return screenWho();
+  if (page === "tu") return screenMe();
   return screenHome();
 }
 window.addEventListener("hashchange", route);
