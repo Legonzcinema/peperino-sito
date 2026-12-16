@@ -51,6 +51,13 @@ for (const [qid, n] of byQuiz) {
   await send(quiz.owner, title, body, APP + "#/risultati/" + qid, "q-" + qid);
 }
 
+// 1b) quiz mandati dentro l'app a chi è nella cerchia
+const invs = await db.collection("inviti").where("at", ">", Timestamp.fromDate(since)).get();
+for (const d of invs.docs) {
+  const v = d.data();
+  await send(v.a, (v.n || "Un amico") + " ti ha sfidato 🌶️", "Ha fatto un quiz nuovo: 12 domande, 2 minuti. Vediamo quanto vi conoscete.", APP + "#/g/" + v.q, "i-" + v.q);
+}
+
 // 2) promemoria per i quiz ancora vuoti (creati tra 26 e 2 ore fa, una volta sola)
 const recent = await db.collection("quizzes").where("created", ">=", Timestamp.fromMillis(now - 26 * 3600e3)).get();
 for (const d of recent.docs) {

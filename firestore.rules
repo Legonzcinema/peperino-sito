@@ -112,6 +112,32 @@ service cloud.firestore {
       allow delete: if request.auth != null && request.auth.uid == uid;
       allow read: if false;
     }
+    // «La tua cerchia»: f (amico) ha chiesto di ricevere i prossimi quiz di o (creatore). Si entra solo giocando un suo quiz, o se l'altro ti segue già
+    match /cerchia/{cid} {
+      function n() { return request.resource.data; }
+      allow create: if request.auth != null && n().keys().hasOnly(['o','f','n','on','q','at'])
+        && n().f == request.auth.uid && n().o is string && n().o != n().f && cid == n().o + '_' + n().f
+        && n().n is string && n().n.size() > 0 && n().n.size() <= 24 && n().on is string && n().on.size() <= 24
+        && n().q is string && n().q.size() <= 40 && n().at == request.time
+        && (exists(/databases/$(database)/documents/cerchia/$(n().f + '_' + n().o))
+          || get(/databases/$(database)/documents/quizzes/$(n().q)).data.owner == n().o);
+      allow read: if request.auth != null && (resource.data.o == request.auth.uid || resource.data.f == request.auth.uid);
+      allow update: if request.auth != null && resource.data.o == request.auth.uid
+        && n().diff(resource.data).affectedKeys().hasOnly(['b']) && n().b is bool;
+      allow delete: if request.auth != null && resource.data.f == request.auth.uid && resource.data.get('b', false) == false;
+    }
+    // Quiz mandato dentro l'app: solo dal creatore del quiz, solo a chi è nella sua cerchia e non è stato tolto
+    match /inviti/{iid} {
+      function i() { return request.resource.data; }
+      allow create: if request.auth != null && i().keys().hasOnly(['q','da','a','n','at'])
+        && i().da == request.auth.uid && i().a is string && i().q is string && iid == i().q + '_' + i().a
+        && i().n is string && i().n.size() <= 24 && i().at == request.time
+        && get(/databases/$(database)/documents/quizzes/$(i().q)).data.owner == request.auth.uid
+        && get(/databases/$(database)/documents/cerchia/$(request.auth.uid + '_' + i().a)).data.get('b', false) == false;
+      allow read: if request.auth != null && (resource.data.a == request.auth.uid || resource.data.da == request.auth.uid);
+      allow delete: if request.auth != null && resource.data.a == request.auth.uid;
+      allow update: if false;
+    }
     match /quizzes/{qid} {
       allow get: if true;
       allow list: if isAdmin();
