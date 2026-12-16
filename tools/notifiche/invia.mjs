@@ -79,6 +79,8 @@ for (const d of recent.docs) {
   const any = await db.collection("quizzes/" + d.id + "/plays").limit(1).get();
   reminded.add(d.id);
   if (!any.empty) continue;
+  const here = await db.collection("ev").where("q", "==", d.id).get();   // «Passa il telefono»: hanno giocato sul suo telefono
+  if (here.docs.some(e => e.data().c === "passa")) continue;
   await send(q.owner, "Il tuo quiz è ancora vuoto 👀", "Nessuno ha ancora giocato: mandalo nel gruppo WhatsApp, bastano 2 minuti a testa.", APP + "#/condividi/" + d.id, "r-" + d.id);
 }
 
