@@ -1792,7 +1792,7 @@ function recoverPurchases(){
     return svc.listPurchases().then(function(list){
       var add = 0, chain = Promise.resolve();
       (list||[]).forEach(function(p){
-        var n = p.itemId === CONFIG.PLAY_SKU_3X2 ? 3 : (p.itemId === CONFIG.PLAY_SKU_ALL ? 4 : 1);
+        var n = p.itemId === CONFIG.PLAY_SKU_3X2 ? 3 : (p.itemId === CONFIG.PLAY_SKU_ALL ? 6 : 1);
         var key = "pc_pending_"+String(p.purchaseToken||"").slice(-12), given = lsGet(key, 0);
         chain = chain.then(function(){ return svc.consume(p.purchaseToken).then(function(){ if (given) { lsSet(key, 0); return; } add += n; DB.logSale("Recuperato · "+p.itemId, n === 1 ? 1 : (n === 3 ? 2 : 3)); }).catch(function(){}); });
       });

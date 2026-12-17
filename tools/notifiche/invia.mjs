@@ -4,6 +4,7 @@
 import { initializeApp, cert } from "firebase-admin/app";
 import { getFirestore, Timestamp, FieldValue } from "firebase-admin/firestore";
 import { getMessaging } from "firebase-admin/messaging";
+import { testoPartite } from "./testi.mjs";
 
 const sa = process.env.FIREBASE_SA;
 if (!sa) { console.log("Segreto FIREBASE_SA assente: niente da fare."); process.exit(0); }
@@ -66,8 +67,8 @@ for (const [qid, n] of byQuiz) {
   const last = await db.collection("quizzes/" + qid + "/plays").orderBy("at", "desc").limit(n).get();
   const names = last.docs.map(d => d.data().name).filter(Boolean);
   let title, body;
-  if (names.length === 1) { const p = last.docs[0].data(); title = names[0] + " ha giocato al tuo quiz 🌶️"; body = "Ha fatto " + p.score + "/12. Entra e scopri dove ha sbagliato."; }
-  else { title = names.length + " amici hanno giocato al tuo quiz 🌶️"; body = names.slice(0, 3).join(", ") + (names.length > 3 ? " e altri" : "") + ": guarda la classifica."; }
+  if (!names.length) continue;
+  ({ title, body } = testoPartite(last.docs.map(d => d.data()).filter(p => p.name), quiz.q ? quiz.q.length : 12));
   if (await send(quiz.owner, title, body, APP + "#/risultati/" + qid, "q-" + qid)) perQuiz[qid] = { n: pq.n + 1, t: now };
 }
 
