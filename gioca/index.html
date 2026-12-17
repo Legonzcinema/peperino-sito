@@ -1515,12 +1515,13 @@ function passIntro(){
     };
   });
 }
-function passSubmit(){
-  var P = S.play, quiz = P.quiz, correct = P.ans.map(function(a, i){ return a === quiz.q[i].c; }), score = correct.filter(Boolean).length, l = lsGet("pc_plays_"+quiz.id, []);
+function passRecord(P){
+  var quiz = P.quiz, correct = P.ans.map(function(a, i){ return a === quiz.q[i].c; }), score = correct.filter(Boolean).length, l = lsGet("pc_plays_"+quiz.id, []);
   l.push({name:P.name, answers:P.ans, score:score, inv:P.inv ? P.inv.id : "", gn:P.gn, at:Date.now(),
     tm:P.ans.map(function(_, i){ return Math.min(600, Math.round(P.tm[i]||0)); }), ch:P.ans.map(function(_, i){ return Math.min(20, P.ch[i]||0); })});
-  lsSet("pc_plays_"+quiz.id, l); ev("share", quiz.id, "passa"); P.result = {score:score, correct:correct}; P.step = "verdict"; playStep();
+  lsSet("pc_plays_"+quiz.id, l); ev("share", quiz.id, "passa"); P.result = {score:score, correct:correct};
 }
+function passSubmit(){ var P = S.play; recordPlay(P); P.step = "verdict"; playStep(); }
 function passVerdict(){
   var P = S.play, quiz = P.quiz, N = quiz.creator, sc = P.result.score;
   render('<div class="screen">'+glow("left:50%;top:40px;margin-left:-170px;width:340px;height:340px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.55")+
@@ -1533,13 +1534,23 @@ function passVerdict(){
       '<a class="btn '+(quiz.size === "due" ? 'p' : 'w')+'" href="#/risultati/'+esc(quiz.id)+'">Sono '+esc(N)+': vedi i risultati</a></div>'+
   '</div>', function(){ if ($("paNext")) $("paNext").onclick = function(){ screenPass(quiz.id); }; });
 }
+/* La partita si registra appena finite le domande (e saputo il nome), prima delle schermate facoltative: chi chiude lì ha giocato lo stesso. Una volta sola */
+function recordPlay(P){
+  if (P.sent) return P.sent;
+  if (P.pass) { passRecord(P); return (P.sent = Promise.resolve(P.result)); }
+  var quiz = P.quiz;
+  P.sent = DB.submitPlay(quiz, P.name, P.ans, P.inv ? P.inv.id : "", P.gn, P.tm, P.ch).then(function(r){ if (quiz.source !== "online") ev("finish", quiz.id); P.result = r; return r; });
+  dropPlay(); var pp = lsGet("pc_pending", null); if (pp && pp.id === quiz.id) lsSet("pc_pending", null);
+  P.sent.catch(function(){ P.sent = null; });
+  return P.sent;
+}
 function dropPlay(){ lsSet("pc_play", null); }
-function keepPlay(){ var P = S.play; if (P.pass || P.demo || ["q","who","msg","sec"].indexOf(P.step) < 0) return; lsSet("pc_play", {id:P.quiz.id, i:P.i, ans:P.ans, tm:P.tm, ch:P.ch, name:P.name, gn:P.gn, step:P.step, sid:P.sid, at:Date.now()}); }
+function keepPlay(){ var P = S.play; if (P.pass || P.demo || P.sent || ["q","who","msg","sec"].indexOf(P.step) < 0) return; lsSet("pc_play", {id:P.quiz.id, i:P.i, ans:P.ans, tm:P.tm, ch:P.ch, name:P.name, gn:P.gn, step:P.step, sid:P.sid, at:Date.now()}); }
 function heldPlay(id){ var h = lsGet("pc_play", null); return h && h.id === id && Date.now() - h.at < 14*864e5 && h.ans.length ? h : null; }
 function playStep(){
   var P = S.play, quiz = P.quiz, N = quiz.creator;
   if (P.demo) return demoStep();
-  P.sid = P.sid || rid(4); keepPlay(); if (P.step === "q" && !P.pass) ev("start", quiz.id, "p"+(P.i+1)+"-"+P.sid);
+  P.sid = P.sid || rid(4); if (P.step === "msg" || P.step === "sec") recordPlay(P); keepPlay(); if (P.step === "q" && !P.pass) ev("start", quiz.id, "p"+(P.i+1)+"-"+P.sid);
   if (P.pass) { if (P.step === "intro") return passIntro(); if (P.step === "submit") return passSubmit(); if (P.step === "verdict") return passVerdict(); }
   if (P.step === "intro") {
     render('<div class="screen">'+glow("right:-90px;top:80px;width:280px;height:280px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.7")+
@@ -1591,10 +1602,10 @@ function playStep(){
       '<header class="row between"><span style="width:44px"></span><span class="small mut" style="font-weight:700;font-size:13px">Un\'ultima cosa…</span><span style="width:44px"></span></header>'+
       '<span class="badge" style="background:var(--g2);color:#0A0A0C">'+(quiz.size==="due"?'SEGRETO':'ANONIMO')+'</span>'+
       '<h1 style="font-size:31px">Lascia un messaggio a '+esc(N)+'</h1>'+
-      '<p class="mut" style="font-size:15px;line-height:1.45">'+(quiz.size==="due"?'Qualcosa che non gli hai mai detto. Lo leggerà solo '+esc(N)+'.':'Qualcosa che non hai mai detto. '+(P.pass ? 'Arriva senza nome, ma siete insieme: se giocate in pochi, '+esc(N)+' potrebbe capire che sei tu.' : 'Non saprà mai che sei tu.'))+'</p>'+
+      '<p class="mut" style="font-size:15px;line-height:1.45">'+(quiz.size==="due"?'Qualcosa che non hai mai detto. Lo leggerà solo '+esc(N)+'.':'Qualcosa che non hai mai detto. '+(P.pass ? 'Arriva senza nome, ma siete insieme: se giocate in pochi, '+esc(N)+' potrebbe capire che sei tu.' : 'Non saprà mai che sei tu.'))+'</p>'+
       '<label class="sr" for="mText">'+(quiz.size==="due"?'Il tuo messaggio segreto':'Il tuo messaggio anonimo')+'</label><textarea class="field" id="mText" maxlength="400" placeholder="Scrivi qui…"></textarea>'+
       '<div class="row" style="flex-wrap:wrap;gap:8px"><button class="chip" data-s="Ti stimo più di quanto pensi perché ">Un complimento</button><button class="chip" data-s="Mi ricordo ancora quando ">Un ricordo</button><button class="chip" data-s="Non te l\'ho mai detto, ma ">Una confessione</button></div>'+
-      '<div class="li"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7B5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="small mut" style="font-size:13px;line-height:1.4">Scrivi solo quello che diresti guardandolo negli occhi. Insulti, commenti sull\'aspetto e minacce vengono bloccati.</span></div>'+
+      '<div class="li"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C7B5FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span class="small mut" style="font-size:13px;line-height:1.4">Scrivi solo quello che diresti di persona. Insulti, commenti sull\'aspetto e minacce vengono bloccati.</span></div>'+
       '<div class="col mt-auto" style="gap:4px"><button class="btn p" id="mSend">'+(quiz.size==="due"?'Invia':'Invia in anonimo')+'</button><button class="link" id="mSkip">Salta e vedi il verdetto</button></div>'+
     '</div>', function(){
       each("[data-s]", function(b){ b.onclick = function(){ var t = $("mText"); t.value = b.getAttribute("data-s"); t.focus(); }; });
@@ -1619,7 +1630,7 @@ function playStep(){
       '<label class="sr" for="sText">Il segreto</label><textarea class="field" id="sText" maxlength="300" placeholder="So che…"></textarea>'+
       '<div class="row" style="flex-wrap:wrap;gap:8px"><button class="chip" data-s="So che di nascosto ">Una cosa di nascosto</button><button class="chip" data-s="So chi ti piaceva quando ">Una vecchia cotta</button><button class="chip" data-s="So che hai paura di ">Una paura</button></div>'+
       '<div class="li"><span style="font-size:20px">🛡️</span><span class="small mut" style="font-size:13px;line-height:1.4">Niente salute, soldi, relazioni private o cose che possono ferire: solo segreti simpatici. Lo legge solo '+esc(N)+'.</span></div>'+
-      '<div class="col mt-auto" style="gap:4px"><button class="btn p" id="sSend">Invia, accetto di poter essere scoperto</button><button class="link" id="sSkip">Salta e vedi il verdetto</button></div>'+
+      '<div class="col mt-auto" style="gap:4px"><button class="btn p" id="sSend">Invia: so che può scoprirmi</button><button class="link" id="sSkip">Salta e vedi il verdetto</button></div>'+
     '</div>', function(){
       each("[data-s]", function(b){ b.onclick = function(){ var t = $("sText"); t.value = b.getAttribute("data-s"); t.focus(); }; });
       $("sSkip").onclick = function(){ P.step = "submit"; playStep(); };
@@ -1635,7 +1646,7 @@ function playStep(){
   }
   if (P.step === "submit") {
     render('<div class="screen" style="justify-content:center"><p class="center mut">Calcolo il verdetto…</p></div>');
-    DB.submitPlay(quiz, P.name, P.ans, P.inv ? P.inv.id : "", P.gn, P.tm, P.ch).then(function(r){ if (quiz.source !== "online") ev("finish", quiz.id); dropPlay(); var pp = lsGet("pc_pending", null); if (pp && pp.id === quiz.id) lsSet("pc_pending", null); P.result = r; P.step = "verdict"; playStep(); }).catch(function(){ toast("Connessione assente, riprova"); P.step = "q"; P.i = quiz.q.length-1; playStep(); });
+    recordPlay(P).then(function(r){ P.result = r; P.step = "verdict"; playStep(); }).catch(function(){ toast("Connessione assente, riprova"); P.step = "q"; P.i = quiz.q.length-1; playStep(); });
     return;
   }
   if (P.step === "verdict") {
