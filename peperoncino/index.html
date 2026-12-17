@@ -53,6 +53,11 @@ input:focus{border-color:#FF5C93}
 .hook{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .row{display:flex;gap:10px}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:#0A0A0C;font-weight:700;padding:12px 18px;border-radius:999px;z-index:50;font-size:14px}
+.btn{text-align:center}
+.lnk{background:none;border:none;color:#C7B5FF;font:700 14px inherit;font-family:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 4px}
+.hook .small .lnk{font-size:13px;padding:0}
+.minor{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px}
+h1,h2,.res,.hook{overflow-wrap:anywhere}
 footer{font-size:12px;color:#77777F;text-align:center;line-height:1.5}
 .pep-trust{display:block;padding:7px 12px;font-size:11.5px;font-weight:600;color:#C9C9D1;background:linear-gradient(90deg,rgba(199,181,255,.13),rgba(255,217,102,.10));border-bottom:1px solid rgba(255,255,255,.06);text-align:center;line-height:1.35;text-decoration:none;position:relative;z-index:5}.pep-trust b{color:#fff;font-weight:800}.pep-trust i{font-style:normal;opacity:.45}.pep-trust svg{vertical-align:-1px;margin-right:5px}.pep-trust span{white-space:nowrap}
 </style>
@@ -99,7 +104,17 @@ var Q = [
     ["🧸","Orsetto","dolce"],["😜","Linguaccia","jalapeno"],["🌶️","Peperoncino","diavolicchio"],["🔥","Fuoco","habanero"],["💀","Teschio","reaper"]]}
 ];
 
-var S = {i:0, pts:{}, res:null, name:""};
+var S = {i:0, pts:{}, ans:[], res:null, name:""};
+try { S.name = clean(JSON.parse(localStorage.getItem("pc_name") || '""') || ""); } catch(e){}
+function clean(t){ return String(t||"").replace(/[^\p{L}\p{M}' .-]/gu, "").slice(0,16).trim(); }
+/* «Indovina che peperoncino sono»: il risultato viaggia nel link, mescolato, così non si legge a occhio. Niente sul server */
+var A36 = "0123456789abcdefghijklmnopqrstuvwxyz";
+function codeOf(k){ var s = Math.floor(Math.random()*36), v = (ORDER.indexOf(k) + s*7) % 5 + 5*Math.floor(Math.random()*7); return A36[s]+A36[v]+A36[Math.floor(Math.random()*36)]; }
+function decode(c){ if (!/^[0-9a-z]{3}$/.test(c||"")) return null; var s = A36.indexOf(c[0]), v = A36.indexOf(c[1]); if (v > 34) return null; return ORDER[((v - s*7) % 5 + 5) % 5]; }
+function undec(t){ try { return decodeURIComponent(t); } catch(e){ return ""; } }
+function guessOf(){ var m = location.hash.match(/^#i\/([0-9a-z]{3})(?:\/(.*))?$/); if (!m || !decode(m[1])) return null; return {code:m[1], res:decode(m[1]), name:clean(undec(m[2]||""))}; }
+function mine(){ try { return JSON.parse(localStorage.getItem("pc_pepe_mie") || "[]"); } catch(e){ return []; } }
+function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 var ref = window.pepRef ? window.pepRef() : "";
 var params = new URLSearchParams(location.search);
 var fromRes = params.get("da");   /* arrivato dalla cartolina di un amico */
@@ -120,7 +135,7 @@ function intro(){
     '<p class="mut" style="font-size:17px;line-height:1.5;margin:0">'+(fr ? 'Tocca a te: scopri quanto bruci e confrontati con chi ti ha mandato il link.' : 'Dal peperone dolce al Carolina Reaper. Rispondi d\'istinto: il risultato non perdona.')+'</p>'+
     '<div style="display:flex;gap:6px;justify-content:center;margin:6px 0">'+ORDER.map(function(k){ return '<span style="width:58px;height:58px">'+pepSvg(R[k])+'</span>'; }).join("")+'</div>'+
     '<button class="btn p" id="go">Inizia</button></div>'+foot());
-  $("go").onclick = function(){ S.i = 0; S.pts = {}; question(); };
+  $("go").onclick = function(){ S.i = 0; S.pts = {}; S.ans = []; question(); };
 }
 
 function question(){
@@ -129,8 +144,8 @@ function question(){
     '<span class="small mut" style="font-weight:700">Domanda '+(S.i+1)+' di '+Q.length+'</span><h2>'+esc(q.q)+'</h2>'+
     '<div class="opts">'+opts.map(function(o){ return '<button class="opt" data-k="'+o[2]+'"><b>'+o[0]+'</b><span>'+esc(o[1])+'</span></button>'; }).join("")+'</div>');
   document.querySelectorAll(".opt").forEach(function(b){ b.onclick = function(){
-    b.classList.add("on"); var k = b.getAttribute("data-k"); S.pts[k] = (S.pts[k]||0)+1;
-    setTimeout(function(){ S.i++; if (S.i < Q.length) question(); else finish(); }, 180);
+    b.classList.add("on"); var k = b.getAttribute("data-k"); if (S.lock) return; S.lock = true; S.pts[k] = (S.pts[k]||0)+1; S.ans[S.i] = ORDER.indexOf(k);
+    setTimeout(function(){ S.lock = false; S.i++; if (S.i < Q.length) question(); else finish(); }, 180);
   }; });
 }
 
@@ -138,9 +153,32 @@ function finish(){
   /* vince il più votato; a pari merito vince il più piccante */
   var best = ORDER[0], bv = -1;
   ORDER.forEach(function(k){ var v = S.pts[k]||0; if (v >= bv) { bv = v; best = k; } });
-  S.res = best; log(best); result();
+  S.res = best; S.code = codeOf(best); save("pc_pepe_mie", mine().concat(S.code).slice(-20)); keep(); log(best); result();
 }
 
+function keep(){ save("pc_pepe", {n:S.name, a:S.ans, at:Date.now()}); }
+function guessUrl(){ return "https://peperino.app/peperoncino/i/"+(ref ? "?ref="+encodeURIComponent(ref) : "")+"#i/"+S.code+(S.name ? "/"+encodeURIComponent(S.name) : ""); }
+function guessText(){ return "Ho fatto il test «Che peperoncino sei?» 🌶️ Secondo te che peperoncino sono? Se mi conosci davvero lo indovini al primo colpo 😏 "+guessUrl(); }
+/* L'amico prova a indovinare */
+function guess(g){
+  var N = g.name || "Un tuo amico", own = mine().indexOf(g.code) >= 0;
+  if (own) return draw(head()+'<div class="hero"><h1>Questo link è <span class="gtext">tuo</span></h1><p class="mut" style="font-size:17px;line-height:1.5;margin:0">Mandalo agli amici: devono indovinare che peperoncino sei. Se lo apri tu, il gioco non vale.</p><button class="btn p" id="go">Rifai il test</button></div>'+foot()), $("go").onclick = fresh;
+  draw(head()+'<div class="chips"><span class="chip">1 domanda</span><span class="chip">10 secondi</span></div>'+
+    '<h1 style="font-size:34px">Secondo te che <span class="gtext">peperoncino</span> è '+esc(g.name || "chi ti ha mandato il link")+'?</h1>'+
+    '<p class="mut" style="font-size:16px;line-height:1.5;margin:0">'+esc(N)+' ha fatto il test. Hai un solo tentativo.</p>'+
+    '<div class="opts">'+ORDER.map(function(k){ return '<button class="opt" data-g="'+k+'"><span style="width:44px;height:44px;flex-shrink:0">'+pepSvg(R[k])+'</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:800">'+esc(R[k].name)+'</span><span class="mut small">'+esc(R[k].tag)+'</span></span></button>'; }).join("")+'</div>'+foot());
+  document.querySelectorAll("[data-g]").forEach(function(b){ b.onclick = function(){ if (S.g) return; S.g = b.getAttribute("data-g"); b.classList.add("on"); track("save", S.g === g.res ? "indovinato" : "sbagliato"); setTimeout(function(){ reveal(g); }, 220); }; });
+}
+function reveal(g){
+  var r = R[g.res], ok = S.g === g.res, N = g.name || "Chi ti ha sfidato";
+  var msg = ok ? "Indovinato al primo colpo: sei un "+r.name+" 🌶️ Ti conosco troppo bene. Adesso faccio il test anch'io." : "Ho detto "+R[S.g].name+" e invece sei un "+r.name+" 🌶️ Non me l'aspettavo! Adesso faccio il test anch'io.";
+  draw(head()+'<div class="res" style="background:linear-gradient(160deg,'+r.a+' 0%,'+r.b+' 100%)"><span style="font-weight:800;font-size:22px">'+(ok ? '🎯 Indovinato!' : '😅 Sbagliato')+'</span>'+pepSvg(r, true)+
+    '<span class="small" style="font-weight:800;letter-spacing:.1em;text-transform:uppercase">'+esc(N)+' è un</span><h1 style="font-size:34px;color:#fff">'+esc(r.name)+'</h1><p style="font-size:16px;line-height:1.5;margin:0;font-weight:600">'+(ok ? 'Conosci i tuoi polli. E i tuoi peperoncini.' : 'Tu dicevi '+esc(R[S.g].name)+'. Forse non vi conoscete così bene…')+'</p></div>'+
+    '<div class="hook"><span style="font-weight:800;font-size:22px;letter-spacing:-.02em">E tu, che peperoncino sei?</span><span class="mut" style="font-size:15px;line-height:1.5">6 domande, un minuto. Poi tocca a '+esc(g.name || "chi ti ha sfidato")+' indovinare.</span><button class="btn p" id="go">Fai il test</button></div>'+
+    '<a class="btn o" id="tell" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(msg)+'">Dillo'+(g.name ? ' a '+esc(g.name) : '')+' su WhatsApp</a>'+foot());
+  $("go").onclick = fresh;
+}
+function fresh(){ try { history.replaceState(null, "", location.pathname+location.search); } catch(e){} S.g = null; S.i = 0; S.pts = {}; S.ans = []; question(); }
 function result(){
   var r = R[S.res];
   var scale = ORDER.map(function(k, i){ return '<span class="'+(i < r.lvl ? 'on' : '')+'"></span>'; }).join("");
@@ -151,22 +189,25 @@ function result(){
       '<span style="font-weight:800;font-size:15px;background:rgba(0,0,0,.22);padding:6px 12px;border-radius:999px">'+esc(r.tag)+' · '+esc(r.shu)+'</span>'+
       '<p style="font-size:16px;line-height:1.5;margin:4px 0 0;font-weight:600">'+esc(r.txt)+'</p>'+
       '<div class="scale">'+scale+'</div></div>'+
-    '<div class="col" style="display:flex;flex-direction:column;gap:10px">'+
-      '<input id="nm" maxlength="16" placeholder="Il tuo nome sulla cartolina (facoltativo)" autocomplete="given-name">'+
-      '<button class="btn w" id="shr">Condividi la cartolina</button>'+
-      '<button class="btn o" id="dl">Salva l\'immagine per le storie</button>'+
-    '</div>'+
-    '<div class="hook"><span style="font-weight:800;font-size:20px;letter-spacing:-.02em">Ok, sei un '+esc(r.name)+'. Ma i tuoi amici lo sanno?</span>'+
-      '<span class="mut" style="font-size:15px;line-height:1.5">Crea il tuo quiz su Peperino: scrivi una verità su di te, loro devono riconoscerla tra le bugie. Scopri chi ti conosce davvero.</span>'+
-      '<a class="btn p" id="cta" href="../gioca/">Crea il mio Peperino, gratis</a></div>'+
-    '<button class="btn o" id="again">Rifai il test</button>'+foot());
-  $("again").onclick = intro;
+    '<div class="hook" style="border-color:#FF5C93"><span style="font-weight:800;font-size:23px;line-height:1.2;letter-spacing:-.02em">I tuoi amici lo indovinerebbero?</span>'+
+      '<span class="mut" style="font-size:15px;line-height:1.5">Il risultato resta segreto: vedono solo la domanda e hanno un tentativo.</span>'+
+      '<input id="nm" maxlength="16" placeholder="Il tuo nome (facoltativo)" aria-label="Il tuo nome" autocomplete="given-name" value="'+esc(S.name)+'">'+
+      '<a class="btn p" id="chal" target="_blank" rel="noopener">Sfida un amico a indovinare</a>'+
+      '<span class="small mut" style="text-align:center">Si apre WhatsApp con il messaggio già scritto · <button class="lnk" id="cp">copia il link</button></span></div>'+
+    '<div class="hook"><span style="font-weight:800;font-size:20px;letter-spacing:-.02em">Hai già 6 risposte su 12 🌶️</span>'+
+      '<span class="mut" style="font-size:15px;line-height:1.5">Valgono anche per il tuo quiz Peperino. Ne mancano 6, poi scopri chi ti conosce davvero.</span>'+
+      '<a class="btn o" id="cta" href="../gioca/">Finisci il quiz, gratis</a></div>'+
+    '<div class="minor"><button class="lnk" id="shr">Mostra il risultato</button><button class="lnk" id="dl">Salva per le storie</button><button class="lnk" id="again">Rifai il test</button></div>'+foot());
+  function links(){ $("chal").href = "https://wa.me/?text="+encodeURIComponent(guessText()); }
+  links();
+  $("again").onclick = function(){ S.ans = []; intro(); };
   $("cta").onclick = function(){ track("cta"); };
-  $("nm").oninput = function(){ S.name = this.value.replace(/[^\p{L}\p{M}' .-]/gu, "").slice(0,16).trim(); };
+  $("nm").oninput = function(){ S.name = clean(this.value); links(); keep(); };
+  $("chal").onclick = function(){ track("share", "sfida"); };
+  $("cp").onclick = function(){ track("share", "sfida"); var t = guessUrl(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ toast("Link copiato"); }).catch(function(){ window.prompt("Copia il link:", t); }); };
   $("dl").onclick = function(){ card(true).then(function(blob){ var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "peperino-"+S.res+".png"; a.click(); toast("Immagine salvata"); track("save"); }); };
   $("shr").onclick = share;
 }
-
 function shareUrl(){ var u = "https://peperino.app/peperoncino/r/"+S.res+".html"; return ref ? u+"?ref="+encodeURIComponent(ref) : u; }
 function share(){
   var r = R[S.res], text = (S.name ? S.name+" è" : "Sono")+" un "+r.name+" 🌶️ ("+r.shu+"). E tu che peperoncino sei?";
@@ -218,9 +259,12 @@ function db(){
 }
 function os(){ var u = navigator.userAgent; return /iPhone|iPad|iPod/.test(u) ? "ios" : /Android/.test(u) ? "android" : "pc"; }
 function log(k){ db().then(function(z){ return z.F.addDoc(z.F.collection(z.db, "pepe"), {r:k, ref:ref, from:(fromRes && R[fromRes]) ? "amico" : "diretto", os:os(), at:z.F.serverTimestamp()}); }).catch(function(){}); }
-function track(a){ db().then(function(z){ return z.F.addDoc(z.F.collection(z.db, "pepe_act"), {a:a, r:S.res||"", ref:ref, at:z.F.serverTimestamp()}); }).catch(function(){}); }
+/* a = cta | save | share (regole del database); r dice cosa: «sfida», «indovinato», «sbagliato», «creato» (dal gioco) o il peperoncino */
+function track(a, r){ db().then(function(z){ return z.F.addDoc(z.F.collection(z.db, "pepe_act"), {a:a, r:r||S.res||"", ref:ref, at:z.F.serverTimestamp()}); }).catch(function(){}); }
 
-intro();
+function start(){ S.g = null; var g = guessOf(); if (g) guess(g); else intro(); }
+window.addEventListener("hashchange", start);
+start();
 </script>
 </body>
 </html>

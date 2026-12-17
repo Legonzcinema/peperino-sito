@@ -151,7 +151,7 @@ function demoData(){
   var sum = function(o){ return Object.keys(o).reduce(function(a,k){ return a+o[k]; }, 0); };
   var names = ["giulia.r","marco88","sara.b","luca.v","elena.m","davide.p","chiara.f","andrea.s"];
   return {quizzes:sum(q)+64, quizzes7:days.slice(7).reduce(function(a,d){return a+q[d];},0), plays:sum(p)+290, playsIos:Math.round((sum(p)+290)*0.34), sales:sum(s)+9, days:days, qDay:q, pDay:p, sDay:s,
-    wait:names.map(function(n,i){ return {email:(i%3===2?"":n+"@esempio.it"), from:(i%2?"invito":"sito"), at:new Date(Date.now()-i*86400000*1.7)}; }), pepe:2840, pepeCta:611, inf:[{code:"giulia",name:"Giulia R.",handle:"@giulia.ride",paid:0,pepe:1240,quizzes:212,sales:96},{code:"marco",name:"Marco B.",handle:"@marcobattute",paid:5,pepe:880,quizzes:150,sales:71}], sponsor:{title:"StrongHer · il docufilm", sub:"Con Alessia D'Andrea", cta:"Trailer", url:"https://strongher.it", active:true},
+    wait:names.map(function(n,i){ return {email:(i%3===2?"":n+"@esempio.it"), from:(i%2?"invito":"sito"), at:new Date(Date.now()-i*86400000*1.7)}; }), pepe:2840, pepeAct:{cta:611, sfida:900, ok:310, no:520, creato:240}, inf:[{code:"giulia",name:"Giulia R.",handle:"@giulia.ride",paid:0,pepe:1240,quizzes:212,sales:96},{code:"marco",name:"Marco B.",handle:"@marcobattute",paid:5,pepe:880,quizzes:150,sales:71}], sponsor:{title:"StrongHer · il docufilm", sub:"Con Alessia D'Andrea", cta:"Trailer", url:"https://strongher.it", active:true},
     fb:[{id:"f1", tipo:"bug", t:"Ho mandato il link nel gruppo ma a una mia amica dice quiz non trovato.", mail:"giulia.r@esempio.it", dove:"quiz-non-trovato", os:"ios", stato:"nuova", at:new Date()}],
     prop:[{id:"p1", stato:"attesa", t:"Cosa faccio appena entro in casa?", o:["Tolgo le scarpe","Apro il frigo","Mi butto sul divano","Accendo la musica"], cat:"gen", by:"@giulia.ride", at:new Date()}],
     req:[{id:"demo1", stato:"attesa", nome:"Elena", cognome:"Marini", email:"elena.m@gmail.com", social:[{p:"Instagram",u:"https://instagram.com/elena.ride"}], follower:"12.000", msg:"Faccio video di coppia e serate tra amici.", fiscale:"privato", cf:"MRNLNE90A41H501X", iban:"IT00X0000000000000000000000", intest:"Elena Marini", via:"Via Roma 1", cap:"00100", citta:"Roma", prov:"RM"}]};
@@ -176,7 +176,7 @@ function load(){
       docs(F.query(F.collection(db,"iphone_waitlist"), F.orderBy("at","desc"))),
       F.getDoc(F.doc(db,"config","public")).then(function(d){ return d.exists() ? d.data() : {}; }).catch(function(){ return {}; }),
       cnt(F.collection(db,"pepe")),
-      cnt(F.query(F.collection(db,"pepe_act"), F.where("a","==","cta"))),
+      F.getDocs(F.collection(db,"pepe_act")).then(function(q){ var o = {cta:0, sfida:0, ok:0, no:0, creato:0}; q.forEach(function(d){ var v = d.data(); if (v.r === "creato") o.creato++; else if (v.r === "sfida") o.sfida++; else if (v.r === "indovinato") o.ok++; else if (v.r === "sbagliato") o.no++; else if (v.a === "cta") o.cta++; }); return o; }).catch(function(){ return null; }),
       F.getDocs(F.collection(db,"influencers")).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.code = d.id; return v; }); }).catch(function(){ return []; }),
       cnt(F.query(F.collection(db,"sales"), F.where("eur","==",2))),
       cnt(F.query(F.collection(db,"sales"), F.where("eur","==",3))),
@@ -192,7 +192,7 @@ function load(){
       S.data = {quizzes:r[0], quizzes7:r[1], plays:Math.max(r[2], allPlays.length), playsIos:allPlays.filter(function(p){ return p.os === "ios"; }).length, sales:r[4], days:days, qDay:by(r[5],"created"), pDay:by(allPlays,"at"), sDay:by(r[7],"at"),
         recent:recent.map(function(q){ q.plays = perQ[q.id]||0; q.shares = funnel ? (funnel.share[q.id]||0) : null; q.opens = funnel ? (funnel.open[q.id]||0) : null; q.starts = funnel ? (funnel.start[q.id]||0) : null; return q; }), fb:r[18], funnel:funnel, noDate:allPlays.filter(function(p){ return !(p.at && p.at.toDate); }).length,
         wait:r[8].map(function(w){ return {email:w.email, from:w.from, at:w.at && w.at.toDate ? w.at.toDate() : null}; }), bundles:r[13], alls:r[14],
-        sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false}), pepe:r[10], pepeCta:r[11], inf:r[12], req:r[15], prop:r[16]};
+        sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false}), pepe:r[10], pepeAct:r[11], inf:r[12], req:r[15], prop:r[16]};
       return Promise.all(S.data.inf.map(function(it){ return Promise.all([cnt(F.query(F.collection(db,"pepe"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"quizzes"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",2))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",3)))]).then(function(c){ it.pepe = c[0]; it.quizzes = c[1]; it.sales = c[2]; it.bundles = c[3]; it.alls = c[4];
         /* copia dei numeri nella scheda: l'ambasciatore li vede nella sua pagina /ambasciatori/io/ */
         return F.setDoc(F.doc(db,"influencers",it.code), {pepe:c[0], quizzes:c[1], sales:c[2], bundles:c[3], alls:c[4], statsAt:F.serverTimestamp()}, {merge:true}).catch(function(){}); }); })).then(view);
@@ -297,7 +297,7 @@ function vHome(){
       kpi("Acquisti", fmt(D.sales), (D.bundles?fmt(D.bundles)+" da 2 € (3 verità) · ":"")+(D.alls?fmt(D.alls)+" da 3 € (tutte) · ":"")+"lordo "+eur(gross)+" · netto stimato "+eur(net))+
       kpi("Quiz che pagano", conv.toLocaleString("it-IT",{maximumFractionDigits:1})+"%", "sblocchi ogni 100 quiz")+
       kpi("Prenotazioni iPhone", fmt(waitN), "dal sito e dall\'app")+
-      kpi("Test peperoncino", fmt(D.pepe||0), (D.pepe ? Math.round((D.pepeCta||0)/D.pepe*100) : 0)+"% poi clicca «Crea il mio Peperino»")+
+      kpi("Test peperoncino", fmt(D.pepe||0), (D.pepeAct ? "sfide mandate "+D.pepeAct.sfida+" · amici che indovinano "+(D.pepeAct.ok+D.pepeAct.no)+" ("+D.pepeAct.ok+" giusti) · vanno al quiz "+D.pepeAct.cta+" · quiz creati "+D.pepeAct.creato : "passaggi non letti"))+
     '</div>'+
     '<div class="grid2"><div class="card"><div class="row between" style="margin-bottom:4px"><h2 style="margin:0">Ultimi 14 giorni</h2><div class="legend"><span><i style="background:#FF5C93"></i>Quiz</span><span><i style="background:#C7B5FF"></i>Partite</span></div></div><div class="bars">'+bars+'</div></div>'+
     '<div class="card"><h2>Da che telefono giocano</h2><div class="split"><span style="width:'+(100-iosPct)+'%;background:var(--ok)"></span><span style="width:'+iosPct+'%;background:#fff"></span></div>'+

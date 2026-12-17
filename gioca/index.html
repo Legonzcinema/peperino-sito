@@ -146,6 +146,13 @@ if (window.PEP_CONFIG) Object.keys(window.PEP_CONFIG).forEach(function(k){ var v
 
 /* ================== DOMANDE ================== */
 var RAW = [
+  /* le 6 domande del test «Che peperoncino sei?»: entrano solo se chi crea il quiz ha appena fatto il test (stesso ordine: dolce, jalapeno, diavolicchio, habanero, reaper) */
+  ["pp1","pepe","Il mio sabato sera ideale?",["Divano, coperta e una serie","Aperitivo lungo con gli amici","Cena di famiglia che dura cinque ore","Festa fino all'alba","Qualcosa di cui non si parla"]],
+  ["pp2","pepe","Un amico chiede «Come sto?», ma il vestito è orribile. Cosa dico?",["«Stai benissimo!»","«Carino… ma prova l'altro»","«Mia nonna ha delle tende così»","«Toglilo. Subito.»","Faccio una foto e la mando nel gruppo"]],
+  ["pp3","pepe","Cosa faccio di solito nel gruppo WhatsApp?",["Metto i cuori a tutto","Organizzo e nessuno risponde","Piazzo la frecciatina giusta","Mando vocali da quattro minuti","Scrivo alle 3 di notte e poi cancello"]],
+  ["pp4","pepe","Il mio segreto peggiore lo sa…",["Nessuno: non ne ho","Il mio migliore amico","Mia madre, purtroppo","Mezzo mondo: l'ho raccontato io","Tu no di sicuro"]],
+  ["pp5","pepe","Al primo appuntamento cosa faccio?",["Arrivo prima, con un fiore","Rido a ogni battuta","Il terzo grado, con il sorriso","Dico tutto quello che penso","Decido io come finisce la serata"]],
+  ["pp6","pepe","Quale emoji mi rappresenta?",["🧸 Orsetto","😜 Linguaccia","🌶️ Peperoncino","🔥 Fuoco","💀 Teschio"]],
  ["g1","gen","Al bar cosa ordino sempre?",["Cappuccino","Caffè macchiato","Spritz","Acqua frizzante"]],
  ["g2","gen","Qual è il mio peggior difetto?",["Il ritardo cronico","La permalosità","Il disordine","La testardaggine"]],
  ["g3","gen","Che lavoro sognavo di fare alle elementari?",["Astronauta","Medico","Cantante o attore","Sportivo professionista"]],
@@ -374,6 +381,7 @@ var RAW = [
 
 /* Domande in terza persona per chi gioca: {N} = nome di chi ha creato il quiz; {m|f|n} = genere di chi l'ha creato */
 var P3 = {
+ pp1:"Il sabato sera ideale di {N}?", pp2:"Un amico chiede a {N} «Come sto?», ma il vestito è orribile. Cosa risponde?", pp3:"Cosa fa di solito {N} nel gruppo WhatsApp?", pp4:"Il segreto peggiore di {N} lo sa…", pp5:"Al primo appuntamento cosa fa {N}?", pp6:"Quale emoji rappresenta {N}?",
  g1:"Al bar cosa ordina sempre {N}?", g2:"Qual è il peggior difetto di {N}?", g3:"Che lavoro sognava di fare {N} alle elementari?", g4:"La vacanza ideale di {N}?",
  g5:"Cosa fa perdere la pazienza a {N} in un secondo?", g6:"Chi chiamerebbe per primo {N} alle 3 di notte?", g7:"Il piatto preferito di {N}?", g8:"La domenica perfetta di {N}?",
  g9:"La paura più stupida di {N}?", g10:"Quale superpotere vorrebbe {N}?", g11:"Il genere di film preferito di {N}?", g12:"La prima cosa che fa {N} la mattina?",
@@ -854,7 +862,7 @@ var GIULIA = [
   ["Giocano alla bottiglia. Marco chiede di farla girare di nuovo. Giulia dice…", ["«No.»", "«Va bene, l'ultima»", "«Chiedilo a Sara»", "«Solo se paghi la pizza»"]],
   ["La sua amica Chiara è triste. Giulia come la tira su?", ["Con un Peperino piccante", "Con una vaschetta di gelato", "Con un film che fa piangere", "Con un giro di shopping"]]
 ];
-function demoCard(){ return lsGet("pc_giulia", 0) || lsGet("pc_my", []).length || lsGet("pc_pending", null) || lsGet("pc_inbox", []).length ? "" :
+function demoCard(){ return pepeGet() || lsGet("pc_giulia", 0) || lsGet("pc_my", []).length || lsGet("pc_pending", null) || lsGet("pc_inbox", []).length ? "" :
   '<a class="li" href="#/giulia" style="text-decoration:none;border:1.5px solid #C7B5FF"><span class="avatar" style="width:44px;height:44px">'+initial("Giulia")+'</span><span class="col grow" style="gap:2px"><span style="font-weight:800;font-size:16px">Fai il quiz della nostra Giulia</span><span class="small mut">5 domande, un minuto, non serve nessuno</span></span>'+CHEV+'</a>'; }
 function screenDemo(){
   var qs = GIULIA.map(function(g){ var o = shuffle(g[1]); return {id:"giulia", t:g[0], o:o, c:o.indexOf(g[1][0])}; });
@@ -943,7 +951,7 @@ function screenHome(){
     glow("right:-90px;top:110px;width:260px;height:260px;background:radial-gradient(circle,#8F7BFF 0%,rgba(0,0,0,0) 70%);opacity:.45")+
     glow("left:-110px;top:300px;width:220px;height:220px;background:radial-gradient(circle,#FFB86B 0%,rgba(0,0,0,0) 70%);opacity:.3")+
     '<header class="row between">'+logo()+'<a class="icon-btn" href="#/aiuto" aria-label="Aiuto e regole">'+HELP+'</a></header>'+
-    '<div class="col" id="inbox" style="gap:10px">'+inboxHtml()+'</div><div id="unsent">'+(waitingHtml()||unsentHtml())+'</div>'+
+    '<div class="col" id="inbox" style="gap:10px">'+inboxHtml()+'</div><div id="unsent">'+(waitingHtml()||unsentHtml())+'</div>'+pepeCard()+
     '<div aria-hidden="true" style="position:relative;height:230px">'+
       '<div style="position:absolute;left:18%;top:16px;width:62%;height:186px;border-radius:30px;background:#FFD966;transform:rotate(9deg)"></div>'+
       '<div style="position:absolute;left:10%;top:12px;width:62%;height:186px;border-radius:30px;background:#C7B5FF;transform:rotate(-7deg)"></div>'+
@@ -954,6 +962,7 @@ function screenHome(){
     (S.rev && canCreate() ? '<div style="border-radius:26px;background:var(--g1);padding:16px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">LA RIVINCITA</span><span style="font-weight:800;font-size:18px">Ora tocca a te'+(S.rev.n?' sfidare '+esc(S.rev.n):'')+'</span><span style="font-size:13px;font-weight:600;line-height:1.4">Rispondi su di te: alla fine vedrete chi conosce meglio l\'altro.</span></div>' : '')+
     '<h1>Quanto ti conoscono <span class="hl">davvero?</span></h1>'+ form + mine + '<div id="cirLink">'+cirLink()+'</div>' + pasteCard() +
   '</div>', function(){
+    if ($("pepeGo")) $("pepeGo").onclick = function(){ c.noPepe = false; if (!c.name) c.name = pepeGet().n || ""; go("#/sfida"); };
     homeCounts(); bindUnsent(); if ($("myAll")) $("myAll").onclick = function(){ S.allMy = true; screenHome(); }; bindPaste(); bindTrash(); bindInbox(); refreshInbox();
     if (!canCreate()) return;
     each("[data-mode]", function(b){ b.onclick = function(){ c.mode = b.getAttribute("data-mode"); screenHome(); }; });
@@ -1009,16 +1018,24 @@ function screenWho(){
 }
 function whoLabel(c){ var l = c.who.map(function(x){ return x.name; }).concat(CIR.followers().filter(function(p){ return c.cir.indexOf(p.u) >= 0; }).map(function(p){ return p.n; })); if (c.grp) l.push(c.who.length || c.cir.length ? "il gruppo WhatsApp" : (c.size === "due" ? "la persona che hai sfidato" : "il tuo gruppo WhatsApp")); if (!l.length) return "chi è qui con te"; return l.length > 3 ? l.slice(0, 2).join(", ")+" e altri "+(l.length-2) : l.length > 1 ? l.slice(0, -1).join(", ")+" e "+l[l.length-1] : l[0]; }
 /* Passo 3: chi sei e che domande vuoi */
+/* Chi arriva dal test «Che peperoncino sei?» ha già risposto a 6 domande: valgono per il primo quiz (14 giorni) */
+function pepeGet(){ var p = lsGet("pc_pepe", null); return p && Array.isArray(p.a) && p.a.length === 6 && Date.now() - p.at < 14*864e5 && p.a.every(function(k){ return k >= 0 && k < 5; }) ? p : null; }
+function pepeOn(c){ return !!pepeGet() && !c.noPepe && !c.theme; }
+function pepeBuild(b){
+  var p = pepeGet(), ids = ["pp1","pp2","pp3","pp4","pp5","pp6"], hot = b.qids.filter(function(i){ return BANK[i].spicy; }).slice(0, 3), rest = b.qids.filter(function(i){ return !BANK[i].spicy; });
+  b.qids = ids.concat(shuffle(hot.concat(rest.slice(0, 6 - hot.length)))); b.truth = ids.map(function(id, k){ return norm(BANK[id].o[p.a[k]]); }); b.i = 6; b.pepe = true; return b;
+}
+function pepeCard(){ return pepeGet() && canCreate() ? '<div class="card col" id="pepeCard" style="gap:8px;border:1.5px solid #FF5C93"><span style="font-weight:800;font-size:19px;line-height:1.25">🌶️ Hai già 6 risposte su 12</span><span class="small mut" style="font-size:14px;line-height:1.45">Quelle del test valgono anche qui: te ne mancano 6 e puoi sfidare gli amici.</span><button class="btn p" id="pepeGo">Finisci il quiz</button></div>' : ""; }
 function screenMe(){
   if (!canCreate()) return redo("#/");
   var c = newCreate(); if (!c.who.length && !c.cir.length && !c.grp && !c.here) return redo("#/sfida");
   render('<div class="screen"><header class="row between"><a class="icon-btn" href="#/sfida" aria-label="Indietro">'+BACK+'</a>'+stepBars(3)+'</header>'+
-    '<h1>Ora tocca <span class="hl">a te</span></h1><p class="mut" style="font-size:16px;line-height:1.45;margin:0">Rispondi a 12 domande su di te. '+(nextQ() ? 'Poi il quiz si apre' : 'Poi la sfida parte')+' per <b style="color:#fff">'+esc(whoLabel(c))+'</b>.</p>'+
+    '<h1>Ora tocca <span class="hl">a te</span></h1><p class="mut" style="font-size:16px;line-height:1.45;margin:0">'+(pepeOn(c) ? 'Le 6 risposte del test 🌶️ valgono già: te ne mancano 6. ' : 'Rispondi a 12 domande su di te. ')+(nextQ() ? 'Poi il quiz si apre' : 'Poi la sfida parte')+' per <b style="color:#fff">'+esc(whoLabel(c))+'</b>.</p>'+
     '<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Il tuo nome</span><input class="field" id="cName" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(c.name)+'"></label>'+gnChips(c.gn, "cGn")+
     themeHtml(c)+
     '<button class="switch" id="cSpicy" role="switch" aria-checked="'+c.spicy+'"><span class="avatar" style="width:38px;height:38px;background:var(--red)">'+PEP(22)+'</span><span class="col grow"><span style="font-size:15px;font-weight:700">Domande piccanti</span><span class="small mut">Allusive, mai volgari</span></span><span class="track'+(c.spicy?' on':'')+'"><i></i></span></button>'+
     '<button class="switch" id="cMsg" role="switch" aria-checked="'+c.msg+'"><span class="avatar" style="width:38px;height:38px;background:var(--g1)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/></svg></span><span class="col grow"><span style="font-size:15px;font-weight:700">'+(c.size==="due"?'Messaggio segreto':'Messaggi anonimi')+'</span><span class="small mut">Filtrati: niente insulti</span></span><span class="track'+(c.msg?' on':'')+'"><i></i></span></button>'+
-    '<button class="btn p" id="cGo">Rispondi alle domande</button>'+
+    '<button class="btn p" id="cGo">'+(pepeOn(c) ? 'Rispondi alle ultime 6' : 'Rispondi alle domande')+'</button>'+(pepeGet() && !c.theme ? '<button class="link" id="cPepe">'+(c.noPepe ? 'Usa le 6 risposte del test' : 'No, rispondo a tutte e 12')+'</button>' : '')+
   '</div>', function(){
     $("cMsg").onclick = function(){ c.name = $("cName").value; c.msg = !c.msg; screenMe(); };
     $("cSpicy").onclick = function(){ c.name = $("cName").value; c.spicy = !c.spicy; screenMe(); };
@@ -1028,13 +1045,15 @@ function screenMe(){
     }; });
     if ($("cHot")) $("cHot").onclick = function(){ c.name = $("cName").value; pay("Pacchetto «Feste piccanti»", function(){ var cur = lsGet("pc_packs", []); cur.push("festepiccanti"); lsSet("pc_packs", cur); screenMe(); }); };
     each("[data-cGn]", function(b){ b.onclick = function(){ c.name = $("cName").value; var g = b.getAttribute("data-cGn"); c.gn = c.gn === g ? "" : g; lsSet("pc_gn", c.gn); screenMe(); }; });
+    if ($("cPepe")) $("cPepe").onclick = function(){ c.name = $("cName").value; c.noPepe = !c.noPepe; screenMe(); };
     $("cGo").onclick = function(){
       var n = $("cName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("cName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; }
       var cg = c.gn || "n";   /* non detto = domande e frasi neutre */
       c.name = n; lsSet("pc_name", n);
       var o = S.build, th = c.theme||"";
-      if (S.keep && o && o.mode === c.mode && o.size === c.size && o.spicy === c.spicy && o.gn === cg && o.theme === th) { o.name = n; o.msg = c.msg; return go("#/crea"); }
+      if (S.keep && o && o.mode === c.mode && o.size === c.size && o.spicy === c.spicy && o.gn === cg && o.theme === th && !!o.pepe === pepeOn(c)) { o.name = n; o.msg = c.msg; return go("#/crea"); }
       S.build = {mode:c.mode, size:c.size, msg:c.msg, spicy:c.spicy, name:n, gn:cg, qids:pickQuestions(c.mode, c.spicy, cg, c.theme||""), theme:c.theme||"", truth:[], i:0};
+      if (pepeOn(c)) pepeBuild(S.build);
       go("#/crea");
     };
   });
@@ -1117,10 +1136,12 @@ function screenBuild(){
   });
 }
 
+function pepeAct(a, r){ if (online()) fb().then(function(z){ return z.F.addDoc(z.F.collection(z.db, "pepe_act"), {a:a, r:r, ref:(window.pepRef ? window.pepRef() : "")||"", at:z.F.serverTimestamp()}); }).catch(function(){}); }
 function finishBuild(){
   var b = S.build;
   var nx = nextQ(), quiz = {id:nx && nx.sent ? nx.id : rid(8), secret:rid(18), creator:b.name, mode:b.mode, size:b.size||"gruppo", msg:b.msg!==false, spicy:b.spicy, created:Date.now(),
-    gn:b.gn||"m", q:b.qids.map(function(id, i){ var o = buildOptions(id, b.truth[i], b.gn), it = {id:id, o:o.o, c:o.c}, bt = BANK[id].t; if (/\{[^}]*\|/.test(bt)) it.t = G(bt, b.gn); return it; })};
+    gn:b.gn||"m", q:b.qids.map(function(id, i){ var o = buildOptions(id, b.truth[i], b.gn), it = {id:id, o:o.o, c:o.c}, bt = BANK[id].t; if (/\{[^}]*\|/.test(bt) || BANK[id].cat === "pepe") it.t = G(bt, b.gn); return it; })};
+  if (b.pepe) { lsSet("pc_pepe", null); pepeAct("cta", "creato"); }
   if (S.rev && quiz.size === "due") { quiz.rev = S.rev.r; quiz.revBy = S.rev.n; if (quiz.revBy) saveInvites(quiz.id, [{id:rid(6), name:quiz.revBy, sent:false}]); }
   S.rev = null;
   var c = S.create || {}; if ((c.who||[]).length) saveInvites(quiz.id, c.who); if ((c.cir||[]).length) S.cir = {id:quiz.id, sel:c.cir.slice()}; if (nx && nx.sent) { lsSet("pc_grp_"+quiz.id, 2); lsSet("pc_next", null); } else if (c.grp) lsSet("pc_grp_"+quiz.id, 1); if (c.here) lsSet("pc_here_"+quiz.id, 1);
