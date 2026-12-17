@@ -822,7 +822,7 @@ var GIULIA = [
   ["La sua amica Chiara è triste. Giulia come la tira su?", ["Con un Peperino piccante", "Con una vaschetta di gelato", "Con un film che fa piangere", "Con un giro di shopping"]]
 ];
 function demoCard(){ return lsGet("pc_giulia", 0) || lsGet("pc_my", []).length || lsGet("pc_pending", null) || lsGet("pc_inbox", []).length ? "" :
-  '<a class="li" href="#/giulia" style="text-decoration:none;border:1.5px solid #C7B5FF"><span class="avatar" style="width:44px;height:44px">'+initial("Giulia")+'</span><span class="col grow" style="gap:2px"><span style="font-weight:800;font-size:16px">Prova subito: quanto conosci Giulia?</span><span class="small mut">5 domande, un minuto, non serve nessuno</span></span>'+CHEV+'</a>'; }
+  '<a class="li" href="#/giulia" style="text-decoration:none;border:1.5px solid #C7B5FF"><span class="avatar" style="width:44px;height:44px">'+initial("Giulia")+'</span><span class="col grow" style="gap:2px"><span style="font-weight:800;font-size:16px">Fai il quiz della nostra Giulia</span><span class="small mut">5 domande, un minuto, non serve nessuno</span></span>'+CHEV+'</a>'; }
 function screenDemo(){
   var qs = GIULIA.map(function(g){ var o = shuffle(g[1]); return {id:"giulia", t:g[0], o:o, c:o.indexOf(g[1][0])}; });
   S.play = {quiz:{id:"giulia", creator:"Giulia", gn:"f", q:qs, source:"demo", size:"gruppo", msg:false}, demo:true, i:0, ans:[], tm:[], ch:[], step:"intro"}; demoStep();
