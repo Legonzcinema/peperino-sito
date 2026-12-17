@@ -29,4 +29,11 @@ await t('chi e tolto non rientra da solo',no(deleteDoc(doc(L,'cerchia/sara_luca'
 await t('sara rimette',ok(updateDoc(doc(S,'cerchia/sara_luca'),{b:false})));
 await t('luca esce',ok(deleteDoc(doc(L,'cerchia/sara_luca'))));
 await t('dopo uscita non si manda',no(setDoc(doc(S,'inviti/q3_luca'),inv('q3','sara','luca'))));
+const it=i=>({id:'g'+i,o:['a','b','c','d'],c:1});
+await t('app: crea quiz',ok(setDoc(doc(S,'quizzes/app1'),{owner:'sara',creator:'Sara',gn:'n',mode:'amici',spicy:true,size:'gruppo',msg:true,q:Array.from({length:12},(_,i)=>it(i)),rev:'',revBy:'',ref:'',created:ts()})));
+await t('app: secondo invio dello stesso quiz rifiutato',no(setDoc(doc(S,'quizzes/app1'),{owner:'sara',creator:'Sara',gn:'n',mode:'amici',spicy:true,size:'gruppo',msg:true,q:Array.from({length:12},(_,i)=>it(i)),rev:'',revBy:'',ref:'',created:ts()})));
+await t('app: partita',ok(setDoc(doc(L,'quizzes/app1/plays/abcd'),{name:'Luca',answers:Array(12).fill(1),score:12,inv:'',gn:'n',tm:Array(12).fill(3),ch:Array(12).fill(0),os:'android',at:ts()})));
+await t('app: messaggio',ok(setDoc(doc(L,'quizzes/app1/messages/abcd'),{body:'Ti voglio bene',at:ts()})));
+await t('app: segreto',ok(setDoc(doc(L,'quizzes/app1/messages/abce'),{body:'So una cosa',k:'segreto',a:'Luca',v:'',at:ts()})));
+for (const [a,q,c] of [['start','crea-abcdef','c13'],['start','app1','p12-abcd'],['share','app1','subito'],['share','app1','passa'],['share','app1','voto'],['start','giulia',''],['finish','giulia','']]) await t('app: conteggio '+a+' '+c,ok(setDoc(doc(L,'ev/'+a+q+c),{a,q,c,os:'app',at:ts()})));
 console.log(n,'prove superate');await e.cleanup();process.exit();
