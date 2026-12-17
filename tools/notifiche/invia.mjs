@@ -49,25 +49,31 @@ async function send(uid, title, body, url, tag) {
 }
 
 // 0) quiz mandati dentro l'app a chi è nella cerchia
-const invs = await db.collection("inviti").where("at", ">", Timestamp.fromDate(since)).get();
-for (const d of invs.docs) {
-  const v = d.data();
+const invs = await db.collection("inviti").where("at", ">", Timestamp.fromDate(since)).where("at", "<=", Timestamp.fromMillis(now)).get();
+const sfide = [...(st.sfide || []), ...invs.docs.map(d => { const v = d.data(); return { a: v.a, n: v.n || "", q: v.q, t: now }; })].filter(v => now - v.t < LIFE), sfideDopo = [];
+for (const v of sfide) {
+  if ((day[v.a] || 0) >= MAX_DAY) { sfideDopo.push(v); continue; }   // limite del giorno raggiunto: domani
+  if (v.t !== now && !(await db.doc("inviti/" + v.q + "_" + v.a).get()).exists) continue;   // intanto ha già giocato o detto no
   await send(v.a, (v.n || "Un amico") + " ti ha sfidato 🌶️", "Ha fatto un quiz nuovo: 2 minuti e vediamo quanto vi conoscete.", APP + "#/g/" + v.q, "i-" + v.q);
 }
 
 // 1) partite finite dall'ultimo giro
-const evs = await db.collection("ev").where("at", ">", Timestamp.fromDate(since)).get();
+// le partite arrivate quando non si può ancora avvisare (limite del giorno, 6 ore tra un avviso e l'altro) restano in attesa e si uniscono al prossimo avviso
+const attesa = Object.fromEntries(Object.entries(st.attesa || {}).filter(([, v]) => now - v.t < LIFE));
+const evs = await db.collection("ev").where("at", ">", Timestamp.fromDate(since)).where("at", "<=", Timestamp.fromMillis(now)).get();
 const finishes = evs.docs.map(d => d.data()).filter(e => e.a === "finish" && e.q);
-const byQuiz = new Map(); finishes.forEach(e => byQuiz.set(e.q, (byQuiz.get(e.q) || 0) + 1));
+const byQuiz = new Map(Object.entries(attesa).map(([k, v]) => [k, v.n])); finishes.forEach(e => byQuiz.set(e.q, (byQuiz.get(e.q) || 0) + 1));
 for (const [qid, n] of byQuiz) {
+  const t0 = (attesa[qid] || {}).t || now; delete attesa[qid]; const aspetta = () => { attesa[qid] = { n, t: t0 }; };
   const q = await db.doc("quizzes/" + qid).get(); if (!q.exists) continue;
   const quiz = q.data(), pq = perQuiz[qid] || { n: 0, t: 0 };
   if (quiz.created && quiz.created.toMillis && now - quiz.created.toMillis() > LIFE) continue;
-  if (pq.n >= MAX_QUIZ || now - pq.t < GAP) continue;
+  if (pq.n >= MAX_QUIZ) continue;
+  if (now - pq.t < GAP || (day[quiz.owner] || 0) >= MAX_DAY) { aspetta(); continue; }
   const last = await db.collection("quizzes/" + qid + "/plays").orderBy("at", "desc").limit(n).get();
   const names = last.docs.map(d => d.data().name).filter(Boolean);
   let title, body;
-  if (!names.length) continue;
+  if (!names.length) { aspetta(); continue; }   // il conteggio è arrivato prima della partita
   ({ title, body } = testoPartite(last.docs.map(d => d.data()).filter(p => p.name), quiz.q ? quiz.q.length : 12));
   if (await send(quiz.owner, title, body, APP + "#/risultati/" + qid, "q-" + qid)) perQuiz[qid] = { n: pq.n + 1, t: now };
 }
@@ -85,5 +91,5 @@ for (const d of recent.docs) {
   await send(q.owner, "Il tuo quiz è ancora vuoto 👀", "Nessuno ha ancora giocato: mandalo nel gruppo WhatsApp, bastano 2 minuti a testa.", APP + "#/condividi/" + d.id, "r-" + d.id);
 }
 
-await stateRef.set({ last: Timestamp.fromMillis(now), reminded: [...reminded].slice(-500), day: today, perDay: day, perQuiz, runAt: FieldValue.serverTimestamp(), sent, dead }, { mergeFields: ["last", "reminded", "day", "perDay", "perQuiz", "runAt", "sent", "dead"] });
+await stateRef.set({ last: Timestamp.fromMillis(now), reminded: [...reminded].slice(-500), day: today, perDay: day, perQuiz, attesa, sfide: sfideDopo, runAt: FieldValue.serverTimestamp(), sent, dead }, { mergeFields: ["last", "reminded", "day", "perDay", "perQuiz", "attesa", "sfide", "runAt", "sent", "dead"] });
 console.log("Partite:", finishes.length, "· notifiche inviate:", sent, "· token scaduti tolti:", dead);
