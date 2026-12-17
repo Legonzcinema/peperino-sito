@@ -88,7 +88,11 @@ textarea.field{min-height:160px;resize:none;line-height:1.5}
 .sheet{width:100%;max-width:420px;background:var(--s1);border:1px solid var(--line);border-radius:30px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#0A0A0C;font-weight:700;font-size:14px;padding:12px 18px;border-radius:999px;z-index:60;max-width:90%;text-align:center}
 .center{text-align:center}
-.grow{flex-grow:1}
+.grow{flex-grow:1;min-width:0}
+h1,h2,.mut,.btn,.chip,.bubble,.card{overflow-wrap:break-word}
+.li>.grow,.li>.grow span{overflow-wrap:anywhere}
+.btn{text-align:center}
+.btn.s{flex-shrink:0;max-width:100%}
 .mt-auto{margin-top:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:6px}
@@ -446,6 +450,27 @@ function $(id){ return document.getElementById(id); }
 function each(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 function toast(msg){ var t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(function(){ t.remove(); }, 2600); }
 function go(h){ if (location.hash === h) route(); else location.hash = h; }
+/* Come go, ma al posto della pagina di adesso: chi poi torna indietro non ci ricasca dentro */
+function redo(h){ if (location.hash === h) route(); else location.replace(location.pathname+location.search+h); }
+/* Tasto «indietro» del telefono: nelle domande porta alla domanda prima, non fuori dal quiz */
+var NAV = {h:"", g:!!(history.state && history.state.g)};
+function guard(){ if (NAV.g && history.state && history.state.g) return; try { history.pushState({g:1}, "", location.href); NAV.g = true; } catch(e){} }
+function stepBack(){
+  var page = location.hash.replace(/^#\/?/, "").split("/")[0], b = S.build, P = S.play;
+  if (page === "crea" && b && b.i > 0) { if ($("bTruth")) b.truth[b.i] = $("bTruth").value; b.i--; screenBuild(); return true; }
+  if ((page === "g" || page === "passa" || page === "giulia") && P) {
+    clearTimeout(P.tmr);
+    if (P.step === "who") { if ($("pName")) P.name = $("pName").value; P.step = "q"; P.i = P.quiz.q.length-1; playStep(); return true; }
+    if (P.step === "q") { if (P.i > 0) P.i--; else P.step = "intro"; playStep(); return true; }
+  }
+  return false;
+}
+window.addEventListener("popstate", function(){
+  var was = NAV.g; NAV.g = !!(history.state && history.state.g);
+  if (!was || NAV.g || location.hash !== NAV.h) return;   /* solo quando si torna indietro dentro la stessa pagina */
+  if (document.querySelector(".overlay")) { document.querySelectorAll(".overlay").forEach(function(o){ o.remove(); }); guard(); return; }
+  if (!stepBack()) history.back();
+});
 function waLink(text, tel){ return "https://wa.me/" + (tel||"") + "?text=" + encodeURIComponent(text); }
 function openShare(text){ var w = null; try { w = window.open(waLink(text), "_blank"); } catch(e){} if (!w) copyText(text); }
 function copyText(t){
@@ -787,8 +812,9 @@ function commentFor(score, N, quiz, correct, g){
 }
 /* ---------- Protezione: niente insulti, body shaming, minacce, molestie ---------- */
 var BAD_WORDS = ["stronz","coglion","troia","puttan","bagasci","zoccol","vaffanc","cazz","merd","frocio","froci","ricchion","finocchi","ritardat","mongolo","handicappat","subnormal","cesso","cessa","racchi","sfigat","idiot","deficient","imbecill","cretin","bastard","suicid","ucciditi","ammazzati","impiccati","sparati","buttati","crepa","schifos","ciccion","scrofa","maiala","fallit","verme","pezzente","scopami","pompin","tette","culon","segaiol"];
+var OK_WORDS = /^(cazzanig|cazzol|cazzator|crepald|crepapelle|crepacuor|vermeer|vermentin|vermeil|finocchiar|finocchiett|cessar|cessat|cession)/;   /* cognomi e parole normali che cominciano come un insulto */
 var BAD_EXACT = ["negro","negri","negra","negre","porca","maiale","vacca"];
-var BAD_RX = [/sei\s+([a-z]+\s+)?(un[ao']?\s+)?(brutt|grass|ciccion|cess|racchi|mostr|schif|nullit|niente|fallit)/, /nessuno\s+ti\s+(vuole|ama|sopporta|cerca|caga)/, /fai\s+(schifo|pena|cagare|ribrezzo|vomitare)/, /ti\s+(ammazzo|uccido|meno|picchio|vengo\s+a\s+prendere|trovo)/, /(vai|va)\s+a\s+morire/, /(muori|morissi|dovresti\s+morire)/, /(brutt[ao]|grass[ao])\s+come/, /sei\s+([a-z]+\s+)?(un[ao']?\s+)?(balena|vacca|maiale|porca|scrofa)/, /ti\s+scopo/, /faccia\s+da/];
+var BAD_RX = [/sei\s+([a-z]+\s+)?(un[ao']?\s+)?(brutt|grass(?!a\s+risata)|ciccion|cess|racchi|mostr(?!uosamente)|schif|nullit|niente(?!\s+male)|fallit|stupid|scem[ao]|terron|zingar|lesbicacc|poco\s+di\s+buon)/, /nessuno\s+ti\s+(vuole|ama|sopporta|cerca|caga)(?!\s+(bene\s+)?(come|quanto|piu)\b)/, /a\s+quel\s+paese/, /fai\s+(schifo|pena|cagare|ribrezzo|vomitare)/, /ti\s+(ammazzo|uccido|picchio|vengo\s+a\s+prendere)/, /ti\s+meno(\s*$|\s+(se|forte|quando|di\s+brutto))/, /ti\s+trovo(\s*$|\s+(e|sotto|a\s+casa|dove|quando))\b/, /(vai|va)\s+a\s+morire/, /(muori|morissi|dovresti\s+morire)/, /(brutt[ao]|grass[ao])\s+come/, /sei\s+([a-z]+\s+)?(un[ao']?\s+)?(balena|vacca|maiale|porca|scrofa)/, /ti\s+scopo/, /faccia\s+da/];
 function cleanText(t){
   var s = String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   s = s.replace(/[@4]/g,"a").replace(/3/g,"e").replace(/[1!|]/g,"i").replace(/0/g,"o").replace(/[5$]/g,"s").replace(/7/g,"t");
@@ -802,7 +828,7 @@ function isOffensive(t){
   toks.forEach(function(k){ if (k.length === 1) cur += k; else { if (cur.length > 2) runs.push(cur); cur = ""; } }); if (cur.length > 2) runs.push(cur);
   if (toks.some(function(k){ return BAD_EXACT.indexOf(k) >= 0 && /^(sei|che|brutt|tu)/.test(s) ; })) return true;
   if (runs.some(function(k){ return BAD_WORDS.some(function(w){ return k.indexOf(w) >= 0; }); })) return true;
-  return toks.some(function(k){ return BAD_WORDS.some(function(w){ return k.indexOf(w) === 0; }); });
+  return toks.some(function(k){ return !OK_WORDS.test(k) && BAD_WORDS.some(function(w){ return k.indexOf(w) === 0; }); });
 }
 function kindBlock(){
   sheet('<span class="badge" style="background:var(--g2);color:#0A0A0C">CON GENTILEZZA</span><h2>Questo potrebbe ferire qualcuno</h2><p class="mut" style="font-size:14px;line-height:1.5">Peperino è un gioco: niente insulti, commenti sull\'aspetto fisico, minacce o allusioni pesanti. Riscrivilo come lo diresti guardando la persona negli occhi.</p><button class="btn w" id="kbOk">Riscrivo</button>', function(o){ $("kbOk").onclick = function(){ o.remove(); }; });
@@ -834,7 +860,7 @@ function demoStep(){
     '<div class="row" style="justify-content:center;margin-top:20px"><span class="avatar" style="width:110px;height:110px;transform:rotate(-6deg)">'+initial("Giulia")+'</span></div>'+
     '<h1 class="center">Quanto conosci<br><span class="hl">Giulia?</span></h1><p class="center mut" style="font-size:16px;line-height:1.5">5 domande. Una sola risposta è quella vera: indovina.</p>'+
     '<p class="small mut center" style="line-height:1.5">Giulia è un personaggio inventato: la trovi nei video di Peperino.</p><button class="btn p mt-auto" id="dGo">Gioca</button></div>', function(){ $("dGo").onclick = function(){ P.step = "q"; ev("start", "giulia"); demoStep(); }; });
-  if (P.step === "q") { var it = qs[P.i];
+  if (P.step === "q") { guard(); var it = qs[P.i];
     return render('<div class="screen" style="padding-left:18px;padding-right:18px"><header class="row"><button class="icon-btn" id="dBack" aria-label="Indietro">'+BACK+'</button><span class="avatar" style="width:40px;height:40px">'+initial("Giulia")+'</span><span class="col grow"><span style="font-weight:800;font-size:16px">Giulia</span><span class="small mut">indovina la sua risposta</span></span><span style="font-weight:800;font-size:14px;background:var(--s1);padding:8px 12px;border-radius:999px">'+(P.i+1)+'/'+qs.length+'</span></header>'+
       '<div class="qcard"><div class="bars" aria-hidden="true">'+qs.map(function(_, k){ return '<span class="'+(k<=P.i?'on':'')+'"></span>'; }).join("")+'</div><h1 style="font-size:27px;line-height:1.15">'+esc(it.t)+'</h1></div>'+
       '<div class="opts" role="radiogroup" aria-label="Risposte">'+it.o.map(function(o, k){ return '<button class="opt'+(P.ans[P.i]===k?' on':'')+'" data-k="'+k+'"><b>'+"ABCD"[k]+'</b><span>'+esc(o)+'</span></button>'; }).join("")+'</div></div>', function(){
@@ -946,7 +972,7 @@ function stepHd(n, t){ return '<div class="row" style="gap:10px"><span class="av
 function stepBars(n){ return '<span class="small mut" style="font-weight:800;font-size:14px;background:var(--s1);padding:8px 12px;border-radius:999px">'+n+' di 3</span>'; }
 /* Passo 2: chi sfidi. La sfida parte da qui: alla fine il messaggio per ognuno è già pronto */
 function screenWho(){
-  if (!canCreate()) return go("#/");
+  if (!canCreate()) return redo("#/");
   var c = newCreate(), duo = c.size === "due";
   if (S.rev && S.rev.n && !c.who.length) c.who = [{id:rid(6), name:S.rev.n, sent:false}];
   if (duo) { if (c.grp && !nextQ()) c.grp = false; if (c.who.length + c.cir.length > 1) { c.who = c.who.slice(0, 1); c.cir = c.who.length ? [] : c.cir.slice(0, 1); } }
@@ -964,7 +990,7 @@ function screenWho(){
     '<button class="btn p" id="wGo"'+(n ? '' : ' disabled')+'>'+(n ? 'Avanti' : (duo ? 'Scegli una persona' : 'Scegli almeno un amico'))+'</button>'+
   '</div>', function(){
     function add(nm){ nm = String(nm||"").trim(); if (!nm) { $("wName").focus(); return false; } if (isOffensive(nm)) { kindBlock(); return false; } if (c.who.some(function(x){ return same(x.name, nm); })) { toast(nm+" è già nella lista"); return false; } c.who.push({id:rid(6), name:nm.slice(0,24), sent:false}); return true; }
-    each("[data-wx]", function(b){ b.onclick = function(){ c.who = c.who.filter(function(x){ return x.id !== b.getAttribute("data-wx"); }); screenWho(); }; });
+    each("[data-wx]", function(b){ b.onclick = function(){ S.rev = null; c.who = c.who.filter(function(x){ return x.id !== b.getAttribute("data-wx"); }); screenWho(); }; });
     each("[data-wc]", function(b){ b.onclick = function(){ var u = b.getAttribute("data-wc"), k = c.cir.indexOf(u); if (k >= 0) c.cir.splice(k, 1); else if (duo) { c.cir = [u]; c.who = []; } else c.cir.push(u); screenWho(); }; });
     if ($("wAdd")) { $("wAdd").onclick = function(){ if (add($("wName").value)) { screenWho(); if (!duo) setTimeout(function(){ var f = $("wName"); if (f) f.focus(); }, 50); } }; $("wName").onkeydown = function(e){ if (e.key === "Enter") $("wAdd").click(); }; }
     if ($("wBook")) $("wBook").onclick = function(){ readContacts(c.who, duo).then(function(ok){ if (!ok) return; if (bookBroken() && !c.who.length) c.grp = true; screenWho(); }); };
@@ -977,8 +1003,8 @@ function screenWho(){
 function whoLabel(c){ var l = c.who.map(function(x){ return x.name; }).concat(CIR.followers().filter(function(p){ return c.cir.indexOf(p.u) >= 0; }).map(function(p){ return p.n; })); if (c.grp) l.push(c.who.length || c.cir.length ? "il gruppo WhatsApp" : (c.size === "due" ? "la persona che hai sfidato" : "il tuo gruppo WhatsApp")); if (!l.length) return "chi è qui con te"; return l.length > 3 ? l.slice(0, 2).join(", ")+" e altri "+(l.length-2) : l.length > 1 ? l.slice(0, -1).join(", ")+" e "+l[l.length-1] : l[0]; }
 /* Passo 3: chi sei e che domande vuoi */
 function screenMe(){
-  if (!canCreate()) return go("#/");
-  var c = newCreate(); if (!c.who.length && !c.cir.length && !c.grp && !c.here) return go("#/sfida");
+  if (!canCreate()) return redo("#/");
+  var c = newCreate(); if (!c.who.length && !c.cir.length && !c.grp && !c.here) return redo("#/sfida");
   render('<div class="screen"><header class="row between"><a class="icon-btn" href="#/sfida" aria-label="Indietro">'+BACK+'</a>'+stepBars(3)+'</header>'+
     '<h1>Ora tocca <span class="hl">a te</span></h1><p class="mut" style="font-size:16px;line-height:1.45;margin:0">Rispondi a 12 domande su di te. '+(nextQ() ? 'Poi il quiz si apre' : 'Poi la sfida parte')+' per <b style="color:#fff">'+esc(whoLabel(c))+'</b>.</p>'+
     '<label class="col" style="gap:8px"><span style="font-weight:700;font-size:14px">Il tuo nome</span><input class="field" id="cName" maxlength="24" autocomplete="given-name" placeholder="Il tuo nome" value="'+esc(c.name)+'"></label>'+gnChips(c.gn, "cGn")+
@@ -999,6 +1025,8 @@ function screenMe(){
       var n = $("cName").value.trim(); if (!n) { toast("Scrivi il tuo nome"); $("cName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; }
       var cg = c.gn || "n";   /* non detto = domande e frasi neutre */
       c.name = n; lsSet("pc_name", n);
+      var o = S.build, th = c.theme||"";
+      if (S.keep && o && o.mode === c.mode && o.size === c.size && o.spicy === c.spicy && o.gn === cg && o.theme === th) { o.name = n; o.msg = c.msg; return go("#/crea"); }
       S.build = {mode:c.mode, size:c.size, msg:c.msg, spicy:c.spicy, name:n, gn:cg, qids:pickQuestions(c.mode, c.spicy, cg, c.theme||""), theme:c.theme||"", truth:[], i:0};
       go("#/crea");
     };
@@ -1053,8 +1081,8 @@ function bindPaste(){ var b = $("hPaste"); if (!b) return; b.onclick = function(
 function draftBuild(){ var d = lsGet("pc_build", null); return d && d.b && Date.now() - d.at < 3*864e5 && d.b.qids.every(function(i){ return BANK[i]; }) ? d : null; }
 function keepBuild(){ lsSet("pc_build", {b:S.build, c:S.create||null, rev:S.rev||null, at:Date.now()}); }
 function screenBuild(){
-  if (!S.build) { var d = draftBuild(); if (!d) return go("#/"); S.build = d.b; if (d.c) S.create = d.c; if (d.rev) S.rev = d.rev; }
-  var b = S.build; keepBuild(); ev("start", "crea-"+(b.did = b.did || rid(6)), "c"+(b.i+1));
+  if (!S.build) { var d = draftBuild(); if (!d) return redo("#/"); S.build = d.b; if (d.c) S.create = d.c; if (d.rev) S.rev = d.rev; }
+  var b = S.build; keepBuild(); if (b.i > 0) guard(); ev("start", "crea-"+(b.did = b.did || rid(6)), "c"+(b.i+1));
   var q = BANK[b.qids[b.i]], r = lenRange(q.id), cur = b.truth[b.i] || "";
   var bars = b.qids.map(function(_, k){ return '<span class="'+(k<=b.i?'on':'')+'"></span>'; }).join("");
   render('<div class="screen">'+
@@ -1068,15 +1096,15 @@ function screenBuild(){
     '<button class="btn o" id="bOk">Conferma la mia</button>'+
     '<button class="link" id="bSwap">Cambia domanda</button>'+
   '</div>', function(){
-    var inp = $("bTruth"), cnt = $("bCount"), okb = $("bOk");
+    var t0 = Date.now(), inp = $("bTruth"), cnt = $("bCount"), okb = $("bOk");
     function upd(){ var L = norm(inp.value).length; cnt.textContent = L+" / "+r.max+" caratteri"; cnt.className = "counter"+(L >= r.min ? " ok" : ""); okb.disabled = L < r.min; }
     inp.oninput = upd; upd();
     inp.onkeydown = function(e){ if (e.key === "Enter" || e.keyCode === 13) { e.preventDefault(); if (!okb.disabled) okb.click(); else toast("Scrivi almeno 2 caratteri"); } };
     inp.setAttribute("enterkeyhint", "done");
     function next(val){ b.truth[b.i] = norm(val); if (b.i < 11) { b.i++; screenBuild(); } else finishBuild(); }
     okb.onclick = function(){ if (isOffensive(inp.value)) { kindBlock(); return; } next(inp.value); };
-    each(".readyopt", function(el){ el.onclick = function(){ next(G(q.o[+el.getAttribute("data-k")], b.gn)); }; });
-    $("bBack").onclick = function(){ b.truth[b.i] = inp.value; if (b.i > 0) { b.i--; screenBuild(); } else go("#/"); };
+    each(".readyopt", function(el){ el.onclick = function(){ if (b.i > 0 && Date.now() - t0 < 350) return; next(G(q.o[+el.getAttribute("data-k")], b.gn)); }; });
+    $("bBack").onclick = function(){ b.truth[b.i] = inp.value; if (b.i > 0) { b.i--; screenBuild(); } else redo("#/tu"); };
     $("bSwap").onclick = function(){ if (swapQuestion(b, b.i)) { b.truth[b.i] = ""; screenBuild(); } else toast("Nessun'altra domanda disponibile"); };
   });
 }
@@ -1091,7 +1119,7 @@ function finishBuild(){
   if (S.create) { S.create.who = []; S.create.cir = []; S.create.grp = false; S.create.here = false; }
   render('<div class="screen" style="justify-content:center"><p class="center mut">Preparo il tuo quiz…</p></div>');
   lsSet("pc_build", null); ev("start", "crea-"+(b.did||rid(6)), "c13");
-  DB.createQuiz(quiz).then(function(){ S.build = null; go("#/condividi/"+quiz.id); }).catch(function(){ toast("Connessione assente: il quiz è salvato sul telefono"); S.build = null; go("#/condividi/"+quiz.id); });
+  DB.createQuiz(quiz).then(function(){ S.build = null; redo("#/condividi/"+quiz.id); }).catch(function(){ toast("Connessione assente: il quiz è salvato sul telefono"); S.build = null; redo("#/condividi/"+quiz.id); });
 }
 
 /* ---------- Condivisione e inviti ---------- */
@@ -1114,7 +1142,7 @@ function launchHtml(quiz, inv, plays, groupMsg){
   return here ? pb+h : h+pb;
 }
 function screenShare(id){
-  var quiz = DB.localQuiz(id); if (!quiz) return go("#/");
+  var quiz = DB.localQuiz(id); if (!quiz) return redo("#/");
   var link = shareLinkFor(quiz);
   var duo = quiz.size === "due";
   var groupMsg = "Ho fatto un quiz su di me 🌶️ Vediamo chi di voi mi conosce davvero: chi fa più punti vince, chi ne fa meno… lo scopriamo tutti. Due minuti, si gioca dal link senza scaricare niente: "+link;
@@ -1376,7 +1404,7 @@ function betCard(id, quiz, plays){
     (o.verdict ? '<span style="font-weight:800;font-size:15px;line-height:1.4">'+esc(o.verdict)+'</span>' : (locked ? '' : '<a class="btn w s" href="#/scommessa/'+esc(id)+'">Manda le sfide</a>'))+'</div>';
 }
 function screenBet(id){
-  var quiz = DB.localQuiz(id); if (!quiz) return go("#/");
+  var quiz = DB.localQuiz(id); if (!quiz) return redo("#/");
   if (quiz.size === "due") return go("#/risultati/"+id);
   var inv = invites(id), bet = getBet(id) || {}, plays = knownPlays(id), locked = plays.length > 0;
   if (bet.w && !betInv(id, bet.w)) bet.w = ""; if (bet.l && !betInv(id, bet.l)) bet.l = ""; bet.g = bet.g || {};
@@ -1487,9 +1515,9 @@ function ownQuizLocked(quiz){
    La partita resta su questo telefono (funziona anche senza rete) ---------- */
 function canPass(quiz){ return !(quiz.size === "due" && knownPlays(quiz.id).concat(lsGet("pc_plays_"+quiz.id, [])).length); }
 function screenPass(id){
-  if (!DB.localQuiz(id)) return go("#/");
+  if (!DB.localQuiz(id)) return redo("#/");
   DB.getQuiz(id).then(function(quiz){
-    if (!canPass(quiz)) { toast("Questo quiz è per una persona sola e ha già giocato"); return go("#/risultati/"+id); }
+    if (!canPass(quiz)) { toast("Questo quiz è per una persona sola e ha già giocato"); return redo("#/risultati/"+id); }
     S.play = {quiz:quiz, key:id, pass:true, inv:null, i:0, ans:[], tm:[], ch:[], name:"", gn:"", step:"intro"}; playStep();
   });
 }
@@ -1550,6 +1578,7 @@ function heldPlay(id){ var h = lsGet("pc_play", null); return h && h.id === id &
 function playStep(){
   var P = S.play, quiz = P.quiz, N = quiz.creator;
   if (P.demo) return demoStep();
+  if (P.step === "q" || P.step === "who") guard();
   P.sid = P.sid || rid(4); if (P.step === "msg" || P.step === "sec") recordPlay(P); keepPlay(); if (P.step === "q" && !P.pass) ev("start", quiz.id, "p"+(P.i+1)+"-"+P.sid);
   if (P.pass) { if (P.step === "intro") return passIntro(); if (P.step === "submit") return passSubmit(); if (P.step === "verdict") return passVerdict(); }
   if (P.step === "intro") {
@@ -1685,13 +1714,13 @@ function fillCross(quiz, myScore){
   });
 }
 function screenRevenge(arg){
-  var p = dec(arg); if (!p || !p.r) return go("#/");
+  var p = dec(arg); if (!p || !p.r) return redo("#/");
   S.rev = {r:p.r, n:String(p.n||"").slice(0,24)};
   S.create = {mode:p.m || "coppia", size:"due", spicy:true, msg:true, name:p.p || lsGet("pc_name", ""), gn:lsGet("pc_gn", "")};
-  go("#/");
+  redo("#/");
 }
 function screenBonus(arg){
-  var p = dec(arg); if (!p || !p.k || !p.q) return go("#/");
+  var p = dec(arg); if (!p || !p.k || !p.q) return redo("#/");
   render('<div class="screen" style="justify-content:center"><p class="center mut">Apro la domanda…</p></div>');
   DB.getQuiz(p.k).then(function(quiz){
     if (!quiz) return render('<div class="screen" style="justify-content:center;gap:18px"><h2 class="center">Domanda non trovata</h2><a class="btn p" href="#/">Vai alla home</a></div>');
@@ -1732,7 +1761,7 @@ function screenImport(payload){
   var p = dec(payload);
   if (!p || !p.i) return render('<div class="screen" style="justify-content:center"><h2 class="center">Link non valido</h2></div>');
   if (!DB.importResult(p)) return render('<div class="screen" style="justify-content:center;gap:16px"><h2 class="center">Apri questo link dal telefono con cui hai creato il quiz</h2><p class="mut center">'+(p.b?'La risposta alla domanda bonus verrà aggiunta ai tuoi risultati.':'Il risultato di '+esc(p.p)+' verrà aggiunto ai tuoi.')+'</p><a class="btn p" href="#/">Vai alla home</a></div>');
-  toast(p.b ? "Risposta alla domanda bonus arrivata" : "Risultato di "+p.p+" aggiunto"); go("#/risultati/"+p.i);
+  toast(p.b ? "Risposta alla domanda bonus arrivata" : "Risultato di "+p.p+" aggiunto"); redo("#/risultati/"+p.i);
 }
 
 /* ---------- Pagamenti: Google Play (nell'app) o simulati (test) ---------- */
@@ -1864,7 +1893,7 @@ function drawResults(){
     if (!quiz.rev) sections += '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">La rivincita</span><span class="small mut" style="font-size:13px;line-height:1.45">Ora tocca a '+esc(best.name)+': risponde su di sé e tu indovini. Scoprirete chi conosce meglio l\'altro.</span><a class="btn w s" style="min-height:44px" target="_blank" rel="noopener" href="'+esc(waLink(best.name+", tocca a te! Rispondi a 12 domande su di te e vediamo se ti conosco meglio io: "+revengeLink(quiz, quiz.creator, best.name)))+'">Proponi la rivincita</a></div>';
   }
   if (!duo && U.board) sections += '<div class="col" style="gap:8px"><h2>Classifica con i titoli</h2><div class="list">'+plays.map(function(p, k){ return '<div class="li"><span style="font-weight:800;width:22px">'+(k+1)+'</span><span class="avatar" style="width:36px;height:36px;background:var(--g1)">'+initial(p.name)+'</span><span class="col grow"><span style="font-weight:700">'+esc(p.name)+'</span><span class="small mut">'+esc(titleFor(p.score, p.gn))+'</span></span><span style="font-weight:800">'+p.score+'/12</span></div>'; }).join("")+'</div></div>';
-  if (!duo && U.least) { var w = plays[plays.length-1]; sections += '<div class="card col" style="gap:6px"><span class="small mut" style="font-weight:700">CHI TI CONOSCE MENO</span><span style="font-weight:800;font-size:22px">'+esc(w.name)+' · '+w.score+'/12</span><span class="mut" style="font-size:14px">'+esc(titleFor(w.score))+'</span></div>'; }
+  if (!duo && U.least) { var w = plays[plays.length-1]; sections += '<div class="card col" style="gap:6px"><span class="small mut" style="font-weight:700">CHI TI CONOSCE MENO</span><span style="font-weight:800;font-size:22px">'+esc(w.name)+' · '+w.score+'/12</span><span class="mut" style="font-size:14px">'+esc(titleFor(w.score, w.gn))+'</span></div>'; }
   if (!duo && U.wrong) {
     var stats = quiz.q.map(function(x, i){ return {i:i, wrong:plays.filter(function(p){ return p.answers[i] !== x.c; }).length}; }).sort(function(a, b){ return b.wrong - a.wrong; }).slice(0, 3);
     var sx = quiz.q[stats[0].i], who = plays.filter(function(p){ return p.answers[stats[0].i] === sx.c; }).map(function(p){ return p.name; });
@@ -1907,6 +1936,12 @@ function drawResults(){
   });
 }
 
+/* Risultati lasciati aperti: tornando nell'app si aggiornano da soli se ha giocato qualcun altro */
+document.addEventListener("visibilitychange", function(){
+  var m = location.hash.match(/^#\/risultati\/([a-z0-9]+)$/), old = S.R; if (document.hidden || !m || !old || old.quiz.id !== m[1] || Date.now() - (S.Rat||0) < 10000) return; S.Rat = Date.now();
+  DB.getResults(m[1]).then(function(R){ if (!R || R.offline || S.R !== old || location.hash !== m[0] || document.querySelector(".overlay") || /INPUT|TEXTAREA/.test((document.activeElement||{}).tagName||"")) return;
+    if (R.plays.length + R.messages.length > old.plays.length + old.messages.length) { S.R = R; drawResults(); toast("Ci sono novità"); } }).catch(function(){});
+});
 /* ---------- «Il segreto inconfessabile»: un amico scrive un segreto, chi ha creato il quiz indovina chi è stato (1 € = 3 tentativi per ogni segreto; svelare chi è stato = 1 €) ---------- */
 var SG_TRIES = 3, SG_MAX_SUS = 20;
 function sgKey(m){ return String(m.at)+"|"+String(m.body).slice(0,20); }
@@ -1961,10 +1996,10 @@ function portrait(quiz, plays){
 }
 function screenSecrets(id){
   DB.getResults(id).then(function(R){
-    if (!R) return go("#/");
+    if (!R) return redo("#/");
     var quiz = R.quiz, plays = R.plays, U = unlocks(id), packs = lsGet("pc_packs", []);
     var duo = quiz.size === "due", hid = lsGet("pc_hidden_"+id, []), mkey = function(m){ return String(m.at)+"|"+String(m.body).slice(0,20); };
-    var allMsgs = R.messages.filter(function(m){ return !isBonus(m); });
+    var allMsgs = R.messages.filter(function(m){ return !isBonus(m) && !isSecretM(m); });
     var shown = allMsgs.filter(function(m){ return hid.indexOf(mkey(m)) < 0 && !isOffensive(m.body); }), blocked = allMsgs.filter(function(m){ return isOffensive(m.body); }).length;
     var msgHtml = U.msgs ? '<div class="col" style="gap:8px"><h2>'+(duo?'Il suo messaggio segreto':'Messaggi anonimi')+'</h2>'+(shown.length ? shown.map(function(m){ return '<div class="col" style="gap:4px"><div class="bubble">'+esc(m.body)+'</div><span class="row" style="gap:14px;padding-left:6px"><button class="link small" style="padding:4px 0" data-hide="'+esc(mkey(m))+'">Nascondi</button><button class="link small" style="padding:4px 0;color:#FF5C93" data-rep="'+esc(mkey(m))+'">Segnala</button></span></div>'; }).join("") : '<p class="mut">Ancora nessun messaggio. I nuovi compariranno qui.</p>')+(blocked ? '<p class="small mut">'+blocked+' '+(blocked===1?'messaggio nascosto perché poteva ferire':'messaggi nascosti perché potevano ferire')+'.</p>' : '')+'</div>'
       : '<div style="border-radius:30px;background:var(--g1);padding:18px;display:flex;flex-direction:column;gap:12px"><div class="row between"><span style="font-weight:800;font-size:19px">'+(duo ? 'Il suo messaggio segreto' : (allMsgs.length||"I tuoi")+' messaggi anonimi')+'</span>'+(allMsgs.length?'<span class="badge" style="background:#0A0A0C">NUOVI</span>':'')+'</div><div aria-hidden="true" class="col" style="gap:6px;filter:blur(5px)"><span style="align-self:flex-start;background:#fff;color:#0A0A0C;font-size:13px;padding:9px 12px;border-radius:16px 16px 16px 4px">Non te l\'ho mai detto, ma da quella sera…</span><span style="align-self:flex-start;background:rgba(255,255,255,.75);color:#0A0A0C;font-size:13px;padding:9px 12px;border-radius:16px 16px 16px 4px">Ti stimo più di quanto pensi</span></div><button class="btn w s" id="xMsgs" style="align-self:flex-start;padding:0 18px">Leggili · 1 €</button></div>';
@@ -2145,6 +2180,8 @@ function screenInfo(){
 function route(){
   var h = location.hash.replace(/^#\/?/, ""), parts = h.split("/"), page = parts[0] || "", arg = parts.slice(1).join("/");
   document.querySelectorAll(".overlay").forEach(function(o){ o.remove(); });
+  if (page === "tu" && NAV.h === "#/crea") S.keep = true; if (page === "" || page === "rivincita") S.keep = false;
+  NAV.h = location.hash; NAV.g = !!(history.state && history.state.g);
   if (page === "info") return screenInfo();
   if (page === "aiuto") return screenHelp();
   if (!lsGet("pc_age", false)) return ageGate(route);
