@@ -12,8 +12,12 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.14.3" }
-      - run: gradle --no-daemon assembleDebug
+      - name: Chiave di caricamento
+        env: { KS: "${{ secrets.PEP_KEYSTORE_B64 }}" }
+        run: echo "$KS" | base64 -d > $RUNNER_TEMP/upload.jks && echo "PEP_KEYSTORE=$RUNNER_TEMP/upload.jks" >> $GITHUB_ENV
+      - run: gradle --no-daemon assembleDebug assembleRelease
         working-directory: android
+        env: { PEP_KEY_PASSWORD: "${{ secrets.PEP_KEY_PASSWORD }}" }
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
