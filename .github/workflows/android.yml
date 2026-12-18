@@ -28,7 +28,7 @@ jobs:
           gradle --no-daemon :app:dependencies --configuration releaseRuntimeClasspath | grep -E 'billingclient|androidbrowserhelper' | head
           gradle --no-daemon assembleDebug bundleRelease
       - name: Impronta della firma (deve iniziare con A9:46:E8:EA e finire con FA:5C)
-        run: keytool -printcert -jarfile android/app/build/outputs/bundle/release/app-release.aab | grep -E 'SHA256|Owner' || true
+        run: keytool -printcert -jarfile android/app/build/outputs/bundle/release/app-release.aab | grep -E 'SHA256|Owner' || true; ls -la android/app/build/outputs/bundle/release/ android/app/build/outputs/apk/debug/
       - uses: actions/upload-artifact@v4
         with:
           name: peperino-android

@@ -7,7 +7,7 @@ android {
         applicationId "app.peperino.gioco"
         minSdk 24
         targetSdk 36
-        versionCode 12
+        versionCode 13
         versionName "1.1.0"
     }
     signingConfigs {
@@ -19,8 +19,15 @@ android {
         }
     }
     buildTypes {
+        debug {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (System.getenv("PEP_KEYSTORE")) signingConfig signingConfigs.upload
         }
     }

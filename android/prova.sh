@@ -38,3 +38,4 @@ $A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=1"; s
 $A logcat -d | grep -iE "peperino|androidbrowserhelper|AndroidRuntime|chromium" | tail -80 > shots/log.txt
 exit 0
 # Fri Dec 18 16:08:42 CET 2026
+# r8 Fri Dec 18 16:09:21 CET 2026
