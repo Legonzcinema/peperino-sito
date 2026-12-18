@@ -1,3 +1,4 @@
+// App Android di Peperino: firmata da GitHub Actions con la chiave nei segreti. Per ogni nuova versione aumentare versionCode.
 plugins { id 'com.android.application' }
 android {
     namespace 'app.peperino.gioco'
