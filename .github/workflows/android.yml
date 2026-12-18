@@ -9,6 +9,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Versioni disponibili delle librerie
+        run: |
+          for a in billing androidbrowserhelper; do curl -s https://dl.google.com/android/maven2/com/google/androidbrowserhelper/$a/maven-metadata.xml | tr -d ' \n'; echo; done
+          curl -s https://dl.google.com/android/maven2/com/android/billingclient/billing/maven-metadata.xml | tr -d ' \n' | tail -c 400; echo
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
