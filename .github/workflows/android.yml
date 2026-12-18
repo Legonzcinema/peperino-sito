@@ -21,6 +21,8 @@ jobs:
         working-directory: android
         env: { PEP_KEY_PASSWORD: "${{ secrets.PEP_KEY_PASSWORD }}", PEP_STORE_PASSWORD: "${{ secrets.PEP_STORE_PASSWORD }}", PEP_KEY_ALIAS: "${{ secrets.PEP_KEY_ALIAS }}" }
         run: gradle --no-daemon assembleDebug bundleRelease
+      - name: Impronta della firma (deve iniziare con A9:46:E8:EA e finire con FA:5C)
+        run: keytool -printcert -jarfile android/app/build/outputs/bundle/release/app-release.aab | grep -E 'SHA256|Owner' || true
       - uses: actions/upload-artifact@v4
         with:
           name: peperino-android
