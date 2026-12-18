@@ -34,6 +34,30 @@ tap "Luca" 04_rubrica; sleep 1; tap "Marta" 04_rubrica; sleep 1; shot 05_spunte
 tap "Fatto" 05_spunte; sleep 12; shot 06_ritorno
 $A shell dumpsys activity activities | grep -E "topResumedActivity" > shots/attivita.txt
 $A shell input swipe 160 500 160 150; sleep 2; shot 07_giu
+# ---- GIRO 2: casi difficili ----
+# a) cerca un nome
+$A shell input swipe 160 200 160 500 300; sleep 1; shot 10_pagina
+tap "rubrica" 10_pagina; sleep 5; shot 11_rubrica
+tap "Cerca" 11_rubrica; sleep 1; $A shell input text "mar"; sleep 2; $A shell input keyevent KEYCODE_BACK; sleep 1; shot 12_cerca
+# b) indietro dalla rubrica
+$A shell input keyevent KEYCODE_BACK; sleep 4; shot 13_indietro
+$A shell dumpsys activity activities | grep -E "topResumedActivity" > shots/13_attivita.txt
+# c) Annulla
+$A shell input swipe 160 200 160 500 300; sleep 1; shot 14_pagina
+tap "rubrica" 14_pagina; sleep 5; shot 15_rubrica; tap "Annulla" 15_rubrica; sleep 10; shot 16_annulla
+# d) permesso negato
+$A shell pm revoke app.peperino.gioco android.permission.READ_CONTACTS; sleep 3
+$A shell monkey -p app.peperino.gioco -c android.intent.category.LAUNCHER 1; sleep 12; shot 17_riaperta
+$A shell input swipe 160 550 160 150 400; sleep 2; shot 17b; tap "Lancia la sfida" 17b; sleep 4; shot 18_chi
+tap "rubrica" 18_chi; sleep 4; shot 19_permesso
+tap "Don" 19_permesso; sleep 10; shot 20_negato
+# e) molti contatti
+$A shell pm grant app.peperino.gioco android.permission.READ_CONTACTS
+for i in $(seq 1 60); do add "Amico Prova $i" "+39 333 00000$(printf %02d $i)" >/dev/null 2>&1; done
+add "Zz Ultimo Della Lista Con Un Nome Lunghissimo Davvero" "3339990000"
+$A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=0"; sleep 6; shot 21_tanti
+$A shell input swipe 160 550 160 100 300; $A shell input swipe 160 550 160 100 300; $A shell input swipe 160 550 160 100 300; $A shell input swipe 160 550 160 100 300; $A shell input swipe 160 550 160 100 300; sleep 2; shot 22_fondo
+$A logcat -d | grep -E "FATAL|AndroidRuntime: " > shots/crash.txt
 # una persona sola
 $A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=1"; sleep 5; shot 08_uno
 $A logcat -d | grep -iE "peperino|androidbrowserhelper|AndroidRuntime|chromium" | tail -80 > shots/log.txt
