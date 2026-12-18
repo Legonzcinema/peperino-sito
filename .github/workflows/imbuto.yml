@@ -1,0 +1,18 @@
+name: Imbuto Peperino (numeri)
+on:
+  push: { paths: ["tools/stats/**", ".github/workflows/imbuto.yml"] }
+permissions: { contents: read }
+jobs:
+  conta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: tools }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --omit=dev --no-audit --no-fund
+        working-directory: tools/notifiche
+      - run: cp ../stats/imbuto.mjs . && node imbuto.mjs
+        working-directory: tools/notifiche
+        env: { FIREBASE_SA: "${{ secrets.FIREBASE_SA }}" }
