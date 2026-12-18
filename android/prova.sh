@@ -21,23 +21,18 @@ $A root; sleep 2
 $A shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
 $A shell am set-debug-app --persistent com.android.chrome
 sleep 3
-# 1. prima volta: chiede il permesso
-$A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=0"
-sleep 6; shot 01_permesso
+tap(){ b=$(grep -o "\(text\|content-desc\)=\"[^\"]*$1[^\"]*\"[^>]*bounds=\"\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]\"" shots/$2.xml | head -1 | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' | tr '[],' '   '); set -- $b; [ -n "$1" ] && $A shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )) || echo "NON TROVATO $1"; }
+# Percorso vero: app -> Lancia la sfida -> Scegli dalla rubrica (intent dalla pagina) -> spunte -> Fatto -> di nuovo nella pagina
 $A shell pm grant app.peperino.gioco android.permission.READ_CONTACTS
-$A shell am force-stop app.peperino.gioco
-$A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=0"
-sleep 6; shot 02_rubrica
-tap(){ b=$(grep -o "text=\"[^\"]*$1[^\"]*\"[^>]*bounds=\"\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]\"" shots/$2.xml | head -1 | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' | tr '[],' '   '); set -- $b; [ -n "$1" ] && $A shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); }
-tap "Luca" 02_rubrica; sleep 1; tap "Marta" 02_rubrica; sleep 1; shot 03_spuntati
-$A shell input text "zio"; sleep 2; shot 04_cerca
-$A shell input keyevent KEYCODE_BACK; sleep 1; shot 04b
-tap "Fatto" 04b; sleep 15; shot 05_ritorno
-$A shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" > shots/attivita.txt
-# 2. avvio normale
-$A shell am force-stop app.peperino.gioco; sleep 1
-$A shell monkey -p app.peperino.gioco -c android.intent.category.LAUNCHER 1; sleep 15; shot 06_avvio
-# 3. una persona sola
-$A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=1"; sleep 5; shot 07_uno
-$A logcat -d | grep -iE "peperino|androidbrowserhelper|AndroidRuntime" | tail -80 > shots/log.txt
+$A shell monkey -p app.peperino.gioco -c android.intent.category.LAUNCHER 1; sleep 18; shot 01_avvio
+tap "18 anni" 01_avvio; sleep 4; shot 02_home
+tap "Lancia la sfida" 02_home; sleep 4; shot 03_chi
+tap "rubrica" 03_chi; sleep 6; shot 04_rubrica
+tap "Luca" 04_rubrica; sleep 1; tap "Marta" 04_rubrica; sleep 1; shot 05_spunte
+tap "Fatto" 05_spunte; sleep 12; shot 06_ritorno
+$A shell dumpsys activity activities | grep -E "topResumedActivity" > shots/attivita.txt
+$A shell input swipe 160 500 160 150; sleep 2; shot 07_giu
+# una persona sola
+$A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=1"; sleep 5; shot 08_uno
+$A logcat -d | grep -iE "peperino|androidbrowserhelper|AndroidRuntime|chromium" | tail -80 > shots/log.txt
 exit 0
