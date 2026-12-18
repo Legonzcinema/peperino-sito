@@ -24,7 +24,8 @@ sleep 3
 tap(){ b=$(grep -o "\(text\|content-desc\)=\"[^\"]*$1[^\"]*\"[^>]*bounds=\"\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]\"" shots/$2.xml | head -1 | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' | tr '[],' '   '); set -- $b; [ -n "$1" ] && $A shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )) || echo "NON TROVATO $1"; }
 # Percorso vero: app -> Lancia la sfida -> Scegli dalla rubrica (intent dalla pagina) -> spunte -> Fatto -> di nuovo nella pagina
 $A shell pm grant app.peperino.gioco android.permission.READ_CONTACTS
-$A shell monkey -p app.peperino.gioco -c android.intent.category.LAUNCHER 1; sleep 18; shot 01_avvio
+$A logcat -c; $A shell monkey -p app.peperino.gioco -c android.intent.category.LAUNCHER 1; sleep 18; shot 01_avvio
+$A logcat -d > shots/avvio_log_completo.txt; grep -iE "AndroidRuntime|FATAL|peperino|androidbrowserhelper|Exception" shots/avvio_log_completo.txt | head -150 > shots/avvio_log.txt
 tap "18 anni" 01_avvio; sleep 4; shot 02_home
 $A shell input swipe 160 550 160 150 400; sleep 2; shot 02b_home
 tap "Lancia la sfida" 02b_home; sleep 4; shot 03_chi
