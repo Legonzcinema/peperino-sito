@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Peperino · prepara la chiave</title>
+<style>body{background:#0A0A0C;color:#fff;font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:40px auto;padding:0 20px}h1{font-size:26px}.b{display:block;width:100%;padding:16px;border-radius:999px;border:0;font-weight:800;font-size:17px;background:linear-gradient(90deg,#FF2D7A,#9B2BD6);color:#fff;cursor:pointer;margin-top:12px}.m{color:#A1A1AA;font-size:14px}input{margin:14px 0;color:#fff}#ok{display:none;background:#14321F;border-radius:14px;padding:14px;margin-top:14px}</style></head>
+<body><h1>Prepara la chiave dell'app</h1>
+<p>Scegli il file <b>signing.keystore</b> (è dentro lo zip «Google Play package»). Il file non esce dal tuo computer: questa pagina lo trasforma in testo e lo copia, nient'altro.</p>
+<input type="file" id="f">
+<button class="b" id="c" disabled>Copia il testo della chiave</button>
+<div id="ok">✅ Copiato. Ora incollalo in GitHub, nella casella «Secret», con il nome <b>PEP_KEYSTORE_B64</b>.</div>
+<p class="m">Pagina di servizio di Peperino, non manda niente a nessuno.</p>
+<script>
+var t="";
+f.onchange=function(){var r=new FileReader();r.onload=function(){var b=new Uint8Array(r.result),s="";for(var i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);t=btoa(s);c.disabled=false;};r.readAsArrayBuffer(f.files[0]);};
+c.onclick=function(){navigator.clipboard.writeText(t).then(function(){ok.style.display="block";},function(){prompt("Copia questo testo:",t);});};
+</script></body></html>

@@ -19,7 +19,7 @@ jobs:
           if [ -n "$KS" ]; then echo "$KS" | base64 -d > $RUNNER_TEMP/upload.jks; echo "PEP_KEYSTORE=$RUNNER_TEMP/upload.jks" >> $GITHUB_ENV; echo "firmata con la chiave di caricamento"; else echo "NON firmata: manca il segreto PEP_KEYSTORE_B64"; fi
       - name: Costruisci
         working-directory: android
-        env: { PEP_KEY_PASSWORD: "${{ secrets.PEP_KEY_PASSWORD }}" }
+        env: { PEP_KEY_PASSWORD: "${{ secrets.PEP_KEY_PASSWORD }}", PEP_STORE_PASSWORD: "${{ secrets.PEP_STORE_PASSWORD }}", PEP_KEY_ALIAS: "${{ secrets.PEP_KEY_ALIAS }}" }
         run: gradle --no-daemon assembleDebug bundleRelease
       - uses: actions/upload-artifact@v4
         with:
