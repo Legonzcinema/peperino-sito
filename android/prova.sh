@@ -1,0 +1,37 @@
+#!/bin/bash
+# Prova su emulatore: rubrica a spunte e ritorno nell'app. Le schermate finiscono nel ramo prove-android.
+set -x
+mkdir -p shots
+A=adb
+shot(){ $A exec-out screencap -p > shots/$1.png; $A exec-out uiautomator dump /dev/tty 2>/dev/null | head -c 20000 > shots/$1.xml; }
+$A install -r android/app/build/outputs/apk/debug/app-debug.apk
+add(){
+  $A shell content insert --uri content://com.android.contacts/raw_contacts --bind account_type:n: --bind account_name:n:
+  id=$($A shell content query --uri content://com.android.contacts/raw_contacts --projection _id | tail -1 | sed 's/.*_id=//' | tr -d '\r ')
+  $A shell content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:$id --bind mimetype:s:vnd.android.cursor.item/name --bind "data1:s:$1"
+  $A shell content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:$id --bind mimetype:s:vnd.android.cursor.item/phone_v2 --bind "data1:s:$2" --bind data2:i:2
+}
+add "Luca Rossi" "+39 333 1234567"
+add "Marta Bianchi" "347 111 2222"
+add "Zio Pino" "06 5551234"
+add "Ännä Müller" "+49 151 2345678"
+sleep 3
+# 1. prima volta: chiede il permesso
+$A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=0"
+sleep 6; shot 01_permesso
+$A shell pm grant app.peperino.gioco android.permission.READ_CONTACTS
+$A shell am force-stop app.peperino.gioco
+$A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=0"
+sleep 6; shot 02_rubrica
+tap(){ b=$(grep -o "text=\"[^\"]*$1[^\"]*\"[^>]*bounds=\"\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]\"" shots/$2.xml | head -1 | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' | tr '[],' '   '); set -- $b; [ -n "$1" ] && $A shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); }
+tap "Luca" 02_rubrica; sleep 1; tap "Marta" 02_rubrica; sleep 1; shot 03_spuntati
+$A shell input text "zio"; sleep 2; shot 04_cerca
+tap "Fatto" 03_spuntati; sleep 15; shot 05_ritorno
+$A shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" > shots/attivita.txt
+# 2. avvio normale
+$A shell am force-stop app.peperino.gioco; sleep 1
+$A shell monkey -p app.peperino.gioco -c android.intent.category.LAUNCHER 1; sleep 15; shot 06_avvio
+# 3. una persona sola
+$A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=1"; sleep 5; shot 07_uno
+$A logcat -d | grep -iE "peperino|androidbrowserhelper|AndroidRuntime" | tail -80 > shots/log.txt
+exit 0
