@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.peperino.gioco'
+    compileSdk 36
+    defaultConfig {
+        applicationId "app.peperino.gioco"
+        minSdk 21
+        targetSdk 36
+        versionCode 10
+        versionName "1.1.0"
+    }
+    signingConfigs {
+        upload {
+            storeFile file(System.getenv("PEP_KEYSTORE") ?: "none.jks")
+            storePassword System.getenv("PEP_KEY_PASSWORD") ?: ""
+            keyAlias System.getenv("PEP_KEY_ALIAS") ?: "peperino"
+            keyPassword System.getenv("PEP_KEY_PASSWORD") ?: ""
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("PEP_KEYSTORE")) signingConfig signingConfigs.upload
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+    implementation 'com.google.androidbrowserhelper:billing:1.0.0-alpha11'
+    implementation 'com.android.installreferrer:installreferrer:2.2'
+}

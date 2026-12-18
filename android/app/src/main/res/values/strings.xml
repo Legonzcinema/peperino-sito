@@ -1,0 +1,8 @@
+<resources>
+    <string name="appName">Peperino</string>
+    <string name="launcherName">Peperino</string>
+    <string name="launchUrl">https://peperino.app/gioca/</string>
+    <string name="hostName">peperino.app</string>
+    <string name="providerAuthority">app.peperino.gioco.fileprovider</string>
+    <string name="assetStatements">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://peperino.app\"}}]</string>
+</resources>
