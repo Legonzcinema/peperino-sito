@@ -26,8 +26,9 @@ tap(){ b=$(grep -o "\(text\|content-desc\)=\"[^\"]*$1[^\"]*\"[^>]*bounds=\"\[[0-
 $A shell pm grant app.peperino.gioco android.permission.READ_CONTACTS
 $A shell monkey -p app.peperino.gioco -c android.intent.category.LAUNCHER 1; sleep 18; shot 01_avvio
 tap "18 anni" 01_avvio; sleep 4; shot 02_home
-tap "Lancia la sfida" 02_home; sleep 4; shot 03_chi
-tap "rubrica" 03_chi; sleep 6; shot 04_rubrica
+$A shell input swipe 160 550 160 150 400; sleep 2; shot 02b_home
+tap "Lancia la sfida" 02b_home; sleep 4; shot 03_chi
+tap "rubrica" 03_chi || true; grep -q "rubrica" shots/03_chi.xml || { $A shell input swipe 160 500 160 200 400; sleep 2; shot 03b_chi; tap "rubrica" 03b_chi; }; sleep 6; shot 04_rubrica
 tap "Luca" 04_rubrica; sleep 1; tap "Marta" 04_rubrica; sleep 1; shot 05_spunte
 tap "Fatto" 05_spunte; sleep 12; shot 06_ritorno
 $A shell dumpsys activity activities | grep -E "topResumedActivity" > shots/attivita.txt
