@@ -20,3 +20,4 @@ grep -iE "peperino|androidbrowserhelper|TwaLauncher|Splash|FATAL|AndroidRuntime|
 $A shell am force-stop app.peperino.gioco; sleep 2
 $A shell monkey -p app.peperino.gioco -c android.intent.category.LAUNCHER 1; sleep 15; shot seconda_15s
 exit 0
+# Fri Dec 18 23:13:59 CET 2026
