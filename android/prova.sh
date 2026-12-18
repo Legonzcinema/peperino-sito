@@ -40,3 +40,4 @@ $A logcat -d | grep -iE "peperino|androidbrowserhelper|AndroidRuntime|chromium" 
 exit 0
 # Fri Dec 18 16:08:42 CET 2026
 # r8 Fri Dec 18 16:09:21 CET 2026
+# manage Fri Dec 18 16:20:33 CET 2026
