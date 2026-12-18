@@ -8,13 +8,18 @@ $A install -r android/app/build/outputs/apk/debug/app-debug.apk
 add(){
   $A shell content insert --uri content://com.android.contacts/raw_contacts --bind account_type:n: --bind account_name:n:
   id=$($A shell content query --uri content://com.android.contacts/raw_contacts --projection _id | tail -1 | sed 's/.*_id=//' | tr -d '\r ')
-  $A shell content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:$id --bind mimetype:s:vnd.android.cursor.item/name --bind "data1:s:$1"
-  $A shell content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:$id --bind mimetype:s:vnd.android.cursor.item/phone_v2 --bind "data1:s:$2" --bind data2:i:2
+  $A shell "content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:$id --bind mimetype:s:vnd.android.cursor.item/name --bind data1:s:'$1'"
+  $A shell "content insert --uri content://com.android.contacts/data --bind raw_contact_id:i:$id --bind mimetype:s:vnd.android.cursor.item/phone_v2 --bind data1:s:'$2' --bind data2:i:2"
 }
 add "Luca Rossi" "+39 333 1234567"
 add "Marta Bianchi" "347 111 2222"
 add "Zio Pino" "06 5551234"
 add "Ännä Müller" "+49 151 2345678"
+$A shell content query --uri content://com.android.contacts/data/phones --projection display_name:data1 > shots/contatti.txt
+# Chrome senza le schermate di benvenuto (solo sull'emulatore)
+$A root; sleep 2
+$A shell 'echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line'
+$A shell am set-debug-app --persistent com.android.chrome
 sleep 3
 # 1. prima volta: chiede il permesso
 $A shell am start -a android.intent.action.VIEW -d "peperino://rubrica?one=0"
@@ -26,7 +31,8 @@ sleep 6; shot 02_rubrica
 tap(){ b=$(grep -o "text=\"[^\"]*$1[^\"]*\"[^>]*bounds=\"\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]\"" shots/$2.xml | head -1 | grep -o '\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]' | tr '[],' '   '); set -- $b; [ -n "$1" ] && $A shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 )); }
 tap "Luca" 02_rubrica; sleep 1; tap "Marta" 02_rubrica; sleep 1; shot 03_spuntati
 $A shell input text "zio"; sleep 2; shot 04_cerca
-tap "Fatto" 03_spuntati; sleep 15; shot 05_ritorno
+$A shell input keyevent KEYCODE_BACK; sleep 1; shot 04b
+tap "Fatto" 04b; sleep 15; shot 05_ritorno
 $A shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" > shots/attivita.txt
 # 2. avvio normale
 $A shell am force-stop app.peperino.gioco; sleep 1

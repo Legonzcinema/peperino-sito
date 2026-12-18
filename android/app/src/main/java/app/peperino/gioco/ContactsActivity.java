@@ -164,6 +164,7 @@ public class ContactsActivity extends Activity {
             public void afterTextChanged(Editable e) { filter(e.toString()); refresh(); }
         });
         refresh();
+        root.setFocusableInTouchMode(true); root.requestFocus();
         setContentView(root);
     }
 
