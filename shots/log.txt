@@ -1,0 +1,268 @@
+12-18 22:23:42.847  3840  3840 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-18 22:23:42.855  3840  3840 I AndroidRuntime: Using default boot image
+12-18 22:23:42.855  3840  3840 I AndroidRuntime: Leaving lock profiling enabled
+12-18 22:23:43.137   516  1713 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-18 22:23:43.140   821   855 V WindowManagerShell: Transition requested: android.os.BinderProxy@48a11d5 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} topActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=1 lastActiveTime=41839 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@ff6adea} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{20188db app.peperino.gioco.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-18 22:23:43.231  3915  3915 I .peperino.gioco: Using CollectorTypeCC GC.
+12-18 22:23:43.231  3915  3915 W .peperino.gioco: Unexpected CPU variant for x86: x86_64.
+12-18 22:23:43.231  3915  3915 W .peperino.gioco: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-18 22:23:43.233  3915  3915 E .peperino.gioco: Not starting debugger since process cannot load the jdwp agent.
+12-18 22:23:43.259   516   544 I ActivityManager: Start proc 3915:app.peperino.gioco/u0a192 for next-top-activity {app.peperino.gioco/app.peperino.gioco.LauncherActivity}
+12-18 22:23:43.363  3915  3915 D nativeloader: Configuring clns-6 for other apk /data/app/~~2yke_yZ4BMpF-mjpVBpNRg==/app.peperino.gioco-UHqhanpSzr3k0c3c-JEkoQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~2yke_yZ4BMpF-mjpVBpNRg==/app.peperino.gioco-UHqhanpSzr3k0c3c-JEkoQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.peperino.gioco
+12-18 22:23:43.387  3915  3915 V GraphicsEnvironment: ANGLE GameManagerService for app.peperino.gioco: false
+12-18 22:23:43.387  3915  3915 V GraphicsEnvironment: app.peperino.gioco is not listed in per-application setting
+12-18 22:23:43.400  3840  3840 I AndroidRuntime: VM exiting with result code 0.
+12-18 22:23:43.454  3915  3915 D TWALauncherActivity: Using url from Manifest: https://peperino.app/gioca/
+12-18 22:23:43.553   516  1684 D CoreBackPreview: Window{4a77339 u0 app.peperino.gioco/app.peperino.gioco.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@bd2138a, mPriority=0, mIsAnimationCallback=false}
+12-18 22:23:43.894   516   533 I ActivityTaskManager: Displayed app.peperino.gioco/.LauncherActivity for user 0: +789ms
+12-18 22:23:43.894   516   533 V WindowManager: Sent Transition #6 createdAt=12-18 22:23:43.088 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} topActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=1 lastActiveTime=41839 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{152d0cf Task{4178d52 #8 type=standard A=10192:app.peperino.gioco}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{afc2a5c app.peperino.gioco.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-18 22:23:43.894   516   533 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{152d0cf Task{4178d52 #8 type=standard A=10192:app.peperino.gioco}}} m=OPEN f=TRANSLUCENT leash=Surface(name=Task=8)/@0xd0b8cfb sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-18 22:23:43.905   516  2817 I ImeTracker: app.peperino.gioco:96efc16d: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-18 22:23:43.905   516  2817 I ImeTracker: app.peperino.gioco:96efc16d: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-18 22:23:44.021  3961  3961 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome isIsolated=false
+12-18 22:23:44.107  1543  1543 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.peperino.gioco fieldId=0 fieldName=null extras=null}, false)
+12-18 22:23:44.351  3961  3961 I cr_CommandLine: COMMAND-LINE FLAGS: [chrome, --disable-fre, --no-default-browser-check, --no-first-run] (from /data/local/tmp/chrome-command-line)
+12-18 22:23:44.557  3961  4032 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~EiqBQTc_W9nfKNT8wmuOEg==/com.android.chrome-ekCi6wkRJF_v_uGfvK177g==/Chrome.apk
+12-18 22:23:44.575  3961  4032 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=1
+12-18 22:23:44.578  3915  3915 D TwaLauncher: Storing delegation token for established TWA session (provider=com.android.chrome).
+12-18 22:23:45.100  3915  3915 D TwaLauncher: Launching Trusted Web Activity.
+12-18 22:23:45.132   821   855 V WindowManagerShell: Transition requested: android.os.BinderProxy@e11e89 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=2 lastActiveTime=43834 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e1dee8e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{14206af com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-18 22:23:45.134   516   883 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://peperino.app/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-18 22:23:45.162  3961  4032 I cr_LibraryLoader: Successfully loaded native library
+12-18 22:23:45.163  3961  4032 I cr_CachingUmaRecorder: Flushed 22 samples from 21 histograms.
+12-18 22:23:45.380   516   885 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://peperino.app/... flg=0x810000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} with LAUNCH_MULTIPLE from uid 10150 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-18 22:23:45.439  3961  3961 I cr_SplitCompatClassLoader: Splits: null
+12-18 22:23:45.524  3961  3961 I cr_CompositorSurfaceMgr: Transitioning to surface with format: -1
+12-18 22:23:45.526  3961  3961 W cr_SplitCompatClassLoader: No class android.widget.View amongst android.util.MapCollections$KeySet@0
+12-18 22:23:45.535  3961  3961 W cr_SplitCompatClassLoader: No class android.webkit.View amongst android.util.MapCollections$KeySet@0
+12-18 22:23:45.535  3961  3961 W cr_SplitCompatClassLoader: No class android.app.View amongst android.util.MapCollections$KeySet@0
+12-18 22:23:46.011  3961  3961 I cr_StartSurfaceConfig: Recorded Startup.Android.FirstDrawCompletedTime.NoInstant = 578 ms
+12-18 22:23:46.518   821   855 V WindowManagerShell: onTransitionReady android.os.BinderProxy@e11e89: {id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{1367437 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x8b41a45 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3d6beab u0 app.peperino.gioco/.LauncherActivity)/@0xb0e659a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-18 22:23:46.519   821   855 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{1367437 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x8b41a45 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3d6beab u0 app.peperino.gioco/.LauncherActivity)/@0xb0e659a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-18 22:23:46.519   821   855 V WindowManagerShell: start default transition animation, info = {id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{1367437 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x8b41a45 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3d6beab u0 app.peperino.gioco/.LauncherActivity)/@0xb0e659a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-18 22:23:46.561   516   533 V WindowManager: Sent Transition #7 createdAt=12-18 22:23:45.119 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=2 lastActiveTime=43834 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{152d0cf Task{4178d52 #8 type=standard A=10192:app.peperino.gioco}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{abd71ab com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-18 22:23:46.565   516   533 V WindowManager:     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK|NO_ANIMATION leash=Surface(name=ActivityRecord{1367437 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xf714f33 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{3d6beab u0 app.peperino.gioco/.LauncherActivity)/@0xdbab6a2 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-18 22:23:46.591   516  2415 D CoreBackPreview: Window{4a77339 u0 app.peperino.gioco/app.peperino.gioco.LauncherActivity}: Setting back callback null
+12-18 22:23:46.591   516  2153 W InputManager-JNI: Input channel object '4a77339 app.peperino.gioco/app.peperino.gioco.LauncherActivity (client)' was disposed without first being removed with the input manager!
+12-18 22:23:46.948  4125  4125 I cr_ZygotePreload: Loaded Zygote. version=113.0.5672.136 minSdkVersion=29 isBundle=true
+12-18 22:23:46.951  4125  4125 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~EiqBQTc_W9nfKNT8wmuOEg==/com.android.chrome-ekCi6wkRJF_v_uGfvK177g==/Chrome.apk
+12-18 22:23:46.951  4125  4125 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=1
+12-18 22:23:47.292  3961  3961 I cr_SmsProviderGms: construction successfull KT2@2d00964, HT2@cc8a7cd
+12-18 22:23:47.383  4161  4161 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 isIsolated=true
+12-18 22:23:47.496  4161  4161 I cr_ChildProcessService: Creating new ChildProcessService pid=4161
+12-18 22:23:47.513  3961  4001 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+12-18 22:23:47.553  3961  3998 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+12-18 22:23:47.560  3961  3961 W cr_KnoxSettingsProvider: Permission to read device policy denied.
+12-18 22:23:47.649  3961  3961 I cr_CompositorSurfaceMgr: Transitioning to surface with format: -1
+12-18 22:23:47.659  3961  3961 I cr_CompositorSurfaceMgr: surfaceCreated format: 0
+12-18 22:23:47.685  3961  4158 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-18 22:23:47.686  3961  4158 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-18 22:23:47.686  4161  4182 I cr_LibraryLoader: Successfully loaded native library
+12-18 22:23:47.687  4161  4182 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-18 22:23:47.723  3961  3961 W cr_ContextualSearch: Not allowed to be active! Checking reasons:
+12-18 22:23:47.731  3961  3961 W cr_ContextualSearch: !isIncognito: true getFirstRunFlowComplete: false !isContextualSearchDisabled: true isDefaultSearchEngineGoogle: true !needToCheckForSearchEnginePromo: true !isRunningInCompatibilityMode: true !isShowingErrorPage: true isDeviceOnline: true
+12-18 22:23:47.819  3961  3961 I cr_VideoPersist: Exited picture in picture with reason: 0
+12-18 22:23:48.001  4180  4180 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:privileged_process0 isIsolated=false
+12-18 22:23:48.047  4180  4180 I cr_ChildProcessService: Creating new ChildProcessService pid=4180
+12-18 22:23:48.122  4180  4249 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~EiqBQTc_W9nfKNT8wmuOEg==/com.android.chrome-ekCi6wkRJF_v_uGfvK177g==/Chrome.apk
+12-18 22:23:48.122  4180  4249 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=2
+12-18 22:23:48.241  4180  4249 I cr_LibraryLoader: Successfully loaded native library
+12-18 22:23:48.243  4180  4249 I cr_CachingUmaRecorder: Flushed 11 samples from 11 histograms.
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: Exception in upload method
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.cd.g.a.f.e(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 22:23:48.664  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-18 22:23:48.676  3961  3961 I TWAConnectionPool: Found app.peperino.gioco.DelegationService to handle request for https://peperino.app/gioca/?app=2
+12-18 22:23:49.237  3915  4403 D ProfileInstaller: Installing profile for app.peperino.gioco
+12-18 22:23:49.684  1455  3000 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-18 22:23:50.741  3961  4148 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+12-18 22:23:50.741  3961  4148 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+12-18 22:23:50.741  3961  4148 W cr_CrashFileManager: /data/user/0/com.android.chrome/cache/Crash Reports does not exist or is not a directory
+12-18 22:23:50.752  3961  4109 I cr_BindingManager: Visible binding enabled: maxSize=-1
+12-18 22:23:51.087  3961  4156 I cr_ADCP : No customization source found
+12-18 22:23:51.870  3961  3986 W cr_DigitalGoods: Unexpected response code: 1
+12-18 22:23:52.586  1031  1031 D CarrierSvcBindHelper: onPackageModified: app.peperino.gioco
+12-18 22:23:52.590  3961  4156 E cr_PartnerBMReader: ATTENTION: not using partner bookmarks as none were provided
+12-18 22:23:52.730  1031  1352 D ImsResolver: maybeAddedImsService, packageName: app.peperino.gioco
+12-18 22:23:53.305  3961  4146 I cr_omaha: OmahaBase::generateAndPostRequest(): Sending request to Omaha:
+12-18 22:23:53.305  3961  4146 I cr_omaha: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><request protocol="3.0" updater="Android" updaterversion="113.0.5672.136" updaterchannel="chrome" ismachine="1" requestid="{fbcd9919-ce72-46e8-aacd-00cd5919de62}" sessionid="{bd4e7cd6-bb31-40bd-8881-28174a388d5d}" installsource="system_image" dedup="cr"><os platform="android" version="14" arch="arm" /><app brand="" client="ms-unknown" appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" version="113.0.5672.136" nextversion="" lang="en-US" installage="-1" ap="chrome;google;sdk_gphone64_x86_64"><event eventtype="2" eventresult="1" /></app></request>
+12-18 22:23:53.439  3961  4146 I cr_omaha: OmahaBase::generateAndPostRequest(): Received response from Omaha:
+12-18 22:23:53.439  3961  4146 I cr_omaha: <?xml version="1.0" encoding="UTF-8"?><response protocol="3.0" server="prod"><daystart elapsed_days="7291" elapsed_seconds="51833"/><app appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" status="ok"><event status="ok"/></app></response>
+12-18 22:23:53.441  3961  4146 I cr_omaha: Request to Server Successful. Timestamp for next request:1797636233441
+12-18 22:23:53.808  3961  4146 I cr_omaha: OmahaBase::generateAndPostRequest(): Sending request to Omaha:
+12-18 22:23:53.808  3961  4146 I cr_omaha: <?xml version='1.0' encoding='UTF-8' standalone='yes' ?><request protocol="3.0" updater="Android" updaterversion="113.0.5672.136" updaterchannel="chrome" ismachine="1" requestid="{1f109edd-e0f6-4849-9965-e956036e174a}" sessionid="{bd4e7cd6-bb31-40bd-8881-28174a388d5d}" installsource="system_image" dedup="cr"><os platform="android" version="14" arch="arm" /><app brand="" client="ms-unknown" appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" version="113.0.5672.136" nextversion="" lang="en-US" installage="0" ap="chrome;google;sdk_gphone64_x86_64"><updatecheck /><ping active="1" ad="7291" rd="7291" /></app></request>
+12-18 22:23:53.859  3961  4146 I cr_omaha: OmahaBase::generateAndPostRequest(): Received response from Omaha:
+12-18 22:23:53.859  3961  4146 I cr_omaha: <?xml version="1.0" encoding="UTF-8"?><response protocol="3.0" server="prod"><daystart elapsed_days="7291" elapsed_seconds="51834"/><app appid="{387E11AD-7109-45F6-83CF-CAA241ADC9DF}" cohort="1:hyx:" cohortname="Stable Chrome" status="ok"><updatecheck status="ok"><urls><url codebase="market://details?id=com.android.chrome/"/></urls><manifest version="155.0.8059.84"><actions><action event="update" run=""/><action event="postinstall"/></actions><packages><package fp="2.155.0.8059.84" name="" required="true"/></packages></manifest></updatecheck><ping status="ok"/></app></response>
+12-18 22:23:53.862  3961  4146 I cr_omaha: Request to Server Successful. Timestamp for next request:1797636233862
+12-18 22:23:53.864  3961  4146 I cr_omaha: Attempting to schedule next job for: Sat Dec 19 03:23:53 UTC 2026
+12-18 22:23:53.866  3961  3961 I cr_omaha: Scheduled using JobService
+12-18 22:23:53.867  3961  3961 E cr_BkgrdTaskJS: Tried finishing non-current BackgroundTask.
+12-18 22:23:54.892  1600  1600 I AiAiEcho: AppFetcherImpl onPackageChanged app.peperino.gioco.
+12-18 22:23:54.892  1600  2489 I AiAiEcho: AppIndexer Package:[app.peperino.gioco] UserProfile:[0] Enabled:[true].
+12-18 22:23:54.892  1600  2489 I AiAiEcho: AppFetcherImplV2 updateApps package:[app.peperino.gioco], userId:[0], reason:[package is updated.].
+12-18 22:23:57.880  1455  4462 I BlockstoreStorage: Clearing Blockstore Data for package app.peperino.gioco [CONTEXT service_id=258 ]
+12-18 22:23:57.968  4830  4830 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2 isIsolated=true
+12-18 22:23:57.975  4810  4810 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1 isIsolated=true
+12-18 22:23:57.978  4810  4810 I cr_ChildProcessService: Creating new ChildProcessService pid=4810
+12-18 22:23:57.982  4830  4830 I cr_ChildProcessService: Creating new ChildProcessService pid=4830
+12-18 22:23:57.995  4830  4852 I cr_LibraryLoader: Successfully loaded native library
+12-18 22:23:57.996  4830  4852 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-18 22:23:58.003  4810  4851 I cr_LibraryLoader: Successfully loaded native library
+12-18 22:23:58.008  4810  4851 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-18 22:23:58.019  4843  4843 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3 isIsolated=true
+12-18 22:23:58.024  4843  4843 I cr_ChildProcessService: Creating new ChildProcessService pid=4843
+12-18 22:23:58.064  4843  4879 I cr_LibraryLoader: Successfully loaded native library
+12-18 22:23:58.064  4843  4879 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-18 22:23:58.070  4859  4859 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4 isIsolated=true
+12-18 22:23:58.073  4830  4830 I cr_ChildProcessService: Destroying ChildProcessService pid=4830
+12-18 22:23:58.097  4859  4859 I cr_ChildProcessService: Creating new ChildProcessService pid=4859
+12-18 22:23:58.146  4859  4904 I cr_LibraryLoader: Successfully loaded native library
+12-18 22:23:58.147  4859  4904 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-18 22:23:58.180  4873  4873 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5 isIsolated=true
+12-18 22:23:58.195  4896  4896 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6 isIsolated=true
+12-18 22:23:58.207  4896  4896 I cr_ChildProcessService: Creating new ChildProcessService pid=4896
+12-18 22:23:58.208  4873  4873 I cr_ChildProcessService: Creating new ChildProcessService pid=4873
+12-18 22:23:58.214  4873  4930 I cr_LibraryLoader: Successfully loaded native library
+12-18 22:23:58.214  4873  4930 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-18 22:23:58.229  4896  4929 I cr_LibraryLoader: Successfully loaded native library
+12-18 22:23:58.229  4896  4929 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-18 22:24:05.612  5172  5172 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: Exception in upload method
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.cd.g.a.f.e(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 22:24:06.278  1797  2342 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-18 22:24:07.307  4194  4621 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-18 22:24:07.747  4194  5246 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@58833ac
+12-18 22:24:12.203  3915  3922 W .peperino.gioco: Cleared Reference was only reachable from finalizer (only reported once)
+12-18 22:24:16.203  4194  4621 D cevx    : Starting download: https://c.tenor.com/L-cr_zEMUKIAAAAk/tenor.gif
+12-18 22:24:16.203  4194  4621 V cevx    : Is http uri, downloading (uri: https://c.tenor.com/L-cr_zEMUKIAAAAk/tenor.gif)
