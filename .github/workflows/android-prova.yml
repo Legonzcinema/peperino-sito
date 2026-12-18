@@ -15,7 +15,7 @@ jobs:
       - name: Chiave di caricamento
         env: { KS: "${{ secrets.PEP_KEYSTORE_B64 }}" }
         run: echo "$KS" | base64 -d > $RUNNER_TEMP/upload.jks && echo "PEP_KEYSTORE=$RUNNER_TEMP/upload.jks" >> $GITHUB_ENV
-      - run: gradle --no-daemon assembleDebug assembleRelease -x lintVitalAnalyzeRelease -x lintVitalReportRelease
+      - run: gradle --no-daemon assembleDebug assembleRelease
         working-directory: android
         env: { PEP_KEY_PASSWORD: "${{ secrets.PEP_KEY_PASSWORD }}" }
       - name: KVM

@@ -1,70 +1,72 @@
 package app.peperino.gioco;
 
+import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 
 import com.android.installreferrer.api.InstallReferrerClient;
 import com.android.installreferrer.api.InstallReferrerStateListener;
 import com.android.installreferrer.api.ReferrerDetails;
 
-/* Apre peperino.app/gioca/ con app=2 (la pagina sa che c'è la rubrica a spunte).
-   Al primo avvio legge da Google Play il quiz e il codice ambasciatore del link da cui è arrivata l'installazione. */
+/* Apre peperino.app/gioca/ con app=2 SUBITO (come l'app di prima).
+   Al primo avvio legge in sottofondo da Google Play il quiz del link da cui è arrivata l'installazione:
+   se c'è, riapre la pagina su quel quiz. */
 public class LauncherActivity extends com.google.androidbrowserhelper.trusted.LauncherActivity {
     static final int APP_V = 2;
-    private boolean waiting;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        SharedPreferences p = getSharedPreferences("pep", MODE_PRIVATE);
-        waiting = !p.getBoolean("refDone", false);
         super.onCreate(savedInstanceState);
-        if (waiting) readReferrer(p);
+        SharedPreferences p = getSharedPreferences("pep", MODE_PRIVATE);
+        if (!p.getBoolean("refDone", false)) {
+            p.edit().putBoolean("refDone", true).apply();
+            readReferrer(getApplicationContext());
+        }
     }
 
-    @Override
-    protected boolean shouldLaunchImmediately() { return !waiting; }
-
-    private void readReferrer(SharedPreferences p) {
-        final Handler h = new Handler(Looper.getMainLooper());
-        final boolean[] done = {false};
-        final Runnable go = () -> { if (done[0]) return; done[0] = true; p.edit().putBoolean("refDone", true).apply(); waiting = false; launchTwa(); };
-        h.postDelayed(go, 2500);
+    private static void readReferrer(final Context ctx) {
         try {
-            final InstallReferrerClient c = InstallReferrerClient.newBuilder(this).build();
+            final InstallReferrerClient c = InstallReferrerClient.newBuilder(ctx).build();
             c.startConnection(new InstallReferrerStateListener() {
                 @Override public void onInstallReferrerSetupFinished(int code) {
+                    String r = null;
                     try {
                         if (code == InstallReferrerClient.InstallReferrerResponse.OK) {
                             ReferrerDetails d = c.getInstallReferrer();
-                            String r = d.getInstallReferrer();
-                            if (r != null) p.edit().putString("ref", r).apply();
+                            r = d.getInstallReferrer();
                         }
                     } catch (Exception ignored) {}
                     try { c.endConnection(); } catch (Exception ignored) {}
-                    h.post(go);
+                    if (r != null) open(ctx, r);
                 }
-                @Override public void onInstallReferrerServiceDisconnected() { h.post(go); }
+                @Override public void onInstallReferrerServiceDisconnected() {}
             });
-        } catch (Exception e) { h.post(go); }
+        } catch (Exception ignored) {}
+    }
+
+    private static void open(Context ctx, String r) {
+        try {
+            Uri q = Uri.parse("x://y/?" + r);
+            String quiz = q.getQueryParameter("quiz"), code = q.getQueryParameter("ref");
+            boolean okQuiz = quiz != null && quiz.matches("[A-Za-z0-9/_%.-]{4,160}");
+            boolean okRef = code != null && code.matches("[A-Za-z0-9_-]{2,24}");
+            if (!okQuiz && !okRef) return;
+            Uri.Builder b = Uri.parse("https://peperino.app/gioca/").buildUpon().appendQueryParameter("app", String.valueOf(APP_V));
+            if (okRef) b.appendQueryParameter("ref", code);
+            if (okQuiz) b.appendQueryParameter("aquiz", quiz);
+            Intent i = new Intent(Intent.ACTION_VIEW, b.build());
+            i.setClass(ctx, LauncherActivity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(i);
+        } catch (Exception ignored) {}
     }
 
     @Override
     protected Uri getLaunchingUrl() {
         Uri u = super.getLaunchingUrl();
-        Uri.Builder b = u.buildUpon();
-        if (u.getQueryParameter("app") == null) b.appendQueryParameter("app", String.valueOf(APP_V));
-        SharedPreferences p = getSharedPreferences("pep", MODE_PRIVATE);
-        String r = p.getString("ref", null);
-        if (r != null) {
-            p.edit().remove("ref").apply();
-            Uri q = Uri.parse("x://y/?" + r);
-            String quiz = q.getQueryParameter("quiz"), code = q.getQueryParameter("ref");
-            if (code != null && code.matches("[A-Za-z0-9_-]{2,24}")) b.appendQueryParameter("ref", code);
-            if (quiz != null && quiz.length() < 160 && u.getFragment() == null) b.appendQueryParameter("aquiz", quiz);
-        }
-        return b.build();
+        if (u.getQueryParameter("app") != null) return u;
+        return u.buildUpon().appendQueryParameter("app", String.valueOf(APP_V)).build();
     }
 }
