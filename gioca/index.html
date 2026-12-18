@@ -1274,7 +1274,7 @@ function fromBook(arg){
   if (m) l = invites(m[1]); else { if (!S.create && st.create) S.create = st.create; l = newCreate0().who; }
   list = (Array.isArray(list) ? list : []).slice(0, 50).map(function(x){ return {name:[String(x[0]||"")], tel:[String(x[1]||"")]}; });
   if (arg === "no") toast("Senza il permesso per la rubrica: scegli le persone su WhatsApp");
-  else if (list.length) { var noTel = addPicked(l, list, st.one); if (m) saveInvites(m[1], l); if (noTel) toast("Per chi non ha il cellulare scegli la chat su WhatsApp"); }
+  else if (list.length) { if (st.one) l.splice(0, l.length); var noTel = addPicked(l, list, st.one); if (m) saveInvites(m[1], l); if (noTel) toast("Per chi non ha il cellulare scegli la chat su WhatsApp"); }
   redo(st.back || "#/");
 }
 function readContacts(l, one){
