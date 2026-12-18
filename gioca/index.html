@@ -1145,10 +1145,14 @@ function finishBuild(){
   if (S.rev && quiz.size === "due") { quiz.rev = S.rev.r; quiz.revBy = S.rev.n; if (quiz.revBy) saveInvites(quiz.id, [{id:rid(6), name:quiz.revBy, sent:false}]); }
   S.rev = null;
   var c = S.create || {}; if ((c.who||[]).length) saveInvites(quiz.id, c.who); if ((c.cir||[]).length) S.cir = {id:quiz.id, sel:c.cir.slice()}; if (nx && nx.sent) { lsSet("pc_grp_"+quiz.id, 2); lsSet("pc_next", null); } else if (c.grp) lsSet("pc_grp_"+quiz.id, 1); if (c.here) lsSet("pc_here_"+quiz.id, 1);
+  S.auto = !c.here && !S.cir && !(nx && nx.sent) ? quiz.id : null;
   if (S.create) { S.create.who = []; S.create.cir = []; S.create.grp = false; S.create.here = false; }
   render('<div class="screen" style="justify-content:center"><p class="center mut">Preparo il tuo quiz…</p></div>');
   lsSet("pc_build", null); ev("start", "crea-"+(b.did||rid(6)), "c13");
-  DB.createQuiz(quiz).then(function(){ S.build = null; redo("#/condividi/"+quiz.id); }).catch(function(){ toast("Connessione assente: il quiz è salvato sul telefono"); S.build = null; redo("#/condividi/"+quiz.id); });
+  /* il quiz è già salvato sul telefono e parte da solo appena c'è rete: si passa subito all'invio, così WhatsApp si apre dal tocco sull'ultima risposta */
+  var sent = DB.createQuiz(quiz);
+  S.build = null; redo("#/condividi/"+quiz.id);
+  sent.then(function(ok){ if (ok === false && navigator.onLine === false) toast("Connessione assente: il quiz parte appena torna la rete"); }).catch(function(){});
 }
 
 /* ---------- Condivisione e inviti ---------- */
@@ -1163,7 +1167,7 @@ function launchHtml(quiz, inv, plays, groupMsg){
   if (nx) h += '<span class="mut" style="font-size:16px;line-height:1.45">'+(inv.length > 1 ? 'Sfida '+(done+1)+' di '+inv.length+'. ' : '')+'Il messaggio è già scritto: si apre WhatsApp e premi invia.</span><a class="btn p" style="font-size:19px;min-height:64px" href="'+esc(waLink(inviteText(quiz, nx), PHONES[nx.id]))+'" target="_blank" rel="noopener" data-inv="'+esc(nx.id)+'">Sfida '+esc(nx.name)+' su WhatsApp</a>'+(todo.length > 1 ? '<span class="small mut center" style="font-size:14px">Poi: '+esc(todo.slice(1, 4).map(function(x){ return x.name; }).join(", "))+(todo.length > 4 ? ' e altri '+(todo.length-4) : '')+'</span>' : '');
   var sg = g === 1 || (!inv.length && !cir && !here && g !== 2);
   if (sg && !nx) h += '<span class="mut" style="font-size:16px;line-height:1.45">Si apre WhatsApp con il messaggio già scritto: scegli '+(quiz.size === "due" ? 'la persona' : 'gli amici o un gruppo')+' e premi invia.</span>';
-  if (sg) h += '<a class="btn '+(nx ? 'w' : 'p')+'" style="font-size:18px;min-height:60px" data-lgrp="1" href="'+esc(waLink(tiMsg))+'" target="_blank" rel="noopener">'+(nx ? 'Poi su WhatsApp' : g === 1 ? (quiz.size === 'due' ? 'Apri WhatsApp e scegli la persona' : 'Apri WhatsApp e scegli a chi') : quiz.size === 'due' ? 'Scegli su WhatsApp' : 'Scegli gli amici su WhatsApp')+'</a>';
+  if (sg) h += '<a class="btn '+(nx ? 'w' : 'p')+'" style="font-size:18px;min-height:60px" data-lgrp="1" href="'+esc(waLink(tiMsg))+'" target="_blank" rel="noopener">'+(nx ? 'Poi su WhatsApp' : g === 1 ? (quiz.size === 'due' ? 'Apri WhatsApp e scegli la persona' : 'Apri WhatsApp e scegli a chi') : quiz.size === 'due' ? 'Manda su WhatsApp' : 'Manda agli amici su WhatsApp')+'</a>';
   if (!h && (done || g === 2)) h = '<span style="font-weight:800;font-size:19px">✅ '+(done > 1 ? 'Sfide mandate' : 'Sfida mandata')+'</span><span class="mut" style="font-size:15px;line-height:1.45">'+(g === 2 && !done ? 'Non hai premuto invia, o vuoi sfidare altri? Riapri WhatsApp.' : esc(inv.map(function(x){ return x.name; }).join(", "))+'.')+' Trovi i risultati qui appena qualcuno gioca.</span>'+(g === 2 ? '<a class="btn o" data-lgrp="1" href="'+esc(waLink(tiMsg))+'" target="_blank" rel="noopener">Riapri WhatsApp</a>' : '');
   var pb = !pass ? '' : here ? '<div class="card col" style="gap:12px;border:2px solid #fff;padding:20px"><span class="mut" style="font-size:16px;line-height:1.45">'+(quiz.size === "due" ? 'Dai il telefono: gioca subito qui, senza link.' : 'Fai girare il telefono: giocano a turno, senza link.')+'</span><a class="btn p" style="font-size:19px;min-height:64px" href="#/passa/'+esc(id)+'">📱 Passa il telefono</a></div>'
     : '<a class="li" href="#/passa/'+esc(id)+'" style="text-decoration:none"><span style="font-size:22px">📱</span><span class="col grow"><span style="font-weight:700">Siete insieme? Passa il telefono</span><span class="small mut">Si gioca subito qui, senza link</span></span>'+CHEV+'</a>';
@@ -1184,13 +1188,14 @@ function screenShare(id){
   }).join("");
   render('<div class="screen">'+glow("left:50%;top:20px;margin-left:-170px;width:340px;height:300px;background:radial-gradient(circle,#E8155F 0%,rgba(0,0,0,0) 70%);opacity:.5")+
     '<header class="row between">'+logo()+'<a class="icon-btn" href="#/risultati/'+esc(id)+'" aria-label="Risultati">'+CHEV+'</a></header>'+
-    '<h1>'+(wasSent(id) ? 'Sfida <span class="hl">lanciata</span>' : 'Lancia la <span class="hl">sfida</span>')+'</h1>'+
+    '<h1>'+(wasSent(id) ? 'Sfida <span class="hl">lanciata</span>' : 'Ultimo passo: <span class="hl">mandalo</span>')+'</h1>'+
+    (wasSent(id) ? '' : '<p class="mut" style="font-size:16px;line-height:1.5;margin:0">'+(duo ? 'Il quiz è pronto, ma finché non lo riceve nessuno resta vuoto.' : 'Il quiz è pronto, ma finché non lo riceve nessuno resta vuoto. <b style="color:#fff">Mandalo ad almeno 5 amici:</b> quando giocano in 5 sblocchi gratis una verità 🔑')+'</p>')+
     '<div id="netBox">'+netHtml(id)+'</div>'+
     '<div id="cirShare">'+circleShareHtml(id, quiz)+'</div>'+
     launchHtml(quiz, inv, plays, groupMsg)+
     (wasSent(id) ? pushCard() : '')+
-    '<button class="btn o" id="sApps">✉️ Gmail, SMS e altre app</button>'+
-    '<details id="more"'+(S.more === id ? ' open' : '')+'><summary class="btn o" style="cursor:pointer;list-style:none;text-align:center">Altri modi: link, QR, storia Instagram'+(duo ? '' : ', scommessa')+'</summary><div class="col" style="gap:16px;margin-top:16px">'+
+    '<button class="link" id="sApps">✉️ Gmail, SMS e altre app</button>'+
+    '<details id="more"'+(S.more === id ? ' open' : '')+'><summary class="link" style="cursor:pointer;list-style:none;text-align:center;display:block">Altri modi: link, QR, storia Instagram'+(duo ? '' : ', scommessa')+'</summary><div class="col" style="gap:16px;margin-top:16px">'+
     (duo ? '' : '<p class="mut" style="font-size:15px;line-height:1.5"><b style="color:#fff">Senza amici che giocano il quiz resta vuoto.</b> Più persone giocano, più verità scopri.</p>'+
     '<div style="border-radius:20px;padding:12px 16px;background:linear-gradient(135deg,#F7D774,#E9A93B);color:#0A0A0C;font-weight:700;font-size:14px;line-height:1.4">🔑 Chiave d\'oro: quando giocano 5 amici sblocchi gratis una verità.</div>'+betCard(id, quiz, knownPlays(id))+
     '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:19px">Un gruppo intero</span><span class="mut" style="font-size:15px;line-height:1.45">Un solo invio nel gruppo WhatsApp, gioca chi vuole.</span><a class="btn p" id="sGroup" href="'+esc(waLink(groupMsg))+'" target="_blank" rel="noopener">Invia a un gruppo WhatsApp</a></div>')+
@@ -1202,9 +1207,10 @@ function screenShare(id){
     '<div class="card col" style="gap:10px;border:1px solid rgba(232,21,95,.6)"><span style="font-weight:800;font-size:19px">Nelle tue storie Instagram</span><span class="mut" style="font-size:15px;line-height:1.45">Una storia pronta con il tuo quiz: chi la vede gioca. Il link si copia da solo: aggiungi l\'adesivo «Link» e incollalo.</span><button class="btn p" id="sStory">Crea la storia</button></div>'+
     '<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:19px">QR a tavola</span><span class="mut" style="font-size:15px;line-height:1.45">Siete insieme? Mostra il codice: lo inquadrano con la fotocamera e giocano subito.</span><button class="btn o" id="sQr">Mostra il codice QR</button></div>'+
     '</div></details>'+
-    '<div class="col" style="gap:8px"><a class="btn w" href="#/risultati/'+esc(id)+'">Vai ai tuoi risultati</a><p class="small mut center" style="line-height:1.45;margin:0">Da ora le domande restano segrete anche per te.</p></div>'+
+    '<div class="col" style="gap:8px"><a class="'+(wasSent(id) ? 'btn w' : 'link')+'" href="#/risultati/'+esc(id)+'">Vai ai tuoi risultati</a><p class="small mut center" style="line-height:1.45;margin:0">Da ora le domande restano segrete anche per te.</p></div>'+
     sponsorCard()+
   '</div>', function(){ wireSponsor();
+    if (S.auto === id && !lsGet("pc_noauto", 0)) { S.auto = null; var auto = document.querySelector("[data-inv], [data-lgrp]"); if (auto && (!navigator.userActivation || navigator.userActivation.isActive)) setTimeout(function(){ auto.click(); }, 60); }
     function add(){ var n = $("sName").value.trim(); if (!n) { $("sName").focus(); return; } if (isOffensive(n)) { kindBlock(); return; } var l = invites(id); if (l.some(function(x){ return same(x.name, n); })) { toast(n+" è già nella lista"); return; } l.push({id:rid(6), name:n.slice(0,24), sent:false}); saveInvites(id, l); screenShare(id); setTimeout(function(){ var f = $("sName"); if (f) f.focus(); }, 50); }
     $("more").ontoggle = function(){ S.more = this.open ? id : null; };
     each("[data-lgrp]", function(a){ a.addEventListener("click", function(){ ev("share", id, "gruppo"); lsSet("pc_grp_"+id, 2); setTimeout(function(){ screenShare(id); }, 400); }); });
