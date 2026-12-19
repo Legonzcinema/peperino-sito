@@ -156,6 +156,8 @@ function demoData(){
     prop:[{id:"p1", stato:"attesa", t:"Cosa faccio appena entro in casa?", o:["Tolgo le scarpe","Apro il frigo","Mi butto sul divano","Accendo la musica"], cat:"gen", by:"@giulia.ride", at:new Date()}],
     req:[{id:"demo1", stato:"attesa", nome:"Elena", cognome:"Marini", email:"elena.m@gmail.com", social:[{p:"Instagram",u:"https://instagram.com/elena.ride"}], follower:"12.000", msg:"Faccio video di coppia e serate tra amici.", fiscale:"privato", cf:"MRNLNE90A41H501X", iban:"IT00X0000000000000000000000", intest:"Elena Marini", via:"Via Roma 1", cap:"00100", citta:"Roma", prov:"RM"}]};
 }
+/* Nomi usati per le prove: i loro quiz, partite e conteggi non compaiono nel pannello. Acquisti prima del 5/12 = prove rimborsate */
+var TEST_RE = /^(massimo ivan|test claude|tezt)$/i, TEST_SALES_BEFORE = new Date("2026-12-05T00:00:00+01:00");
 function load(){
   S.data = null; view();
   if (S.demo || !online()) { S.data = demoData(); return view(); }
@@ -183,8 +185,22 @@ function load(){
       F.getDocs(F.collection(db,"amb_requests")).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; return v; }); }).catch(function(){ return []; }),
       F.getDocs(F.query(F.collection(db,"proposte"), F.orderBy("at","desc"))).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; return v; }); }).catch(function(){ return []; }),
       F.getDocs(F.collection(db,"ev")).then(function(q){ return q.docs.map(function(d){ return d.data(); }); }).catch(function(){ return null; }),
-      F.getDocs(F.query(F.collection(db,"segnalazioni"), F.orderBy("at","desc"), F.limit(40))).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; v.at = v.at && v.at.toDate ? v.at.toDate() : null; return v; }); }).catch(function(){ return []; })
+      F.getDocs(F.query(F.collection(db,"segnalazioni"), F.orderBy("at","desc"), F.limit(40))).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.id = d.id; v.at = v.at && v.at.toDate ? v.at.toDate() : null; return v; }); }).catch(function(){ return []; }),
+      F.getDocs(F.collection(db,"quizzes")).then(function(r){ return r.docs.map(function(d){ var v = d.data(); return {id:d.id, creator:v.creator, mode:v.mode, size:v.size, ref:v.ref||"", created:v.created && v.created.toDate ? v.created.toDate() : null, _c:v.created}; }); }).catch(function(){ return null; }),
+      F.getDocs(F.collection(db,"sales")).then(function(r){ return r.docs.map(function(d){ return d.data(); }); }).catch(function(){ return null; })
     ]).then(function(r){
+      /* Prove nascoste (chiesto da Massimo il 19/12/2026): i dati restano nel database, il pannello mostra solo chi gioca davvero */
+      var allQ = r[19], allS = r[20], testIds = {}, hidden = {quiz:0, plays:0, sales:0};
+      if (allQ) { allQ.forEach(function(q){ if (TEST_RE.test(String(q.creator||"").trim())) { testIds[q.id] = 1; hidden.quiz++; } });
+        var realQ = allQ.filter(function(q){ return !testIds[q.id]; });
+        r[0] = realQ.length; r[1] = realQ.filter(function(q){ return q.created && q.created >= t7; }).length;
+        r[5] = realQ.filter(function(q){ return q.created && q.created >= t14; }).map(function(q){ return {created:q._c}; });
+        r[6] = realQ.filter(function(q){ return q.created; }).sort(function(a, b){ return b.created - a.created; }).slice(0, 30); }
+      var nP = r[3].length; r[3] = r[3].filter(function(p){ return !testIds[p.quiz]; }); hidden.plays = nP - r[3].length; if (allQ) r[2] = r[3].length;
+      if (allS) { var realS = allS.filter(function(x){ var t = x.at && x.at.toDate ? x.at.toDate() : null; return !(t && t < TEST_SALES_BEFORE); }); hidden.sales = allS.length - realS.length;
+        r[4] = realS.length; r[13] = realS.filter(function(x){ return x.eur === 2; }).length; r[14] = realS.filter(function(x){ return x.eur === 3; }).length; r[7] = realS.filter(function(x){ var t = x.at && x.at.toDate ? x.at.toDate() : null; return t && t >= t14; }); }
+      if (r[17]) r[17] = r[17].filter(function(e){ return !testIds[e.q] && e.q !== "prova-claude"; });
+      r[18] = (r[18]||[]).filter(function(x){ return !/prova di claude/i.test(x.t||""); });
       var allPlays = r[3], recent = r[6], evs = r[17];
       var days = last14(), by = function(list, field){ var o = {}; days.forEach(function(d){ o[d] = 0; }); list.forEach(function(x){ var t = x[field] && x[field].toDate ? x[field].toDate() : null; if (t) { var k = dayKey(new Date(t.getFullYear(), t.getMonth(), t.getDate(), 12)); if (k in o) o[k]++; } }); return o; };
       var perQ = {}; allPlays.forEach(function(p){ perQ[p.quiz] = (perQ[p.quiz]||0) + 1; });
@@ -192,7 +208,7 @@ function load(){
       S.data = {quizzes:r[0], quizzes7:r[1], plays:Math.max(r[2], allPlays.length), playsIos:allPlays.filter(function(p){ return p.os === "ios"; }).length, sales:r[4], days:days, qDay:by(r[5],"created"), pDay:by(allPlays,"at"), sDay:by(r[7],"at"),
         recent:recent.map(function(q){ q.plays = perQ[q.id]||0; q.shares = funnel ? (funnel.share[q.id]||0) : null; q.opens = funnel ? (funnel.open[q.id]||0) : null; q.starts = funnel ? (funnel.start[q.id]||0) : null; return q; }), fb:r[18], funnel:funnel, noDate:allPlays.filter(function(p){ return !(p.at && p.at.toDate); }).length,
         wait:r[8].map(function(w){ return {email:w.email, from:w.from, at:w.at && w.at.toDate ? w.at.toDate() : null}; }), bundles:r[13], alls:r[14],
-        sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false}), pepe:r[10], pepeAct:r[11], inf:r[12], req:r[15], prop:r[16]};
+        hidden:hidden, sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false}), pepe:r[10], pepeAct:r[11], inf:r[12], req:r[15], prop:r[16]};
       return Promise.all(S.data.inf.map(function(it){ return Promise.all([cnt(F.query(F.collection(db,"pepe"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"quizzes"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",2))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",3)))]).then(function(c){ it.pepe = c[0]; it.quizzes = c[1]; it.sales = c[2]; it.bundles = c[3]; it.alls = c[4];
         /* copia dei numeri nella scheda: l'ambasciatore li vede nella sua pagina /ambasciatori/io/ */
         return F.setDoc(F.doc(db,"influencers",it.code), {pepe:c[0], quizzes:c[1], sales:c[2], bundles:c[3], alls:c[4], statsAt:F.serverTimestamp()}, {merge:true}).catch(function(){}); }); })).then(view);
@@ -303,7 +319,7 @@ function vHome(){
     '<div class="card"><h2>Da che telefono giocano</h2><div class="split"><span style="width:'+(100-iosPct)+'%;background:var(--ok)"></span><span style="width:'+iosPct+'%;background:#fff"></span></div>'+
       '<div class="row between" style="font-size:14px;font-weight:700"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ok);margin-right:6px"></i>Android e PC '+(100-iosPct)+'%</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#fff;margin-right:6px"></i>iPhone '+iosPct+'%</span></div>'+
       '<p style="color:var(--mut);font-size:14px;line-height:1.5;margin:16px 0 0">'+(iosPct>=30 || waitN>=2000 ? '<b style="color:#fff">L\'app per iPhone conviene:</b> le partite da iPhone sono almeno il 30% o le prenotazioni sono tante.' : 'Regola: l\'app per iPhone conviene quando le partite da iPhone arrivano al 30% o le prenotazioni superano qualche migliaio.')+'</p></div></div>'+
-    funnelHtml(D)+stopHtml(D)+recentHtml(D)+
+    funnelHtml(D)+stopHtml(D)+recentHtml(D)+(D.hidden && (D.hidden.quiz||D.hidden.sales) ? '<p style="color:var(--mut2);font-size:12px;margin:10px 0 0">Prove nascoste: '+D.hidden.quiz+' quiz, '+D.hidden.plays+' partite, '+D.hidden.sales+' acquisti (restano nel database).</p>' : '')+
     '<p style="color:var(--mut2);font-size:12px;margin-top:14px">Incassi: il netto stima la commissione di Google Play del 15%. Le cifre ufficiali sono nella Play Console.</p>');
 }
 function vDom(){
