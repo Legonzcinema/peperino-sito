@@ -60,10 +60,16 @@ input:focus{border-color:#FF5C93}
 h1,h2,.res,.hook{overflow-wrap:anywhere}
 footer{font-size:12px;color:#77777F;text-align:center;line-height:1.5}
 .pep-trust{display:block;padding:7px 12px;font-size:11.5px;font-weight:600;color:#C9C9D1;background:linear-gradient(90deg,rgba(199,181,255,.13),rgba(255,217,102,.10));border-bottom:1px solid rgba(255,255,255,.06);text-align:center;line-height:1.35;text-decoration:none;position:relative;z-index:5}.pep-trust b{color:#fff;font-weight:800}.pep-trust i{font-style:normal;opacity:.45}.pep-trust svg{vertical-align:-1px;margin-right:5px}.pep-trust span{white-space:nowrap}
+.inv{position:fixed;inset:0;z-index:40;background:rgba(5,5,8,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;padding:16px;animation:invf .25s ease}
+.inv .box{width:100%;max-width:430px;background:var(--s1);border:1.5px solid #FF5C93;border-radius:28px;padding:26px 22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:invu .38s cubic-bezier(.2,1.3,.4,1)}
+.inv .em{font-size:44px;line-height:1}
+.inv .x{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--mut);font-size:26px;cursor:pointer;padding:6px 10px;font-family:inherit}
+.inv .free{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:#1FA463;color:#fff;padding:6px 14px;border-radius:999px}
+@keyframes invf{from{opacity:0}to{opacity:1}}@keyframes invu{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
 </style>
 </head>
 <body>
-<a class="pep-trust" href="../#faq"><span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7B5FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Gratis e senza iscrizione</b></span> <i>·</i> <span>paghi solo se vuoi</span> <i>·</i> <span>privacy protetta</span></a>
+<a class="pep-trust" href="../#faq"><span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C7B5FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Gratis e senza iscrizione</b></span> <i>·</i> <span>privacy protetta</span></a>
 <div class="app" id="app"></div>
 <script src="../config.js"></script>
 <script>
@@ -179,6 +185,24 @@ function reveal(g){
   $("go").onclick = fresh;
 }
 function fresh(){ try { history.replaceState(null, "", location.pathname+location.search); } catch(e){} S.g = null; S.i = 0; S.pts = {}; S.ans = []; question(); }
+/* Alla fine del test si apre da sola una schermata che invita a giocare a Peperino */
+function invite(){
+  if (document.querySelector(".inv") || !$("cta")) return;
+  var d = document.createElement("div"); d.className = "inv";
+  d.innerHTML = '<div class="box" style="position:relative" role="dialog" aria-modal="true" aria-label="Gioca a Peperino">'+
+    '<button class="x" id="invx" aria-label="Chiudi">×</button>'+
+    '<span class="em">🎉🌶️</span>'+
+    '<span class="free">È gratis</span>'+
+    '<h2>Ora gioca a <span class="gtext">Peperino</span>!</h2>'+
+    '<p class="mut" style="font-size:16px;line-height:1.5;margin:0">Hai già fatto metà del lavoro: le tue 6 risposte valgono per il quiz. Ne mancano 6, poi lo mandi agli amici e scopri chi ti conosce davvero 😏</p>'+
+    '<a class="btn p" id="invgo" href="../gioca/">Gioca gratis</a>'+
+    '<button class="lnk" id="invno">Prima guardo il mio peperoncino</button></div>';
+  document.body.appendChild(d);
+  function close(){ d.remove(); }
+  $("invx").onclick = close; $("invno").onclick = close;
+  d.onclick = function(e){ if (e.target === d) close(); };
+  $("invgo").onclick = function(){ track("cta", "invito"); };
+}
 function result(){
   var r = R[S.res];
   var scale = ORDER.map(function(k, i){ return '<span class="'+(i < r.lvl ? 'on' : '')+'"></span>'; }).join("");
@@ -200,13 +224,14 @@ function result(){
     '<div class="minor"><button class="lnk" id="shr">Mostra il risultato</button><button class="lnk" id="dl">Salva per le storie</button><button class="lnk" id="again">Rifai il test</button></div>'+foot());
   function links(){ $("chal").href = "https://wa.me/?text="+encodeURIComponent(guessText()); }
   links();
-  $("again").onclick = function(){ S.ans = []; intro(); };
+  $("again").onclick = function(){ clearTimeout(S.invT); S.ans = []; intro(); };
   $("cta").onclick = function(){ track("cta"); };
   $("nm").oninput = function(){ S.name = clean(this.value); links(); keep(); };
   $("chal").onclick = function(){ track("share", "sfida"); };
   $("cp").onclick = function(){ track("share", "sfida"); var t = guessUrl(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ toast("Link copiato"); }).catch(function(){ window.prompt("Copia il link:", t); }); };
   $("dl").onclick = function(){ card(true).then(function(blob){ var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "peperino-"+S.res+".png"; a.click(); toast("Immagine salvata"); track("save"); }); };
   $("shr").onclick = share;
+  clearTimeout(S.invT); S.invT = setTimeout(invite, 2600);
 }
 function shareUrl(){ var u = "https://peperino.app/peperoncino/r/"+S.res+".html"; return ref ? u+"?ref="+encodeURIComponent(ref) : u; }
 function share(){
