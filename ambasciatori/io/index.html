@@ -19,7 +19,8 @@
 <script src="../../config.js"></script>
 <script type="module">
 const C = window.PEP_CONFIG || {};
-const RATE = 0.10, BONUS = [[100, 5], [500, 25], [1000, 50]];
+/* 22/12/2026: 10% di base; quando dai link arrivano 100 partite, 20% su tutto, anche sugli acquisti già fatti */
+const BASE = 0.10, UP = 0.20, GOAL = 100, BONUS = [[100, 5], [500, 25], [1000, 50]];
 const root = document.getElementById('root');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const eur = (n) => Number(n || 0).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
@@ -48,6 +49,7 @@ async function show(u) {
     return;
   }
   const sales = it.sales || 0, euros = sales + (it.bundles || 0) + 2 * (it.alls || 0);
+  const plays = it.plays || 0, RATE = plays >= GOAL ? UP : BASE;
   const comm = euros * RATE, bonus = BONUS.filter(([n]) => sales >= n).reduce((a, [, e]) => a + e, 0);
   const tot = comm + bonus, owe = Math.max(0, tot - (it.paid || 0));
   const next = BONUS.find(([n]) => sales < n);
@@ -62,11 +64,13 @@ async function show(u) {
     '<div class="kpis">' +
       '<div class="card kpi">Test fatti<b>' + fmt(it.pepe) + '</b></div>' +
       '<div class="card kpi">Quiz creati<b>' + fmt(it.quizzes) + '</b></div>' +
+      '<div class="card kpi">Partite<b>' + fmt(plays) + '</b>' + (plays >= GOAL ? 'commissione al 20%!' : 'a ' + GOAL + ' passi al 20%') + '</div>' +
       '<div class="card kpi">Acquisti<b>' + fmt(sales) + '</b>' + eur(euros) + ' spesi</div>' +
-      '<div class="card kpi">Commissioni<b>' + eur(comm) + '</b>0,10 € per ogni euro</div>' +
+      '<div class="card kpi">Commissioni<b>' + eur(comm) + '</b>' + (RATE === UP ? '0,20' : '0,10') + ' € per ogni euro</div>' +
       '<div class="card kpi">Premi produzione<b>' + eur(bonus) + '</b>' + (next ? 'prossimo: +' + next[1] + ' € a ' + fmt(next[0]) + ' acquisti' : 'tutti raggiunti!') + '</div>' +
       '<div class="card kpi">Da ricevere<b>' + eur(owe) + '</b>già ricevuti ' + eur(it.paid) + '</div>' +
     '</div>' +
+    (plays < GOAL ? '<div class="card">Verso il 20% su tutto: ' + fmt(plays) + ' / ' + GOAL + ' partite dai tuoi link<div class="bar"><i style="width:' + Math.min(100, plays / GOAL * 100).toFixed(1) + '%"></i></div></div>' : '') +
     (next ? '<div class="card">Verso il premio da ' + next[1] + ' €: ' + fmt(sales) + ' / ' + fmt(next[0]) + ' acquisti<div class="bar"><i style="width:' + Math.min(100, sales / next[0] * 100).toFixed(1) + '%"></i></div></div>' : '') +
     '<p class="note">Bonifico una volta al mese quando il totale supera 25 €, dopo il controllo con i report di Google Play. ' + (when ? 'Numeri aggiornati al ' + when + '. ' : '') +
     'Ricorda di scrivere “ADV” o “Pubblicità” in ogni contenuto. <a href="../accordo.html">Accordo</a> · <a href="#" id="out">Esci</a></p>';

@@ -210,8 +210,10 @@ function load(){
         wait:r[8].map(function(w){ return {email:w.email, from:w.from, at:w.at && w.at.toDate ? w.at.toDate() : null}; }), bundles:r[13], alls:r[14],
         hidden:hidden, sponsor:(r[9].sponsor || {title:"", sub:"", cta:"", url:"", active:false}), pepe:r[10], pepeAct:r[11], inf:r[12], req:r[15], prop:r[16]};
       return Promise.all(S.data.inf.map(function(it){ return Promise.all([cnt(F.query(F.collection(db,"pepe"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"quizzes"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",2))), cnt(F.query(F.collection(db,"sales"), F.where("ref","==",it.code), F.where("eur","==",3)))]).then(function(c){ it.pepe = c[0]; it.quizzes = c[1]; it.sales = c[2]; it.bundles = c[3]; it.alls = c[4];
+        /* partite giocate sui quiz nati dal link dell'ambasciatore (Massimo 22/12/2026: a 100 partite la commissione passa dal 10% al 20%, retroattiva) */
+        var qs = {}; (allQ||[]).forEach(function(q){ if (q.ref === it.code) qs[q.id] = 1; }); it.plays = allPlays.filter(function(p){ return qs[p.quiz]; }).length;
         /* copia dei numeri nella scheda: l'ambasciatore li vede nella sua pagina /ambasciatori/io/ */
-        return F.setDoc(F.doc(db,"influencers",it.code), {pepe:c[0], quizzes:c[1], sales:c[2], bundles:c[3], alls:c[4], statsAt:F.serverTimestamp()}, {merge:true}).catch(function(){}); }); })).then(view);
+        return F.setDoc(F.doc(db,"influencers",it.code), {pepe:c[0], quizzes:c[1], sales:c[2], bundles:c[3], alls:c[4], plays:it.plays, statsAt:F.serverTimestamp()}, {merge:true}).catch(function(){}); }); })).then(view);
     });
   }).catch(function(){ toast("Non riesco a leggere i dati"); S.data = demoData(); S.demo = true; view(); });
 }
