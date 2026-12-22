@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Il quiz della festa · addii al nubilato e compleanni · Peperino</title>
-<meta name="description" content="Per chi organizza un addio al nubilato, un compleanno o una cena: il quiz su chi conosce meglio la festeggiata. Gratis, con testi pronti per il gruppo e cartoncini QR da stampare.">
+<title>Il quiz della festa · per ogni evento tra adulti · Peperino</title>
+<meta name="description" content="Per chi organizza un evento tra adulti (matrimonio, compleanno, laurea, anniversario, cena aziendale, rimpatriata, pensione, Capodanno): il quiz su chi conosce meglio il festeggiato. Gratis, con testi pronti per il gruppo e cartoncini QR da stampare.">
 <meta property="og:title" content="Il quiz della festa · Peperino">
-<meta property="og:description" content="Chi conosce davvero la festeggiata? 12 domande, la classifica alla festa, una penitenza per l'ultimo. Gratis.">
+<meta property="og:description" content="Chi conosce davvero chi festeggia? 12 domande, la classifica alla festa, una penitenza per l'ultimo. Gratis.">
 <meta property="og:image" content="https://peperino.app/gioca/og-invito.jpg">
 <link rel="icon" href="/gioca/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,7 +84,8 @@ footer{padding:22px 0 40px;font-size:13px;color:#8d858a}
 <header class="hero"><div class="w">
   <div class="brand">PEPERINO 🌶️</div>
   <h1>Il quiz della <span>festa</span></h1>
-  <p class="lead">Per chi organizza un addio al nubilato, un compleanno o una cena: la festeggiata risponde a 12 domande su di sé, tutti provano a indovinare, alla festa si legge la classifica. Chi la conosce meno fa la penitenza.</p>
+  <p class="lead">Per ogni evento tra adulti: matrimoni e addii al nubilato, compleanni, lauree, anniversari, cene aziendali, rimpatriate, pensioni, Capodanno. Chi festeggia risponde a 12 domande su di sé, tutti provano a indovinare, alla festa si legge la classifica. Chi lo conosce meno fa la penitenza.</p>
+  <p class="small" style="margin-top:8px">Organizzi eventi per lavoro (wedding planner, locali, agenzie)? Qui sotto personalizzi gratis i cartoncini con i colori dell'evento e una foto.</p>
   <div class="cta">
     <a class="btn p" id="play" href="https://play.google.com/store/apps/details?id=app.peperino.gioco" target="_blank" rel="noopener">Scarica Peperino gratis</a>
     <a class="btn o" id="web" href="/gioca/?ref=festa">Hai l'iPhone? Crea dal browser</a>
@@ -109,6 +110,13 @@ footer{padding:22px 0 40px;font-size:13px;color:#8d858a}
     <button data-k="nubilato" aria-pressed="true">Addio al nubilato</button>
     <button data-k="celibato" aria-pressed="false">Addio al celibato</button>
     <button data-k="compleanno" aria-pressed="false">Compleanno</button>
+    <button data-k="matrimonio" aria-pressed="false">Matrimonio</button>
+    <button data-k="laurea" aria-pressed="false">Laurea</button>
+    <button data-k="anniversario" aria-pressed="false">Anniversario</button>
+    <button data-k="aziendale" aria-pressed="false">Cena aziendale</button>
+    <button data-k="rimpatriata" aria-pressed="false">Rimpatriata</button>
+    <button data-k="pensione" aria-pressed="false">Pensione</button>
+    <button data-k="capodanno" aria-pressed="false">Capodanno</button>
     <button data-k="cena" aria-pressed="false">Cena tra amici</button>
   </div>
   <div class="msg" id="msg"></div>
@@ -131,11 +139,11 @@ footer{padding:22px 0 40px;font-size:13px;color:#8d858a}
   <h2>I cartoncini da mettere sui tavoli</h2>
   <p class="note" style="margin:0 0 8px">Esce un foglio A4 con 4 cartoncini, con i colori della festa e, se vuoi, una foto. Se incolli il link del tuo quiz, chi inquadra il QR gioca subito al quiz della festeggiata; altrimenti il QR porta a scaricare Peperino.</p>
   <div class="form">
-    <label>Nome della festa<input id="fN" maxlength="40" placeholder="Es. L'addio al nubilato di Giulia"></label>
-    <label>Nome della festeggiata o degli sposi<input id="fP" maxlength="30" placeholder="Es. Giulia, oppure Giulia e Marco"></label>
+    <label>Nome della festa<input id="fN" maxlength="40" placeholder="Es. La laurea di Marco, I 40 anni di Sara"></label>
+    <label>Chi festeggia (persona o coppia)<input id="fP" maxlength="30" placeholder="Es. Giulia, oppure Giulia e Marco"></label>
     <label>Colore principale<input id="fA" type="color" value="#E8155F"></label>
     <label>Colore di sfondo<input id="fB" type="color" value="#ffffff"></label>
-    <label style="grid-column:1/-1">Foto della festeggiata, degli sposi o del luogo (facoltativa)<input id="fF" type="file" accept="image/*"></label>
+    <label style="grid-column:1/-1">Foto di chi festeggia o del luogo (facoltativa)<input id="fF" type="file" accept="image/*"></label>
     <p class="note" style="grid-column:1/-1;margin:0">La foto resta sul tuo telefono o computer: la usiamo solo per comporre i cartoncini, non viene caricata da nessuna parte. Usa una foto di cui hai il permesso.</p>
     <label style="grid-column:1/-1">Link del quiz (facoltativo)<input id="fL" maxlength="120" inputmode="url" placeholder="https://peperino.app/gioca/#/…"></label>
   </div>
@@ -159,8 +167,20 @@ footer{padding:22px 0 40px;font-size:13px;color:#8d858a}
     nubilato: function(n){ return "Prima dell'addio al nubilato, una prova 👰🌶️\n" + n + " ha risposto a 12 domande su di sé: vediamo chi la conosce davvero. Alla festa leggiamo la classifica, e chi fa meno punti fa la penitenza 😈\nDura 2 minuti, si apre dal link 👉 "; },
     celibato: function(n){ return "Prima dell'addio al celibato, una prova 🤵🌶️\n" + (n === "la festeggiata" ? "Lo sposo" : n) + " ha risposto a 12 domande su di sé: vediamo chi lo conosce davvero. Alla festa leggiamo la classifica, e chi fa meno punti paga il primo giro 😈\nDura 2 minuti, si apre dal link 👉 "; },
     compleanno: function(n){ return "Regalo di compleanno con sfida 🎂🌶️\n" + (n === "la festeggiata" ? "Il festeggiato" : n) + " ha fatto un quiz su di sé: chi fa più punti vince il primo brindisi, chi ne fa meno… lo scopriamo alla festa.\nDura 2 minuti, si apre dal link 👉 "; },
+    matrimonio: function(n){ return "Prima del sì, una sfida 💍🌶️\n" + W(n, "Gli sposi", "hanno risposto a 12 domande") + ": vediamo chi li conosce davvero. Al ricevimento leggiamo la classifica, e chi fa meno punti fa la penitenza 😈\nDura 2 minuti, si apre dal link 👉 "; },
+    laurea: function(n){ return "Festa di laurea con sfida 🎓🌶️\n" + W(n, "Chi si è laureato", "ha risposto a 12 domande") + ": chi fa più punti brinda per primo, chi ne fa meno paga il prosecco 😏\nDura 2 minuti, si apre dal link 👉 "; },
+    anniversario: function(n){ return "Anniversario con sfida ❤️🌶️\n" + W(n, "La coppia", "ha risposto a 12 domande") + ": vediamo chi li conosce davvero. Alla festa la classifica, e una penitenza per l'ultimo 😈\nDura 2 minuti, si apre dal link 👉 "; },
+    aziendale: function(n){ return "Cena aziendale, ma con una sfida 🍷🌶️\n" + W(n, "", "ha fatto un quiz") + ": chi conosce davvero i colleghi? Alla cena leggiamo la classifica (le domande piccanti si accendono solo se si vuole) 😏\nDura 2 minuti, si apre dal link 👉 "; },
+    rimpatriata: function(n){ return "Rimpatriata in arrivo 🥂🌶️\n" + W(n, "", "ha fatto un quiz") + ": vediamo chi ha ancora buona memoria. Alla cena la classifica, e chi fa meno punti offre il giro 😈\nDura 2 minuti, si apre dal link 👉 "; },
+    pensione: function(n){ return "Festa di pensione con sfida 🎉🌶️\n" + W(n, "Il festeggiato", "ha risposto a 12 domande") + ": dopo tanti anni insieme, chi conosce davvero chi va in pensione? Alla festa la classifica.\nDura 2 minuti, si apre dal link 👉 "; },
+    capodanno: function(n){ return "Capodanno con sfida 🥂🌶️\n" + W(n, "", "ha fatto un quiz") + ": prima della mezzanotte vediamo chi lo sa davvero. Chi fa meno punti fa il brindisi in rima 😈\nDura 2 minuti, si apre dal link 👉 "; },
     cena: function(n){ return "Stasera a cena si gioca 🍷🌶️\n" + (n === "la festeggiata" ? "Ho" : n + " ha") + " fatto un quiz su di sé: 12 domande, chi fa meno punti paga il dolce 😏\nDura 2 minuti, si apre dal link 👉 "; }
   };
+  /* W(nome, soggetto se manca, frase alla 3a singolare): concorda il verbo con una coppia («Giulia e Marco hanno»), senza nome passa alla prima persona («Ho fatto un quiz su di me») */
+  function W(n, def, ph){ var none = n === "la festeggiata", pl = !none && / e | & /.test(n);
+    if (none && !def) return ph.replace(/^ha /, "Ho ").replace(/^hanno /, "Abbiamo ") + " su di me";
+    var who = none ? def : n, p = pl ? ph.replace(/^ha /, "hanno ") : (!none ? ph.replace(/^hanno /, "ha ") : ph);
+    return who + " " + p + (pl || /^hanno /.test(p) ? " su di sé" : " su di sé"); }
   var cur = "nubilato";
   function quizLink(){ var l = $("fL").value.trim(); return /^https:\/\/peperino\.app\/gioca\//.test(l) ? l : ""; }
   function text(){ return M[cur](name()) + (quizLink() || "[incolla qui il link del quiz]") + "\nChi non ha ancora Peperino lo trova gratis su Google Play: " + PLAY; }
