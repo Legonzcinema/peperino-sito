@@ -20,10 +20,9 @@ public class LauncherActivity extends com.google.androidbrowserhelper.trusted.La
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         SharedPreferences p = getSharedPreferences("pep", MODE_PRIVATE);
-        if (!p.getBoolean("refDone", false)) {
-            p.edit().putBoolean("refDone", true).apply();
-            readReferrer(getApplicationContext());
-        }
+        /* 22/12/2026: il segno si mette solo dopo una lettura riuscita (prima si perdeva se Google Play non rispondeva subito);
+           allowBackup=false nel manifest evita che una reinstallazione ripristini il segno della vecchia installazione */
+        if (!p.getBoolean("refDone", false)) readReferrer(getApplicationContext());
     }
 
     private static void readReferrer(final Context ctx) {
@@ -36,6 +35,9 @@ public class LauncherActivity extends com.google.androidbrowserhelper.trusted.La
                         if (code == InstallReferrerClient.InstallReferrerResponse.OK) {
                             ReferrerDetails d = c.getInstallReferrer();
                             r = d.getInstallReferrer();
+                            ctx.getSharedPreferences("pep", Context.MODE_PRIVATE).edit().putBoolean("refDone", true).apply();
+                        } else if (code == InstallReferrerClient.InstallReferrerResponse.FEATURE_NOT_SUPPORTED) {
+                            ctx.getSharedPreferences("pep", Context.MODE_PRIVATE).edit().putBoolean("refDone", true).apply();
                         }
                     } catch (Exception ignored) {}
                     try { c.endConnection(); } catch (Exception ignored) {}
