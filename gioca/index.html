@@ -136,7 +136,7 @@ var CONFIG = {
   FESTE_UNTIL: "2027-01-06T23:59:59+01:00", /* fino a quando i pacchetti delle feste sono in vetrina */
   TEST_MODE: false,            /* true = pagamenti e video simulati. Mettere false alla pubblicazione */
   BOOK: false,                 /* rubrica: spenta sul web (Chrome su molti Android restituisce vuoto), torna con il selettore della versione Android */
-  APP_REF: false,              /* true solo quando su Google Play c'è la versione che legge l'Install Referrer */
+  APP_REF: true,               /* true solo quando su Google Play c'è la versione che legge l'Install Referrer */
   WEB_CAN_CREATE: true,        /* true = si può creare un quiz anche dal browser */
   SPONSOR: { title: "StrongHer · il docufilm", sub: "Con Alessia D'Andrea", cta: "Trailer", url: "https://strongher.it" },
   SUPPORT_EMAIL: "[EMAIL DI SUPPORTO]"
@@ -1660,9 +1660,12 @@ function playStep(){
       '<h1 class="center">'+(P.inv && P.inv.name ? esc(P.inv.name)+', '+esc(N)+'<br>ti mette alla <span class="hl">prova</span>' : esc(N)+' ti mette<br>alla <span class="hl">prova</span>')+'</h1>'+
       '<p class="center mut" style="font-size:15px;line-height:1.5">12 domande'+(quiz.spicy?' (alcune piccanti)':'')+'. Una sola risposta è quella vera di '+esc(N)+': le altre sono false.</p>'+
       '<p class="small mut center" style="line-height:1.5">'+esc(N)+' vedrà il tuo nome e il tuo punteggio.<br>'+(quiz.size==="due"?'Il messaggio segreto lo leggerà solo '+esc(N)+'.':'I messaggi anonimi restano anonimi.')+'</p>'+
-      '<button class="btn p mt-auto" id="pGo">'+(inApp()?'Inizia':'Gioca subito')+'</button>'+(inApp()?'':'<p class="small center" style="color:var(--mut2);margin:0">Niente da scaricare · 2 minuti</p>'+(CONFIG.APP_REF && devOS()==="android" && quiz.source==="online" ? '<a class="link small" href="'+esc(playUrl(quiz.id+(P.inv ? "/i/"+P.inv.id+"/"+encodeURIComponent(P.inv.name||"") : "")))+'" target="_blank" rel="noopener">Preferisci l\'app? Installala: il quiz di '+esc(N)+' ti aspetta lì</a>' : ''))+
+      (!inApp() && CONFIG.APP_REF && devOS()==="android" && quiz.source==="online"
+        ? '<a class="btn p mt-auto" id="pApp" href="'+esc(playUrl(quiz.id+(P.inv ? "/i/"+P.inv.id+"/"+encodeURIComponent(P.inv.name||"") : "")))+'" target="_blank" rel="noopener">Installa Peperino e gioca</a><p class="small center" style="color:var(--mut2);margin:0">Gratis · il quiz di '+esc(N)+' si apre da solo nell\'app</p><button class="link" id="pGo">Oppure gioca qui dal browser</button>'
+        : '<button class="btn p mt-auto" id="pGo">'+(inApp()?'Inizia':'Gioca subito')+'</button>'+(inApp()?'':'<p class="small center" style="color:var(--mut2);margin:0">2 minuti</p>'))+
     '</div>', function(){
       $("pGo").onclick = function(){ P.step = "q"; ev("start", quiz.id); playStep(); };
+      if ($("pApp")) $("pApp").onclick = function(){ pepeAct("cta", "tocca-intro"); };
     });
     return;
   }
