@@ -49,18 +49,23 @@ footer{padding:22px 0 40px;font-size:13px;color:#8d858a}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* cartoncini A4 */
 .sheet{width:210mm;height:297mm;margin:16px auto 0;background:#fff;color:#0A0A0C;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.card{border:.3mm dashed #c9c0c5;padding:7mm 6mm 5mm;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
-.card .br{font-weight:800;font-size:11pt;letter-spacing:.12em;color:#E8155F}
-.card .ev{font-weight:700;font-size:10.5pt;color:#555;margin-top:1.5mm;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card{background:var(--cb,#fff);color:var(--ci,#0A0A0C);border:.3mm dashed #c9c0c5;padding:7mm 6mm 5mm;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.card .br{font-weight:800;font-size:11pt;letter-spacing:.12em;color:var(--ca,#E8155F)}
+.card .ph{width:30mm;height:30mm;border-radius:50%;object-fit:cover;margin:2mm 0 0;border:.8mm solid var(--ca,#E8155F)}
+.card.wp .qr{width:42mm;height:42mm;margin:3mm 0 2mm}
+.card.wp .ti{font-size:17pt;margin-top:2mm}
+.card .ev{font-weight:700;font-size:10.5pt;opacity:.75;margin-top:1.5mm;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card .ti{font-weight:800;font-size:20pt;line-height:1.05;margin:3mm 0 1mm}
-.card .ti span{color:#E8155F}
+.card .ti span{color:var(--ca,#E8155F)}
 .card .qr{width:52mm;height:52mm;margin:4mm 0 3mm;background:#fff;padding:1.5mm;border-radius:3mm;border:.6mm solid #0A0A0C}
 .card .qr svg{width:100%;height:100%;display:block}
 .card ul{font-size:9pt;line-height:1.45;text-align:left;margin:1mm 0 0;padding:0;list-style:none;width:100%}
 .card li{display:flex;gap:2mm;margin-bottom:.8mm}
-.card li b{color:#E8155F;min-width:3.5mm}
-.card .pn{margin-top:auto;font-size:8.6pt;font-weight:700;color:#333}
-.card .mi{font-size:6.8pt;color:#888;margin-top:1mm}
+.card li b{color:var(--ca,#E8155F);min-width:3.5mm}
+.card .pn{margin-top:auto;font-size:8.6pt;font-weight:700}
+.card .mi{font-size:6.8pt;opacity:.6;margin-top:1mm}
+.form input[type=color]{height:48px;padding:4px;cursor:pointer}
+.form input[type=file]{font-size:14px}
 .prev{overflow:hidden;height:calc(297mm * .42 + 20px)}
 .prev .sheet{transform:scale(.42);transform-origin:top left;margin:16px 0 0}
 @page{size:A4;margin:0}
@@ -124,10 +129,14 @@ footer{padding:22px 0 40px;font-size:13px;color:#8d858a}
 
 <section class="print"><div class="w">
   <h2>I cartoncini da mettere sui tavoli</h2>
-  <p class="note" style="margin:0 0 8px">Esce un foglio A4 con 4 cartoncini. Se incolli il link del tuo quiz, chi inquadra il QR gioca subito al quiz della festeggiata; altrimenti il QR porta a scaricare Peperino.</p>
+  <p class="note" style="margin:0 0 8px">Esce un foglio A4 con 4 cartoncini, con i colori della festa e, se vuoi, una foto. Se incolli il link del tuo quiz, chi inquadra il QR gioca subito al quiz della festeggiata; altrimenti il QR porta a scaricare Peperino.</p>
   <div class="form">
     <label>Nome della festa<input id="fN" maxlength="40" placeholder="Es. L'addio al nubilato di Giulia"></label>
-    <label>Nome della festeggiata<input id="fP" maxlength="24" placeholder="Es. Giulia"></label>
+    <label>Nome della festeggiata o degli sposi<input id="fP" maxlength="30" placeholder="Es. Giulia, oppure Giulia e Marco"></label>
+    <label>Colore principale<input id="fA" type="color" value="#E8155F"></label>
+    <label>Colore di sfondo<input id="fB" type="color" value="#ffffff"></label>
+    <label style="grid-column:1/-1">Foto della festeggiata, degli sposi o del luogo (facoltativa)<input id="fF" type="file" accept="image/*"></label>
+    <p class="note" style="grid-column:1/-1;margin:0">La foto resta sul tuo telefono o computer: la usiamo solo per comporre i cartoncini, non viene caricata da nessuna parte. Usa una foto di cui hai il permesso.</p>
     <label style="grid-column:1/-1">Link del quiz (facoltativo)<input id="fL" maxlength="120" inputmode="url" placeholder="https://peperino.app/gioca/#/…"></label>
   </div>
   <div class="row" style="margin:0 0 4px"><button class="btn p" id="bPrint">Stampa i cartoncini</button><span class="small" id="lmsg" aria-live="polite"></span></div>
@@ -159,19 +168,26 @@ footer{padding:22px 0 40px;font-size:13px;color:#8d858a}
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(b){ b.onclick = function(){ cur = b.getAttribute("data-k"); Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); showMsg(); }; });
   $("copy").onclick = function(){ var t = text(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ $("cmsg").textContent = "Copiato: incollalo nel gruppo."; act("festa-copia-" + cur); }).catch(function(){ $("cmsg").textContent = "Seleziona il testo e copialo a mano."; }); };
 
+  var PHOTO = "";
+  function lum(h){ var n = parseInt(h.slice(1),16), r = n>>16&255, g = n>>8&255, b = n&255; return (0.299*r+0.587*g+0.114*b)/255; }
+  $("fF").addEventListener("change", function(){ var f = this.files && this.files[0]; if (!f) { PHOTO = ""; build(); return; }
+    var img = new Image(), url = URL.createObjectURL(f); img.onload = function(){ var c = document.createElement("canvas"), s = Math.min(img.width, img.height), z = 600; c.width = c.height = z; c.getContext("2d").drawImage(img, (img.width-s)/2, (img.height-s)/2, s, s, 0, 0, z, z); PHOTO = c.toDataURL("image/jpeg", .85); URL.revokeObjectURL(url); build(); act("festa-foto"); }; img.src = url; });
+  ["fA","fB"].forEach(function(i){ $(i).addEventListener("input", build); });
   function qrSvg(link){ try { var q = qrcode(0, "M"); q.addData(link); q.make(); return q.createSvgTag({cellSize:4, margin:2, scalable:true}); } catch(e){ return ""; } }
   function build(){
     var ev = $("fN").value.trim(), p = $("fP").value.trim(), ql = quizLink(), link = ql || PLAY;
     $("lmsg").textContent = $("fL").value.trim() && !ql ? "Il link deve iniziare con https://peperino.app/gioca/" : (ql ? "Il QR apre il quiz della festa." : "Senza link, il QR porta a Google Play.");
-    var steps = ql ? '<li><b>1</b><span>Inquadra il QR con la fotocamera</span></li><li><b>2</b><span>Rispondi a 12 domande su ' + esc(p || "di lei") + '</span></li><li><b>3</b><span>Alla festa: la classifica dice chi la conosce davvero</span></li>'
-                   : '<li><b>1</b><span>Inquadra il QR e scarica Peperino (gratis)</span></li><li><b>2</b><span>Chi festeggia crea il quiz su di sé</span></li><li><b>3</b><span>Tutti indovinano: la classifica dice chi la conosce davvero</span></li>';
-    var card = '<div class="card"><div class="br">PEPERINO 🌶</div>' +
-      '<div class="ev">' + (ev ? esc(ev) : "&nbsp;") + '</div>' +
+    var steps = ql ? '<li><b>1</b><span>Inquadra il QR con la fotocamera</span></li><li><b>2</b><span>Rispondi a 12 domande su ' + esc(p || "di lei") + '</span></li><li><b>3</b><span>Alla festa: la classifica dice chi conosce davvero ' + esc(p || "la festeggiata") + '</span></li>'
+                   : '<li><b>1</b><span>Inquadra il QR e scarica Peperino (gratis)</span></li><li><b>2</b><span>Chi festeggia crea il quiz su di sé</span></li><li><b>3</b><span>Tutti indovinano: la classifica dice chi conosce davvero ' + esc(p || "la festeggiata") + '</span></li>';
+    var card = '<div class="card' + (PHOTO ? ' wp' : '') + '"><div class="br">PEPERINO 🌶</div>' +
+      '<div class="ev">' + (ev ? esc(ev) : "&nbsp;") + '</div>' + (PHOTO ? '<img class="ph" alt="" src="' + PHOTO + '">' : '') +
       '<div class="ti">Quanto conosci <span>' + esc(p || "la festeggiata") + '</span>?</div>' +
       '<div class="qr">' + qrSvg(link) + '</div><ul>' + steps + '</ul>' +
       '<div class="pn">Chi fa meno punti fa la penitenza 😈</div>' +
       '<div class="mi">Gratis, dal telefono · per adulti · peperino.app</div></div>';
-    $("sheet").innerHTML = card + card + card + card;
+    var sh = $("sheet"), a = $("fA").value || "#E8155F", bg = $("fB").value || "#ffffff";
+    sh.style.setProperty("--ca", a); sh.style.setProperty("--cb", bg); sh.style.setProperty("--ci", lum(bg) < .5 ? "#ffffff" : "#0A0A0C");
+    sh.innerHTML = card + card + card + card;
   }
   ["fN","fP","fL"].forEach(function(i){ $(i).addEventListener("input", function(){ build(); showMsg(); }); });
   $("bPrint").onclick = function(){ build(); act("festa-stampa"); setTimeout(function(){ try { window.print(); } catch(e){} }, 150); };
