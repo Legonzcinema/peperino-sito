@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il quiz della festa · addii al nubilato e compleanni · Peperino</title>
+<meta name="description" content="Per chi organizza un addio al nubilato, un compleanno o una cena: il quiz su chi conosce meglio la festeggiata. Gratis, con testi pronti per il gruppo e cartoncini QR da stampare.">
+<meta property="og:title" content="Il quiz della festa · Peperino">
+<meta property="og:description" content="Chi conosce davvero la festeggiata? 12 domande, la classifica alla festa, una penitenza per l'ultimo. Gratis.">
+<meta property="og:image" content="https://peperino.app/gioca/og-invito.jpg">
+<link rel="icon" href="/gioca/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="/config.js?v=20261213"></script>
+<script src="/gioca/qrcode.js"></script>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:#0A0A0C;color:#fff;line-height:1.5}
+a{color:inherit}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+.hero{background:radial-gradient(circle at 70% 10%,#E8155F 0%,rgba(10,10,12,0) 60%),#0A0A0C;padding:36px 0 28px}
+.brand{font-weight:800;letter-spacing:.12em;font-size:13px;color:#FF5C93}
+h1{font-size:clamp(32px,7vw,50px);line-height:1.04;margin:10px 0 12px}
+h1 span{color:#FF5C93}
+.lead{font-size:17px;max-width:60ch;color:#e9e3e6;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:0 22px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.btn.p{background:linear-gradient(135deg,#E8155F,#9B1BD4);color:#fff}
+.btn.o{background:transparent;color:#fff;border:1.5px solid #5a5560}
+.small{font-size:13.5px;color:#b9b0b5}
+section{padding:26px 0;border-top:1px solid #222026}
+h2{font-size:26px;line-height:1.1;margin:0 0 12px}
+ol.st{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.st li{display:flex;gap:12px;background:#16151a;border-radius:18px;padding:14px 16px}
+ol.st b{flex:none;width:30px;height:30px;border-radius:50%;background:#E8155F;display:flex;align-items:center;justify-content:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #5a5560;background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:#0A0A0C;border-color:#fff}
+.msg{background:#16151a;border-radius:18px;padding:16px;white-space:pre-wrap;font-size:15.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.pen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding:0;list-style:none;margin:0}
+.pen li{background:#16151a;border-radius:14px;padding:12px 14px;font-size:15px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.form label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#cfc7cb}
+.form input{font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #3a363e;border-radius:10px;background:#16151a;color:#fff}
+.note{font-size:13px;color:#b9b0b5}
+footer{padding:22px 0 40px;font-size:13px;color:#8d858a}
+@media (max-width:620px){.form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* cartoncini A4 */
+.sheet{width:210mm;height:297mm;margin:16px auto 0;background:#fff;color:#0A0A0C;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.card{border:.3mm dashed #c9c0c5;padding:7mm 6mm 5mm;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.card .br{font-weight:800;font-size:11pt;letter-spacing:.12em;color:#E8155F}
+.card .ev{font-weight:700;font-size:10.5pt;color:#555;margin-top:1.5mm;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .ti{font-weight:800;font-size:20pt;line-height:1.05;margin:3mm 0 1mm}
+.card .ti span{color:#E8155F}
+.card .qr{width:52mm;height:52mm;margin:4mm 0 3mm;background:#fff;padding:1.5mm;border-radius:3mm;border:.6mm solid #0A0A0C}
+.card .qr svg{width:100%;height:100%;display:block}
+.card ul{font-size:9pt;line-height:1.45;text-align:left;margin:1mm 0 0;padding:0;list-style:none;width:100%}
+.card li{display:flex;gap:2mm;margin-bottom:.8mm}
+.card li b{color:#E8155F;min-width:3.5mm}
+.card .pn{margin-top:auto;font-size:8.6pt;font-weight:700;color:#333}
+.card .mi{font-size:6.8pt;color:#888;margin-top:1mm}
+.prev{overflow:hidden;height:calc(297mm * .42 + 20px)}
+.prev .sheet{transform:scale(.42);transform-origin:top left;margin:16px 0 0}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .hero,section,footer{display:none!important}
+  section.print{display:block!important;padding:0;border:0}
+  section.print > .w > *:not(.prev){display:none!important}
+  section.print .w{max-width:none;padding:0}
+  .prev{height:auto;overflow:visible}
+  .prev .sheet{transform:none;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+  <div class="brand">PEPERINO 🌶️</div>
+  <h1>Il quiz della <span>festa</span></h1>
+  <p class="lead">Per chi organizza un addio al nubilato, un compleanno o una cena: la festeggiata risponde a 12 domande su di sé, tutti provano a indovinare, alla festa si legge la classifica. Chi la conosce meno fa la penitenza.</p>
+  <div class="cta">
+    <a class="btn p" id="play" href="https://play.google.com/store/apps/details?id=app.peperino.gioco" target="_blank" rel="noopener">Scarica Peperino gratis</a>
+    <a class="btn o" id="web" href="/gioca/?ref=festa">Hai l'iPhone? Crea dal browser</a>
+  </div>
+  <p class="small" style="margin-top:10px">Gratis per chi crea e per chi gioca. Per adulti: l'app chiede di confermare l'età.</p>
+</div></header>
+
+<section><div class="w">
+  <h2>Come si fa, in 3 passi</h2>
+  <ol class="st">
+    <li><b>1</b><span><strong>La festeggiata crea il quiz su di sé</strong> nell'app (12 domande, 2 minuti). Se la sorpresa è per lei, lo crea l'organizzatrice rispondendo come la festeggiata.</span></li>
+    <li><b>2</b><span><strong>Lo manda nel gruppo WhatsApp della festa</strong>, qualche giorno prima o la sera stessa. Chi riceve il link gioca subito dal telefono.</span></li>
+    <li><b>3</b><span><strong>Alla festa si apre la classifica</strong> nell'app: chi la conosce meglio vince il primo brindisi, chi la conosce meno fa la penitenza.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="w">
+  <h2>Il messaggio per il gruppo</h2>
+  <p class="note" style="margin:0 0 10px">Scegli l'occasione, copia il testo e incollalo nel gruppo insieme al link del quiz (lo trovi nell'app dopo averlo creato).</p>
+  <div class="tabs" role="group" aria-label="Occasione">
+    <button data-k="nubilato" aria-pressed="true">Addio al nubilato</button>
+    <button data-k="celibato" aria-pressed="false">Addio al celibato</button>
+    <button data-k="compleanno" aria-pressed="false">Compleanno</button>
+    <button data-k="cena" aria-pressed="false">Cena tra amici</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="row"><button class="btn p" id="copy">Copia il messaggio</button><span class="small" id="cmsg" aria-live="polite"></span></div>
+</div></section>
+
+<section><div class="w">
+  <h2>Penitenze per chi la conosce meno</h2>
+  <ul class="pen">
+    <li>Offre il primo giro a tutto il tavolo</li>
+    <li>Fa un brindisi in rima alla festeggiata</li>
+    <li>Racconta il ricordo più imbarazzante con lei</li>
+    <li>Canta il ritornello scelto dal gruppo</li>
+    <li>Porta il cerchietto più ridicolo fino a mezzanotte</li>
+    <li>Rifà il quiz domani e manda il voto nel gruppo</li>
+  </ul>
+</div></section>
+
+<section class="print"><div class="w">
+  <h2>I cartoncini da mettere sui tavoli</h2>
+  <p class="note" style="margin:0 0 8px">Esce un foglio A4 con 4 cartoncini. Se incolli il link del tuo quiz, chi inquadra il QR gioca subito al quiz della festeggiata; altrimenti il QR porta a scaricare Peperino.</p>
+  <div class="form">
+    <label>Nome della festa<input id="fN" maxlength="40" placeholder="Es. L'addio al nubilato di Giulia"></label>
+    <label>Nome della festeggiata<input id="fP" maxlength="24" placeholder="Es. Giulia"></label>
+    <label style="grid-column:1/-1">Link del quiz (facoltativo)<input id="fL" maxlength="120" inputmode="url" placeholder="https://peperino.app/gioca/#/…"></label>
+  </div>
+  <div class="row" style="margin:0 0 4px"><button class="btn p" id="bPrint">Stampa i cartoncini</button><span class="small" id="lmsg" aria-live="polite"></span></div>
+  <div class="prev"><div class="sheet" id="sheet"></div></div>
+</div></section>
+
+<footer><div class="w">Peperino · <a href="/">peperino.app</a> · <a href="/privacy/">Privacy</a> · Scrivici: ciao@peperino.app</div></footer>
+
+<script>
+(function(){
+  var C = window.PEP_CONFIG || {}, PLAY = C.PLAY_URL || "https://play.google.com/store/apps/details?id=app.peperino.gioco";
+  var $ = function(i){ return document.getElementById(i); };
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function act(r){ try { if (!C.FIREBASE) return; Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"), import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-lite.js")]).then(function(m){ var app = m[0].initializeApp(C.FIREBASE, "festa"+Date.now()), db = m[1].getFirestore(app); return m[1].addDoc(m[1].collection(db, "pepe_act"), {a:"cta", r:r, ref:"festa", at:m[1].serverTimestamp()}); }).catch(function(){}); } catch(e){} }
+  $("play").addEventListener("click", function(){ act("festa-play"); });
+  $("web").addEventListener("click", function(){ act("festa-web"); });
+
+  var name = function(){ return $("fP").value.trim() || "la festeggiata"; };
+  var M = {
+    nubilato: function(n){ return "Prima dell'addio al nubilato, una prova 👰🌶️\n" + n + " ha risposto a 12 domande su di sé: vediamo chi la conosce davvero. Alla festa leggiamo la classifica, e chi fa meno punti fa la penitenza 😈\nDura 2 minuti, si apre dal link 👉 "; },
+    celibato: function(n){ return "Prima dell'addio al celibato, una prova 🤵🌶️\n" + (n === "la festeggiata" ? "Lo sposo" : n) + " ha risposto a 12 domande su di sé: vediamo chi lo conosce davvero. Alla festa leggiamo la classifica, e chi fa meno punti paga il primo giro 😈\nDura 2 minuti, si apre dal link 👉 "; },
+    compleanno: function(n){ return "Regalo di compleanno con sfida 🎂🌶️\n" + (n === "la festeggiata" ? "Il festeggiato" : n) + " ha fatto un quiz su di sé: chi fa più punti vince il primo brindisi, chi ne fa meno… lo scopriamo alla festa.\nDura 2 minuti, si apre dal link 👉 "; },
+    cena: function(n){ return "Stasera a cena si gioca 🍷🌶️\n" + (n === "la festeggiata" ? "Ho" : n + " ha") + " fatto un quiz su di sé: 12 domande, chi fa meno punti paga il dolce 😏\nDura 2 minuti, si apre dal link 👉 "; }
+  };
+  var cur = "nubilato";
+  function quizLink(){ var l = $("fL").value.trim(); return /^https:\/\/peperino\.app\/gioca\//.test(l) ? l : ""; }
+  function text(){ return M[cur](name()) + (quizLink() || "[incolla qui il link del quiz]") + "\nChi non ha ancora Peperino lo trova gratis su Google Play: " + PLAY; }
+  function showMsg(){ $("msg").textContent = text(); }
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(b){ b.onclick = function(){ cur = b.getAttribute("data-k"); Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); showMsg(); }; });
+  $("copy").onclick = function(){ var t = text(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ $("cmsg").textContent = "Copiato: incollalo nel gruppo."; act("festa-copia-" + cur); }).catch(function(){ $("cmsg").textContent = "Seleziona il testo e copialo a mano."; }); };
+
+  function qrSvg(link){ try { var q = qrcode(0, "M"); q.addData(link); q.make(); return q.createSvgTag({cellSize:4, margin:2, scalable:true}); } catch(e){ return ""; } }
+  function build(){
+    var ev = $("fN").value.trim(), p = $("fP").value.trim(), ql = quizLink(), link = ql || PLAY;
+    $("lmsg").textContent = $("fL").value.trim() && !ql ? "Il link deve iniziare con https://peperino.app/gioca/" : (ql ? "Il QR apre il quiz della festa." : "Senza link, il QR porta a Google Play.");
+    var steps = ql ? '<li><b>1</b><span>Inquadra il QR con la fotocamera</span></li><li><b>2</b><span>Rispondi a 12 domande su ' + esc(p || "di lei") + '</span></li><li><b>3</b><span>Alla festa: la classifica dice chi la conosce davvero</span></li>'
+                   : '<li><b>1</b><span>Inquadra il QR e scarica Peperino (gratis)</span></li><li><b>2</b><span>Chi festeggia crea il quiz su di sé</span></li><li><b>3</b><span>Tutti indovinano: la classifica dice chi la conosce davvero</span></li>';
+    var card = '<div class="card"><div class="br">PEPERINO 🌶</div>' +
+      '<div class="ev">' + (ev ? esc(ev) : "&nbsp;") + '</div>' +
+      '<div class="ti">Quanto conosci <span>' + esc(p || "la festeggiata") + '</span>?</div>' +
+      '<div class="qr">' + qrSvg(link) + '</div><ul>' + steps + '</ul>' +
+      '<div class="pn">Chi fa meno punti fa la penitenza 😈</div>' +
+      '<div class="mi">Gratis, dal telefono · per adulti · peperino.app</div></div>';
+    $("sheet").innerHTML = card + card + card + card;
+  }
+  ["fN","fP","fL"].forEach(function(i){ $(i).addEventListener("input", function(){ build(); showMsg(); }); });
+  $("bPrint").onclick = function(){ build(); act("festa-stampa"); setTimeout(function(){ try { window.print(); } catch(e){} }, 150); };
+  build(); showMsg();
+})();
+</script>
+</body>
+</html>
