@@ -1,0 +1,1 @@
+Piano 2027, azione 21: grafiche trasparenti «Manda questo video a chi la sbaglierebbe» da sovrapporre ai video (1080x1920 in basso e in alto, 1080x1350, variante «Tagga»). Per rifarle: python3 r.py (Playwright), testo in t.html.
