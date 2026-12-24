@@ -157,7 +157,7 @@ function demoData(){
     req:[{id:"demo1", stato:"attesa", nome:"Elena", cognome:"Marini", email:"elena.m@gmail.com", social:[{p:"Instagram",u:"https://instagram.com/elena.ride"}], follower:"12.000", msg:"Faccio video di coppia e serate tra amici.", fiscale:"privato", cf:"MRNLNE90A41H501X", iban:"IT00X0000000000000000000000", intest:"Elena Marini", via:"Via Roma 1", cap:"00100", citta:"Roma", prov:"RM"}]};
 }
 /* Nomi usati per le prove: i loro quiz, partite e conteggi non compaiono nel pannello. Acquisti prima del 5/12 = prove rimborsate */
-var TEST_RE = /^(massimo ivan|test claude|tezt)$/i, TEST_SALES_BEFORE = new Date("2026-12-05T00:00:00+01:00");
+var TEST_RE = /^(massimo ivan|test claude|tezt)$/i, TEST_SALES_BEFORE = new Date("2026-12-05T00:00:00+01:00"); /* 25/12/2026: i quiz di «Massimo Ivan» dal 19/12 in poi sono veri (li manda agli amici) */ var TEST_MASSIMO_BEFORE = new Date("2026-12-19T00:00:00+01:00");
 function load(){
   S.data = null; view();
   if (S.demo || !online()) { S.data = demoData(); return view(); }
@@ -191,7 +191,7 @@ function load(){
     ]).then(function(r){
       /* Prove nascoste (chiesto da Massimo il 19/12/2026): i dati restano nel database, il pannello mostra solo chi gioca davvero */
       var allQ = r[19], allS = r[20], testIds = {}, hidden = {quiz:0, plays:0, sales:0};
-      if (allQ) { allQ.forEach(function(q){ if (TEST_RE.test(String(q.creator||"").trim())) { testIds[q.id] = 1; hidden.quiz++; } });
+      if (allQ) { allQ.forEach(function(q){ var cn = String(q.creator||"").trim(); if (TEST_RE.test(cn) && !(/^massimo ivan$/i.test(cn) && q.created && q.created >= TEST_MASSIMO_BEFORE)) { testIds[q.id] = 1; hidden.quiz++; } });
         var realQ = allQ.filter(function(q){ return !testIds[q.id]; });
         r[0] = realQ.length; r[1] = realQ.filter(function(q){ return q.created && q.created >= t7; }).length;
         r[5] = realQ.filter(function(q){ return q.created && q.created >= t14; }).map(function(q){ return {created:q._c}; });
