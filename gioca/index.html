@@ -612,7 +612,7 @@ var DB = {
   createQuiz: function(q){
     DB.saveLocalQuiz(q);
     if (!online()) return Promise.resolve(q);
-    return OUT.put({k:"q_"+q.id, p:["quizzes", q.id], own:true, t:"created", d:{creator:q.creator, gn:q.gn||"n", mode:q.mode, spicy:!!q.spicy, size:q.size||"gruppo", msg:q.msg!==false, q:q.q, rev:q.rev||"", revBy:q.revBy||"", ref:(window.pepRef?window.pepRef():"")||""}}).then(function(){ return q; });
+    return OUT.put({k:"q_"+q.id, p:["quizzes", q.id], own:true, t:"created", d:{creator:q.creator, gn:q.gn||"n", mode:q.mode, spicy:!!q.spicy, size:q.size||"gruppo", msg:q.msg!==false, q:q.q, rev:q.rev||"", revBy:q.revBy||"", ref:(window.pepRef?window.pepRef():"")||""}}).then(function(){ AMICI.setQuiz(q.id); return q; });
   },
   getQuiz: function(key){
     var local = DB.localQuiz(key);
@@ -955,7 +955,7 @@ function screenHome(){
     glow("right:-90px;top:110px;width:260px;height:260px;background:radial-gradient(circle,#8F7BFF 0%,rgba(0,0,0,0) 70%);opacity:.45")+
     glow("left:-110px;top:300px;width:220px;height:220px;background:radial-gradient(circle,#FFB86B 0%,rgba(0,0,0,0) 70%);opacity:.3")+
     '<header class="row between">'+logo()+'<a class="icon-btn" href="#/aiuto" aria-label="Aiuto e regole">'+HELP+'</a></header>'+
-    '<div class="col" id="inbox" style="gap:10px">'+inboxHtml()+'</div><div id="unsent">'+(waitingHtml()||unsentHtml())+'</div>'+pepeCard()+
+    homeFriends()+'<div class="col" id="inbox" style="gap:10px">'+inboxHtml()+'</div><div id="unsent">'+(waitingHtml()||unsentHtml())+'</div>'+pepeCard()+
     '<div aria-hidden="true" style="position:relative;height:230px">'+
       '<div style="position:absolute;left:18%;top:16px;width:62%;height:186px;border-radius:30px;background:#FFD966;transform:rotate(9deg)"></div>'+
       '<div style="position:absolute;left:10%;top:12px;width:62%;height:186px;border-radius:30px;background:#C7B5FF;transform:rotate(-7deg)"></div>'+
@@ -1639,12 +1639,15 @@ function recordPlay(P){
   if (P.sent) return P.sent;
   if (P.pass) { passRecord(P); return (P.sent = Promise.resolve(P.result)); }
   var quiz = P.quiz;
-  P.sent = DB.submitPlay(quiz, P.name, P.ans, P.inv ? P.inv.id : "", P.gn, P.tm, P.ch).then(function(r){ if (quiz.source !== "online") ev("finish", quiz.id); lsSet("pc_from", {q:quiz.id, t:Date.now()}); P.result = r; return r; });
+  P.sent = DB.submitPlay(quiz, P.name, P.ans, P.inv ? P.inv.id : "", P.gn, P.tm, P.ch).then(function(r){ if (quiz.source !== "online") ev("finish", quiz.id); lsSet("pc_from", {q:quiz.id, t:Date.now()}); toccaAte(quiz.id); P.result = r; return r; });
   dropPlay(); var pp = lsGet("pc_pending", null); if (pp && pp.id === quiz.id) lsSet("pc_pending", null);
   P.sent.catch(function(){ P.sent = null; });
   return P.sent;
 }
 function dropPlay(){ lsSet("pc_play", null); }
+/* «Ora tocca a te»: chi ha appena giocato e non ha ancora un quiz riceve (se ha le notifiche) un avviso dopo un'ora. Lo manda il programma delle notifiche, che poi cancella il foglio */
+function toccaAte(qid){ if (!online() || lsGet("pc_my", []).length || !lsGet("pc_push", 0)) return;
+  fb().then(function(x){ var F = x.F; return F.setDoc(F.doc(x.db, "tocca", x.uid), {q:String(qid).slice(0, 40), at:F.serverTimestamp()}); }).catch(function(){}); }
 function keepPlay(){ var P = S.play; if (P.pass || P.demo || P.sent || ["q","who","msg","sec"].indexOf(P.step) < 0) return; lsSet("pc_play", {id:P.quiz.id, i:P.i, ans:P.ans, tm:P.tm, ch:P.ch, name:P.name, gn:P.gn, step:P.step, sid:P.sid, at:Date.now()}); }
 function heldPlay(id){ var h = lsGet("pc_play", null); return h && h.id === id && Date.now() - h.at < 14*864e5 && h.ans.length ? h : null; }
 function playStep(){
@@ -2258,12 +2261,14 @@ function screenHelp(){
   faq("Come funzionano i pagamenti?","Ogni verità costa 1 €, tre costano 2 €, e tutte quelle di un quiz 3 €. Sono pagamenti singoli con Google Play, nessun abbonamento. Le verità in più che compri con l\'offerta da 2 € restano su questo telefono e le usi quando vuoi; se disinstalli l\'app o cancelli i dati si perdono.")+
   '<h3 style="margin-top:8px">Regolamento</h3>'+
   '<div class="card col" style="gap:8px;font-size:14px;line-height:1.5"><p>Solo maggiorenni. Niente insulti, minacce o contenuti che possano ferire qualcuno: vengono bloccati. Non usare l\'app per prendere in giro una persona. Verdetti e commenti sono generati automaticamente: sono un gioco, non un giudizio.</p><a class="link small" href="#/info" style="align-self:flex-start;padding:0">Privacy e dati</a></div>'+
+  '<h3 style="margin-top:8px">I tuoi dati</h3>'+
+  '<div class="col" style="gap:10px"><button class="btn o" id="hPushOff">Spegni le notifiche</button><a class="btn o" href="#/cancella">Cancella il mio account e i miei dati</a></div>'+
   '<h3 style="margin-top:8px">Segnala un problema</h3>'+
   '<div class="col" style="gap:10px">'+
     '<button class="btn p" id="hFb1">Qualcosa non funziona</button>'+
     '<button class="btn o" id="hFb2">Problema con un pagamento</button>'+
     '<button class="btn o" id="hFb3">Segnala un contenuto offensivo</button>'+
-  '</div><p class="small mut center">Oppure scrivi a <a href="'+mail("Segnalazione")+'" style="color:inherit">'+esc(CONFIG.SUPPORT_EMAIL)+'</a></p></div>', function(){ $("hFb1").onclick = function(){ feedback("aiuto", "bug"); }; $("hFb2").onclick = function(){ feedback("aiuto", "pagamento"); }; $("hFb3").onclick = function(){ feedback("aiuto", "contenuto"); }; });
+  '</div><p class="small mut center">Oppure scrivi a <a href="'+mail("Segnalazione")+'" style="color:inherit">'+esc(CONFIG.SUPPORT_EMAIL)+'</a></p></div>', function(){ $("hFb1").onclick = function(){ feedback("aiuto", "bug"); }; $("hPushOff").onclick = function(){ if (!online()) return; fb().then(function(x){ return x.F.deleteDoc(x.F.doc(x.db, "push", x.uid)); }).then(function(){ lsSet("pc_push", 0); toast("Notifiche spente. Le riattivi quando vuoi"); }).catch(function(){ toast("Non riuscito: riprova tra poco"); }); }; $("hFb2").onclick = function(){ feedback("aiuto", "pagamento"); }; $("hFb3").onclick = function(){ feedback("aiuto", "contenuto"); }; });
 }
 function screenInfo(){
   render('<div class="screen"><header class="row"><a class="icon-btn" href="#/" aria-label="Indietro">'+BACK+'</a><h2>Privacy e regole</h2></header>'+
@@ -2272,17 +2277,165 @@ function screenInfo(){
   '<p><b>Contenuti automatici.</b> Risposte false, verdetti e ritratti sono generati automaticamente: sono un gioco, non un giudizio sulle persone.</p>'+
   '<p><b>Rispetto.</b> I messaggi con insulti vengono bloccati. Non usare l\'app per prendere in giro o ferire qualcuno.</p>'+
   '<p><b>Pagamenti.</b> Gli sblocchi (1 € per una verità, 2 € per tre, 3 € per tutte quelle di un quiz) avvengono tramite Google Play. Gli sblocchi non usati restano su questo telefono e si perdono se disinstalli l\'app o cancelli i dati.</p>'+
+  '<p><b>Amici dalla rubrica.</b> Se lo scegli, salviamo il tuo nome e il tuo numero come impronta cifrata (non in chiaro), così ti trovano gli amici che ti hanno in rubrica. Se dai il permesso, la rubrica viene letta solo sul telefono: mandiamo le impronte dei numeri per vedere chi usa già Peperino, e non la salviamo. Per le notifiche teniamo un codice del telefono. Base: il tuo consenso. Cancelli tutto da Aiuto › Cancella il mio account.</p>'+
   '<p><b>Pubblicità.</b> I contenuti sponsorizzati sono sempre indicati come tali.</p>'+
   '<p><b>Contatti.</b> '+esc(CONFIG.SUPPORT_EMAIL)+'</p>'+
   '<p class="mut small">Modalità: '+(online()?'online':'senza server')+(CONFIG.TEST_MODE?' · versione di prova':'')+'</p></div>'+
   '<button class="btn o" id="iReset">Cancella i miei dati da questo telefono</button></div>', function(){
-    $("iReset").onclick = function(){
+    $("iReset").onclick = function(){ if (AMICI.me()) return go("#/cancella");
       sheet('<h2>Cancellare tutto?</h2><p class="mut" style="font-size:14px;line-height:1.5">Quiz, risultati e sblocchi salvati su questo telefono verranno eliminati. Non si può annullare.</p><button class="btn p" id="rsOk">Cancella</button><button class="link" id="rsNo">Annulla</button>', function(o){
         $("rsNo").onclick = function(){ o.remove(); };
         $("rsOk").onclick = function(){ o.remove(); try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf("pc_")===0) localStorage.removeItem(k); }); } catch(e){} MEM = {}; toast("Dati cancellati"); go("#/"); };
       });
     };
   });
+}
+
+/* ================== AMICI DALLA RUBRICA (capodanno 2027) ==================
+   Come WhatsApp: niente link. Il tuo numero diventa un'«impronta» (SHA-256 con sale fisso, 20 caratteri):
+   chi ti ha in rubrica ti trova, e tu trovi i quiz di chi hai in rubrica. La rubrica non si salva da nessuna parte.
+   Stesso sale e stessa regola dei numeri di ContactsActivity.java (Android). */
+var PEP_SALT = "peperino.app|rubrica|v1|";
+function pepNum(raw){
+  var n = String(raw||"").replace(/[^0-9+]/g, "");
+  if (n.indexOf("00") === 0) n = "+" + n.slice(2);
+  if (n.charAt(0) === "+") n = "+" + n.slice(1).replace(/\+/g, "");
+  else if (n.charAt(0) === "3" && n.length >= 9 && n.length <= 10) n = "+39" + n;
+  else if (n.charAt(0) === "0" && n.length >= 6 && n.length <= 11) n = "+39" + n;
+  else return "";
+  var d = n.length - 1; return d >= 8 && d <= 15 ? n : "";
+}
+function pepHash(e164){
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(PEP_SALT + e164)).then(function(b){
+    return Array.prototype.map.call(new Uint8Array(b).slice(0, 10), function(x){ return ("0" + x.toString(16)).slice(-2); }).join("");
+  });
+}
+function natScan(){ return inApp() && natV() >= 3; }
+var AMICI = {
+  me: function(){ return lsGet("pc_io", null); },                 /* {h, n, at}: il mio numero come impronta, mai in chiaro */
+  list: function(){ return lsGet("pc_amici", []); },               /* [{h, u, n (come l'ho salvato io), q, at}] */
+  lastQuiz: function(){ var m = lsGet("pc_my", [])[0]; return m && Date.now() - (m.created||0) < 30*864e5 ? m.id : ""; },
+  register: function(name, raw){
+    var e = pepNum(raw); if (!e) return Promise.reject(new Error("numero"));
+    name = String(name||"").trim().slice(0, 24); if (!name) return Promise.reject(new Error("nome"));
+    return pepHash(e).then(function(h){
+      return fb().then(function(x){ var F = x.F, ref = F.doc(x.db, "numeri", h);
+        return F.getDoc(ref).then(function(s){
+          if (s.exists() && s.data().u !== x.uid) throw new Error("preso");
+          return F.setDoc(ref, {u:x.uid, n:name, q:AMICI.lastQuiz(), at:F.serverTimestamp()});
+        });
+      }).then(function(){ lsSet("pc_io", {h:h, n:name, at:Date.now()}); lsSet("pc_name", name); });
+    });
+  },
+  /* dopo un quiz nuovo: chi mi ha in rubrica trova subito quello */
+  setQuiz: function(qid){ var me = AMICI.me(); if (!me || !online()) return;
+    fb().then(function(x){ var F = x.F; return F.setDoc(F.doc(x.db, "numeri", me.h), {u:x.uid, n:me.n, q:String(qid).slice(0, 40), at:F.serverTimestamp()}); }).catch(function(){}); },
+  /* confronta le impronte della rubrica (dal telefono) con chi usa già Peperino. Una lettura per impronta, al massimo 800 (prima i cellulari) */
+  match: function(rows){
+    rows = (rows||[]).filter(function(r){ return r && /^[0-9a-f]{20}$/.test(r[0]); }).sort(function(a, b){ return (b[2]||0) - (a[2]||0); }).slice(0, 800);
+    var me = AMICI.me(), found = [];
+    return fb().then(function(x){ var F = x.F, i = 0;
+      function next(){ var part = rows.slice(i, i + 25); i += 25; if (!part.length) return Promise.resolve();
+        return Promise.all(part.map(function(r){ return F.getDoc(F.doc(x.db, "numeri", r[0])).then(function(s){
+          if (!s.exists() || (me && r[0] === me.h)) return; var d = s.data(); if (d.u === x.uid) return;
+          found.push({h:r[0], u:d.u, n:String(r[1]||d.n||"").slice(0, 24), q:d.q||"", at:Date.now()}); }).catch(function(){}); })).then(next); }
+      return next().then(function(){ return x; });
+    }).then(function(x){
+      var old = AMICI.list(), nuovi = found.filter(function(f){ return !old.some(function(o){ return o.u === f.u; }); });
+      lsSet("pc_amici", found); lsSet("pc_scan", Date.now());
+      if (nuovi.length && me) { var F = x.F;   /* «X è su Peperino» a chi mi ha appena trovato: lo manda il programma delle notifiche */
+        F.setDoc(F.doc(x.db, "arrivi", x.uid), {n:me.n, a:nuovi.map(function(f){ return f.u; }).slice(0, 200), q:AMICI.lastQuiz(), at:F.serverTimestamp()}).catch(function(){}); }
+      return found;
+    });
+  },
+  /* aggiorna i quiz degli amici già trovati (poche letture), per vedere i quiz nuovi */
+  refresh: function(){ var l = AMICI.list(); if (!l.length || !online()) return Promise.resolve(l);
+    return fb().then(function(x){ var F = x.F; return Promise.all(l.slice(0, 200).map(function(f){ return F.getDoc(F.doc(x.db, "numeri", f.h)).then(function(s){ if (!s.exists()) return null; var d = s.data(); return d.u === f.u ? {h:f.h, u:f.u, n:f.n, q:d.q||"", at:f.at} : null; }).catch(function(){ return f; }); })); })
+      .then(function(r){ r = r.filter(Boolean); lsSet("pc_amici", r); return r; });
+  },
+  touch: function(){ var me = AMICI.me(); if (!me || !online() || Date.now() - (me.at||0) < 30*864e5) return;
+    fb().then(function(x){ var F = x.F, ref = F.doc(x.db, "numeri", me.h); return F.getDoc(ref).then(function(s){ if (!s.exists() || s.data().u !== x.uid) return;
+      return F.setDoc(ref, {u:x.uid, n:me.n, q:s.data().q||"", at:F.serverTimestamp()}).then(function(){ me.at = Date.now(); lsSet("pc_io", me); }); }); }).catch(function(){}); },
+  scan: function(){ lsSet("pc_rub_ok", Date.now()); location.href = "intent://rubrica?scan=1#Intent;scheme=peperino;package=app.peperino.gioco;end"; },
+  /* «Cancella il mio account e i miei dati» */
+  wipe: function(){
+    var me = AMICI.me(), done = function(){ try { localStorage.clear(); } catch(e){} for (var k in MEM) delete MEM[k]; };
+    if (!online()) { done(); return Promise.resolve(); }
+    return fb().then(function(x){ var F = x.F, del = function(p){ return F.deleteDoc(F.doc(x.db, p)).catch(function(){}); };
+      return Promise.all([me ? del("numeri/" + me.h) : null, del("push/" + x.uid), del("arrivi/" + x.uid)]).then(function(){
+        return Promise.all(CIR.following().map(function(p){ return CIR.unfollow(p.u).catch(function(){}); }));
+      });
+    }).then(done, done);
+  }
+};
+function friendsHtml(){
+  var l = AMICI.list(), con = l.filter(function(f){ return f.q && !myPlayed(f.q); }), senza = l.filter(function(f){ return !f.q || myPlayed(f.q); });
+  if (!l.length) return '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">Ancora nessun amico su Peperino</span><span class="mut" style="font-size:14px;line-height:1.45">Appena qualcuno che hai in rubrica installa Peperino, ti arriva un avviso e trovi qui il suo quiz.</span></div>';
+  return con.map(function(f){ return '<a class="card col" href="#/g/'+esc(f.q)+'" style="gap:8px;text-decoration:none;color:#fff;border:2px solid #FF5C93;background:linear-gradient(135deg,rgba(232,21,95,.25),rgba(155,27,212,.2))"><span style="font-weight:800;font-size:19px;line-height:1.25">🌶️ '+esc(f.n)+' ti ha preparato un quiz</span><span style="font-size:15px">Quanto lo conosci? 2 minuti e lo scopri.</span><span class="btn p">Gioca</span></a>'; }).join("")+
+    senza.map(function(f){ return '<div class="li"><span class="avatar" style="width:36px;height:36px">'+initial(f.n)+'</span><span class="col grow"><span style="font-weight:700;font-size:15px">'+esc(f.n)+'</span><span class="small mut">'+(f.q ? 'Hai già giocato al suo quiz' : 'È su Peperino · non ha ancora un quiz')+'</span></span></div>'; }).join("");
+}
+function homeFriends(){
+  if (!canCreate() && !isIOS()) return "";
+  var l = AMICI.list(), n = l.filter(function(f){ return f.q && !myPlayed(f.q); }).length;
+  if (!AMICI.me()) return lsGet("pc_amici_no", 0) && Date.now() - lsGet("pc_amici_no", 0) < 3*864e5 ? "" : '<a class="li" href="#/amici" style="text-decoration:none;border:1.5px solid #FF5C93"><span style="font-size:24px">📇</span><span class="col grow" style="gap:2px"><span style="font-weight:800;font-size:16px">I quiz dei tuoi amici</span><span class="small mut">Trova chi della tua rubrica gioca già a Peperino</span></span>'+CHEV+'</a>';
+  return '<a class="li" href="#/amici" style="text-decoration:none'+(n ? ';border:2px solid #FF5C93' : '')+'"><span style="font-size:24px">'+(n ? '🌶️' : '📇')+'</span><span class="col grow" style="gap:2px"><span style="font-weight:800;font-size:16px">'+(n ? (n === 1 ? '1 amico ti ha preparato un quiz' : n+' amici ti hanno preparato un quiz') : 'I quiz dei tuoi amici')+'</span><span class="small mut">'+(l.length ? l.length+(l.length === 1 ? ' amico' : ' amici')+' su Peperino' : 'Nessun amico ancora: ti avvisiamo appena arriva')+'</span></span>'+CHEV+'</a>';
+}
+var RUB_INFO = '<div class="card col" style="gap:8px;border:1.5px solid #C7B5FF;font-size:14px;line-height:1.5"><b style="font-size:15px">📇 Perché ti chiediamo la rubrica</b>'+
+  '<span>Per trovare i quiz dei tuoi amici. Peperino legge i numeri della tua rubrica <b>solo sul telefono</b>: ogni numero viene trasformato in un\'impronta cifrata e mandiamo solo quella, per vedere chi usa già Peperino.</span>'+
+  '<span>Non salviamo la tua rubrica, non scriviamo a nessuno e non vediamo i nomi dei tuoi contatti. Puoi dire di no: il gioco funziona lo stesso.</span>'+
+  '<a class="link small" href="#/info" style="align-self:flex-start;padding:0">Privacy e dati</a></div>';
+function screenFriends(arg){
+  var me = AMICI.me();
+  if (arg) {   /* ritorno dalla rubrica di Android: #/amici/<impronte> oppure #/amici/no */
+    if (arg === "no") { lsSet("pc_rub_ok", 0); toast("Va bene: niente rubrica. Puoi giocare con il codice del quiz"); return redo("#/amici"); }
+    var rows = []; try { rows = JSON.parse(decodeURIComponent(escape(atob(arg.replace(/-/g, "+").replace(/_/g, "/"))))); } catch(e){ rows = []; }
+    try { history.replaceState(null, "", location.pathname+location.search+"#/amici"); } catch(e){}
+    render('<div class="screen"><header class="row between">'+logo()+'</header><div class="card col center" style="gap:10px;padding:28px"><span style="font-size:34px">🔎</span><b style="font-size:18px">Cerco i tuoi amici…</b><span class="mut small">Confronto solo le impronte, ci vuole un attimo</span></div></div>');
+    return AMICI.match(rows).then(function(f){ toast(f.length ? (f.length === 1 ? "Trovato 1 amico su Peperino" : "Trovati "+f.length+" amici su Peperino") : "Nessun amico ancora: ti avvisiamo appena arriva"); screenFriends(""); })
+      .catch(function(){ toast("Connessione assente: riprova tra poco"); screenFriends(""); });
+  }
+  if (!me) return render('<div class="screen"><header class="row"><a class="icon-btn" href="#/" aria-label="Indietro">'+BACK+'</a><h2>I quiz dei tuoi amici</h2></header>'+
+    '<p class="mut" style="font-size:15px;line-height:1.5">Come su WhatsApp: ti trovano gli amici che hanno il tuo numero, e tu trovi i loro quiz. Nessun link da mandare.</p>'+
+    '<div class="card col" style="gap:10px"><label class="small" for="aNome" style="font-weight:700">Il tuo nome</label><input id="aNome" class="field" maxlength="24" autocomplete="given-name" value="'+esc(lsGet("pc_name", ""))+'" placeholder="Come ti chiamano gli amici">'+
+    '<label class="small" for="aTel" style="font-weight:700">Il tuo numero di cellulare</label><input id="aTel" class="field" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="es. 333 123 4567">'+
+    '<label class="row small" style="gap:10px;align-items:flex-start;line-height:1.45"><input type="checkbox" id="aOk" style="margin-top:3px;width:20px;height:20px;flex-shrink:0"><span>Usa il mio numero per farmi trovare dagli amici che ce l\'hanno in rubrica. Lo salviamo solo come impronta cifrata, insieme al nome. Lo cancelli quando vuoi da <b>Aiuto › Cancella il mio account</b>.</span></label>'+
+    '<button class="btn p" id="aGo">Continua</button><button class="link" id="aNo">Non ora</button></div></div>', function(){
+      $("aNo").onclick = function(){ lsSet("pc_amici_no", Date.now()); go("#/"); };
+      $("aGo").onclick = function(){ var b = $("aGo");
+        if (!$("aOk").checked) return toast("Spunta la casella per farti trovare dagli amici");
+        if (isOffensive($("aNome").value)) return kindBlock();
+        b.disabled = true; AMICI.register($("aNome").value, $("aTel").value).then(function(){ screenFriends(""); }).catch(function(e){ b.disabled = false;
+          toast(e.message === "numero" ? "Controlla il numero: es. 333 123 4567" : e.message === "nome" ? "Scrivi il tuo nome" : e.message === "preso" ? "Questo numero è già usato su un altro telefono: scrivici da Aiuto" : "Connessione assente: riprova tra poco"); }); };
+    });
+  var askBook = natScan() && !lsGet("pc_rub_ok", 0), canBook = natScan();
+  render('<div class="screen"><header class="row"><a class="icon-btn" href="#/" aria-label="Indietro">'+BACK+'</a><h2>I quiz dei tuoi amici</h2></header>'+
+    (askBook ? RUB_INFO+'<button class="btn p" id="aBook">Consenti la rubrica e trova gli amici</button><button class="link" id="aBookNo">No, grazie</button>' : '')+
+    (!canBook ? '<div class="card col" style="gap:6px;font-size:14px;line-height:1.5"><b>'+(isIOS() ? 'Sull\'iPhone' : 'Da qui')+' la rubrica non si può leggere</b><span class="mut">Nessun problema: ti trovano gli amici che hanno il tuo numero e Peperino, e quando arrivano ti mandiamo un avviso.</span></div>' : '')+
+    '<div class="col" id="aList" style="gap:10px">'+friendsHtml()+'</div>'+(!canBook ? homeGuide() : '')+
+    (canBook && !askBook ? '<button class="btn o" id="aBook">Aggiorna dalla rubrica</button>' : '')+
+    '<a class="btn w" href="#/">Crea il tuo quiz</a>'+
+  '</div>', function(){
+    if ($("aBook")) $("aBook").onclick = function(){ AMICI.scan(); };
+    bindPush(); AMICI.touch();
+    if ($("aBookNo")) $("aBookNo").onclick = function(){ lsSet("pc_rub_ok", -1); screenFriends(""); };
+    AMICI.refresh().then(function(){ var b = $("aList"); if (b && location.hash === "#/amici") b.innerHTML = friendsHtml(); }).catch(function(){});
+    /* una volta alla settimana, se ha detto sì, la rubrica si riconfronta da sola (nuovi contatti) */
+    if (natScan() && lsGet("pc_rub_ok", 0) > 0 && Date.now() - lsGet("pc_scan", 0) > 7*864e5) AMICI.scan();
+  });
+}
+/* iPhone: le notifiche web arrivano solo se Peperino è aggiunto alla schermata Home (iOS 16.4 e oltre). Mai rimandi a Google Play */
+function standalone(){ return !!(window.navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)); }
+function homeGuide(){
+  if (isIOS() && !standalone()) return '<div class="card col" id="iosHome" style="gap:10px;border:1.5px solid #FFD966"><b style="font-size:16px">📲 Metti Peperino sulla schermata Home</b><span class="mut" style="font-size:14px;line-height:1.5">Così diventa un\'app sul tuo iPhone e ti avvisiamo quando arriva un amico o gioca al tuo quiz.</span>'+
+    '<span style="font-size:14px;line-height:1.6"><b>1.</b> Tocca il tasto Condividi <span aria-hidden="true">⬆️</span> in basso in Safari<br><b>2.</b> Scorri e tocca «Aggiungi alla schermata Home»<br><b>3.</b> Apri Peperino dalla nuova icona e attiva le notifiche</span></div>';
+  return pushCard();
+}
+function screenWipe(){
+  render('<div class="screen"><header class="row"><a class="icon-btn" href="#/aiuto" aria-label="Indietro">'+BACK+'</a><h2>Cancella il mio account</h2></header>'+
+    '<div class="card col" style="gap:8px;font-size:15px;line-height:1.5"><span>Cancelliamo subito: l\'impronta del tuo numero e il tuo nome, il permesso per le notifiche, la tua cerchia e tutto quello che Peperino tiene su questo telefono (quiz, risultati, acquisti non ancora usati).</span><span class="mut small">I quiz a cui hanno già giocato i tuoi amici restano senza il tuo numero finché non scadono. Per cancellare anche quelli scrivi a '+esc(CONFIG.SUPPORT_EMAIL)+'.</span></div>'+
+    '<button class="btn p" id="wYes" style="background:#E8155F">Cancella tutto</button><a class="btn o" href="#/aiuto">Annulla</a></div>', function(){
+      $("wYes").onclick = function(){ $("wYes").disabled = true; AMICI.wipe().then(function(){ toast("Fatto: account e dati cancellati"); location.replace(location.pathname+"#/"); setTimeout(function(){ location.reload(); }, 300); }); };
+    });
 }
 
 /* ================== ROUTER ================== */
@@ -2294,7 +2447,9 @@ function route(){
   if (page === "info") return screenInfo();
   if (page === "aiuto") return screenHelp();
   if (page === "rubrica") return fromBook(arg);
+  if (page === "cancella") return screenWipe();
   if (!lsGet("pc_age", false)) return ageGate(route);
+  if (page === "" && !AMICI.me() && !lsGet("pc_amici_no", 0) && !lsGet("pc_amici_seen", 0) && (inApp() || (window.matchMedia && matchMedia("(display-mode: standalone)").matches))) { lsSet("pc_amici_seen", Date.now()); return screenFriends(""); }   /* primo avvio dell'app: trova gli amici */
   if (page === "crea") return screenBuild();
   if (page === "condividi") return screenShare(arg);
   if (page === "g") return screenPlay(arg);
@@ -2305,6 +2460,7 @@ function route(){
   if (page === "bonus") return screenBonus(arg);
   if (page === "scommessa") return screenBet(arg);
   if (page === "cerchia") return screenCircle();
+  if (page === "amici") return screenFriends(arg);
   if (page === "sfida") return screenWho();
   if (page === "tu") return screenMe();
   if (page === "passa") return screenPass(arg);
