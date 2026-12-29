@@ -19,7 +19,7 @@ const reminded = new Set(st.reminded || []);
 // Regole per non stancare nessuno (decise il 16/12/2026):
 // niente avvisi tra le 22 e le 9 (si recuperano la mattina, riuniti) · massimo 2 al giorno per persona ·
 // massimo 3 per ogni quiz, a distanza di almeno 6 ore · dopo 7 giorni un quiz non manda più niente · una sfida ricevuta avvisa una volta sola
-const MAX_DAY = 2, MAX_QUIZ = 3, GAP = 6 * 3600e3, LIFE = 7 * 864e5;
+const MAX_DAY = 3, MAX_QUIZ = 3, GAP = 6 * 3600e3, LIFE = 7 * 864e5;
 const rome = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Rome", dateStyle: "short", timeStyle: "short" }).format(now);
 const today = rome.slice(0, 10), hour = +rome.slice(11, 13);
 if (hour >= 22 || hour < 9) { console.log("Ore di riposo: gli avvisi partono dopo le 9."); process.exit(0); }
@@ -57,6 +57,17 @@ for (const v of sfide) {
   await send(v.a, (v.n || "Un amico") + " ti ha sfidato 🌶️", "Ha fatto un quiz nuovo: 2 minuti e vediamo quanto vi conoscete.", APP + "#/g/" + v.q, "i-" + v.q);
 }
 
+// 0b) RUBRICA (capodanno): «X è su Peperino» a chi X ha in rubrica e usa già Peperino. Il foglio «arrivi» si cancella appena letto.
+const arr = await db.collection("arrivi").limit(200).get();
+const arrivi = [...(st.arrivi || [])].filter(v => now - v.t < 3 * 864e5), arriviDopo = [];
+for (const d of arr.docs) { const v = d.data(); (v.a || []).slice(0, 200).forEach(a => { if (a && a !== d.id) arrivi.push({ a, da: d.id, n: String(v.n || "").slice(0, 24), q: String(v.q || "").slice(0, 40), t: now }); }); await d.ref.delete().catch(() => {}); }
+const giaArr = new Set();
+for (const v of arrivi) {
+  const k = v.a + "_" + v.da; if (giaArr.has(k)) continue; giaArr.add(k);
+  if ((day[v.a] || 0) >= MAX_DAY) { arriviDopo.push(v); continue; }
+  await send(v.a, (v.n || "Un tuo amico") + " è su Peperino 🌶️", v.q ? "Ti ha preparato un quiz: quanto lo conosci? 2 minuti e lo scopri." : "Scopri quanto ti conosce: apri Peperino e trovi i quiz dei tuoi amici.", APP + (v.q ? "#/g/" + v.q : "#/amici"), "a-" + v.da);
+}
+
 // 1) partite finite dall'ultimo giro
 // le partite arrivate quando non si può ancora avvisare (limite del giorno, 6 ore tra un avviso e l'altro) restano in attesa e si uniscono al prossimo avviso
 const attesa = Object.fromEntries(Object.entries(st.attesa || {}).filter(([, v]) => now - v.t < LIFE));
@@ -78,6 +89,20 @@ for (const [qid, n] of byQuiz) {
   if (await send(quiz.owner, title, body, APP + "#/risultati/" + qid, "q-" + qid)) perQuiz[qid] = { n: pq.n + 1, t: now };
 }
 
+// 1b) «Ora tocca a te»: un'ora dopo la partita, a chi ha giocato e non ha ancora creato un quiz (una volta sola; il foglio si cancella)
+const tocca = await db.collection("tocca").where("at", "<=", Timestamp.fromMillis(now - 3600e3)).limit(200).get();
+for (const d of tocca.docs) {
+  const at = d.data().at && d.data().at.toMillis ? d.data().at.toMillis() : now;
+  if ((day[d.id] || 0) >= MAX_DAY && now - at < 2 * 864e5) continue;   // limite del giorno: ci riprova al prossimo giro
+  const mine = await db.collection("quizzes").where("owner", "==", d.id).limit(1).get();
+  if (mine.empty) await send(d.id, "Ora tocca a te 🌶️", "Crea il tuo quiz e scopri chi ti conosce meglio: 12 domande, 2 minuti.", APP + "#/", "t-" + d.id);
+  await d.ref.delete().catch(() => {});
+}
+
+// 1c) privacy: impronte dei numeri non usate da 12 mesi si cancellano (promesso nella pagina privacy)
+const vecchie = await db.collection("numeri").where("at", "<", Timestamp.fromMillis(now - 365 * 864e5)).limit(200).get();
+for (const d of vecchie.docs) await d.ref.delete().catch(() => {});
+
 // 2) promemoria per i quiz ancora vuoti (creati tra 26 e 2 ore fa, una volta sola)
 const recent = await db.collection("quizzes").where("created", ">=", Timestamp.fromMillis(now - 26 * 3600e3)).get();
 for (const d of recent.docs) {
@@ -91,5 +116,6 @@ for (const d of recent.docs) {
   await send(q.owner, "Il tuo quiz è ancora vuoto 👀", "Nessuno ha ancora giocato: mandalo nel gruppo WhatsApp, bastano 2 minuti a testa.", APP + "#/condividi/" + d.id, "r-" + d.id);
 }
 
-await stateRef.set({ last: Timestamp.fromMillis(now), reminded: [...reminded].slice(-500), day: today, perDay: day, perQuiz, attesa, sfide: sfideDopo, runAt: FieldValue.serverTimestamp(), sent, dead }, { mergeFields: ["last", "reminded", "day", "perDay", "perQuiz", "attesa", "sfide", "runAt", "sent", "dead"] });
+await stateRef.set({ last: Timestamp.fromMillis(now), reminded: [...reminded].slice(-500), day: today, perDay: day, perQuiz, attesa, sfide: sfideDopo, arrivi: arriviDopo.slice(-2000), runAt: FieldValue.serverTimestamp(), sent, dead }, { mergeFields: ["last", "reminded", "day", "perDay", "perQuiz", "attesa", "sfide", "arrivi", "runAt", "sent", "dead"] });
+console.log("Tocca a te:", tocca.size, "· impronte scadute tolte:", vecchie.size);
 console.log("Partite:", finishes.length, "· notifiche inviate:", sent, "· token scaduti tolti:", dead);
