@@ -36,4 +36,25 @@ await t('app: partita',ok(setDoc(doc(L,'quizzes/app1/plays/abcd'),{name:'Luca',a
 await t('app: messaggio',ok(setDoc(doc(L,'quizzes/app1/messages/abcd'),{body:'Ti voglio bene',at:ts()})));
 await t('app: segreto',ok(setDoc(doc(L,'quizzes/app1/messages/abce'),{body:'So una cosa',k:'segreto',a:'Luca',v:'',at:ts()})));
 for (const [a,q,c] of [['start','crea-abcdef','c13'],['start','app1','p12-abcd'],['share','app1','subito'],['share','app1','passa'],['share','app1','voto'],['start','giulia',''],['finish','giulia','']]) await t('app: conteggio '+a+' '+c,ok(setDoc(doc(L,'ev/'+a+q+c),{a,q,c,os:'app',at:ts()})));
+// Rubrica (capodanno): impronte dei numeri e «X è su Peperino» — utenti di prova finti, nessun numero vero
+const H1='0123456789abcdef0123',H2='fedcba9876543210fedc',num=(u,n,q)=>({u,n,q,at:ts()});
+await t('rubrica: sara registra la sua impronta',ok(setDoc(doc(S,'numeri/'+H1),num('sara','Sara','app1'))));
+await t('rubrica: luca non si prende il numero di sara',no(setDoc(doc(L,'numeri/'+H1),num('luca','Luca',''))));
+await t('rubrica: impronta malformata rifiutata',no(setDoc(doc(L,'numeri/NUMERO3331234567'),num('luca','Luca',''))));
+await t('rubrica: impronta a nome di un altro rifiutata',no(setDoc(doc(L,'numeri/'+H2),num('sara','Sara',''))));
+await t('rubrica: luca registra la sua',ok(setDoc(doc(L,'numeri/'+H2),num('luca','Luca',''))));
+await t('rubrica: luca trova sara dalla sua impronta',ok(getDoc(doc(L,'numeri/'+H1))));
+await t('rubrica: elenco completo negato',no(getDocs(collection(X,'numeri'))));
+await t('rubrica: ricerca per uid negata',no(getDocs(query(collection(X,'numeri'),where('u','==','sara')))));
+await t('rubrica: sara aggiorna il quiz attivo',ok(setDoc(doc(S,'numeri/'+H1),num('sara','Sara','app2'))));
+await t('rubrica: luca non cancella sara',no(deleteDoc(doc(L,'numeri/'+H1))));
+await t('rubrica: luca annuncia l\'arrivo',ok(setDoc(doc(L,'arrivi/luca'),{n:'Luca',a:['sara'],q:'',at:ts()})));
+await t('rubrica: arrivo a nome di un altro rifiutato',no(setDoc(doc(X,'arrivi/luca'),{n:'Luca',a:['sara'],q:'',at:ts()})));
+await t('rubrica: arrivi non leggibili',no(getDoc(doc(S,'arrivi/luca'))));
+await t('rubrica: troppi amici rifiutati',no(setDoc(doc(X,'arrivi/estraneo'),{n:'X',a:Array(201).fill('u'),q:'',at:ts()})));
+await t('rubrica: sara cancella il suo numero (cancella account)',ok(deleteDoc(doc(S,'numeri/'+H1))));
+await t('tocca: luca lascia la partita',ok(setDoc(doc(L,'tocca/luca'),{q:'app1',at:ts()})));
+await t('tocca: a nome di un altro rifiutato',no(setDoc(doc(L,'tocca/sara'),{q:'app1',at:ts()})));
+await t('tocca: non leggibile',no(getDoc(doc(L,'tocca/luca'))));
+await t('tocca: campi in più rifiutati',no(setDoc(doc(L,'tocca/luca'),{q:'app1',tel:'333',at:ts()})));
 console.log(n,'prove superate');await e.cleanup();process.exit();
