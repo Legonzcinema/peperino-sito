@@ -1,0 +1,4 @@
+PULSANTE=bounds="[48,392][272,448]"
+shots/rubrica_no_log.txt:gioca/?app=3#/amici/no
+      android.permission.READ_CONTACTS
+        android.permission.READ_CONTACTS: granted=false, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]

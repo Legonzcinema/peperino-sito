@@ -1,0 +1,726 @@
+--------- beginning of system
+12-30 11:19:34.125   516  2971 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10192; state: DISABLED
+12-30 11:19:34.125   516  2971 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10192; state: DISABLED
+12-30 11:19:34.125   516  2971 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10192; state: DISABLED
+12-30 11:19:34.125   516  2971 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10192; state: DISABLED
+12-30 11:19:34.125   516  2971 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10192; state: DISABLED
+12-30 11:19:34.125   516  2971 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10192; state: DISABLED
+12-30 11:19:34.125   516  2971 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10192; state: DISABLED
+12-30 11:19:34.126   516  2971 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10192; state: DISABLED
+12-30 11:19:34.126   516  2971 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10192; state: DISABLED
+12-30 11:19:34.126   516  2971 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10192; state: DISABLED
+12-30 11:19:34.126   516  2971 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10192; state: DISABLED
+12-30 11:19:34.126   516  2971 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10192; state: DISABLED
+12-30 11:19:34.126   516  2971 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10192; state: DISABLED
+12-30 11:19:34.126   516  2971 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10192; state: DISABLED
+12-30 11:19:34.126   516  2971 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10192; state: DISABLED
+12-30 11:19:34.126   516  2971 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10192; state: DISABLED
+12-30 11:19:34.126   516  2971 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10192; state: ENABLED
+--------- beginning of kernel
+12-30 11:19:34.318     0     0 I logd    : start watching /data/system/packages.list ...
+12-30 11:19:34.321     0     0 I logd    : ReadPackageList, total packages: 200
+12-30 11:19:34.129   516  2971 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10150; state: ENABLED
+12-30 11:19:34.130   516  2971 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10192; state: DISABLED
+12-30 11:19:34.131   516  2971 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10192; state: DISABLED
+12-30 11:19:34.137   516  2971 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10192; state: ENABLED
+--------- beginning of main
+12-30 11:19:34.143   827   871 D SplashScreenView: Build android.window.SplashScreenView{81a2472 V.E...... ......ID 0,0-0,0}
+12-30 11:19:34.143   827   871 D SplashScreenView: Icon: view: android.widget.ImageView{c6870c3 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@4a59d40 size: 160
+12-30 11:19:34.143   827   871 D SplashScreenView: Branding: view: android.view.View{feda479 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-30 11:19:34.144   516  2971 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=320x640 ROTATION_0}
+12-30 11:19:34.144   827   860 V WindowManagerShell: Transition requested: android.os.BinderProxy@ee215be TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.ContactsActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=2 lastActiveTime=123447 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@7d7561f} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{de74d6c app.peperino.gioco.ContactsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:34.145   516  2971 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=peperino://rubrica/... flg=0x10000000 pkg=app.peperino.gioco cmp=app.peperino.gioco/.ContactsActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-30 11:19:34.147  3809  3809 I cr_VideoPersist: Attempted picture-in-picture with result: 8
+12-30 11:19:34.147   516   538 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10192; state: DISABLED
+12-30 11:19:34.148   516   538 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10192; state: DISABLED
+12-30 11:19:34.148   516   538 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10192; state: DISABLED
+12-30 11:19:34.148   516   538 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10192; state: ENABLED
+12-30 11:19:34.150   516  2951 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10192; state: DISABLED
+12-30 11:19:34.150   516  2951 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10192; state: DISABLED
+12-30 11:19:34.150   516   547 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-30 11:19:34.159   335   335 D Zygote  : Forked child process 6671
+12-30 11:19:34.165   398   398 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-30 11:19:34.168   516   547 I ActivityManager: Start proc 6671:app.peperino.gioco/u0a192 for next-top-activity {app.peperino.gioco/app.peperino.gioco.ContactsActivity}
+12-30 11:19:34.173   516  2951 D CoreBackPreview: Window{4ac808a u0 Splash Screen app.peperino.gioco}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f43d318, mPriority=0, mIsAnimationCallback=false}
+12-30 11:19:34.203  6671  6671 I .peperino.gioco: Using CollectorTypeCC GC.
+12-30 11:19:34.205  6671  6671 W .peperino.gioco: Unexpected CPU variant for x86: x86_64.
+12-30 11:19:34.205  6671  6671 W .peperino.gioco: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 11:19:34.214   516   599 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-30 11:19:34.226  6671  6671 E .peperino.gioco: Not starting debugger since process cannot load the jdwp agent.
+12-30 11:19:34.265   827   860 V WindowManagerShell: onTransitionReady android.os.BinderProxy@ee215be: {id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{d867d32 u0 app.peperino.gioco/.ContactsActivity)/@0xe9bde04 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x11aefed sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:34.266   827   860 V WindowManagerShell: Playing animation for (#11)android.os.BinderProxy@ee215be@0
+12-30 11:19:34.266   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@b03b8f4
+12-30 11:19:34.266   827   860 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@3a8481d
+12-30 11:19:34.266   827   860 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@80dba92
+12-30 11:19:34.266   827   860 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@b9d1c63
+12-30 11:19:34.266   827   860 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-30 11:19:34.267   827   860 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@81d7060
+12-30 11:19:34.267   827   860 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7064919
+12-30 11:19:34.267   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@a48edde
+12-30 11:19:34.270   516   535 V WindowManager: Sent Transition #11 createdAt=12-30 11:19:34.126 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.ContactsActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=2 lastActiveTime=123447 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{46d7e82 Task{2b08ffa #8 type=standard A=10192:app.peperino.gioco}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{4694a73 app.peperino.gioco.ContactsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:34.270   516   535 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:19:34.270   516   535 V WindowManager:     info={id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{d867d32 u0 app.peperino.gioco/.ContactsActivity)/@0xe4aa3ad sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xf4a97a2 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:34.276   827   860 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{d867d32 u0 app.peperino.gioco/.ContactsActivity)/@0xe9bde04 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x11aefed sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:34.277   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@27f00dc, appThread = android.app.IApplicationThread$Stub$Proxy@87e95e5, debugName = LauncherToDream }}
+12-30 11:19:34.277   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3afc8ba, appThread = android.app.IApplicationThread$Stub$Proxy@add536b, debugName = QuickstepLaunchHome }}
+12-30 11:19:34.278   827   860 V WindowManagerShell:  Delegate animation for #11 to null
+12-30 11:19:34.278   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:34.278   827   860 V WindowManagerShell: start default transition animation, info = {id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{d867d32 u0 app.peperino.gioco/.ContactsActivity)/@0xe9bde04 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x11aefed sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:34.279   827   860 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@a3710b3 animAttr=0x5 type=OPEN isEntrance=false
+12-30 11:19:34.297   827   878 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 11:19:34.297  6671  6671 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-30 11:19:34.297  6671  6671 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-30 11:19:34.306   516   901 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10192; state: ENABLED
+12-30 11:19:34.308   827   860 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@388050f animAttr=0x4 type=OPEN isEntrance=true
+12-30 11:19:34.311  6671  6671 D nativeloader: Configuring clns-6 for other apk /data/app/~~_cAB4lEUbb4gGJ_-wCbDBA==/app.peperino.gioco-mquxq40RHQ1lzQccwSLRcg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~_cAB4lEUbb4gGJ_-wCbDBA==/app.peperino.gioco-mquxq40RHQ1lzQccwSLRcg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.peperino.gioco
+12-30 11:19:34.318  6671  6671 V GraphicsEnvironment: Currently set values for:
+12-30 11:19:34.318  6671  6671 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-30 11:19:34.318  6671  6671 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-30 11:19:34.318  6671  6671 V GraphicsEnvironment: ANGLE GameManagerService for app.peperino.gioco: false
+12-30 11:19:34.318  6671  6671 V GraphicsEnvironment: app.peperino.gioco is not listed in per-application setting
+12-30 11:19:34.319  6671  6671 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-30 11:19:34.329   827   878 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 11:19:34.331   516   901 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 6671
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10173; state: DISABLED
+12-30 11:19:34.340   516   901 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10173; state: DISABLED
+12-30 11:19:34.347  6671  6688 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-30 11:19:34.351  6671  6688 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-30 11:19:34.354  6671  6688 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-30 11:19:34.355   827   860 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:34.355   827   860 W Looper  : Slow dispatch took 90ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@239bf7a m=0
+12-30 11:19:34.355   827   860 W Looper  : Slow delivery took 62ms wmshell.main h=android.os.Handler c=null m=1
+12-30 11:19:34.368   827   860 W Looper  : Drained
+12-30 11:19:34.368   827   860 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#11)android.os.BinderProxy@ee215be@0
+12-30 11:19:34.385   516   901 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10173; state: ENABLED
+12-30 11:19:34.386   516   901 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10173; state: DISABLED
+12-30 11:19:34.386   516   901 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10173; state: DISABLED
+12-30 11:19:34.392   516   901 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=320x640 ROTATION_0}
+12-30 11:19:34.395   516   901 I ActivityTaskManager: START u0 {act=android.content.pm.action.REQUEST_PERMISSIONS pkg=com.google.android.permissioncontroller cmp=com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-30 11:19:34.404   516   535 V WindowManager: Finish Transition #11: created at 12-30 11:19:34.126 collect-started=0.02ms request-sent=17.865ms started=31.379ms ready=136.243ms sent=137.927ms finished=276.788ms
+12-30 11:19:34.406   827   860 V WindowManagerShell: Track 0 became idle
+12-30 11:19:34.407   827   860 V WindowManagerShell: All active transition animations finished
+12-30 11:19:34.409   827   860 W Looper  : Slow dispatch took 42ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@b145946 m=0
+12-30 11:19:34.410   827   860 V WindowManagerShell: Transition requested: android.os.BinderProxy@d018707 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=3 lastActiveTime=123699 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@734d034} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{524ae5d com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:34.418  6671  6671 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-30 11:19:34.418  6671  6671 W OpenGLRenderer: Unknown dataspace 0
+12-30 11:19:34.435   516   901 D CoreBackPreview: Window{88755bf u0 app.peperino.gioco/app.peperino.gioco.ContactsActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fef0bea, mPriority=0, mIsAnimationCallback=false}
+12-30 11:19:34.441  3809  3809 E cr_CompositorSurfaceMgr: surfaceDestroyed format : 4
+12-30 11:19:34.448   398   398 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-30 11:19:34.475  6671  6686 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 11:19:34.528  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.google.android.googlequicksearchbox
+12-30 11:19:34.528  1017  1017 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-30 11:19:34.528  1017  1017 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-30 11:19:34.534   516   606 D ActivityManager: freezing 4246 com.google.android.gm
+12-30 11:19:34.543   516   619 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-30 11:19:34.545  1041  1041 D CarrierSvcBindHelper: No carrier app for: 0
+12-30 11:19:34.556   139   139 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 11:19:34.747     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 11:19:34.556  6671  6686 I Gralloc4: mapper 4.x is not supported
+12-30 11:19:34.558   827   827 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-30 11:19:34.615   828  4695 I PermissionControllerServiceImpl: Updating user sensitive for uid 10132
+12-30 11:19:34.653  1041  1328 D ImsResolver: maybeAddedImsService, packageName: com.google.android.googlequicksearchbox
+12-30 11:19:34.699   516   607 I RoleService: Granting default roles...
+12-30 11:19:34.727   827   877 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-30 11:19:34.729  1699  6639 I A       : Scheduled one-off task for batch; batchId=1 taskId=-1000007 corpora=[1004,1008,1014,1015]
+12-30 11:19:34.729  1699  6639 I A       : Pending callbacks: 1
+12-30 11:19:34.743   827   877 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-30 11:19:34.763  1017  1297 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-30 11:19:34.763  3809  3809 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=SX1@fd949db
+12-30 11:19:34.764  1017  1297 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-30 11:19:34.765   516   599 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10150; state: ENABLED
+12-30 11:19:34.770   827   877 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-30 11:19:34.773   827   877 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-30 11:19:34.774   827   877 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-30 11:19:34.774   516  1587 D CoreBackPreview: Window{ad27218 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@20d4a03, mPriority=-1, mIsAnimationCallback=false}
+12-30 11:19:34.776   827   877 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-30 11:19:34.776   827   877 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-30 11:19:34.778   827   877 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-30 11:19:34.778   827   877 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-30 11:19:34.779   827   877 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-30 11:19:34.779   827   877 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-30 11:19:34.802   827   870 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@625353b
+12-30 11:19:34.802   516  2854 D CoreBackPreview: Window{4ac808a u0 Splash Screen app.peperino.gioco EXITING}: Setting back callback null
+12-30 11:19:34.803   516   939 W InputManager-JNI: Input channel object '4ac808a Splash Screen app.peperino.gioco (client)' was disposed without first being removed with the input manager!
+12-30 11:19:34.808   516  1587 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10192; state: ENABLED
+12-30 11:19:34.808   516  1587 I ImeTracker: app.peperino.gioco:9b5931bf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-30 11:19:34.809   516  1587 I ImeTracker: app.peperino.gioco:9b5931bf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 11:19:34.821  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-30 11:19:34.827  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-30 11:19:34.827  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=app.peperino.gioco fieldId=0 fieldName=null extras=null}, false)
+12-30 11:19:34.827  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 11:19:34.837   516   545 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchWidgetProvider} won't be persisted.
+12-30 11:19:34.837   516   545 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.smartspace.widget.SmartspaceWidgetProvider} won't be persisted.
+12-30 11:19:34.838  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 11:19:34.838  1531  1531 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.googlequicksearchbox.
+12-30 11:19:34.839   516   606 D ActivityManager: freezing 2265 com.google.android.apps.wallpaper
+12-30 11:19:34.847  3809  4036 I cr_BindingManager: onTrimMemory: level=20, size=0
+12-30 11:19:34.847  1531  2679 I AiAiEcho: AppIndexer Package:[com.google.android.googlequicksearchbox] UserProfile:[0] Enabled:[true].
+12-30 11:19:34.847  1531  2679 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.googlequicksearchbox], userId:[0], reason:[package is updated.].
+12-30 11:19:34.888   828   828 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10173; state: ENABLED
+12-30 11:19:34.895   828   828 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10173; state: ENABLED
+12-30 11:19:34.898   828  6694 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-30 11:19:34.903   828  6694 I Role    : com.google.android.gms not qualified for android.app.role.SYSTEM_CALL_STREAMING due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.telecom.CallStreamingService', mCategories='[]', mDataScheme='null', mDataType='null'}, mMinTargetSdkVersion=1, mFlags='0', mPermission='android.permission.BIND_CALL_STREAMING_SERVICE', mQueryFlags=0, mMetaData=[]}
+12-30 11:19:34.903   828  6694 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.SYSTEM_CALL_STREAMING
+12-30 11:19:34.907   828  6694 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-30 11:19:34.954  1017  1297 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-30 11:19:34.955  1017  1297 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-30 11:19:34.962  5345  5780 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-30 11:19:34.962  5345  5780 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-30 11:19:34.963  5345  5780 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-30 11:19:34.967  5345  5780 I FontLog : Pulling font file for id = 2, cache size = 2 [CONTEXT service_id=132 ]
+12-30 11:19:34.977  5345  5780 I FontLog : Pulling font file for id = 2, cache size = 2 [CONTEXT service_id=132 ]
+12-30 11:19:35.003   334   368 I netd    : tetherGetStats() -> {[]} <0.59ms>
+12-30 11:19:35.022   334   368 I netd    : bandwidthSetGlobalAlert(2097152) <0.14ms>
+12-30 11:19:35.037  4943  5041 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@8ae2f7b
+12-30 11:19:35.073  5345  5818 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-30 11:19:35.092  5345  5818 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-30 11:19:35.094   828   828 W LOTTIE  : Animation contains merge paths. Merge paths are only supported on KitKat+ and must be manually enabled by calling enableMergePathsForKitKatAndAbove().
+12-30 11:19:35.095  5345  6223 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 11:19:35.098  5345  6223 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 11:19:35.117  5415  5538 W Icing   : Package com.google.android.googlequicksearchbox targets Android P and isn't allowed to use AppDataSearch indexing API
+12-30 11:19:35.122   828   828 W LOTTIE  : Animation contains merge paths but they are disabled.
+12-30 11:19:35.125  5415  5471 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 11:19:35.134  5415  5471 I Icing   : Indexing done com.google.android.gms-apps
+12-30 11:19:35.146  5415  5471 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-30 11:19:35.154  5415  5471 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-30 11:19:35.155  5415  5471 I Icing   : Indexing com.google.android.gms-internal.3p:Person from com.google.android.gms
+12-30 11:19:35.163  5415  5471 I Icing   : Indexing done com.google.android.gms-internal.3p:Person
+12-30 11:19:35.191   828   828 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10173; state: DISABLED
+12-30 11:19:35.192   516  1957 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10173; state: DISABLED
+12-30 11:19:35.192   516  1957 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10173; state: DISABLED
+12-30 11:19:35.211   516  1773 D CoreBackPreview: Window{c6da62c u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a0ef4fb, mPriority=0, mIsAnimationCallback=false}
+12-30 11:19:35.219   398   615 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10173 pid=828
+12-30 11:19:35.219   398   615 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10173 => denied (350 us)
+12-30 11:19:35.219   398   615 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10173 pid=828
+12-30 11:19:35.220   398   615 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10173 => denied (139 us)
+12-30 11:19:35.220   398   615 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10173 pid=828
+12-30 11:19:35.220   398   615 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10173 => denied (199 us)
+12-30 11:19:35.223   398  1096 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10173 pid=0
+12-30 11:19:35.223   398  1096 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10173 => denied (3823 us)
+12-30 11:19:35.225   516  1587 W ServiceManagerCppClient: Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10173 pid=0
+12-30 11:19:35.225   516  1587 D PermissionCache: checking android.permission.ROTATE_SURFACE_FLINGER for uid=10173 => denied (106 us)
+12-30 11:19:35.225   516  1587 W ServiceManagerCppClient: Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10173 pid=0
+12-30 11:19:35.225   516  1587 D PermissionCache: checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10173 => denied (32 us)
+12-30 11:19:35.225   516  1587 W ServiceManagerCppClient: Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10173 pid=0
+12-30 11:19:35.225   516  1587 D PermissionCache: checking android.permission.ACCESS_SURFACE_FLINGER for uid=10173 => denied (21 us)
+12-30 11:19:35.230   827   860 V WindowManagerShell: onTransitionReady android.os.BinderProxy@d018707: {id=12 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8d194eb u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0x8fa4fff sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1}]}
+12-30 11:19:35.231   827   860 V WindowManagerShell: Playing animation for (#12)android.os.BinderProxy@d018707@1
+12-30 11:19:35.231   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@b03b8f4
+12-30 11:19:35.236   827   860 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@3a8481d
+12-30 11:19:35.236   827   860 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@80dba92
+12-30 11:19:35.236   827   860 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@b9d1c63
+12-30 11:19:35.236   827   860 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-30 11:19:35.236   827   860 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@81d7060
+12-30 11:19:35.236   827   860 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7064919
+12-30 11:19:35.236   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@a48edde
+12-30 11:19:35.237   827   860 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=12 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8d194eb u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0x8fa4fff sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1}]}
+12-30 11:19:35.237   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@27f00dc, appThread = android.app.IApplicationThread$Stub$Proxy@87e95e5, debugName = LauncherToDream }}
+12-30 11:19:35.237   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3afc8ba, appThread = android.app.IApplicationThread$Stub$Proxy@add536b, debugName = QuickstepLaunchHome }}
+12-30 11:19:35.237   827   860 V WindowManagerShell:  Delegate animation for #12 to null
+12-30 11:19:35.237   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:35.237   827   860 V WindowManagerShell: start default transition animation, info = {id=12 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8d194eb u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0x8fa4fff sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1}]}
+12-30 11:19:35.238   827   860 V WindowManagerShell: loadAnimation: anim=null animAttr=0x4 type=OPEN isEntrance=true
+12-30 11:19:35.238   827   860 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#12)android.os.BinderProxy@d018707@1
+12-30 11:19:35.243   516   535 I ActivityTaskManager: Displayed com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity for user 0: +1s106ms
+12-30 11:19:35.243   516   535 V WindowManager: Sent Transition #12 createdAt=12-30 11:19:34.386 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=3 lastActiveTime=123699 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{46d7e82 Task{2b08ffa #8 type=standard A=10192:app.peperino.gioco}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{495d330 com.android.permissioncontroller.permission.ui.GrantPermissionsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:35.244   516   535 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:19:35.244   516   535 V WindowManager:     info={id=12 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8d194eb u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0x4cde5d7 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1}]}
+12-30 11:19:35.244   516   535 V WindowManager: Finish Transition #12: created at 12-30 11:19:34.386 collect-started=0.021ms request-sent=6.356ms started=27.188ms ready=370.411ms sent=842.645ms finished=854.495ms
+12-30 11:19:35.246   827   860 V WindowManagerShell: Track 1 became idle
+12-30 11:19:35.246   827   860 V WindowManagerShell: All active transition animations finished
+12-30 11:19:35.246   827   860 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:35.247   827   860 V WindowManagerShell: Track 1 became idle
+12-30 11:19:35.247   827   860 V WindowManagerShell: All active transition animations finished
+12-30 11:19:35.281   516  2199 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10173; state: ENABLED
+12-30 11:19:35.281   516  2199 I ImeTracker: com.google.android.permissioncontroller:475f058b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_ALWAYS_HIDDEN_STATE
+12-30 11:19:35.281   516  2199 I ImeTracker: com.google.android.permissioncontroller:475f058b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 11:19:35.289  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-30 11:19:35.289  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-30 11:19:35.290  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.permissioncontroller fieldId=0 fieldName=null extras=null}, false)
+12-30 11:19:35.290  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 11:19:35.290  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 11:19:35.302   828   828 I ImeTracker: com.google.android.permissioncontroller:92f61db3: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-30 11:19:35.303   516   606 D ActivityManager: freezing 4774 com.google.android.settings.intelligence
+12-30 11:19:35.304   516  1773 I ImeTracker: com.google.android.permissioncontroller:92f61db3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 11:19:35.307   516   606 D ActivityManager: freezing 1042 com.android.settings
+12-30 11:19:35.338   139   139 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 11:19:35.338   828   828 I Gralloc4: mapper 4.x is not supported
+12-30 11:19:35.530     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 11:19:35.713   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 11:19:36.185   334   368 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-30 11:19:36.189   334   368 I netd    : bandwidthSetGlobalAlert(2097152) <0.11ms>
+12-30 11:19:36.191   334   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.50ms>
+12-30 11:19:36.192   334   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.23ms>
+12-30 11:19:37.137   516  3260 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 11:19:37.345   334   368 I netd    : tetherGetStats() -> {[]} <0.38ms>
+12-30 11:19:37.350   334   368 I netd    : bandwidthSetGlobalAlert(2097152) <0.08ms>
+12-30 11:19:37.673  2054  6647 D DownloadManager: [13] Finished with status SUCCESS
+12-30 11:19:37.680   516   606 D ActivityManager: freezing 3091 com.google.android.gms.unstable
+12-30 11:19:37.686  1699  6639 W BlobLobber: Not processing download id 13, not a BlobLobber blob
+12-30 11:19:37.686  1699  6639 W BlobLobber: Notification for download id 13 which we didn't know or failed
+12-30 11:19:37.689  1699  1699 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task ZIP_DOWNLOAD_PROCESSOR.
+12-30 11:19:37.690  1699  2194 I ModelDnldProcssHelpr: #handleDownloadComplete, downloadId=13
+12-30 11:19:37.691  1699  2194 E ModelDnldProcssHelpr: pending download info for pending_hotword_model_download_info is null
+12-30 11:19:37.692  1699  2194 E ModelDnldProcssHelpr: pending download info for pending_xgoogle_hotword_model_download_info is null
+12-30 11:19:37.695  1699  2193 I ZipDownloadProcessorTsk: cacheDestination: /data/user/0/com.google.android.googlequicksearchbox/app_g3_models/en-US.zip
+12-30 11:19:37.715  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:37.715  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:37.715  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:37.715  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:38.521  1699  2194 I A       : #handleLocale  en-US
+12-30 11:19:38.522  1699  2194 I A       : available language pack of en-US is version 1001
+12-30 11:19:38.526  2054  5336 V DownloadManager: Deleting /storage/emulated/0/Android/data/com.google.android.googlequicksearchbox/files/download_cache/soda-en-US-v1001.zip via provider delete
+12-30 11:19:38.530   334   368 I netd    : tetherGetStats() -> {[]} <1.89ms>
+12-30 11:19:38.533   334   368 I netd    : bandwidthSetGlobalAlert(2097152) <0.10ms>
+12-30 11:19:38.534  1595  1737 I MediaProvider: Scanned external_primary due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-30 11:19:38.534   334   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.32ms>
+12-30 11:19:38.535   334   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.36ms>
+12-30 11:19:38.540  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:38.540  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:38.540  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:38.542   516  2361 W JobScheduler: Job didn't exist in JobStore: e883ec6 #u0a132/-1000008 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-30 11:19:38.840   827   827 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 11:19:39.311  6702  6702 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 11:19:39.311  6702  6702 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 11:19:39.325   139   139 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 11:19:39.325  6702  6703 I Gralloc4: mapper 4.x is not supported
+12-30 11:19:39.518     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 11:19:39.428  6704  6704 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-30 11:19:39.432  6704  6704 I AndroidRuntime: Using default boot image
+12-30 11:19:39.432  6704  6704 I AndroidRuntime: Leaving lock profiling enabled
+12-30 11:19:39.433  6704  6704 I app_process: Core platform API reporting enabled, enforcing=false
+12-30 11:19:39.433  6704  6704 I app_process: Using CollectorTypeCC GC.
+12-30 11:19:39.494  6704  6704 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 11:19:39.504  6704  6704 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-30 11:19:39.504  6704  6704 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-30 11:19:39.510  6704  6704 W app_process: Unexpected CPU variant for x86: x86_64.
+12-30 11:19:39.510  6704  6704 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 11:19:39.513  6704  6704 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-30 11:19:39.514  6704  6704 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-30 11:19:39.526  6704  6704 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-30 11:19:39.527  6704  6704 D UiAutomationConnection: Created on user UserHandle{0}
+12-30 11:19:39.528  6704  6704 I UiAutomation: Initialized for user 0 on display 0
+12-30 11:19:39.528  6704  6704 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-30 11:19:39.529   516  2361 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-30 11:19:39.529   516  2361 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-30 11:19:39.535   516  2361 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 11:19:39.536  1531  2241 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 11:19:39.537  1531  1984 I AiAiEcho: Predicting[0]: 
+12-30 11:19:39.537  1531  1984 I AiAiEcho: EchoTargets: 
+12-30 11:19:39.537  1531  1984 I AiAiEcho: Filtered by AiAi flag check: 
+12-30 11:19:39.537  1531  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 11:19:39.537  1531  1984 I AiAiEcho: Predicting[0]: 
+12-30 11:19:39.537  1531  1984 I AiAiEcho: EchoTargets: 
+12-30 11:19:39.537  1531  1984 I AiAiEcho: Filtered by AiAi flag check: 
+12-30 11:19:39.537  1531  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 11:19:39.538  1531  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 11:19:39.538  1531  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 11:19:39.540   827   827 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-30 11:19:39.540   516  2854 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 11:19:39.541  6704  6718 V UiAutomation: Init UiAutomation@9451a5a[id=1, displayId=0, flags=0]
+12-30 11:19:39.543   516   516 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-30 11:19:39.543  1531  2537 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 11:19:39.544  1531  1984 I AiAiEcho: Predicting[0]: 
+12-30 11:19:39.544  1531  1984 I AiAiEcho: EchoTargets: 
+12-30 11:19:39.544  1531  1984 I AiAiEcho: Filtered by AiAi flag check: 
+12-30 11:19:39.544  1531  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 11:19:39.544  1531  1984 I AiAiEcho: Predicting[0]: 
+12-30 11:19:39.544  1531  1984 I AiAiEcho: EchoTargets: 
+12-30 11:19:39.544  1531  1984 I AiAiEcho: Filtered by AiAi flag check: 
+12-30 11:19:39.544  1531  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 11:19:39.544  1531  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 11:19:39.544  1531  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 11:19:39.545   827   827 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-30 11:19:39.546  1699  2194 I A       : NGA disabled since it's running Panthera and at least one a11y feature is on.
+12-30 11:19:39.547  1699  2194 I A       : Nga state changed to NgaStateDetails{state=DISABLED, isSpecialExperience=false}
+12-30 11:19:39.552   516  2854 D SafetySourceDataValidator: No cert check requested for package com.google.android.permissioncontroller
+12-30 11:19:39.555  1567  2305 I A       : Unsubscribed to apa or classic variant change.
+12-30 11:19:39.558  1567  1593 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-30 11:19:39.561  1567  1593 I A       : [Memory] eligibility: StashEligibility{4}
+12-30 11:19:39.680   516   610 D OomAdjuster: Not killing cached processes
+12-30 11:19:39.694  5345  5411 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:4 exec_start_elapsed_seconds: 128 [CONTEXT service_id=218 ]
+12-30 11:19:39.695  5345  5411 V NFC     : this device does not have NFC support
+12-30 11:19:39.695  5345  5411 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+12-30 11:19:39.695  5345  5411 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:152)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at cdoy.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at avzs.call(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 11:19:39.695  5345  5411 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+12-30 11:19:39.697  5345  5411 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:4 result: 3 elapsed_millis: 9 uptime_millis: 9 exec_start_elapsed_seconds: 128 [CONTEXT service_id=218 ]
+12-30 11:19:39.707  5345  6035 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 129 [CONTEXT service_id=218 ]
+12-30 11:19:39.710  5345  5411 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 6 uptime_millis: 6 exec_start_elapsed_seconds: 129 [CONTEXT service_id=218 ]
+12-30 11:19:40.097  5345  5345 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.phenotype.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-30 11:19:40.125  6671  6720 D ProfileInstaller: Skipping profile installation for app.peperino.gioco
+12-30 11:19:40.476     0     0 W healthd : battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-30 11:19:40.553  6704  6704 W AccessibilityNodeInfoDumper: Fetch time: 7ms
+12-30 11:19:40.559   516  2854 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-30 11:19:40.559   516  2854 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-30 11:19:40.559  6704  6704 D AndroidRuntime: Shutting down VM
+12-30 11:19:40.560  1531  2537 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-30 11:19:40.561  1531  1984 I AiAiEcho: Predicting[0]: 
+12-30 11:19:40.561  1531  1984 I AiAiEcho: EchoTargets: 
+12-30 11:19:40.561  1531  1984 I AiAiEcho: Filtered by AiAi flag check: 
+12-30 11:19:40.561  1531  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 11:19:40.562  1531  1984 I AiAiEcho: Predicting[0]: 
+12-30 11:19:40.562  1531  1984 I AiAiEcho: EchoTargets: 
+12-30 11:19:40.562  1531  1984 I AiAiEcho: Filtered by AiAi flag check: 
+12-30 11:19:40.562  1531  1984 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-30 11:19:40.562  1531  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-30 11:19:40.563  1531  1984 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-30 11:19:40.563   827   827 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-30 11:19:40.564  1699  2183 I A       : NGA enabled in interactor.
+12-30 11:19:40.564  1699  2183 I A       : Nga state changed to NgaStateDetails{state=ENABLED, isSpecialExperience=false}
+12-30 11:19:40.569   516   516 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-30 11:19:40.569  1567  1593 I A       : Initializing all components
+12-30 11:19:40.571  1567  1593 I A       : APA or Classic session decision: SessionDecision(sessionVariance=CLASSIC, platformVariance=CLASSIC, justification=CURRENT_PLATFORM_VARIANCE).
+12-30 11:19:40.571  1567  2325 I A       : onIsEnabledChanged, isEnabled: false
+12-30 11:19:40.571  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.571  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.571  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.571  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 I A       : onOpaVisibilityChanged: false
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.572  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.573  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.573  1567  1593 I A       : [Memory] eligibility: StashEligibility{6}
+12-30 11:19:40.573  1567  2325 I A       : Setting session to type: NO_SESSION
+12-30 11:19:40.573  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.573  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.573  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.573  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.573  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.573  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.573  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.573  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.573  1567  2325 I A       : setNavBarVisible: GestureNavBarVisible{navbarVisible=true}
+12-30 11:19:40.574  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.574  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.574  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.574  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.574  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.574  1567  2325 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+12-30 11:19:40.574  1567  2325 I A       : onDisabled. Registered: false
+12-30 11:19:40.577  1567  2325 I A       : Initialize
+12-30 11:19:40.579  1567  2325 I A       : stopListening(NGA_PAUSED_UNKNOWN_REASON, NGA_CREATE), idleOverride=NOT_LISTENING
+12-30 11:19:40.579  1567  2325 I A       : on opa visibility changed false
+12-30 11:19:40.584  1567  2325 I NgaEntryPointEventSendr: setupConnection
+12-30 11:19:40.586  1567  2305 I A       : State changed: IDLE => IDLE by NGA_STATE_CHANGED and N/A with Optional.empty
+12-30 11:19:40.587  1567  2305 I A       : Recognizer choice: (recognizer_type: 1, recognizer_mode: 1, choice_reason: 4)
+12-30 11:19:40.587  1567  2325 I NgaEntryPointEventSendr: State changed: Disconnected => Connecting
+12-30 11:19:40.588  1699  1699 I A       : Creating pss binder().
+12-30 11:19:40.589  1567  2305 I A       : onActiveStateChangeEvent: IDLE => IDLE
+12-30 11:19:40.590  1567  2325 I A       : on opa visibility changed false
+12-30 11:19:40.590  1567  2325 I NgaEntryPointEventSendr: onServiceConnected
+12-30 11:19:40.590  1699  5342 I A       : Calling beginBinderSession().
+12-30 11:19:40.593  1699  5342 I A       : beginBinderSession(): calling binder
+12-30 11:19:40.593  1567  2325 I NgaEntryPointEventSendr: State changed: Connecting => Ready
+12-30 11:19:40.594  1567  2325 W A       : Routing took 4 ms
+12-30 11:19:40.595  1567  2325 I A       : Successfully initialized all components
+12-30 11:19:40.602  1567  2305 W A       : Missing generator mapping for generator GENERATOR_CONTEXTUAL_SUGGESTIONS
+12-30 11:19:40.602  1567  2305 W A       : Missing generator mapping for generator GENERATOR_FRE_SUGGESTIONS_ON_TIMEOUT
+12-30 11:19:40.603  1567  2305 W A       : Missing generator mapping for generator GENERATOR_FRE_SUGGESTIONS_ON_INVOCATION
+12-30 11:19:40.606   516   939 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-30 11:19:40.607  1567  2305 I A       : #onActiveStateChangeEvent, newState: IDLE, previousState: IDLE.
+12-30 11:19:40.618  1567  2305 I NgaEntryPointEventSendr: State changed: Ready => Disconnected (onOpaDisconnected)
+12-30 11:19:40.620  1699  2270 W A       : UiCallbackStub-onGenericEvent[ServiceEvent = 60] task was not run. Callback from Service received after client was disposed.
+12-30 11:19:40.621  1699  2704 I PBSessionCacheImpl: Deleted sessionId[7474079651849377] from persistence.
+12-30 11:19:40.622  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:40.622  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:40.622  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:40.622  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:40.622  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:40.622  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:40.622  1699  2270 W SearchServiceCore: Abort, client detached.
+12-30 11:19:40.626  1567  1567 V ClearcutMetricXmitter: Transmission is done.
+12-30 11:19:40.861  5345  5345 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentApiService }
+12-30 11:19:40.981  1017  1297 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-30 11:19:40.981  1017  1297 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-30 11:19:41.415  1081  1081 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=160.0, y[0]=420.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=130723, downTime=130723, deviceId=-1, source=0x1002, displayId=0, eventId=-491859220 }
+12-30 11:19:41.416  1081  1081 D TaplEvents: TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=160.0, y[0]=420.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=130723, downTime=130723, deviceId=-1, source=0x1002, displayId=0, eventId=-330933032 }
+12-30 11:19:41.418   828   828 V GrantPermissionsViewModel: Logged buttons presented and clicked permissionGroupName=android.permission-group.CONTACTS uid=10192 selectedPrecision=0 package=app.peperino.gioco presentedButtons=9 clickedButton=8 isPermissionRationaleShown=false sessionId=6453577653660315483 targetSdk=36
+12-30 11:19:41.419   828   828 V GrantPermissionsViewModel: Permission grant result requestId=6453577653660315483 callingUid=10192 callingPackage=app.peperino.gioco permission=android.permission.READ_CONTACTS isImplicit=false result=6 isPermissionRationaleShown=false
+12-30 11:19:41.420   827   860 V WindowManagerShell: Transition requested: android.os.BinderProxy@240fb2a TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-30 11:19:41.429  6671  6671 D CompatibilityChangeReporter: Compat change id reported: 78294732; UID 10192; state: ENABLED
+12-30 11:19:41.431   516   535 V WindowManager: Sent Transition #13 createdAt=12-30 11:19:41.419 via request=TransitionRequestInfo { type = CLOSE, triggerTask = null, remoteTransition = null, displayChange = null }
+12-30 11:19:41.431   516   535 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:19:41.431   516   535 V WindowManager:     info={id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8d194eb u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0x4cde5d7 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.432   398   398 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-30 11:19:41.437   516  1773 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10192; state: DISABLED
+12-30 11:19:41.437   516  1773 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10192; state: DISABLED
+12-30 11:19:41.437   516  1773 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10192; state: DISABLED
+12-30 11:19:41.437   516  1773 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10192; state: DISABLED
+12-30 11:19:41.438   516  1773 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10192; state: ENABLED
+12-30 11:19:41.439   516  1773 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10192; state: DISABLED
+12-30 11:19:41.439   516  1773 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10192; state: DISABLED
+12-30 11:19:41.439   827   860 V WindowManagerShell: onTransitionReady android.os.BinderProxy@240fb2a: {id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8d194eb u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xeaded1b sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.440   827   860 V WindowManagerShell: Playing animation for (#13)android.os.BinderProxy@240fb2a@0
+12-30 11:19:41.440   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@b03b8f4
+12-30 11:19:41.440   827   860 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@3a8481d
+12-30 11:19:41.440   827   860 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@80dba92
+12-30 11:19:41.440   827   860 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@b9d1c63
+12-30 11:19:41.440   827   860 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-30 11:19:41.440   827   860 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@81d7060
+12-30 11:19:41.440   827   860 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7064919
+12-30 11:19:41.440   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@a48edde
+12-30 11:19:41.440   827   860 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8d194eb u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xeaded1b sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.440   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@27f00dc, appThread = android.app.IApplicationThread$Stub$Proxy@87e95e5, debugName = LauncherToDream }}
+12-30 11:19:41.440   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3afc8ba, appThread = android.app.IApplicationThread$Stub$Proxy@add536b, debugName = QuickstepLaunchHome }}
+12-30 11:19:41.440   827   860 V WindowManagerShell:  Delegate animation for #13 to null
+12-30 11:19:41.440   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:41.440   827   860 V WindowManagerShell: start default transition animation, info = {id=13 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{8d194eb u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity)/@0xeaded1b sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.441   827   860 V WindowManagerShell: loadAnimation: anim=null animAttr=0x7 type=CLOSE isEntrance=false
+12-30 11:19:41.441   827   860 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#13)android.os.BinderProxy@240fb2a@0
+12-30 11:19:41.442   516  1773 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=320x640 ROTATION_0}
+12-30 11:19:41.442   516  1773 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://peperino.app/... cmp=app.peperino.gioco/.LauncherActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-30 11:19:41.446  1017  1297 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-30 11:19:41.447  1017  1297 D BtGatt.ScanManager: uid 10131 isForeground true scanMode -1
+12-30 11:19:41.452   516   535 V WindowManager: Finish Transition #13: created at 12-30 11:19:41.419 collect-started=0.02ms request-sent=0.041ms started=2.707ms ready=9.945ms sent=11.788ms finished=33.139ms
+12-30 11:19:41.454   827   860 V WindowManagerShell: Track 0 became idle
+12-30 11:19:41.454   827   860 V WindowManagerShell: All active transition animations finished
+12-30 11:19:41.454   827   860 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:41.454   827   860 V WindowManagerShell: Track 0 became idle
+12-30 11:19:41.454   827   860 V WindowManagerShell: All active transition animations finished
+12-30 11:19:41.454   827   860 V WindowManagerShell: Transition requested: android.os.BinderProxy@84b9ff6 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=3 lastActiveTime=130751 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1343ff7} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{ec6ae64 app.peperino.gioco.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:41.455   516  2854 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10150; state: ENABLED
+12-30 11:19:41.461   516  2854 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://peperino.app/... flg=0x10000000 cmp=app.peperino.gioco/.LauncherActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-30 11:19:41.469   516  2983 D ConnectivityService: requestNetwork for uid/pid:10150/3809 activeRequest: null callbackRequest: 158 [NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-30 11:19:41.470   516   758 D ConnectivityService: NetReassign [159 : null → 100] [c 1] [a 0] [i 0]
+12-30 11:19:41.471   516   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-30 11:19:41.471   516   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-30 11:19:41.471   516   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-30 11:19:41.472   516   751 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=159, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10150 RequestorUid: 10150 RequestorPkg: com.android.chrome UnderlyingNetworks: Null] ]
+12-30 11:19:41.474   516   758 D ConnectivityService: NetReassign [no changes] [c 0] [a 0] [i 1]
+12-30 11:19:41.480  6671  6671 D TWALauncherActivity: Using url from Intent: https://peperino.app/gioca/?app=3#/amici/no
+12-30 11:19:41.482   398   398 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-30 11:19:41.487  6671  6671 D TWAProviderPicker: Found TWA provider, finishing search: com.android.chrome
+12-30 11:19:41.488   516  1773 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10192; state: ENABLED
+12-30 11:19:41.495  3809  3809 D ContentCaptureManager: updateWindowAttributes(): window flags=-2122252032
+12-30 11:19:41.497   516  2854 D CoreBackPreview: Window{ad27218 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c0bea59, mPriority=0, mIsAnimationCallback=false}
+12-30 11:19:41.498   395  1729 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000004) and output flags (00000002)
+12-30 11:19:41.501  3809  4083 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+12-30 11:19:41.502   395  1729 D AF::TrackHandle: OpPlayAudio: track:55 usage:13 not muted
+12-30 11:19:41.505   516  1773 D CoreBackPreview: Window{77a555d u0 app.peperino.gioco/app.peperino.gioco.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b63762a, mPriority=0, mIsAnimationCallback=false}
+12-30 11:19:41.520   828   828 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@16dd9cb
+12-30 11:19:41.526   516  2855 D CoreBackPreview: Window{c6da62c u0 com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}: Setting back callback null
+12-30 11:19:41.526   516   531 W InputManager-JNI: Input channel object 'c6da62c com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity (client)' was disposed without first being removed with the input manager!
+12-30 11:19:41.533  3809  3809 I cr_CompositorSurfaceMgr: surfaceCreated format: 0
+12-30 11:19:41.535   395  1729 D audioserver: FGS Logger Transaction failed
+12-30 11:19:41.535   395  1729 D audioserver: -129
+12-30 11:19:41.557  6671  6671 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-30 11:19:41.558  6671  6671 D TwaLauncher: Storing delegation token for established TWA session (provider=com.android.chrome).
+12-30 11:19:41.561  6671  6671 D TwaLauncher: Launching Trusted Web Activity.
+12-30 11:19:41.565   516   535 I ActivityTaskManager: Displayed app.peperino.gioco/.LauncherActivity for user 0: +72ms
+12-30 11:19:41.565   516   535 V WindowManager: Sent Transition #14 createdAt=12-30 11:19:41.439 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=3 lastActiveTime=130751 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{46d7e82 Task{2b08ffa #8 type=standard A=10192:app.peperino.gioco}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{83c42ce app.peperino.gioco.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:41.565   516   535 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:19:41.566   516   535 V WindowManager:     info={id=14 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a60cfb3 u0 app.peperino.gioco/.LauncherActivity)/@0x1101fd0 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{d867d32 u0 app.peperino.gioco/.ContactsActivity)/@0xe4aa3ad sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xf4a97a2 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.568   827   860 V WindowManagerShell: onTransitionReady android.os.BinderProxy@84b9ff6: {id=14 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a60cfb3 u0 app.peperino.gioco/.LauncherActivity)/@0x912e8cd sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{d867d32 u0 app.peperino.gioco/.ContactsActivity)/@0xb89c582 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x862e493 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.568   827   860 V WindowManagerShell: Playing animation for (#14)android.os.BinderProxy@84b9ff6@1
+12-30 11:19:41.569   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@b03b8f4
+12-30 11:19:41.569   827   860 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@3a8481d
+12-30 11:19:41.569   827   860 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@80dba92
+12-30 11:19:41.569   827   860 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@b9d1c63
+12-30 11:19:41.569   827   860 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-30 11:19:41.569   827   860 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@81d7060
+12-30 11:19:41.569   827   860 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7064919
+12-30 11:19:41.569   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@a48edde
+12-30 11:19:41.569   827   860 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=14 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a60cfb3 u0 app.peperino.gioco/.LauncherActivity)/@0x912e8cd sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{d867d32 u0 app.peperino.gioco/.ContactsActivity)/@0xb89c582 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x862e493 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.569   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@27f00dc, appThread = android.app.IApplicationThread$Stub$Proxy@87e95e5, debugName = LauncherToDream }}
+12-30 11:19:41.569   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3afc8ba, appThread = android.app.IApplicationThread$Stub$Proxy@add536b, debugName = QuickstepLaunchHome }}
+12-30 11:19:41.569   827   860 V WindowManagerShell:  Delegate animation for #14 to null
+12-30 11:19:41.569   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:41.569   827   860 V WindowManagerShell: start default transition animation, info = {id=14 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=OPEN f=TRANSLUCENT|FILLS_TASK leash=Surface(name=ActivityRecord{a60cfb3 u0 app.peperino.gioco/.LauncherActivity)/@0x912e8cd sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{d867d32 u0 app.peperino.gioco/.ContactsActivity)/@0xb89c582 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x862e493 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.569   827   860 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@cf244c9 animAttr=0x4 type=OPEN isEntrance=true
+12-30 11:19:41.570   827   860 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@d516485 animAttr=0x5 type=OPEN isEntrance=false
+12-30 11:19:41.572   516   531 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10150; state: DISABLED
+12-30 11:19:41.572   516   531 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10150; state: DISABLED
+12-30 11:19:41.572   516   531 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10150; state: DISABLED
+12-30 11:19:41.573   516   531 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10150; state: DISABLED
+12-30 11:19:41.573   516   531 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10150; state: DISABLED
+12-30 11:19:41.573   516   531 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10150; state: DISABLED
+12-30 11:19:41.573   516   531 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10150; state: DISABLED
+12-30 11:19:41.573   516   531 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10150; state: DISABLED
+12-30 11:19:41.573   516   531 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10150; state: DISABLED
+12-30 11:19:41.573   516   531 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10150; state: DISABLED
+12-30 11:19:41.574   516   531 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10150; state: DISABLED
+12-30 11:19:41.574   516   531 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10150; state: DISABLED
+12-30 11:19:41.574   516   531 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10150; state: DISABLED
+12-30 11:19:41.574   516   531 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10150; state: DISABLED
+12-30 11:19:41.574   516   531 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10150; state: DISABLED
+12-30 11:19:41.575   516   531 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10150; state: DISABLED
+12-30 11:19:41.576   516   531 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10150; state: ENABLED
+12-30 11:19:41.578   516   531 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10150; state: DISABLED
+12-30 11:19:41.578   516   531 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10150; state: DISABLED
+12-30 11:19:41.581   827   878 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 11:19:41.584   516   531 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=320x640 ROTATION_0}
+12-30 11:19:41.587   516   531 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://peperino.app/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-30 11:19:41.597   827   860 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@ac8c401 animAttr=0x4 type=OPEN isEntrance=true
+12-30 11:19:41.602  3809  4083 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+12-30 11:19:41.605   516   531 D CompatibilityChangeReporter: Compat change id reported: 259743961; UID 10150; state: ENABLED
+12-30 11:19:41.605   334  6740 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10150 0}
+12-30 11:19:41.608   334  6742 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-30 11:19:41.608   334  6742 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f05decfacf0
+12-30 11:19:41.608   334  6742 I resolv  : doQuery: rcode=0, ancount=4, return value=94
+12-30 11:19:41.608   334  6741 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-30 11:19:41.608   334  6741 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f05decf9390
+12-30 11:19:41.608   334  6741 I resolv  : doQuery: rcode=0, ancount=0, return value=95
+12-30 11:19:41.611   827   878 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 11:19:41.614   516   531 D CompatibilityChangeReporter: Compat change id reported: 194833441; UID 10150; state: ENABLED
+12-30 11:19:41.614   516   531 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://peperino.app/... flg=0x24800000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} with LAUNCH_MULTIPLE from uid 10150 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-30 11:19:41.614   516  2855 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{71f68fc u0 com.android.chrome/com.google.android.apps.chrome.IntentDispatcher t8 f}}
+12-30 11:19:41.623  3809  3809 I cr_VideoPersist: Exited picture in picture with reason: 0
+12-30 11:19:41.630  3809  3809 I cr_VideoPersist: Exited picture in picture with reason: 0
+12-30 11:19:41.644  3809  4083 D ContentCaptureSession: createContentCaptureSession(Context[id=LocusId[43_chars], hasExtras]: parent=2081137390, child=1053091870
+12-30 11:19:41.646  1531  5100 W ContentCaptureEvent: Text is not a SpannableString.
+12-30 11:19:41.649   827   860 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:41.649   827   860 W Looper  : Slow dispatch took 85ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@b647894 m=0
+12-30 11:19:41.650   827   860 V WindowManagerShell: Transition requested: android.os.BinderProxy@cfc9f3d TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=3 lastActiveTime=130888 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6429332} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{dde1883 com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:41.652   516   535 V WindowManager: Sent Transition #15 createdAt=12-30 11:19:41.576 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.document.ChromeLauncherActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=3 lastActiveTime=130888 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{46d7e82 Task{2b08ffa #8 type=standard A=10192:app.peperino.gioco}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{553a8df com.google.android.apps.chrome.IntentDispatcher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:41.653   516   535 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:19:41.653   516   535 V WindowManager:     info={id=15 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK|IS_OCCLUDED leash=Surface(name=ActivityRecord{a60cfb3 u0 app.peperino.gioco/.LauncherActivity)/@0x1101fd0 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.653   827   860 W Looper  : Slow delivery took 64ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@702b07e m=0
+12-30 11:19:41.653   827   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity}
+12-30 11:19:41.654   827   860 W Looper  : Drained
+12-30 11:19:41.654   827   860 V WindowManagerShell: onTransitionReady android.os.BinderProxy@cfc9f3d: {id=15 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK|IS_OCCLUDED leash=Surface(name=ActivityRecord{a60cfb3 u0 app.peperino.gioco/.LauncherActivity)/@0xb5a8a00 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.654   827   860 V WindowManagerShell: Transition (#15)android.os.BinderProxy@cfc9f3d@1 ready while (#14)android.os.BinderProxy@84b9ff6@1 is still animating. Notify the animating transition in case they can be merged
+12-30 11:19:41.655   827   860 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#14)android.os.BinderProxy@84b9ff6@1
+12-30 11:19:41.663   516   599 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-30 11:19:41.669   516   535 V WindowManager: Finish Transition #14: created at 12-30 11:19:41.439 collect-started=0.011ms request-sent=3.112ms started=15.398ms ready=37.561ms sent=124.775ms finished=230.38ms
+12-30 11:19:41.670   827   860 V WindowManagerShell: Playing animation for (#15)android.os.BinderProxy@cfc9f3d@1
+12-30 11:19:41.670   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@b03b8f4
+12-30 11:19:41.670   827   860 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@3a8481d
+12-30 11:19:41.670   827   860 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@80dba92
+12-30 11:19:41.670   827   860 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@b9d1c63
+12-30 11:19:41.670   827   860 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-30 11:19:41.670   827   860 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@81d7060
+12-30 11:19:41.670   827   860 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7064919
+12-30 11:19:41.670   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@a48edde
+12-30 11:19:41.670   827   860 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=15 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK|IS_OCCLUDED leash=Surface(name=ActivityRecord{a60cfb3 u0 app.peperino.gioco/.LauncherActivity)/@0xb5a8a00 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.670   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@27f00dc, appThread = android.app.IApplicationThread$Stub$Proxy@87e95e5, debugName = LauncherToDream }}
+12-30 11:19:41.670   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3afc8ba, appThread = android.app.IApplicationThread$Stub$Proxy@add536b, debugName = QuickstepLaunchHome }}
+12-30 11:19:41.670   827   860 V WindowManagerShell:  Delegate animation for #15 to null
+12-30 11:19:41.670   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:41.670   827   860 V WindowManagerShell: start default transition animation, info = {id=15 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=CLOSE f=TRANSLUCENT|FILLS_TASK|IS_OCCLUDED leash=Surface(name=ActivityRecord{a60cfb3 u0 app.peperino.gioco/.LauncherActivity)/@0xb5a8a00 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:41.671   827   860 V WindowManagerShell: loadAnimation: anim=null animAttr=0x5 type=OPEN isEntrance=false
+12-30 11:19:41.671   827   860 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#15)android.os.BinderProxy@cfc9f3d@1
+12-30 11:19:41.671   516   535 V WindowManager: Finish Transition #15: created at 12-30 11:19:41.576 collect-started=0.016ms request-sent=8.566ms started=74.701ms ready=74.664ms sent=75.902ms finished=94.949ms
+12-30 11:19:41.672   827   860 V WindowManagerShell: Track 1 became idle
+12-30 11:19:41.672   827   860 V WindowManagerShell: All active transition animations finished
+12-30 11:19:41.672   827   860 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:41.672   827   860 V WindowManagerShell: Track 1 became idle
+12-30 11:19:41.672   827   860 V WindowManagerShell: All active transition animations finished
+12-30 11:19:41.692  3809  3809 I ContentCaptureHelper: Setting logging level to DEBUG
+12-30 11:19:41.692  3809  3809 D ContentCaptureManager: setFlushViewTreeAppearingEventDisabled(): setting to false
+12-30 11:19:41.693  6671  6671 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@a520e60
+12-30 11:19:41.693  3809  3809 D MainContentCaptureSession: Destroying session (ctx=org.chromium.chrome.browser.document.ChromeLauncherActivity@bbce667, id=-950396020) with 0 event(s) for pkg:com.android.chrome [state=0 (UNKNOWN), disabled=false]
+12-30 11:19:41.694   516  1773 D CoreBackPreview: Window{88755bf u0 app.peperino.gioco/app.peperino.gioco.ContactsActivity}: Setting back callback null
+12-30 11:19:41.694   516   531 D ContentCapturePerUserService: finishSession(): no session with id-950396020
+12-30 11:19:41.694   516  2970 W InputManager-JNI: Input channel object '88755bf app.peperino.gioco/app.peperino.gioco.ContactsActivity (client)' was disposed without first being removed with the input manager!
+12-30 11:19:41.699   516  2970 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10150; state: ENABLED
+12-30 11:19:41.699   516  2970 I ImeTracker: com.android.chrome:2c08c6a2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-30 11:19:41.699   516  2970 I ImeTracker: com.android.chrome:2c08c6a2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 11:19:41.706  6671  6671 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6584
+12-30 11:19:41.706   516   593 D CoreBackPreview: Window{77a555d u0 app.peperino.gioco/app.peperino.gioco.LauncherActivity}: Setting back callback null
+12-30 11:19:41.707   516  1773 W InputManager-JNI: Input channel object '77a555d app.peperino.gioco/app.peperino.gioco.LauncherActivity (client)' was disposed without first being removed with the input manager!
+12-30 11:19:41.707  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-30 11:19:41.708  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-30 11:19:41.708  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.chrome fieldId=0 fieldName=null extras=null}, false)
+12-30 11:19:41.709  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 11:19:41.709  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 11:19:41.732   395   498 D audioserver: FGS Logger Transaction failed
+12-30 11:19:41.732   395   498 D audioserver: -129
+12-30 11:19:43.165   516   939 D ConnectivityService: requestNetwork for uid/pid:10128/2999 activeRequest: null callbackRequest: 161 [NetworkRequest [ REQUEST id=162, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-30 11:19:43.167   516   758 D ConnectivityService: NetReassign [162 : null → 100] [c 0] [a 1] [i 0]
+12-30 11:19:43.167   516   751 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=162, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-30 11:19:43.168   516   751 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=162, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-30 11:19:43.168   516   751 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=162, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-30 11:19:43.168   516   751 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=162, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10128 RequestorUid: 10128 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-30 11:19:43.168  2999  2999 I DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.startWork:66 starting work
+12-30 11:19:43.168  2999  3170 I DialerCountryCodeProvider: com.android.dialer.businessvoice.verifiedcall.impl.i18n.CountryCodeProvider.getSimCountryCodeInternal:85 returning Redacted-2-chars
+12-30 11:19:43.168  2999  3170 I DialerCachedVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.CachedVerifiedNumberProvider.refreshConstellationInfo:190 Retrieving constellation info and refreshing the cache.
+12-30 11:19:43.181  5415  5415 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 11:19:43.181  5415  5415 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 11:19:43.182  5415  5415 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-30 11:19:43.183  5415  5471 E constellation: [api_verify_phone_operation] Failed to generate Client Signature
+12-30 11:19:43.183  5415  5471 E constellation: acwp: Stored private key deleted
+12-30 11:19:43.183  5415  5471 E constellation: 	at acos.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-30 11:19:43.183  5415  5471 E constellation: 	at acos.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-30 11:19:43.183  5415  5471 E constellation: 	at acoa.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-30 11:19:43.183  5415  5471 E constellation: 	at acoa.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):12)
+12-30 11:19:43.183  5415  5471 E constellation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-30 11:19:43.183  5415  5471 E constellation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-30 11:19:43.183  5415  5471 E constellation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-30 11:19:43.183  5415  5471 E constellation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-30 11:19:43.183  5415  5471 E constellation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-30 11:19:43.183  5415  5471 E constellation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 11:19:43.183  5415  5471 E constellation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 11:19:43.183  5415  5471 E constellation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-30 11:19:43.183  5415  5471 E constellation: 	at java.lang.Thread.run(Thread.java:1012)
+12-30 11:19:43.183  2999  3185 W DialerVerifiedNumberProvider: com.android.dialer.businessvoice.verifiedcall.impl.constellation.VerifiedNumberProvider.lambda$getConstellationResponse$1:155 Failed to get constellation token.
+12-30 11:19:43.183  2999  3185 W DialerVerifiedNumberProvider: nkq: 5004: 
+12-30 11:19:43.183  2999  3185 W DialerVerifiedNumberProvider: 	at nov.au(PG:1)
+12-30 11:19:43.183  2999  3185 W DialerVerifiedNumberProvider: 	at nnf.g(PG:2)
+12-30 11:19:43.183  2999  3185 W DialerVerifiedNumberProvider: 	at npo.a(Unknown Source:2)
+12-30 11:19:43.183  2999  3185 W DialerVerifiedNumberProvider: 	at npy.dm(PG:9)
+12-30 11:19:43.183  2999  3185 W DialerVerifiedNumberProvider: 	at ncz.onTransact(PG:4)
+12-30 11:19:43.183  2999  3185 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransactInternal(Binder.java:1344)
+12-30 11:19:43.183  2999  3185 W DialerVerifiedNumberProvider: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-30 11:19:43.188  2999  3185 W DialerConstellationSyncWorker: com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker.lambda$syncConstellation$2:110 Constellation api request failed, status code: 5004
+12-30 11:19:43.188  2999  3167 I WM-WorkerWrapper: Worker result RETRY for Work [ id=d4cb06e8-6357-4212-ba84-f8c45be5ddf9, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.android.dialer.businessvoice.control.worker.ConstellationSyncWorker } ]
+12-30 11:19:43.553   516   606 D ActivityManager: freezing 2164 com.google.android.as.oss
+12-30 11:19:44.611   340  6736 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 149056
+12-30 11:19:44.721   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 11:19:44.944   516  3260 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 11:19:46.540   516   939 D OomAdjuster: Not killing cached processes
+12-30 11:19:46.540   516   939 W ProcessStats: Tracking association SourceState{7521c90 com.google.android.gms/10131 BTop #10898} whose proc state 2 is better than process ProcessState{9dfb453 com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (852 skipped)
+12-30 11:19:46.549  4943  5037 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-30 11:19:47.485  6746  6746 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 11:19:47.485  6746  6746 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 11:19:47.496   139   139 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 11:19:47.496  6746  6747 I Gralloc4: mapper 4.x is not supported
+12-30 11:19:47.687     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 11:19:47.565   516  1773 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10150; state: DISABLED
+12-30 11:19:47.565   516  1773 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10150; state: DISABLED
+12-30 11:19:47.773     0     0 I logd    : logdr: UID=0 GID=0 PID=6751 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

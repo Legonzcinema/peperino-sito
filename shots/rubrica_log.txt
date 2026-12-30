@@ -1,0 +1,731 @@
+--------- beginning of system
+12-30 11:19:24.179   516   939 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10150; state: ENABLED
+12-30 11:19:24.180   516   939 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10192; state: DISABLED
+12-30 11:19:24.180   516   939 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10192; state: DISABLED
+12-30 11:19:24.187   516   939 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10192; state: ENABLED
+--------- beginning of main
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: abqx: zvm: Precondition check failed.
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at abqn.apply(Unknown Source:4)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at yyi.r(PG:5)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at yyi.b(PG:2)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at abqp.d(PG:4)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at agsb.c(PG:63)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at agsb.j(PG:38)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at agsb.d(PG:3)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at agrz.run(Unknown Source:2)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at smg.run(PG:2)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at snu.run(PG:5)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at abpb.e(PG:5)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at zhp.f(PG:1)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at zhp.e(PG:1)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at zgl.run(PG:19)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at aosb.run(PG:3)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at yxr.run(PG:11)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: Caused by: efc
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	at zgl.run(PG:13)
+12-30 11:19:24.189  1617  2764 W YouTubeMusic: 	... 5 more
+12-30 11:19:24.192   516   939 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=320x640 ROTATION_0}
+12-30 11:19:24.192   516   939 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=peperino://rubrica/... flg=0x10000000 pkg=app.peperino.gioco cmp=app.peperino.gioco/.ContactsActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-30 11:19:24.198   516   538 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10192; state: DISABLED
+12-30 11:19:24.198   516   538 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10192; state: DISABLED
+12-30 11:19:24.198   516   538 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10192; state: DISABLED
+12-30 11:19:24.199   516   538 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10192; state: ENABLED
+12-30 11:19:24.199  3809  3809 I cr_VideoPersist: Attempted picture-in-picture with result: 8
+12-30 11:19:24.200   516   547 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-30 11:19:24.210   334   368 I netd    : tetherGetStats() -> {[]} <0.49ms>
+12-30 11:19:24.213   827   860 V WindowManagerShell: Transition requested: android.os.BinderProxy@f7a3afe TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.ContactsActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=2 lastActiveTime=113500 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@378b25f} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{53714ac app.peperino.gioco.ContactsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:24.216   516  2777 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10192; state: DISABLED
+12-30 11:19:24.216   516  2777 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10192; state: DISABLED
+12-30 11:19:24.222   334   368 I netd    : bandwidthSetGlobalAlert(2097152) <0.15ms>
+12-30 11:19:24.224   334   368 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.57ms>
+12-30 11:19:24.226   334   368 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.34ms>
+12-30 11:19:24.227   827   871 D SplashScreenView: Build android.window.SplashScreenView{656cf98 V.E...... ......ID 0,0-0,0}
+12-30 11:19:24.227   827   871 D SplashScreenView: Icon: view: android.widget.ImageView{dc6e3f1 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@488abd6 size: 160
+12-30 11:19:24.227   827   871 D SplashScreenView: Branding: view: android.view.View{108e57 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-30 11:19:24.228   516  2777 D CoreBackPreview: Window{54c449d u0 Splash Screen app.peperino.gioco}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@82d8d99, mPriority=0, mIsAnimationCallback=false}
+12-30 11:19:24.241   335   335 D Zygote  : Forked child process 6478
+12-30 11:19:24.242   516   547 I ActivityManager: Start proc 6478:app.peperino.gioco/u0a192 for next-top-activity {app.peperino.gioco/app.peperino.gioco.ContactsActivity}
+12-30 11:19:24.248   398   398 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-30 11:19:24.252  6478  6478 I .peperino.gioco: Using CollectorTypeCC GC.
+12-30 11:19:24.253  6478  6478 W .peperino.gioco: Unexpected CPU variant for x86: x86_64.
+12-30 11:19:24.253  6478  6478 W .peperino.gioco: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 11:19:24.263   516  2777 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 90016; state: DISABLED
+12-30 11:19:24.263   516   547 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-30 11:19:24.270  6478  6478 E .peperino.gioco: Not starting debugger since process cannot load the jdwp agent.
+12-30 11:19:24.274  4060  4060 D Zygote  : Forked child process 6482
+12-30 11:19:24.277   516   599 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-30 11:19:24.283  6482  6482 I cessService0:16: Using CollectorTypeCC GC.
+12-30 11:19:24.284  6482  6482 W cessService0:16: Unexpected CPU variant for x86: x86_64.
+12-30 11:19:24.284  6482  6482 W cessService0:16: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 11:19:24.293   827   860 V WindowManagerShell: onTransitionReady android.os.BinderProxy@f7a3afe: {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bbe3b6b u0 app.peperino.gioco/.ContactsActivity)/@0xa5d2029 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x2295fae sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:24.293   827   860 V WindowManagerShell: Playing animation for (#9)android.os.BinderProxy@f7a3afe@0
+12-30 11:19:24.293   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@b03b8f4
+12-30 11:19:24.293   827   860 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@3a8481d
+12-30 11:19:24.293   827   860 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@80dba92
+12-30 11:19:24.293   827   860 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@b9d1c63
+12-30 11:19:24.293   827   860 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-30 11:19:24.293   827   860 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@81d7060
+12-30 11:19:24.293   827   860 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7064919
+12-30 11:19:24.294   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@a48edde
+12-30 11:19:24.294   827   860 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bbe3b6b u0 app.peperino.gioco/.ContactsActivity)/@0xa5d2029 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x2295fae sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:24.296   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@27f00dc, appThread = android.app.IApplicationThread$Stub$Proxy@87e95e5, debugName = LauncherToDream }}
+12-30 11:19:24.296   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3afc8ba, appThread = android.app.IApplicationThread$Stub$Proxy@add536b, debugName = QuickstepLaunchHome }}
+12-30 11:19:24.296   516   535 V WindowManager: Sent Transition #9 createdAt=12-30 11:19:24.178 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.ContactsActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=2 lastActiveTime=113500 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{46d7e82 Task{2b08ffa #8 type=standard A=10192:app.peperino.gioco}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{ae00f09 app.peperino.gioco.ContactsActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:24.296   827   860 V WindowManagerShell:  Delegate animation for #9 to null
+12-30 11:19:24.296   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:24.296   827   860 V WindowManagerShell: start default transition animation, info = {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bbe3b6b u0 app.peperino.gioco/.ContactsActivity)/@0xa5d2029 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x2295fae sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:24.301   516   535 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:19:24.301   516   535 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{bbe3b6b u0 app.peperino.gioco/.ContactsActivity)/@0xf0205a4 sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 320, 640) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xf4a97a2 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:24.301   516   547 I ActivityManager: Start proc 6482:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16/u0ai16 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:16}
+12-30 11:19:24.305   827   860 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@9fbbb47 animAttr=0x5 type=OPEN isEntrance=false
+12-30 11:19:24.306   398  1096 D PermissionCache: checking android.permission.READ_FRAME_BUFFER for uid=10168 => granted (132 us)
+12-30 11:19:24.306   398  1096 D PermissionCache: checking android.permission.CAPTURE_BLACKOUT_CONTENT for uid=10168 => granted (73 us)
+12-30 11:19:24.308  6478  6478 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-30 11:19:24.308  6478  6478 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-30 11:19:24.309   516  2777 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10192; state: ENABLED
+12-30 11:19:24.317  1699  1699 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-30 11:19:24.318  6482  6482 E cessService0:16: Not starting debugger since process cannot load the jdwp agent.
+12-30 11:19:24.322   516  1582 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-30 11:19:24.322   516  1582 D PackageManager: Clear ephemeral installer activity
+12-30 11:19:24.325  1699  2700 I NetworkRecognitionRnr: Using pair HTTP connection
+12-30 11:19:24.325  1699  2705 I A       : [Upload] Connected
+12-30 11:19:24.327   827   878 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 11:19:24.329  1699  2704 W LocationOracle: getBestLocation(): no location is available
+12-30 11:19:24.337   516  1584 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-30 11:19:24.338   516  1584 D PackageManager: Clear ephemeral installer activity
+12-30 11:19:24.343   516  2971 W JobScheduler: Job didn't exist in JobStore: b9b9b1d #u0a155/100006 com.google.android.contacts/androidx.work.impl.background.systemjob.SystemJobService
+12-30 11:19:24.344  6478  6478 D nativeloader: Configuring clns-6 for other apk /data/app/~~_cAB4lEUbb4gGJ_-wCbDBA==/app.peperino.gioco-mquxq40RHQ1lzQccwSLRcg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~_cAB4lEUbb4gGJ_-wCbDBA==/app.peperino.gioco-mquxq40RHQ1lzQccwSLRcg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/app.peperino.gioco
+12-30 11:19:24.345  1699  2183 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-30 11:19:24.355  6482  6482 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90016; state: ENABLED
+12-30 11:19:24.355  6482  6482 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90016; state: ENABLED
+12-30 11:19:24.364  1699  2186 W LocationOracle: No location returned by GMS core getLastLocation()
+12-30 11:19:24.365  1699  2705 I NetworkRecognitionRnr: Using pair HTTP connection
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: Exception in upload method
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.cd.g.a.f.e(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-30 11:19:24.365  1699  2234 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-30 11:19:24.366  6482  6482 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-30 11:19:24.366  1699  2825 I A       : [Upload] Connected
+12-30 11:19:24.367  6482  6482 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16 isIsolated=true
+12-30 11:19:24.367  1699  1699 E A       : onError
+12-30 11:19:24.367  1699  1699 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-30 11:19:24.367  1699  1699 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-30 11:19:24.367  1699  1699 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-30 11:19:24.367  1699  1699 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 11:19:24.367  1699  1699 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 11:19:24.367  1699  1699 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-30 11:19:24.367  1699  1699 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-30 11:19:24.367  1699  1699 E A       : 	... 15 more
+12-30 11:19:24.367  1699  1699 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-30 11:19:24.367  1699  1699 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-30 11:19:24.367  1699  1699 E A       : 	... 12 more
+12-30 11:19:24.367  6482  6482 W SystemServiceRegistry: No service published for: uimode
+12-30 11:19:24.368  1699  1699 W A       : Failed to sync device settings.
+12-30 11:19:24.368  1699  1699 I A       : Retrying to sync device settings.
+12-30 11:19:24.373   516  1773 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90016. pid: 6482
+12-30 11:19:24.375  6482  6482 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 11:19:24.376  6482  6482 I cr_ChildProcessService: Creating new ChildProcessService pid=6482
+12-30 11:19:24.380   516  1773 W JobScheduler: Job didn't exist in JobStore: 267d641 #u0a132/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-30 11:19:24.382  6478  6478 V GraphicsEnvironment: Currently set values for:
+12-30 11:19:24.382  6478  6478 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-30 11:19:24.382  6478  6478 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-30 11:19:24.382  6478  6478 V GraphicsEnvironment: ANGLE GameManagerService for app.peperino.gioco: false
+12-30 11:19:24.382  6478  6478 V GraphicsEnvironment: app.peperino.gioco is not listed in per-application setting
+12-30 11:19:24.382  6478  6478 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-30 11:19:24.386  6482  6505 I cr_LibraryLoader: Successfully loaded native library
+12-30 11:19:24.386  6482  6505 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-30 11:19:24.390   516  1582 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 6478
+12-30 11:19:24.415  6478  6478 D CompatibilityChangeReporter: Compat change id reported: 247079863; UID 10192; state: ENABLED
+12-30 11:19:24.422   516  2971 E Transition: Trying to add a ready-group twice: Display{#0 state=ON size=320x640 ROTATION_0}
+12-30 11:19:24.429   516  2971 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://peperino.app/... cmp=app.peperino.gioco/.LauncherActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-30 11:19:24.420  6482  6482 W ThreadPoolForeg: type=1400 audit(0.0:314): avc:  denied  { setattr } for  name="client_model.pb" dev="dm-40" ino=336207 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-30 11:19:24.501  6478  6515 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-30 11:19:24.505  6478  6515 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-30 11:19:24.508   827   860 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@ff92ee0 animAttr=0x4 type=OPEN isEntrance=true
+12-30 11:19:24.500  6482  6482 W ThreadPoolForeg: type=1400 audit(0.0:315): avc:  denied  { setattr } for  name="visual_model.tflite" dev="dm-40" ino=336208 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-30 11:19:24.510   516  1773 I ActivityManager: Killing 6482:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16/u0a150i-8984 (adj 0): isolated not needed
+12-30 11:19:24.511  6478  6515 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-30 11:19:24.504  6482  6482 W ThreadPoolForeg: type=1400 audit(0.0:316): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336209 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-30 11:19:24.504  6482  6482 W ThreadPoolForeg: type=1400 audit(0.0:317): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=336211 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-30 11:19:24.522   516   548 I libprocessgroup: Successfully killed process cgroup uid 90016 pid 6482 in 12ms
+12-30 11:19:24.523  3809  3809 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=6482)
+12-30 11:19:24.523   516  1773 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://peperino.app/... flg=0x10000000 cmp=app.peperino.gioco/.LauncherActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-30 11:19:24.524  4060  4060 I Zygote  : Process 6482 exited due to signal 9 (Killed)
+12-30 11:19:24.527   516   536 D DisplayManagerService: Drop pending events for gone uid 90016
+12-30 11:19:24.537   827   878 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 11:19:24.540   516  1584 E ClipboardService: Denying clipboard access to com.android.chrome, application is not in focus nor is it a system service for user 0
+12-30 11:19:24.540   827   860 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:24.541   827   860 W Looper  : Slow dispatch took 248ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@3fecc3f m=0
+12-30 11:19:24.541   827   860 W Looper  : Slow delivery took 182ms wmshell.main h=android.os.Handler c=null m=1
+12-30 11:19:24.541   827   860 V WindowManagerShell: Transition requested: android.os.BinderProxy@d72590c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=3 lastActiveTime=113732 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c19c255} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2ebd46a app.peperino.gioco.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:24.546   827   860 W Looper  : Drained
+12-30 11:19:24.548   827   860 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#9)android.os.BinderProxy@f7a3afe@0
+12-30 11:19:24.551   827   860 V WindowManagerShell: Track 0 became idle
+12-30 11:19:24.552   516   535 V WindowManager: Finish Transition #9: created at 12-30 11:19:24.178 collect-started=0.016ms request-sent=13.6ms started=35.091ms ready=104.827ms sent=113.539ms finished=371.539ms
+12-30 11:19:24.555  6478  6478 D TWALauncherActivity: Using url from Intent: https://peperino.app/gioca/?app=3#/amici/W1siNzFhNmQ2YTdjMjNlNDJjMTE0NTAiLCJTYXJhIFByb3ZhIiwxXSxbImU0YmY1YmNjM2VlMjI1MmEwNTE5IiwiRmlzc28gUHJvdmEiLDBdLFsiYjg5ZTgyNjgwY2Y2OGFkNDljMGUiLCJMdWNhIFByb3ZhIiwxXV0
+12-30 11:19:24.556  6478  6478 D TWAProviderPicker: Found TWA provider, finishing search: com.android.chrome
+12-30 11:19:24.557   516  1957 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10192; state: ENABLED
+12-30 11:19:24.563  6478  6478 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-30 11:19:24.563  6478  6478 W OpenGLRenderer: Unknown dataspace 0
+12-30 11:19:24.569  6478  6478 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10192; state: ENABLED
+12-30 11:19:24.569  6478  6478 D TwaLauncher: Storing delegation token for established TWA session (provider=com.android.chrome).
+12-30 11:19:24.571  6478  6478 D TwaLauncher: Launching Trusted Web Activity.
+12-30 11:19:24.572   516  1957 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10150; state: DISABLED
+12-30 11:19:24.572   516  1957 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10150; state: DISABLED
+12-30 11:19:24.572   516  1957 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10150; state: DISABLED
+12-30 11:19:24.572   516  1957 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10150; state: DISABLED
+12-30 11:19:24.572   516  1957 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10150; state: DISABLED
+12-30 11:19:24.572   516  1957 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10150; state: DISABLED
+12-30 11:19:24.572   516  1957 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10150; state: DISABLED
+12-30 11:19:24.573   516  1957 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10150; state: DISABLED
+12-30 11:19:24.573   516  1957 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10150; state: DISABLED
+12-30 11:19:24.573   516  1957 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10150; state: DISABLED
+12-30 11:19:24.573   516  1957 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10150; state: DISABLED
+12-30 11:19:24.573   516  1957 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10150; state: DISABLED
+12-30 11:19:24.573   516  1957 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10150; state: DISABLED
+12-30 11:19:24.573   516  1957 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10150; state: DISABLED
+12-30 11:19:24.573   516  1957 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10150; state: DISABLED
+12-30 11:19:24.574   516  1957 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10150; state: DISABLED
+12-30 11:19:24.574   516  1957 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10150; state: ENABLED
+12-30 11:19:24.574   516  1957 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10150; state: DISABLED
+12-30 11:19:24.574   516  1957 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10150; state: DISABLED
+12-30 11:19:24.576   516  1957 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://peperino.app/... pkg=com.android.chrome cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-30 11:19:24.576   516  1524 D CoreBackPreview: Window{fb601c1 u0 app.peperino.gioco/app.peperino.gioco.LauncherActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1b827f9, mPriority=0, mIsAnimationCallback=false}
+12-30 11:19:24.584  6478  6508 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-30 11:19:24.588   516   546 D ActivityManager: sync unfroze 2265 com.google.android.apps.wallpaper for 3
+--------- beginning of kernel
+12-30 11:19:24.791     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-30 11:19:24.604   139   139 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 11:19:24.605  6478  6508 I Gralloc4: mapper 4.x is not supported
+12-30 11:19:24.608  5415  5830 I ChimeraConfigurator: Starting update, reason: 4 urgentFeatures: vision.ocr:-1
+12-30 11:19:24.639  2265  6526 W DiskBasedLogger: Disk-based log buffer doesn't exist, so there's nothing to clean up.
+12-30 11:19:24.674  5415  5830 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-30 11:19:24.688  5415  5830 I GmsDebugLogger: [73] 1801
+12-30 11:19:24.694  5415  5830 W ZappDownloader: No successful module downloads for requested features [vision.ocr].
+12-30 11:19:24.694  5415  5830 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-30 11:19:24.697  5415  5830 W ChimeraConfigService: Retry attempt was throttled. [CONTEXT service_id=264 ]
+12-30 11:19:24.697  5415  5830 I GmsDebugLogger: [83] 1 [vision.ocr]
+12-30 11:19:24.702  5415  5518 W Vision  : Request for optional module download of ocr failed. Request again.
+12-30 11:19:24.702  5415  5518 W Vision  : Would have logged:
+12-30 11:19:24.702  5415  5518 W Vision  : # dsae@37884fe7
+12-30 11:19:24.704  5415  5518 I Vision  : Schedule retrying download ocr at 114013 with backoff 20 seconds
+12-30 11:19:24.710   516  1584 D CompatibilityChangeReporter: Compat change id reported: 259743961; UID 10150; state: ENABLED
+12-30 11:19:24.710   334  6535 I resolv  : GetAddrInfoHandler::run: {100 100 100 983140 10150 0}
+12-30 11:19:24.712   827   860 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity}
+12-30 11:19:24.713   516  1584 D CompatibilityChangeReporter: Compat change id reported: 194833441; UID 10150; state: ENABLED
+12-30 11:19:24.713   516  1584 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://peperino.app/... flg=0x24800000 pkg=com.android.chrome cmp=com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity (has extras)} with LAUNCH_MULTIPLE from uid 10150 (BAL_ALLOW_VISIBLE_WINDOW) result code=3
+12-30 11:19:24.713   516  1957 W ActivityTaskManager: Duplicate finish request for r=ActivityRecord{99b6843 u0 com.android.chrome/com.google.android.apps.chrome.IntentDispatcher t8 f}}
+12-30 11:19:24.718   516   535 I ActivityTaskManager: Displayed app.peperino.gioco/.LauncherActivity for user 0: +513ms
+12-30 11:19:24.719   334  6536 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-30 11:19:24.719   334  6537 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-30 11:19:24.719   334  6536 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f05decf9390
+12-30 11:19:24.719   334  6536 I resolv  : doQuery: rcode=0, ancount=0, return value=95
+12-30 11:19:24.719   334  6537 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f05decfacf0
+12-30 11:19:24.719   334  6537 I resolv  : doQuery: rcode=0, ancount=4, return value=94
+12-30 11:19:24.723   827   860 V WindowManagerShell: onTransitionReady android.os.BinderProxy@d72590c: {id=10 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW|IS_OCCLUDED leash=Surface(name=ActivityRecord{bbe3b6b u0 app.peperino.gioco/.ContactsActivity)/@0xceacd36 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x8440437 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:24.723   827   860 V WindowManagerShell: Playing animation for (#10)android.os.BinderProxy@d72590c@1
+12-30 11:19:24.723   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@b03b8f4
+12-30 11:19:24.723   827   860 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@3a8481d
+12-30 11:19:24.723   827   860 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@80dba92
+12-30 11:19:24.723   827   860 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@b9d1c63
+12-30 11:19:24.723   827   860 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-30 11:19:24.723   827   860 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@81d7060
+12-30 11:19:24.723   827   860 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7064919
+12-30 11:19:24.723   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@a48edde
+12-30 11:19:24.723   827   860 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=10 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW|IS_OCCLUDED leash=Surface(name=ActivityRecord{bbe3b6b u0 app.peperino.gioco/.ContactsActivity)/@0xceacd36 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x8440437 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:24.723   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@27f00dc, appThread = android.app.IApplicationThread$Stub$Proxy@87e95e5, debugName = LauncherToDream }}
+12-30 11:19:24.723   827   860 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@3afc8ba, appThread = android.app.IApplicationThread$Stub$Proxy@add536b, debugName = QuickstepLaunchHome }}
+12-30 11:19:24.723   827   860 V WindowManagerShell:  Delegate animation for #10 to null
+12-30 11:19:24.723   827   860 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:24.723   827   860 V WindowManagerShell: start default transition animation, info = {id=10 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW|IS_OCCLUDED leash=Surface(name=ActivityRecord{bbe3b6b u0 app.peperino.gioco/.ContactsActivity)/@0xceacd36 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0x8440437 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:24.723   827   860 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@b18e70d animAttr=0x4 type=OPEN isEntrance=true
+12-30 11:19:24.723   827   860 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@df9e709 animAttr=0x5 type=OPEN isEntrance=false
+12-30 11:19:24.725  3809  3809 I cr_VideoPersist: Exited picture in picture with reason: 0
+12-30 11:19:24.727   827   878 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 11:19:24.729   516   535 V WindowManager: Sent Transition #10 createdAt=12-30 11:19:24.419 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=app.peperino.gioco/.LauncherActivity } baseActivity=ComponentInfo{com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity} topActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} origActivity=null realActivity=ComponentInfo{app.peperino.gioco/app.peperino.gioco.LauncherActivity} numActivities=3 lastActiveTime=113732 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{46d7e82 Task{2b08ffa #8 type=standard A=10192:app.peperino.gioco}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a87089e app.peperino.gioco.LauncherActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-30 11:19:24.729   516   535 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-30 11:19:24.730   516   535 V WindowManager:     info={id=10 t=OPEN f=0x0 trk=1 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW|IS_OCCLUDED leash=Surface(name=ActivityRecord{bbe3b6b u0 app.peperino.gioco/.ContactsActivity)/@0xf0205a4 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{null m=TO_FRONT f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{85cdb82 u0 com.android.chrome/org.chromium.chrome.browser.customtabs.TranslucentCustomTabActivity)/@0xf4a97a2 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-30 11:19:24.730  3809  4084 W cr_PartnerCustomize: Partner homepage must be HTTP(S) or NewTabPage. Got invalid URL ""
+12-30 11:19:24.739  3809  3809 I cr_VideoPersist: Exited picture in picture with reason: 0
+12-30 11:19:24.739   827   878 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-30 11:19:24.741   827   860 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@68fb4db
+12-30 11:19:24.754   827   860 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#10)android.os.BinderProxy@d72590c@1
+12-30 11:19:24.756   516   535 V WindowManager: Finish Transition #10: created at 12-30 11:19:24.419 collect-started=0.016ms request-sent=3.894ms started=122.753ms ready=301.119ms sent=303.587ms finished=336.546ms
+12-30 11:19:24.758   516   939 W InputManager-JNI: Input channel object '54c449d Splash Screen app.peperino.gioco (client)' was disposed without first being removed with the input manager!
+12-30 11:19:24.760   827   860 V WindowManagerShell: Track 1 became idle
+12-30 11:19:24.760   827   860 V WindowManagerShell: All active transition animations finished
+12-30 11:19:24.767  6478  6478 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@5e43cc0
+12-30 11:19:24.771   516  1773 W InputManager-JNI: Input channel object 'fb601c1 app.peperino.gioco/app.peperino.gioco.LauncherActivity (client)' was disposed without first being removed with the input manager!
+12-30 11:19:24.772  3809  4083 D ContentCaptureSession: createContentCaptureSession(Context[id=LocusId[204_chars], hasExtras]: parent=2081137390, child=1110979280
+12-30 11:19:24.776   516   914 W WindowManager: Failed looking up window session=Session{afb8ee8 827:u0a10168} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.relayoutWindow:2190 com.android.server.wm.Session.relayout:249 
+12-30 11:19:24.776   827   870 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b54d44
+12-30 11:19:24.777   516  1957 W WindowManager: Failed looking up window session=Session{afb8ee8 827:u0a10168} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-30 11:19:24.777   516  1957 I WindowManager: setOnBackInvokedCallback(): No window state for package:com.android.systemui
+12-30 11:19:24.779   516   589 W WindowManager: Failed looking up window session=Session{afb8ee8 827:u0a10168} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.WindowManagerService.removeWindow:1974 com.android.server.wm.Session.remove:231 
+12-30 11:19:24.780   516   593 W WindowManager: Failed looking up window session=Session{8af219a 6478:u0a10192} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.setOnBackInvokedCallbackInfo:944 android.view.IWindowSession$Stub.onTransact:1145 
+12-30 11:19:24.780   516   593 I WindowManager: setOnBackInvokedCallback(): No window state for package:app.peperino.gioco
+12-30 11:19:24.780  3809  3809 I ContentCaptureHelper: Setting logging level to DEBUG
+12-30 11:19:24.781  3809  3809 D ContentCaptureManager: setFlushViewTreeAppearingEventDisabled(): setting to false
+12-30 11:19:24.781  1531  3460 W ContentCaptureEvent: Text is not a SpannableString.
+12-30 11:19:24.781  3809  3968 D EGL_emulation: app_time_stats: avg=57229.20ms min=57229.20ms max=57229.20ms count=1
+12-30 11:19:24.785   516   593 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10150; state: ENABLED
+12-30 11:19:24.786   516   593 I ImeTracker: com.android.chrome:aeacb3b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SAME_WINDOW_FOCUSED_WITHOUT_EDITOR
+12-30 11:19:24.786   516   593 I ImeTracker: com.android.chrome:aeacb3b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-30 11:19:24.789  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3227 
+12-30 11:19:24.791  3809  3809 D MainContentCaptureSession: Destroying session (ctx=org.chromium.chrome.browser.document.ChromeLauncherActivity@1b89e06, id=-1943194032) with 0 event(s) for pkg:com.android.chrome [state=0 (UNKNOWN), disabled=false]
+12-30 11:19:24.792  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-30 11:19:24.793   516  1584 D ContentCapturePerUserService: finishSession(): no session with id-1943194032
+12-30 11:19:24.793  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.chrome fieldId=0 fieldName=null extras=null}, false)
+12-30 11:19:24.793  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-30 11:19:24.797  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-30 11:19:24.805  1464  1464 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:320
+12-30 11:19:24.805  1464  1464 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-30 11:19:24.805  1464  1464 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-30 11:19:24.805  1464  1464 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-30 11:19:24.808  1464  1464 I StyledKeyboardTheme: StyledKeyboardTheme.<init>():87 Pref: [], themeName: [silk:], darkMode: [false], cacheKey: [overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff1f0f7-ffb2c5ff-734dbefe1e6f4840c010420f35e14fb0]
+12-30 11:19:24.808  1464  1464 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:320
+12-30 11:19:24.809  1464  1464 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:320
+12-30 11:19:24.809  1464  1464 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:320
+12-30 11:19:24.809  1464  1464 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:320
+12-30 11:19:24.809  1464  1464 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:320
+12-30 11:19:24.809  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.initializeKeyboardTheme():1343 Apply keyboard theme: theme_border_stylesheet_noshadow_gsans_pillkey_silkpopup_refinedkp_materiallight_phone_300_overlay_builtin_dynamic_color_light_base.binarypb:dynamic-light-fff1f0f7-ffb2c5ff-734dbefe1e6f4840c010420f35e14fb0_port
+12-30 11:19:24.810  1464  1464 I GoogleInputMethodService: GoogleInputMethodService.onCreateInputView():1768 onCreateInputView()
+12-30 11:19:24.813  1464  1464 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:320
+12-30 11:19:24.813  1464  1464 I KeyboardViewUtil: KeyboardViewUtil.getKeyboardHeightRatio():189 systemKeyboardHeightRatio:1.000000; userKeyboardHeightRatio:1.000000.
+12-30 11:19:24.819  1464  1464 I DeviceModeUtil: DeviceModeUtil.getDeviceMode():122 Get device mode phone by ui mode:1 and smallestScreenWidthDp:320
+12-30 11:19:24.819  1464  1464 I KeyboardModeManager: KeyboardModeManager.setInputView():364 setInputView() : supportsOneHandedMode=true
+12-30 11:19:24.819  1464  1464 I AndroidIME: KeyboardViewManager.updateKeyboardBackgroundFrameVisibility():357 Set background frame visibility. old:8, new:8
+12-30 11:19:24.819  1464  1464 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-30 11:19:24.819  1464  1464 I NormalModeController: NormalModeController.getKeyboardBodyViewHolderPaddingBottom():116 currentPrimeKeyboardType:SOFT systemPaddingBottom:-1
+12-30 11:19:24.820  1464  1464 I KeyboardModeManager: KeyboardModeManager.setInputView():356 setInputView() : entry=hwn{languageTag=en-US, variant=qwerty, hasLocalizedResources=true, conditionCacheKey=_device=phone_device_size=default_enable_adaptive_text_editing=true_enable_inline_suggestions_on_client_side=false_enable_large_tablet_batch_1=false_enable_large_tablet_batch_2=false_enable_more_candidates_view_for_multilingual=false_enable_nav_redesign=false_enable_number_row=false_enable_preemptive_decode=true_enable_secondary_symbols=false_expressions=normal_four_or_more_letter_rows=false_keyboard_mode=normal_language=en-US_orientation=portrait_physical_keyboard=qwerty_show_secondary_digits=true_show_suggestions=true_split_with_duplicate_keys=true_variant=qwerty, imeDef.stringId=ime_english_united_states, imeDef.className=com.google.android.apps.inputmethod.libs.latin5.LatinIme, imeDef.languageTag=en-US}
+12-30 11:19:24.850   334   368 I netd    : setProcSysNet(4, 2, wlan0, retrans_time_ms, 750) <0.13ms>
+12-30 11:19:24.851   334   368 I netd    : setProcSysNet(4, 2, wlan0, ucast_solicit, 10) <0.04ms>
+12-30 11:19:24.851   334   368 I netd    : setProcSysNet(6, 2, wlan0, retrans_time_ms, 750) <0.05ms>
+12-30 11:19:24.851   334   368 I netd    : setProcSysNet(6, 2, wlan0, ucast_solicit, 10) <0.01ms>
+12-30 11:19:24.861  1464  1489 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+12-30 11:19:24.861  1464  1489 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[2]
+12-30 11:19:25.077  5345  5476 I FontLog : Updating from directory version 0 to 25 from disk [CONTEXT service_id=132 ]
+12-30 11:19:25.077  5345  6223 I FontLog : Using directory in FlatBuffer format [CONTEXT service_id=132 ]
+12-30 11:19:25.078  5345  5476 I FontLog : Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-30 11:19:25.079  5345  5476 I FontLog : Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-30 11:19:25.079  5345  5476 I FontLog : Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=SUCCESS, resolution=null} [CONTEXT service_id=132 ]
+12-30 11:19:25.080  5345  5476 I FontLog : Pulling font file for id = 1, cache size = 1 [CONTEXT service_id=132 ]
+12-30 11:19:25.082  5345  5476 I FontLog : Pulling font file for id = 1, cache size = 1 [CONTEXT service_id=132 ]
+12-30 11:19:25.253   516  1524 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 90017; state: DISABLED
+12-30 11:19:25.254   516   547 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-30 11:19:25.258  4060  4060 D Zygote  : Forked child process 6539
+12-30 11:19:25.260  6539  6539 I cessService0:17: Using CollectorTypeCC GC.
+12-30 11:19:25.261  6539  6539 W cessService0:17: Unexpected CPU variant for x86: x86_64.
+12-30 11:19:25.261  6539  6539 W cessService0:17: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 11:19:25.262  6539  6539 E cessService0:17: Not starting debugger since process cannot load the jdwp agent.
+12-30 11:19:25.272   516   547 I ActivityManager: Start proc 6539:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:17/u0ai17 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:17}
+12-30 11:19:25.279   516  1524 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10150; state: DISABLED
+12-30 11:19:25.280   516  1524 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10150; state: DISABLED
+12-30 11:19:25.286  6539  6539 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90017; state: ENABLED
+12-30 11:19:25.286  6539  6539 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90017; state: ENABLED
+12-30 11:19:25.289  5415  5471 I Icing   : Indexing com.google.android.gms-contacts_contact_id from com.google.android.gms
+12-30 11:19:25.290  6539  6539 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-30 11:19:25.291  6539  6539 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:17 isIsolated=true
+12-30 11:19:25.293  6539  6539 W SystemServiceRegistry: No service published for: uimode
+12-30 11:19:25.293   516   939 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90017. pid: 6539
+12-30 11:19:25.294  6539  6539 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 11:19:25.294  6539  6539 I cr_ChildProcessService: Creating new ChildProcessService pid=6539
+12-30 11:19:25.296  5415  5471 I Icing   : Indexing done com.google.android.gms-contacts_contact_id
+12-30 11:19:25.307  6539  6551 I cr_LibraryLoader: Successfully loaded native library
+12-30 11:19:25.307  6539  6551 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-30 11:19:25.308  5415  5471 I Icing   : Indexing com.google.android.gms-internal.3p:Person from com.google.android.gms
+12-30 11:19:25.315  5415  5471 I Icing   : Indexing com.google.android.gms-phones_data_id from com.google.android.gms
+12-30 11:19:25.317  5415  6533 I Backup  : [GmsBackupAccountManager] Backup account not found in gmscore.
+12-30 11:19:25.320  5345  6057 W ChimeraUtils: Module com.google.android.gms.backup_base missing resource null(0)
+12-30 11:19:25.322  5345  6057 V Backup  : [BackupAccountNotifier] Handling new intent. Show notification: true
+12-30 11:19:25.520     0     0 W audit   : audit_lost=248 audit_rate_limit=5 audit_backlog_limit=64
+12-30 11:19:25.521     0     0 E audit   : rate limit exceeded
+12-30 11:19:25.329  6539  6551 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-30 11:19:25.330  5415  5471 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-30 11:19:25.331  5415  5471 I Icing   : Indexing done com.google.android.gms-internal.3p:Person
+12-30 11:19:25.331  5415  5471 I Icing   : Indexing done com.google.android.gms-phones_data_id
+12-30 11:19:25.334  5415  5471 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-30 11:19:25.324  6539  6539 W ThreadPoolForeg: type=1400 audit(0.0:318): avc:  denied  { setattr } for  name="ssl_error_assistant.pb" dev="dm-40" ino=335935 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-30 11:19:25.340  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.google.android.contacts
+12-30 11:19:25.341  1041  1041 D CarrierSvcBindHelper: No carrier app for: 0
+12-30 11:19:25.342  1017  1017 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-30 11:19:25.342  1017  1017 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-30 11:19:25.342   516   619 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-30 11:19:25.343  3809  3809 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=6539)
+12-30 11:19:25.344  4060  4060 I Zygote  : Process 6539 exited cleanly (0)
+12-30 11:19:25.345   827   827 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-30 11:19:25.349   516  1584 E IPCThreadState: Binder transaction failure: 649774/29189/-3
+12-30 11:19:25.350   516  1584 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:17
+12-30 11:19:25.350   516  1584 W ActivityManager: android.os.DeadObjectException
+12-30 11:19:25.350   516  1584 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-30 11:19:25.350   516  1584 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-30 11:19:25.350   516  1584 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-30 11:19:25.350   516  1584 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-30 11:19:25.350   516  1584 W ActivityManager: 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-30 11:19:25.350   516  1584 W ActivityManager: 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13426)
+12-30 11:19:25.350   516  1584 W ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-30 11:19:25.350   516  1584 W ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-30 11:19:25.350   516  1584 W ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-30 11:19:25.350   516  1584 W ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-30 11:19:25.350   133   133 W lowmemorykiller: Failed to open /proc/6539/oom_score_adj; errno=2: process 6539 might have been killed
+12-30 11:19:25.350   516  1584 I ActivityManager: Killing 6539:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:17/u0a150i-8983 (adj 905): isolated not needed
+12-30 11:19:25.351   516   548 I libprocessgroup: Successfully killed process cgroup uid 90017 pid 6539 in 0ms
+12-30 11:19:25.538     0     0 I binder_alloc: 6539: binder_alloc_buf, no vma
+12-30 11:19:25.360   827   877 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-30 11:19:25.361   827   877 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-30 11:19:25.361   827   877 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-30 11:19:25.361   827   877 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-30 11:19:25.362   516   536 D DisplayManagerService: Drop pending events for gone uid 90017
+12-30 11:19:25.362   827   877 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-30 11:19:25.362   827   877 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-30 11:19:25.362   827   877 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-30 11:19:25.362   827   877 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-30 11:19:25.363   827   877 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-30 11:19:25.363  1041  1328 D ImsResolver: maybeAddedImsService, packageName: com.google.android.contacts
+12-30 11:19:25.365   827   877 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-30 11:19:25.366   827   877 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-30 11:19:25.368   516   545 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-30 11:19:25.368   516   545 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-30 11:19:25.370   828  5220 I PermissionControllerServiceImpl: Updating user sensitive for uid 10155
+12-30 11:19:25.373  1531  1531 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-30 11:19:25.373  1531  2631 I AiAiEcho: AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-30 11:19:25.373  1531  2631 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-30 11:19:25.586  2999  4413 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:25.588  2999  2999 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCompleted:118 discarding deferred status [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:25.590  2999  2999 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.prepareStop:371 no more tasks, stopping service if no task are added in 5000 millis [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:25.591  2999  2999 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_AUTO_RETRY_ACTIVATION
+12-30 11:19:25.591  2999  2999 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:68 task received [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:25.592  2999  2999 I DialerTaskReceiver: com.android.voicemail.impl.scheduling.TaskReceiver.onReceive:73 TaskExecutor already running [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:25.592  2999  2999 I DialerTasks: com.android.voicemail.impl.scheduling.Tasks.createTask:59 Task.createTask create task:com.android.voicemail.impl.ActivationTask [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:25.592  2999  2999 I DialerRetryPolicy: com.android.voicemail.impl.scheduling.RetryPolicy.onCreate:81 retry #1 for com.android.voicemail.impl.ActivationTask@a501365 queued, executing in 5000 [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:25.595  2999  2999 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.addTask:299 com.android.voicemail.impl.ActivationTask@a501365 added [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:25.595  2999  2999 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.runNextTask:345 minimal wait time:4997 [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:25.595  2999  2999 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.sleep:355 sleep for 4997 millis [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:25.617  5345  5353 W System  : A resource failed to call close. 
+12-30 11:19:25.763  3809  4083 D CompatibilityChangeReporter: Compat change id reported: 258825825; UID 10150; state: ENABLED
+12-30 11:19:25.836  4943  5076 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@8ae2f7b
+12-30 11:19:25.843  5345  5818 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-30 11:19:25.852  5415  5511 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.gms componentName=AppsCorpus serviceId=36
+12-30 11:19:25.853  5345  5818 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-30 11:19:25.855  5345  6223 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 11:19:25.856  5345  6223 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 11:19:25.860   516  1524 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10192; state: DISABLED
+12-30 11:19:25.861   516  1524 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10150; state: DISABLED
+12-30 11:19:25.862  5415  5456 I Icing   : Usage reports ok 2, Failed Usage reports 0, indexed 0, rejected 0
+12-30 11:19:25.863  5415  5456 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 11:19:25.864  5415  5456 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-30 11:19:25.867  5415  5456 I Icing   : Indexing com.google.android.gms-internal.3p:Person from com.google.android.gms
+12-30 11:19:25.868  5415  5456 I Icing   : Indexing done com.google.android.gms-apps
+12-30 11:19:25.869  5415  5456 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-30 11:19:25.869  5415  5456 I Icing   : Indexing done com.google.android.gms-internal.3p:Person
+12-30 11:19:26.165   516  2971 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 90018; state: DISABLED
+12-30 11:19:26.165   516   547 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-30 11:19:26.169  4060  4060 D Zygote  : Forked child process 6561
+12-30 11:19:26.171  6561  6561 I cessService0:18: Using CollectorTypeCC GC.
+12-30 11:19:26.172  6561  6561 W cessService0:18: Unexpected CPU variant for x86: x86_64.
+12-30 11:19:26.172  6561  6561 W cessService0:18: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 11:19:26.173  6561  6561 E cessService0:18: Not starting debugger since process cannot load the jdwp agent.
+12-30 11:19:26.184   516   547 I ActivityManager: Start proc 6561:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:18/u0ai18 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:18}
+12-30 11:19:26.192  6561  6561 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90018; state: ENABLED
+12-30 11:19:26.192  6561  6561 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90018; state: ENABLED
+12-30 11:19:26.195  6561  6561 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-30 11:19:26.196  6561  6561 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:18 isIsolated=true
+12-30 11:19:26.196  6561  6561 W SystemServiceRegistry: No service published for: uimode
+12-30 11:19:26.197   516  2971 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90018. pid: 6561
+12-30 11:19:26.197  6561  6561 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 11:19:26.198  6561  6561 I cr_ChildProcessService: Creating new ChildProcessService pid=6561
+12-30 11:19:26.201  6561  6573 I cr_LibraryLoader: Successfully loaded native library
+12-30 11:19:26.201  6561  6573 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-30 11:19:26.206  6561  6573 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-30 11:19:26.207   516  2971 I ActivityManager: Killing 6561:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:18/u0a150i-8982 (adj 0): isolated not needed
+12-30 11:19:26.204  6561  6561 W ThreadPoolForeg: type=1400 audit(0.0:322): avc:  denied  { setattr } for  name=5072656C6F61642044617461 dev="dm-40" ino=336229 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-30 11:19:26.211   516   536 D DisplayManagerService: Drop pending events for gone uid 90018
+12-30 11:19:26.212   516   548 I libprocessgroup: Successfully killed process cgroup uid 90018 pid 6561 in 5ms
+12-30 11:19:26.213  3809  3809 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=6561)
+12-30 11:19:26.215  4060  4060 I Zygote  : Process 6561 exited cleanly (0)
+12-30 11:19:26.204  6561  6561 W ThreadPoolForeg: type=1400 audit(0.0:323): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336230 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-30 11:19:26.204  6561  6561 W ThreadPoolForeg: type=1400 audit(0.0:324): avc:  denied  { setattr } for  name="verified_contents.json" dev="dm-40" ino=336232 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-30 11:19:26.385   516   758 D ConnectivityService: reportNetworkConnectivity(100, false) by 10132
+12-30 11:19:26.385   995  1914 D NetworkMonitor/100: Forcing reevaluation for UID 10132. Dns signal count: 0
+12-30 11:19:26.386   995  6581 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-30 11:19:26.386   995  6582 D TrafficStats: tagSocket(107) with statsTag=0xffffff81, statsUid=-1
+12-30 11:19:26.386   995  6581 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-30 11:19:26.386   995  6582 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-30 11:19:26.387   334  6583 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-30 11:19:26.387   334  6584 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-30 11:19:26.387   334  6584 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f066ecffc50
+12-30 11:19:26.387   334  6583 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f05decfb310
+12-30 11:19:26.389   334  6585 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-30 11:19:26.389   334  6585 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f05decfa350
+12-30 11:19:26.389   334  6586 I resolv  : ResNSendHandler::run: 0 / {100 983140 100 983140 1073 1}
+12-30 11:19:26.390   334  6586 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f067ecf6010
+12-30 11:19:26.390   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.390   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.391   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.391   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.391   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.391   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.392   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.392   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.392   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.393   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.393   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.394   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.394   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.394   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.394   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.395   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.395   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.395   995  6581 D NetworkMonitor/100: PROBE_DNS www.google.com 9ms OK 142.251.153.119,142.251.152.119,142.251.154.119,142.251.150.119,142.251.156.119,142.251.151.119,142.251.155.119,142.251.157.119,2001:4860:4827:7700::,2001:4860:4826:7700::,2001:4860:482c:7700::,2001:4860:482a:7700::,2001:4860:482b:7700::,2001:4860:4828:7700::,2001:4860:482d:7700::,2001:4860:4829:7700::
+12-30 11:19:26.396   334  6587 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-30 11:19:26.396   995   995 D TrafficStats: tagSocket(6) with statsTag=0xffffffff, statsUid=-1
+12-30 11:19:26.397   334  6588 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-30 11:19:26.397   334  6588 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f066ecffc50
+12-30 11:19:26.397   334  6588 I resolv  : doQuery: rcode=0, ancount=8, return value=256
+12-30 11:19:26.397   995  6582 D NetworkMonitor/100: PROBE_DNS connectivitycheck.gstatic.com 11ms OK 142.251.150.120,2001:4860:4826:7800::
+12-30 11:19:26.398   334  6589 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-30 11:19:26.398   334  6589 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f067ecf6010
+12-30 11:19:26.398   334  6589 I resolv  : doQuery: rcode=0, ancount=8, return value=160
+12-30 11:19:26.399   995  6581 D TrafficStats: tagSocket(68) with statsTag=0xffffff81, statsUid=-1
+12-30 11:19:26.399   334  6590 I resolv  : GetAddrInfoHandler::run: {100 983140 100 983140 1073 1}
+12-30 11:19:26.402   334  6591 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-30 11:19:26.403   334  6591 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f05decfb310
+12-30 11:19:26.403   334  6592 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-30 11:19:26.404   334  6591 I resolv  : doQuery: rcode=0, ancount=1, return value=75
+12-30 11:19:26.404   334  6592 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7f05decfa350
+12-30 11:19:26.404   334  6592 I resolv  : doQuery: rcode=0, ancount=1, return value=63
+12-30 11:19:26.404   995  6582 D TrafficStats: tagSocket(6) with statsTag=0xffffff81, statsUid=-1
+12-30 11:19:26.421   995  6582 D NetworkMonitor/100: PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=23ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 30 Dec 2026 11:19:26 GMT], X-Android-Received-Millis=[1798629566420], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798629566412]}
+12-30 11:19:26.423   995  6581 D NetworkMonitor/100: PROBE_HTTPS https://www.google.com/generate_204 time=28ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 30 Dec 2026 11:19:26 GMT], X-Android-Received-Millis=[1798629566423], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798629566416]}
+12-30 11:19:26.424   995  6580 D NetworkMonitor/100: isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=38ms
+12-30 11:19:26.424   516   758 D ConnectivityService: [100 WIFI] validation passed
+12-30 11:19:26.461   516   606 D ActivityManager: freezing 3074 com.google.android.tts
+12-30 11:19:26.474   516   606 D ActivityManager: freezing 1617 com.google.android.apps.youtube.music
+12-30 11:19:26.691  1805  1805 V ContactsProvider: Scheduled notifyChange started.
+12-30 11:19:26.692  1017  1017 D BluetoothPbapService:  onChange on contact uri 
+12-30 11:19:26.701  1017  6593 E BluetoothPbapUtils: Null contact in the updateList: 3
+12-30 11:19:26.702  1017  6593 D BluetoothPbapUtils: primaryVersionCounter = 23, secondaryVersionCounter=7
+12-30 11:19:26.710  5345  5553 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:9 exec_start_elapsed_seconds: 116 [CONTEXT service_id=218 ]
+12-30 11:19:26.712  5345  6035 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:9 result: 1 elapsed_millis: 7 uptime_millis: 7 exec_start_elapsed_seconds: 116 [CONTEXT service_id=218 ]
+12-30 11:19:27.111   516  1582 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 90019; state: DISABLED
+12-30 11:19:27.112   516   547 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10150; state: ENABLED
+12-30 11:19:27.116  4060  4060 D Zygote  : Forked child process 6594
+12-30 11:19:27.118  6594  6594 I cessService0:19: Using CollectorTypeCC GC.
+12-30 11:19:27.119  6594  6594 W cessService0:19: Unexpected CPU variant for x86: x86_64.
+12-30 11:19:27.119  6594  6594 W cessService0:19: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 11:19:27.120  6594  6594 E cessService0:19: Not starting debugger since process cannot load the jdwp agent.
+12-30 11:19:27.136   516   547 I ActivityManager: Start proc 6594:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:19/u0ai19 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:19}
+12-30 11:19:27.141  6594  6594 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 90019; state: ENABLED
+12-30 11:19:27.142  6594  6594 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 90019; state: ENABLED
+12-30 11:19:27.144  6594  6594 I LoadedApk: No resource references to update in package com.google.android.trichromelibrary
+12-30 11:19:27.145  6594  6594 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:19 isIsolated=true
+12-30 11:19:27.146  6594  6594 W SystemServiceRegistry: No service published for: uimode
+12-30 11:19:27.147   516  1582 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 90019. pid: 6594
+12-30 11:19:27.147  6594  6594 W SystemServiceRegistry: No service published for: virtualdevice
+12-30 11:19:27.147  6594  6594 I cr_ChildProcessService: Creating new ChildProcessService pid=6594
+12-30 11:19:27.150  6594  6606 I cr_LibraryLoader: Successfully loaded native library
+12-30 11:19:27.151  6594  6606 I cr_CachingUmaRecorder: Flushed 10 samples from 10 histograms.
+12-30 11:19:27.152  6594  6594 W ThreadPoolForeg: type=1400 audit(0.0:325): avc:  denied  { setattr } for  name="sets.json" dev="dm-40" ino=336235 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-30 11:19:27.350     0     0 W audit   : audit_lost=251 audit_rate_limit=5 audit_backlog_limit=64
+12-30 11:19:27.152  6594  6594 W ThreadPoolForeg: type=1400 audit(0.0:326): avc:  denied  { setattr } for  name="manifest.json" dev="dm-40" ino=336236 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:app_data_file:s0:c150,c256,c512,c768 tclass=file permissive=0
+12-30 11:19:27.355     0     0 E audit   : rate limit exceeded
+12-30 11:19:27.168  6594  6606 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-30 11:19:27.173  4060  4060 I Zygote  : Process 6594 exited cleanly (0)
+12-30 11:19:27.173  3809  3809 W chromium: [WARNING:compositor_view.cc(341)] Child process died (type=6) pid=6594)
+12-30 11:19:27.367     0     0 I binder_alloc: 6594: binder_alloc_buf, no vma
+12-30 11:19:27.368     0     0 W binder_debug: 20 callbacks suppressed
+12-30 11:19:27.368     0     0 I binder  : cannot allocate buffer: vma cleared, target dead or dying
+12-30 11:19:27.369     0     0 I binder  : 516:1582 transaction async to 6594:0 failed 651461/29189/-3, size 740-8 line 3406
+12-30 11:19:27.177   516  1582 E IPCThreadState: Binder transaction failure: 651461/29189/-3
+12-30 11:19:27.177   516  1582 W ActivityManager: Exception when unbinding service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:19
+12-30 11:19:27.177   516  1582 W ActivityManager: android.os.DeadObjectException
+12-30 11:19:27.177   516  1582 W ActivityManager: 	at android.os.BinderProxy.transactNative(Native Method)
+12-30 11:19:27.177   516  1582 W ActivityManager: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-30 11:19:27.177   516  1582 W ActivityManager: 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-30 11:19:27.177   516  1582 W ActivityManager: 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-30 11:19:27.177   516  1582 W ActivityManager: 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-30 11:19:27.177   516  1582 W ActivityManager: 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13426)
+12-30 11:19:27.177   516  1582 W ActivityManager: 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-30 11:19:27.177   516  1582 W ActivityManager: 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-30 11:19:27.177   516  1582 W ActivityManager: 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-30 11:19:27.177   516  1582 W ActivityManager: 	at android.os.Binder.execTransact(Binder.java:1275)
+12-30 11:19:27.177   133   133 W lowmemorykiller: Failed to open /proc/6594/oom_score_adj; errno=2: process 6594 might have been killed
+12-30 11:19:27.177   516  1582 I ActivityManager: Killing 6594:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:19/u0a150i-8981 (adj 905): isolated not needed
+12-30 11:19:27.178   516   548 I libprocessgroup: Successfully killed process cgroup uid 90019 pid 6594 in 0ms
+12-30 11:19:27.178   516   536 D DisplayManagerService: Drop pending events for gone uid 90019
+12-30 11:19:27.685   516  3260 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-30 11:19:27.698   516  2368 W JobScheduler: Job didn't exist in JobStore: 7148a69 #u0a155/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+12-30 11:19:27.974  1699  2704 W A       : [Download] response code: 400
+12-30 11:19:28.694   516   599 D OomAdjuster: Not killing cached processes
+12-30 11:19:28.698   516  2971 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-30 11:19:28.698   516  2971 D PackageManager: Clear ephemeral installer activity
+12-30 11:19:28.701   516  2368 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-30 11:19:28.701   516  2368 D PackageManager: Clear ephemeral installer activity
+12-30 11:19:28.839   827   827 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-30 11:19:28.888   516   606 D ActivityManager: freezing 4959 com.google.android.marvin.talkback
+12-30 11:19:28.944   516   606 D ActivityManager: freezing 4243 com.google.android.projection.gearhead:shared
+12-30 11:19:28.956   516   606 D ActivityManager: freezing 4420 com.google.android.googlequicksearchbox
+12-30 11:19:29.038   516   606 D ActivityManager: freezing 1743 com.google.android.youtube
+12-30 11:19:29.060   516   606 D ActivityManager: freezing 4000 com.google.android.configupdater
+12-30 11:19:29.489   334  1976 W resolv  : SSL_connect ssl error =5, mark 0xf0064: Connection refused
+12-30 11:19:29.491   334  1976 W resolv  : TLS Handshake failed
+12-30 11:19:29.491   334  1976 W resolv  : query failed
+12-30 11:19:29.491   334  1976 W resolv  : validateDnsTlsServer returned 0 for 10.0.2.3
+12-30 11:19:29.492   334  1976 W resolv  : Validation failed
+12-30 11:19:29.561  5415  5415 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-30 11:19:29.647  6478  6613 D ProfileInstaller: Skipping profile installation for app.peperino.gioco
+12-30 11:19:29.701  1041  1041 D CarrierSvcBindHelper: onPackageModified: com.google.android.contacts
+12-30 11:19:29.702   516   619 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-30 11:19:29.703  1041  1041 D CarrierSvcBindHelper: No carrier app for: 0
+12-30 11:19:29.704  1017  1017 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-30 11:19:29.704  1017  1017 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-30 11:19:29.704   827   827 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-30 11:19:29.707   828  5220 I PermissionControllerServiceImpl: Updating user sensitive for uid 10155
+12-30 11:19:29.708  1041  1328 D ImsResolver: maybeAddedImsService, packageName: com.google.android.contacts
+12-30 11:19:29.712   827   877 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-30 11:19:29.716   827   877 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-30 11:19:29.717   827   877 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-30 11:19:29.717   827   877 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-30 11:19:29.718   827   877 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-30 11:19:29.718   827   877 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-30 11:19:29.718   827   877 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-30 11:19:29.719   827   877 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-30 11:19:29.719   827   877 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-30 11:19:29.719   827   877 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-30 11:19:29.720   827   877 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-30 11:19:29.721   516   545 E system_server: No package ID 7f found for resource ID 0x7f080107.
+12-30 11:19:29.721   516   545 E system_server: No package ID 7f found for resource ID 0x7f150560.
+12-30 11:19:29.723  1531  1531 I AiAiEcho: AppFetcherImpl onPackageChanged com.google.android.contacts.
+12-30 11:19:29.723  1531  3489 I AiAiEcho: AppIndexer Package:[com.google.android.contacts] UserProfile:[0] Enabled:[true].
+12-30 11:19:29.723  1531  3489 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.contacts], userId:[0], reason:[package is updated.].
+12-30 11:19:30.200  4943  5076 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of bdxy@8ae2f7b
+12-30 11:19:30.209  5345  5818 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-30 11:19:30.216  5345  6223 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 11:19:30.218  5415  5456 I Icing   : Indexing com.google.android.gms-internal.3p:MobileApplication from com.google.android.gms
+12-30 11:19:30.219  5345  5818 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-30 11:19:30.220  5415  5456 I Icing   : Indexing done com.google.android.gms-internal.3p:MobileApplication
+12-30 11:19:30.220  5415  5456 I Icing   : Indexing com.google.android.gms-internal.3p:Person from com.google.android.gms
+12-30 11:19:30.221  5345  6223 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-30 11:19:30.221  5415  5456 I Icing   : Indexing done com.google.android.gms-internal.3p:Person
+12-30 11:19:30.228  5415  5471 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-30 11:19:30.229  5415  5471 I Icing   : Indexing done com.google.android.gms-apps
+12-30 11:19:30.598  2999  4413 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@a501365 [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:30.598  2999  2999 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-30 11:19:30.599  2999  4413 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:30.601  2999  4413 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-30 11:19:30.601  2999  4413 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-30 11:19:30.602  2999  4413 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-30 11:19:30.607  2999  3174 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 35]" ]
+12-30 11:19:30.607  2999  3174 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 17]" ]
+12-30 11:19:30.619  2999  3174 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-30 11:19:30.619  2999  3174 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-30 11:19:30.620  2999  4413 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:30.620  2999  4413 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:30.621  2999  4413 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:30.621  2999  4413 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-30 11:19:30.622  2999  4413 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-30 11:19:30.629  2999  3361 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-30 11:19:30.629  2999  3361 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-30 11:19:30.633  2999  4413 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:30.637  1041  1074 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-30 11:19:30.637  1041  1074 D SmsNumberUtils: destAddr is not formatted.
+12-30 11:19:30.637  1041  1074 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-30 11:19:30.643  2999  4413 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-30 11:19:30.804   516   606 D ActivityManager: freezing 1861 com.google.process.gapps
+12-30 11:19:31.145  2999  2999 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-30 11:19:31.999  5415  5471 I GMS_MM_Logger: Memory Metric Logging not allowed. Stopping.
+12-30 11:19:32.399   516   606 D ActivityManager: freezing 3728 com.google.android.rkpdapp
+12-30 11:19:32.710   827   827 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-30 11:19:32.759  6618  6618 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-30 11:19:32.759  6618  6618 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-30 11:19:32.764   139   139 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-30 11:19:32.765  6618  6619 I Gralloc4: mapper 4.x is not supported
+12-30 11:19:32.957     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
