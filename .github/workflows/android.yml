@@ -2,7 +2,7 @@ name: App Android
 on:
   push: { paths: ["android/**", ".github/workflows/android.yml"] }
   workflow_dispatch:
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,3 +36,9 @@ jobs:
             android/app/build/outputs/bundle/release/*.aab
             android/app/build/outputs/apk/debug/*.apk
           retention-days: 14
+      - name: AAB nel ramo build-android (per caricarlo su Google Play)
+        if: github.ref == 'refs/heads/capodanno-rubrica'
+        run: |
+          mkdir -p /tmp/o && cp android/app/build/outputs/bundle/release/app-release.aab /tmp/o/
+          git config user.name "prove" && git config user.email "prove@peperino.app"
+          git checkout --orphan build-android-new && git rm -rf -q . && cp /tmp/o/app-release.aab . && git add app-release.aab && git commit -qm "AAB per Google Play" && git push -f origin HEAD:build-android
