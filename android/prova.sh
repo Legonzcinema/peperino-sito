@@ -42,6 +42,24 @@ if [ -n "$D" ]; then
 fi
 for e in +393330000001 +393330000002 +390600000003; do echo "$e atteso: $(printf '%s' "peperino.app|rubrica|v1|$e" | sha256sum | cut -c1-20)" >> shots/rubrica_esito.txt; done
 grep -c '3330000001\|3330000002\|333 000' shots/rubrica_impronte.txt > shots/rubrica_numeri_in_chiaro.txt || true
+# --- PROVA RUBRICA «NO» (capodanno, 30/12): permesso tolto, la persona tocca «Non consentire» -> l'app torna a #/amici/no ---
+$A shell am force-stop app.peperino.gioco; sleep 1
+$A shell pm revoke app.peperino.gioco android.permission.READ_CONTACTS || true
+$A shell pm clear-permission-flags app.peperino.gioco android.permission.READ_CONTACTS user-set user-fixed || true
+$A logcat -c
+$A shell am start -W -a android.intent.action.VIEW -d "peperino://rubrica?scan=1" app.peperino.gioco
+sleep 4; shot rubrica_no_richiesta
+$A shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; $A shell cat /sdcard/ui.xml > shots/rubrica_no_ui.xml
+B=$(grep -o 'resource-id="com.android.permissioncontroller:id/permission_deny_button"[^>]*bounds="\[[0-9]*,[0-9]*\]\[[0-9]*,[0-9]*\]"' shots/rubrica_no_ui.xml | grep -o 'bounds="[^"]*"' | head -1)
+echo "PULSANTE=$B" > shots/rubrica_no_esito.txt
+if [ -n "$B" ]; then
+  set -- $(echo "$B" | grep -o '[0-9]*'); $A shell input tap $(( ($1+$3)/2 )) $(( ($2+$4)/2 ))
+fi
+sleep 6; shot rubrica_no_dopo
+$A shell dumpsys activity activities > shots/rubrica_no_attivita.txt
+$A logcat -d > shots/rubrica_no_log.txt
+grep -o 'gioca/?app=[0-9]*#/amici/[A-Za-z0-9_-]*' shots/rubrica_no_attivita.txt shots/rubrica_no_log.txt | head -3 >> shots/rubrica_no_esito.txt
+$A shell dumpsys package app.peperino.gioco | grep -i "READ_CONTACTS" >> shots/rubrica_no_esito.txt
 exit 0
 # Fri Dec 18 23:13:59 CET 2026
 # Fri Dec 18 23:20:33 CET 2026
