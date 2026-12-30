@@ -29,6 +29,7 @@ import android.widget.TextView;
 import org.json.JSONArray;
 
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -42,7 +43,9 @@ import java.util.Set;
 public class ContactsActivity extends Activity {
     private static final int REQ = 7;
     private static final int BG = Color.parseColor("#0A0A0C"), CARD = Color.parseColor("#1A1A1F"), MUT = Color.parseColor("#A1A1AA"), PINK = Color.parseColor("#FF2D7A");
-    private boolean one;
+    /* RUBRICA (capodanno): stesso sale e stessa regola di gioca/index.html (funzione pepNum/pepHash) */
+    static final String SALT = "peperino.app|rubrica|v1|";
+    private boolean one, scan;
     private final List<String[]> all = new ArrayList<>();
     private final List<Integer> shown = new ArrayList<>();
     private final Set<Integer> picked = new HashSet<>();
@@ -54,6 +57,7 @@ public class ContactsActivity extends Activity {
         super.onCreate(b);
         Uri d = getIntent().getData();
         one = d != null && "1".equals(d.getQueryParameter("one"));
+        scan = d != null && "1".equals(d.getQueryParameter("scan"));
         if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.READ_CONTACTS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, REQ);
         } else build();
@@ -62,7 +66,7 @@ public class ContactsActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] p, int[] r) {
         if (code != REQ) return;
-        if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) build(); else back("no");
+        if (r.length > 0 && r[0] == PackageManager.PERMISSION_GRANTED) build(); else if (scan) backTo("amici", "no"); else back("no");
     }
 
     private int dp(int v) { return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics()); }
@@ -88,6 +92,7 @@ public class ContactsActivity extends Activity {
     }
 
     private void build() {
+        if (scan) { scanAll(); return; }
         load();
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -184,6 +189,51 @@ public class ContactsActivity extends Activity {
         JSONArray a = new JSONArray();
         for (int k : picked) { JSONArray x = new JSONArray(); x.put(all.get(k)[0]); x.put(all.get(k)[1]); a.put(x); if (a.length() >= 50) break; }
         back(Base64.encodeToString(a.toString().getBytes(StandardCharsets.UTF_8), Base64.URL_SAFE | Base64.NO_WRAP | Base64.NO_PADDING));
+    }
+
+    /* Numero in formato internazionale (+39...). Vuoto se non sembra un numero di telefono. */
+    static String e164(String raw) {
+        if (raw == null) return "";
+        String n = raw.replaceAll("[^0-9+]", "");
+        if (n.startsWith("00")) n = "+" + n.substring(2);
+        if (n.startsWith("+")) n = "+" + n.substring(1).replace("+", "");
+        else if (n.startsWith("3") && n.length() >= 9 && n.length() <= 10) n = "+39" + n;
+        else if (n.startsWith("0") && n.length() >= 6 && n.length() <= 11) n = "+39" + n;
+        else return "";
+        int digits = n.length() - 1;
+        return digits >= 8 && digits <= 15 ? n : "";
+    }
+
+    /* Impronta: SHA-256(sale + numero), primi 20 caratteri esadecimali. Il numero non esce mai dal telefono. */
+    static String hash(String e164) {
+        try {
+            byte[] b = MessageDigest.getInstance("SHA-256").digest((SALT + e164).getBytes(StandardCharsets.UTF_8));
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < 10; i++) sb.append(String.format("%02x", b[i]));
+            return sb.toString();
+        } catch (Exception e) { return ""; }
+    }
+
+    /* Tutta la rubrica, solo come impronte: [[impronta, nome come lo hai salvato tu, 1 se cellulare italiano], ...] al massimo 1500. Torna a #/amici/<dati> */
+    private void scanAll() {
+        JSONArray a = new JSONArray();
+        Set<String> seen = new HashSet<>();
+        String[] cols = {ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME, ContactsContract.CommonDataKinds.Phone.NUMBER};
+        try (Cursor c = getContentResolver().query(ContactsContract.CommonDataKinds.Phone.CONTENT_URI, cols, null, null, null)) {
+            while (c != null && c.moveToNext() && a.length() < 1500) {
+                String name = c.getString(0), e = e164(c.getString(1)), h = hash(e);
+                if (name == null || name.trim().isEmpty() || h.isEmpty() || !seen.add(h)) continue;
+                JSONArray x = new JSONArray(); x.put(h); x.put(name.trim().length() > 24 ? name.trim().substring(0, 24) : name.trim()); x.put(e.startsWith("+393") ? 1 : 0); a.put(x);
+            }
+        } catch (Exception ignored) {}
+        backTo("amici", Base64.encodeToString(a.toString().getBytes(StandardCharsets.UTF_8), Base64.URL_SAFE | Base64.NO_WRAP | Base64.NO_PADDING));
+    }
+
+    private void backTo(String page, String data) {
+        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("https://peperino.app/gioca/?app=" + LauncherActivity.APP_V + "#/" + page + "/" + data));
+        i.setClass(this, LauncherActivity.class);
+        startActivity(i);
+        finish();
     }
 
     /* torna all'app sulla stessa pagina: #/rubrica/<dati> (vuoto = annullato, no = permesso negato) */

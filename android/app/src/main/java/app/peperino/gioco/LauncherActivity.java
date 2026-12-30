@@ -14,7 +14,7 @@ import com.android.installreferrer.api.ReferrerDetails;
    Al primo avvio legge in sottofondo da Google Play il quiz del link da cui è arrivata l'installazione:
    se c'è, riapre la pagina su quel quiz. */
 public class LauncherActivity extends com.google.androidbrowserhelper.trusted.LauncherActivity {
-    static final int APP_V = 2;
+    static final int APP_V = 3;   // 3 = rubrica a impronte (capodanno)
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -138,6 +138,42 @@ service cloud.firestore {
       allow delete: if request.auth != null && resource.data.a == request.auth.uid;
       allow update: if false;
     }
+    // RUBRICA (capodanno 2027): «impronta» del numero di telefono = SHA-256(sale fisso + numero internazionale), 20 caratteri.
+    // Si legge solo una impronta alla volta (chi conosce già il numero); l'elenco completo non si legge mai.
+    // Vale la prima registrazione: un altro telefono non può prendersi lo stesso numero. Solo il proprietario cambia o cancella.
+    match /numeri/{h} {
+      function m() { return request.resource.data; }
+      function okData() {
+        return m().keys().hasOnly(['u','n','q','at']) && m().u == request.auth.uid
+          && m().n is string && m().n.size() > 0 && m().n.size() <= 24
+          && m().q is string && m().q.size() <= 40 && m().at == request.time;
+      }
+      allow get: if request.auth != null;
+      allow list: if false;
+      allow create: if request.auth != null && h.matches('^[0-9a-f]{20}$') && okData();
+      allow update: if request.auth != null && resource.data.u == request.auth.uid && okData();
+      allow delete: if request.auth != null && resource.data.u == request.auth.uid;
+    }
+    // «X è su Peperino»: chi entra lascia l'elenco (max 200) degli amici trovati in rubrica; il programma delle notifiche li avvisa e cancella il foglio
+    match /arrivi/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['n','a','q','at'])
+        && request.resource.data.q is string && request.resource.data.q.size() <= 40
+        && request.resource.data.n is string && request.resource.data.n.size() > 0 && request.resource.data.n.size() <= 24
+        && request.resource.data.a is list && request.resource.data.a.size() <= 200
+        && request.resource.data.at == request.time;
+      allow read: if false;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    // «Ora tocca a te»: chi ha appena giocato lascia il quiz giocato; il programma notifiche lo avvisa (se non ha creato un quiz) e cancella il foglio
+    match /tocca/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['q','at'])
+        && request.resource.data.q is string && request.resource.data.q.size() <= 40
+        && request.resource.data.at == request.time;
+      allow read: if false;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
     match /quizzes/{qid} {
       allow get: if true;
       allow list: if isAdmin();
