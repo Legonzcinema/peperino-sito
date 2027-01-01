@@ -53,6 +53,8 @@ const conQuiz = (await numeri.select("q").get()).docs.filter(d => d.data().q).le
 const pushTot = await cnt(db.collection("push")).catch(() => "?");
 const st = (await db.doc("config/push_state").get()).data() || {};
 const apAmici = evs.filter(e => e.a === "open" && e.c === "amici").length, invita = evs.filter(e => e.a === "share" && e.c === "invita").length;
+const am = k => evs.filter(e => e.a === "open" && e.q === "amici" && e.c === k).length;
+console.log(`Schermata «I quiz dei tuoi amici»: vista ${am("vista")} · «Non ora» ${am("nonora")} · iscritti ${am("iscritto")} · rubrica rifiutata ${am("rubno")}`);
 const media = R.quiz ? (R.partite / R.quiz).toFixed(2) : "-";
 console.log(`--- Rubrica ---`);
 console.log(`Iscritti con numero (impronta): ${iscritti} · nuovi negli ultimi ${DAYS} giorni: ${iscrittiNuovi} · con un quiz: ${conQuiz}`);
