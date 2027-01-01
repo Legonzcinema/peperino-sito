@@ -44,3 +44,21 @@ console.log(`Minuti tra creazione e prima apertura: ${JSON.stringify(ritardo.sor
 console.log(`Domanda a cui l'amico arriva (p = partita): ${JSON.stringify(Object.fromEntries(Object.entries(dom).sort((a, b) => +a[0].slice(1) - +b[0].slice(1))))}`);
 console.log(`Chi crea, fin dove arriva (sessioni): ${JSON.stringify(passi)}`);
 console.log(`Partite per quiz (solo quelli giocati): ${JSON.stringify(partiteQ.sort((a, b) => b - a))}`);
+
+// === 1/1/2027 · rubrica (modello WhatsApp): solo conteggi, nessun numero né nome ===
+const cnt = async q => (await q.count().get()).data().count;
+const numeri = db.collection("numeri");
+const iscritti = await cnt(numeri), iscrittiNuovi = await cnt(numeri.where("at", ">=", from));
+const conQuiz = (await numeri.select("q").get()).docs.filter(d => d.data().q).length;
+const pushTot = await cnt(db.collection("push")).catch(() => "?");
+const st = (await db.doc("config/push_state").get()).data() || {};
+const apAmici = evs.filter(e => e.a === "open" && e.c === "amici").length, invita = evs.filter(e => e.a === "share" && e.c === "invita").length;
+const am = k => evs.filter(e => e.a === "open" && e.q === "amici" && e.c === k).length;
+console.log(`Schermata «I quiz dei tuoi amici»: vista ${am("vista")} · «Non ora» ${am("nonora")} · iscritti ${am("iscritto")} · rubrica rifiutata ${am("rubno")}`);
+const media = R.quiz ? (R.partite / R.quiz).toFixed(2) : "-";
+console.log(`--- Rubrica ---`);
+console.log(`Iscritti con numero (impronta): ${iscritti} · nuovi negli ultimi ${DAYS} giorni: ${iscrittiNuovi} · con un quiz: ${conQuiz}`);
+console.log(`Telefoni con notifiche attive: ${pushTot}`);
+console.log(`Avvisi «X è su Peperino» in coda per domani: ${(st.arrivi || []).length} · notifiche inviate nell'ultimo giro: ${st.sent ?? "?"}`);
+console.log(`Quiz aperti dalla lista «I quiz dei tuoi amici»: ${apAmici} · tocchi su «Avvisa i tuoi amici»: ${invita}`);
+console.log(`OBIETTIVO amici per quiz (partite / quiz creati): ${media} · meta 2 entro il 31/01, 5 entro il 14/02`);

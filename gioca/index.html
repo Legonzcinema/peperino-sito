@@ -1551,7 +1551,8 @@ function screenPlay(arg){
     var force = parts.indexOf("prova") >= 0 && CONFIG.TEST_MODE;
     if (!force && DB.localQuiz(quiz.id)) return ownQuizLocked(quiz);
     if (!force && done) return playedAlready(quiz, done);
-    ev("open", quiz.id, inv ? "nome" : "");
+    var daAmici = ""; try { daAmici = sessionStorage.getItem("pc_da_amici") === quiz.id ? "amici" : ""; } catch(e){}
+    ev("open", quiz.id, inv ? "nome" : daAmici);
     lsSet("pc_pending", {k:key + (inv ? "/i/"+inv.id+"/"+encodeURIComponent(inv.name||"") : ""), id:quiz.id, n:quiz.creator, at:Date.now()});
     S.play = {quiz:quiz, key:key, inv:inv, i:0, ans:[], tm:[], ch:[], name:inv ? inv.name : "", gn:lsGet("pc_gn", ""), step:"intro"};
     var h = heldPlay(quiz.id); if (h && h.i < quiz.q.length) { ["i","ans","tm","ch","gn","step","sid"].forEach(function(k){ S.play[k] = h[k]; }); if (h.name) S.play.name = h.name; toast("Riprendi da dove eri"); }
@@ -2373,10 +2374,13 @@ var AMICI = {
     }).then(done, done);
   }
 };
+/* 1/1/2027: se nessun amico è ancora su Peperino, un messaggio pronto per farli arrivare (poi si trovano dalla rubrica, senza codici) */
+function invitaMsg(){ return "Sono su Peperino 🌶️ il quiz su quanto ci conosciamo davvero. Scaricalo da peperino.app: appena entri trovi il mio quiz, senza codici."; }
 function friendsHtml(){
   var l = AMICI.list(), con = l.filter(function(f){ return f.q && !myPlayed(f.q); }), senza = l.filter(function(f){ return !f.q || myPlayed(f.q); });
-  if (!l.length) return '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">Ancora nessun amico su Peperino</span><span class="mut" style="font-size:14px;line-height:1.45">Appena qualcuno che hai in rubrica installa Peperino, ti arriva un avviso e trovi qui il suo quiz.</span></div>';
-  return con.map(function(f){ return '<a class="card col" href="#/g/'+esc(f.q)+'" style="gap:8px;text-decoration:none;color:#fff;border:2px solid #FF5C93;background:linear-gradient(135deg,rgba(232,21,95,.25),rgba(155,27,212,.2))"><span style="font-weight:800;font-size:19px;line-height:1.25">🌶️ '+esc(f.n)+' ti ha preparato un quiz</span><span style="font-size:15px">Quanto lo conosci? 2 minuti e lo scopri.</span><span class="btn p">Gioca</span></a>'; }).join("")+
+  if (!l.length) return '<div class="card col" style="gap:8px"><span style="font-weight:800;font-size:17px">Ancora nessun amico su Peperino</span><span class="mut" style="font-size:14px;line-height:1.45">Appena qualcuno che hai in rubrica installa Peperino, ti arriva un avviso e trovi qui il suo quiz.</span>'+
+    (AMICI.me() ? '<a class="btn p" id="aInvita" href="'+esc(waLink(invitaMsg()))+'" target="_blank" rel="noopener">Avvisa i tuoi amici su WhatsApp</a><span class="small mut" style="line-height:1.4">Quando installano Peperino vi trovate da soli, dalla rubrica.</span>' : '')+'</div>';
+  return con.map(function(f){ return '<a class="card col" data-amico="'+esc(f.q)+'" href="#/g/'+esc(f.q)+'" style="gap:8px;text-decoration:none;color:#fff;border:2px solid #FF5C93;background:linear-gradient(135deg,rgba(232,21,95,.25),rgba(155,27,212,.2))"><span style="font-weight:800;font-size:19px;line-height:1.25">🌶️ '+esc(f.n)+' ti ha preparato un quiz</span><span style="font-size:15px">Quanto lo conosci? 2 minuti e lo scopri.</span><span class="btn p">Gioca</span></a>'; }).join("")+
     senza.map(function(f){ return '<div class="li"><span class="avatar" style="width:36px;height:36px">'+initial(f.n)+'</span><span class="col grow"><span style="font-weight:700;font-size:15px">'+esc(f.n)+'</span><span class="small mut">'+(f.q ? 'Hai già giocato al suo quiz' : 'È su Peperino · non ha ancora un quiz')+'</span></span></div>'; }).join("");
 }
 function homeFriends(){
@@ -2389,6 +2393,10 @@ var RUB_INFO = '<div class="card col" style="gap:8px;border:1.5px solid #C7B5FF;
   '<span>Per trovare i quiz dei tuoi amici. Peperino legge i numeri della tua rubrica <b>solo sul telefono</b>: ogni numero viene trasformato in un\'impronta cifrata e mandiamo solo quella, per vedere chi usa già Peperino.</span>'+
   '<span>Non salviamo la tua rubrica, non scriviamo a nessuno e non vediamo i nomi dei tuoi contatti. Puoi dire di no: il gioco funziona lo stesso.</span>'+
   '<a class="link small" href="#/info" style="align-self:flex-start;padding:0">Privacy e dati</a></div>';
+function bindAmiciEv(){
+  each("[data-amico]", function(a){ a.addEventListener("click", function(){ try { sessionStorage.setItem("pc_da_amici", a.getAttribute("data-amico")); } catch(e){} }); });
+  if ($("aInvita")) $("aInvita").addEventListener("click", function(){ ev("share", AMICI.lastQuiz() || "amici", "invita"); });
+}
 function screenFriends(arg){
   var me = AMICI.me();
   if (arg) {   /* ritorno dalla rubrica di Android: #/amici/<impronte> oppure #/amici/no */
@@ -2405,11 +2413,12 @@ function screenFriends(arg){
     '<label class="small" for="aTel" style="font-weight:700">Il tuo numero di cellulare</label><input id="aTel" class="field" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="es. 333 123 4567">'+
     '<label class="row small" style="gap:10px;align-items:flex-start;line-height:1.45"><input type="checkbox" id="aOk" style="margin-top:3px;width:20px;height:20px;flex-shrink:0"><span>Usa il mio numero per farmi trovare dagli amici che ce l\'hanno in rubrica. Lo salviamo solo come impronta cifrata, insieme al nome. Lo cancelli quando vuoi da <b>Aiuto › Cancella il mio account</b>.</span></label>'+
     '<button class="btn p" id="aGo">Continua</button><button class="link" id="aNo">Non ora</button></div></div>', function(){
-      $("aNo").onclick = function(){ lsSet("pc_amici_no", Date.now()); go("#/"); };
+      ev("open", "amici", "vista");   /* misura: quanti vedono la richiesta del numero */
+      $("aNo").onclick = function(){ ev("open", "amici", "nonora"); lsSet("pc_amici_no", Date.now()); go("#/"); };
       $("aGo").onclick = function(){ var b = $("aGo");
         if (!$("aOk").checked) return toast("Spunta la casella per farti trovare dagli amici");
         if (isOffensive($("aNome").value)) return kindBlock();
-        b.disabled = true; AMICI.register($("aNome").value, $("aTel").value).then(function(){ screenFriends(""); }).catch(function(e){ b.disabled = false;
+        b.disabled = true; AMICI.register($("aNome").value, $("aTel").value).then(function(){ ev("open", "amici", "iscritto"); screenFriends(""); }).catch(function(e){ b.disabled = false;
           toast(e.message === "numero" ? "Controlla il numero: es. 333 123 4567" : e.message === "nome" ? "Scrivi il tuo nome" : e.message === "preso" ? "Questo numero è già usato su un altro telefono: scrivici da Aiuto" : "Connessione assente: riprova tra poco"); }); };
     });
   var askBook = natScan() && !lsGet("pc_rub_ok", 0), canBook = natScan();
@@ -2421,9 +2430,10 @@ function screenFriends(arg){
     '<a class="btn w" href="#/">Crea il tuo quiz</a>'+
   '</div>', function(){
     if ($("aBook")) $("aBook").onclick = function(){ AMICI.scan(); };
+    bindAmiciEv();
     bindPush(); AMICI.touch();
-    if ($("aBookNo")) $("aBookNo").onclick = function(){ lsSet("pc_rub_ok", -1); screenFriends(""); };
-    AMICI.refresh().then(function(){ var b = $("aList"); if (b && location.hash === "#/amici") b.innerHTML = friendsHtml(); }).catch(function(){});
+    if ($("aBookNo")) $("aBookNo").onclick = function(){ ev("open", "amici", "rubno"); lsSet("pc_rub_ok", -1); screenFriends(""); };
+    AMICI.refresh().then(function(){ var b = $("aList"); if (b && location.hash === "#/amici") { b.innerHTML = friendsHtml(); bindAmiciEv(); } }).catch(function(){});
     /* una volta alla settimana, se ha detto sì, la rubrica si riconfronta da sola (nuovi contatti) */
     if (natScan() && lsGet("pc_rub_ok", 0) > 0 && Date.now() - lsGet("pc_scan", 0) > 7*864e5) AMICI.scan();
   });
