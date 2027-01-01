@@ -2413,11 +2413,12 @@ function screenFriends(arg){
     '<label class="small" for="aTel" style="font-weight:700">Il tuo numero di cellulare</label><input id="aTel" class="field" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="es. 333 123 4567">'+
     '<label class="row small" style="gap:10px;align-items:flex-start;line-height:1.45"><input type="checkbox" id="aOk" style="margin-top:3px;width:20px;height:20px;flex-shrink:0"><span>Usa il mio numero per farmi trovare dagli amici che ce l\'hanno in rubrica. Lo salviamo solo come impronta cifrata, insieme al nome. Lo cancelli quando vuoi da <b>Aiuto › Cancella il mio account</b>.</span></label>'+
     '<button class="btn p" id="aGo">Continua</button><button class="link" id="aNo">Non ora</button></div></div>', function(){
-      $("aNo").onclick = function(){ lsSet("pc_amici_no", Date.now()); go("#/"); };
+      ev("open", "amici", "vista");   /* misura: quanti vedono la richiesta del numero */
+      $("aNo").onclick = function(){ ev("open", "amici", "nonora"); lsSet("pc_amici_no", Date.now()); go("#/"); };
       $("aGo").onclick = function(){ var b = $("aGo");
         if (!$("aOk").checked) return toast("Spunta la casella per farti trovare dagli amici");
         if (isOffensive($("aNome").value)) return kindBlock();
-        b.disabled = true; AMICI.register($("aNome").value, $("aTel").value).then(function(){ screenFriends(""); }).catch(function(e){ b.disabled = false;
+        b.disabled = true; AMICI.register($("aNome").value, $("aTel").value).then(function(){ ev("open", "amici", "iscritto"); screenFriends(""); }).catch(function(e){ b.disabled = false;
           toast(e.message === "numero" ? "Controlla il numero: es. 333 123 4567" : e.message === "nome" ? "Scrivi il tuo nome" : e.message === "preso" ? "Questo numero è già usato su un altro telefono: scrivici da Aiuto" : "Connessione assente: riprova tra poco"); }); };
     });
   var askBook = natScan() && !lsGet("pc_rub_ok", 0), canBook = natScan();
@@ -2431,7 +2432,7 @@ function screenFriends(arg){
     if ($("aBook")) $("aBook").onclick = function(){ AMICI.scan(); };
     bindAmiciEv();
     bindPush(); AMICI.touch();
-    if ($("aBookNo")) $("aBookNo").onclick = function(){ lsSet("pc_rub_ok", -1); screenFriends(""); };
+    if ($("aBookNo")) $("aBookNo").onclick = function(){ ev("open", "amici", "rubno"); lsSet("pc_rub_ok", -1); screenFriends(""); };
     AMICI.refresh().then(function(){ var b = $("aList"); if (b && location.hash === "#/amici") { b.innerHTML = friendsHtml(); bindAmiciEv(); } }).catch(function(){});
     /* una volta alla settimana, se ha detto sì, la rubrica si riconfronta da sola (nuovi contatti) */
     if (natScan() && lsGet("pc_rub_ok", 0) > 0 && Date.now() - lsGet("pc_scan", 0) > 7*864e5) AMICI.scan();
