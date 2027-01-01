@@ -1,6 +1,8 @@
 name: Imbuto Peperino (numeri)
 on:
   push: { paths: ["tools/stats/**", ".github/workflows/imbuto.yml"] }
+  workflow_dispatch:
+  schedule: [{ cron: "17 7 * * *" }]   # ogni mattina (gratis: repository pubblico)
 permissions: { contents: read }
 jobs:
   conta:
