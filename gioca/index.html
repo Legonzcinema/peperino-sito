@@ -17,12 +17,12 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0A0A0C;--s1:#18181D;--s2:#232329;--line:#2E2E36;--txt:#FFFFFF;--mut:#A1A1AA;--mut2:#8A8A94;
+  --bg:#0D0B12;--s1:#17131F;--s2:#211B2B;--line:#2E2638;--txt:#FFFFFF;--mut:#A1A1AA;--mut2:#8A8A94;
   --pink:#FF5C93;--lil:#C7B5FF;
-  --g1:linear-gradient(135deg,#E8155F 0%,#C4127A 50%,#9B1BD4 100%);
+  --g1:linear-gradient(140deg,#E8304F 0%,#D81B72 50%,#6D44D8 100%);
   --g2:linear-gradient(135deg,#D9CCFF 0%,#FFB3CF 100%);
   --red:linear-gradient(135deg,#E5261C 0%,#9E0B0F 100%);
 }
@@ -38,11 +38,11 @@ a{color:var(--txt)}
 .row{display:flex;align-items:center;gap:12px}
 .between{justify-content:space-between}
 .col{display:flex;flex-direction:column}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-0.02em;text-decoration:none}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;font-weight:800;font-size:23px;letter-spacing:-0.035em;text-decoration:none}
 .gtext{background:linear-gradient(90deg,#FF5C93,#C7B5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:none;background:var(--s1);color:var(--txt);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;text-decoration:none}
-h1{margin:0;font-weight:800;font-size:34px;line-height:1.1;letter-spacing:-0.035em}
-h2{margin:0;font-weight:800;font-size:22px;letter-spacing:-0.02em}
+h1{margin:0;font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;font-weight:800;font-size:36px;line-height:1.02;letter-spacing:-0.04em}
+h2{margin:0;font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;font-weight:800;font-size:23px;letter-spacing:-0.025em}
 p{margin:0}
 .mut{color:var(--mut)}
 .small{font-size:12px}
@@ -99,6 +99,20 @@ h1,h2,.mut,.btn,.chip,.bubble,.card{overflow-wrap:break-word}
 .seg button{border:none;border-radius:17px;background:transparent;color:#fff;padding:12px 10px;display:flex;flex-direction:column;gap:2px;align-items:center;cursor:pointer;font-family:inherit}
 .seg button b{font-size:16px;font-weight:800}.seg button span{font-size:12px;color:var(--mut)}
 .seg button.on{background:var(--g1)}.seg button.on span{color:rgba(255,255,255,.85)}
+.hero{position:relative;border-radius:32px;background:linear-gradient(140deg,#FF3B5C 0%,#FF2D87 48%,#8B5CF6 100%);padding:24px 22px 22px;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.hero h1{color:#fff;font-size:40px;line-height:1;max-width:290px;position:relative}
+.hero .pep{position:absolute;right:-46px;top:-18px;transform:rotate(18deg);opacity:.28}
+.sticker{display:inline-block;align-self:flex-start;transform:rotate(-3deg);background:#1A0F24;color:#FFD166;font-size:13px;font-weight:800;padding:7px 12px;border-radius:10px;position:relative}
+.band{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 4px}
+.band>a{flex:0 0 240px;min-height:176px;scroll-snap-align:start;position:relative;border-radius:28px;padding:18px;color:#fff;text-decoration:none;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.band .tag{position:absolute;top:16px;left:16px;transform:rotate(-4deg);background:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:9px}
+.band b{font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;font-size:25px;line-height:1.02;letter-spacing:-.03em}
+#app.tabs .screen{padding-bottom:120px}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:408px;height:70px;background:#1C1626;border:1px solid var(--line);border-radius:35px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:7px;z-index:40}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#C9C0D6;text-decoration:none;font-size:12px;font-weight:600;border-radius:28px}
+.tabbar a.on{color:#fff;font-weight:800;background:var(--g1)}
+.xitem{display:flex;gap:12px;align-items:center;border-radius:20px;padding:14px 16px;background:var(--s1);border:1px solid var(--line)}
+.xitem .pr{min-width:58px;min-height:40px;padding:0 10px;border-radius:13px;background:#fff;color:#0D0B12;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 </style>
 <style>
 .screen{padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(26px,env(safe-area-inset-bottom))}
@@ -888,7 +902,30 @@ function kindBlock(){
 
 /* ================== SCHERMATE ================== */
 var app = $("app"), S = {};
-function render(html, after){ app.innerHTML = html; window.scrollTo(0,0); if (after) after(); bindIosWait(); bindFb(); bindPush(); }
+/* Nuova veste (Massimo 2/1/2027): barra in basso a pillola nelle 4 pagine principali */
+function tabOn(){ if (!lsGet("pc_age", false)) return ""; var h = location.hash.replace(/^#\/?/, ""); return h === "" ? "home" : (h === "amici" || h === "diretta" || h === "io" ? h : ""); }
+function tabbar(on){ var I = {home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>', amici:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.5 2 4.5 5"/>', diretta:'<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4"/><path d="M17.7 6.3a8 8 0 0 1 0 11.4"/>', io:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'};
+  return '<nav class="tabbar" aria-label="Menu principale">'+[["home","#/","Home"],["amici","#/amici","Amici"],["diretta","#/diretta","Diretta"],["io","#/io","Io"]].map(function(t){ return '<a href="'+t[1]+'"'+(on===t[0]?' class="on" aria-current="page"':'')+'><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+I[t[0]]+'</svg>'+t[2]+'</a>'; }).join("")+'</nav>'; }
+function evidenza(){ var now = new Date(), cards = [];
+  if (now < new Date("2027-02-15T00:00:00")) cards.push('<a href="/sanvalentino/" style="background:linear-gradient(160deg,#FF3B5C,#C2185B)"><span class="tag" style="color:#C2185B">fino al 14/2</span><b>Lui o la tua migliore amica?</b><span style="font-size:13px;font-weight:600;color:#FFE3EF">La sfida di San Valentino</span></a>');
+  return cards.length ? '<div class="col" style="gap:10px"><h2>In evidenza</h2><div class="band">'+cards.join("")+'</div></div>' : ""; }
+function screenDiretta(){
+  render('<div class="screen"><header class="row between">'+logo()+'</header><h1>Gioca in diretta</h1><div class="card col" style="gap:10px"><span class="sticker" style="background:#FFD166;color:#1A0F24">in arrivo a fine gennaio</span><span style="font-size:15px;line-height:1.5" class="mut">Chi fa una diretta su TikTok o Instagram apre il suo quiz in diretta: i fan entrano con un codice, rispondono tutti insieme e vedono la classifica in tempo reale.</span></div><a class="btn p" href="#/">Intanto crea il tuo quiz</a><p class="center small" style="color:#7BE0A0;font-weight:700">È gratis e senza registrazione</p></div>');
+}
+function screenIo(){
+  var my = lsGet("pc_my", []), packs = lsGet("pc_packs", []), cr = credits();
+  var X = [["Le verità del tuo quiz","Cosa hanno risposto davvero gli amici, chi ti conosce meno e dove hanno esitato. La prima te la regaliamo.","da 1 €"],["Svela tutte le verità","Tutte quelle di un quiz in un colpo solo (3 verità costano 2 €).","3 €"],["Il segreto inconfessabile","Leggerlo è gratis. Indovina chi l\'ha scritto con 3 tentativi, oppure sveli chi è stato.","1 €"],["I messaggi anonimi","Quello che gli amici ti hanno scritto mentre giocavano.","1 €"],["Compatibilità di coppia","Nel quiz in due: quanto siete in sintonia, domanda per domanda.","1 €"],["Pacchetti di domande","Domande a tema in più, come «Feste piccanti» (solo maggiorenni). Li scegli quando crei il quiz.","1 €"]];
+  var owned = packs.map(function(id){ var k = PACKS.filter(function(x){ return x.id === id; })[0]; return k ? k.name : ""; }).filter(Boolean);
+  render('<div class="screen"><header class="row between">'+logo()+'<a class="icon-btn" href="#/aiuto" aria-label="Aiuto e regole">'+HELP+'</a></header><h1>Io</h1>'+
+    '<div class="card row" style="gap:14px"><span class="col grow" style="gap:2px"><span style="font-weight:800;font-size:17px">'+(my.length ? (my.length === 1 ? '1 quiz creato' : my.length+' quiz creati') : 'Ancora nessun quiz')+'</span><span class="small mut" style="font-size:13px">'+(my.length ? 'Li trovi in Home, in «I tuoi quiz»' : 'Crealo in 2 minuti dalla Home')+'</span></span><a class="btn w s" href="#/" style="padding:0 16px">'+(my.length ? 'Vedi' : 'Crea')+'</a></div>'+
+    '<h2>Tutti gli extra</h2><div class="list">'+X.map(function(x){ return '<div class="xitem"><span class="col grow" style="gap:3px"><span style="font-weight:800;font-size:16px">'+x[0]+'</span><span class="small mut" style="font-size:13px;line-height:1.4">'+x[1]+'</span></span><span class="pr">'+x[2]+'</span></div>'; }).join("")+
+    '<div class="xitem" style="background:linear-gradient(150deg,#8B5CF6,#4527A0);border:none"><span class="col grow" style="gap:3px"><span style="font-weight:800;font-size:16px">Cosa hai sbagliato nella diretta</span><span class="small" style="font-size:13px;line-height:1.4;color:#ECE6FF">Le tue risposte sbagliate e il tuo posto tra i fan. In arrivo.</span></span><span class="pr" style="color:#3E2A8C">1 €</span></div></div>'+
+    '<p class="small mut" style="font-size:12px;line-height:1.45;margin-top:-6px">Gli extra si aprono dai risultati del tuo quiz. Pagamenti singoli con Google Play, nessun abbonamento. Giocare resta sempre gratis e senza registrazione.</p>'+
+    '<h2>I tuoi acquisti</h2><div class="card col" style="gap:8px;font-size:15px">'+(owned.length || cr ? (owned.length ? '<span><b>Pacchetti:</b> '+esc(owned.join(", "))+'</span>' : '')+(cr ? '<span><b>Sblocchi da usare:</b> '+cr+'</span>' : '') : '<span class="mut">Ancora nessun acquisto su questo telefono.</span>')+'</div>'+
+    '<h2>Impostazioni</h2><div class="list"><a class="li" href="#/aiuto" style="text-decoration:none"><span class="grow" style="font-weight:700">Aiuto e domande</span>'+CHEV+'</a><a class="li" href="#/info" style="text-decoration:none"><span class="grow" style="font-weight:700">Privacy e regole</span>'+CHEV+'</a><a class="li" href="#/cancella" style="text-decoration:none"><span class="grow" style="font-weight:700;color:#FF8A7A">Cancella i miei dati</span>'+CHEV+'</a></div>'+
+  '</div>');
+}
+function render(html, after){ var tb = tabOn(); app.classList.toggle("tabs", !!tb); app.innerHTML = html + (tb ? tabbar(tb) : ""); window.scrollTo(0,0); if (after) after(); bindIosWait(); bindFb(); bindPush(); }
 function sheet(html, onReady){ var o = document.createElement("div"); o.className = "overlay"; o.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">'+html+'</div>'; document.body.appendChild(o); o.addEventListener("click", function(e){ if (e.target === o) o.remove(); }); o.addEventListener("click", function(){ SHEET_T = Date.now(); }, true); if (onReady) onReady(o); return o; }
 /* Doppio tocco su un riquadro: il secondo non deve cadere su quello che c'è sotto */
 var SHEET_T = 0;
@@ -985,22 +1022,15 @@ function screenHome(){
     }).join("")+(my.length > 5 && !S.allMy ? '<button class="link" id="myAll">Vedi tutti i tuoi quiz ('+my.length+')</button>' : '')+'</div>' : "";
   var form = canCreate() ?
     stepHd(1, "Come giochi?")+seg+'<div class="row" style="flex-wrap:wrap;gap:8px" role="group" aria-label="Per chi è il quiz">'+chips+'</div>'+
-    '<div class="col" style="gap:6px"><button class="btn p" id="cNext">Lancia la sfida</button><p class="center small" style="color:var(--mut2)">Gratis · Scegli chi, rispondi, manda</p></div>'+demoCard()
+    '<div class="col" style="gap:6px"><button class="btn p" id="cNext">Lancia la sfida</button><p class="center" style="font-size:14px;font-weight:800;color:#7BE0A0">È gratis e senza registrazione</p></div>'+demoCard()
     : getAppBlock();
   render('<div class="screen">'+
     glow("right:-90px;top:110px;width:260px;height:260px;background:radial-gradient(circle,#8F7BFF 0%,rgba(0,0,0,0) 70%);opacity:.45")+
     glow("left:-110px;top:300px;width:220px;height:220px;background:radial-gradient(circle,#FFB86B 0%,rgba(0,0,0,0) 70%);opacity:.3")+
     '<header class="row between">'+logo()+'<a class="icon-btn" href="#/aiuto" aria-label="Aiuto e regole">'+HELP+'</a></header>'+
     homeFriends()+'<div class="col" id="inbox" style="gap:10px">'+inboxHtml()+'</div><div id="unsent">'+(waitingHtml()||unsentHtml())+'</div>'+pepeCard()+
-    '<div aria-hidden="true" style="position:relative;height:230px">'+
-      '<div style="position:absolute;left:18%;top:16px;width:62%;height:186px;border-radius:30px;background:#FFD966;transform:rotate(9deg)"></div>'+
-      '<div style="position:absolute;left:10%;top:12px;width:62%;height:186px;border-radius:30px;background:#C7B5FF;transform:rotate(-7deg)"></div>'+
-      '<div style="position:absolute;left:14%;top:22px;width:66%;height:192px;border-radius:30px;background:var(--s1);border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:10px">'+
-        '<span id="heroTag" style="align-self:flex-start;background:#C7B5FF;color:#0A0A0C;font-weight:800;font-size:11px;letter-spacing:.08em;padding:6px 11px;border-radius:999px">'+HERO_Q[0][0]+'</span><span id="heroQ" style="font-weight:800;font-size:19px;line-height:1.2;letter-spacing:-.02em;transition:opacity .35s">'+HERO_Q[0][1]+'</span>'+
-        '<span class="row" style="margin-top:auto;gap:0">'+faceAv("laugh","#7CD992",0)+faceAv("wink","#C7B5FF",1)+faceAv("side","#FFFFFF",1)+faceAv("shh","#FFB86B",1)+'<span class="small mut" style="margin-left:8px">stanno indovinando</span></span>'+
-      '</div></div>'+
     (S.rev && canCreate() ? '<div style="border-radius:26px;background:var(--g1);padding:16px 18px;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">LA RIVINCITA</span><span style="font-weight:800;font-size:18px">Ora tocca a te'+(S.rev.n?' sfidare '+esc(S.rev.n):'')+'</span><span style="font-size:13px;font-weight:600;line-height:1.4">Rispondi su di te: alla fine vedrete chi conosce meglio l\'altro.</span></div>' : '')+
-    yearCard()+'<h1>Quanto ti conoscono <span class="hl">davvero?</span></h1>'+ form + mine + '<div id="cirLink">'+cirLink()+'</div>' + pasteCard() +
+    yearCard()+'<div class="hero"><svg class="pep" aria-hidden="true" width="190" height="230" viewBox="0 0 190 230"><path d="M70 60 C 20 90, 20 170, 80 200 C 140 225, 185 160, 165 90 C 150 45, 110 40, 70 60 Z" fill="#fff"/><path d="M98 56 C 98 34, 112 20, 134 18" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/></svg><h1>Quanto ti conoscono davvero?</h1><span class="sticker">12 domande · 2 minuti</span></div>'+ form + evidenza() + mine + '<div id="cirLink">'+cirLink()+'</div>' + pasteCard() +
   '</div>', function(){
     if ($("pepeGo")) $("pepeGo").onclick = function(){ c.noPepe = false; if (!c.name) c.name = pepeGet().n || ""; go("#/sfida"); };
     homeCounts(); bindUnsent(); if ($("myAll")) $("myAll").onclick = function(){ S.allMy = true; screenHome(); }; bindPaste(); bindTrash(); bindInbox(); refreshInbox();
@@ -2524,6 +2554,8 @@ function route(){
   if (page === "scommessa") return screenBet(arg);
   if (page === "cerchia") return screenCircle();
   if (page === "amici") return screenFriends(arg);
+  if (page === "diretta") return screenDiretta();
+  if (page === "io") return screenIo();
   if (page === "sfida") return screenWho();
   if (page === "tu") return screenMe();
   if (page === "passa") return screenPass(arg);
