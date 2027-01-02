@@ -760,6 +760,42 @@ function shareStory(c, text, link, fname){
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); toast("Storia salvata. "+tip);
   }, "image/png");
 }
+/* «Mettilo in storia» (Massimo 2/1/2027, strategia A): storia 9:16 con una domanda vera non piccante del quiz, «Quanto mi conosci? Rispondi qui 👇» e spazio vuoto in basso per l'adesivo Link; il link del quiz si copia da solo */
+function wrapLines(x, t, max){ var w = String(t||"").split(/\s+/), out = [], cur = ""; w.forEach(function(p){ var n = cur ? cur+" "+p : p; if (x.measureText(n).width > max && cur) { out.push(cur); cur = p; } else cur = n; }); if (cur) out.push(cur); return out; }
+function rrect(x, a, b, w, h, r){ x.beginPath(); x.moveTo(a+r, b); x.arcTo(a+w, b, a+w, b+h, r); x.arcTo(a+w, b+h, a, b+h, r); x.arcTo(a, b+h, a, b, r); x.arcTo(a, b, a+w, b, r); x.closePath(); }
+function storiaPick(quiz){ var qs = (quiz && quiz.q) || [], ok = qs.filter(function(x){ var t = qPlay(x, quiz); return t && t.length <= 90 && !qSpicy(x) && x.o && x.o.length; }); if (!ok.length) return null; var h = 0, k = String(quiz.id || quiz.creator || ""); for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return ok[h % ok.length]; }
+function storiaQuizCanvas(quiz){
+  var b = storyBase(), x = b.x, it = storiaPick(quiz), name = String(quiz.creator || "");
+  x.fillStyle = "rgba(255,255,255,.75)"; fitText(x, "IL QUIZ DI "+name.toUpperCase(), 960, 44, 700); x.fillText("IL QUIZ DI "+name.toUpperCase(), 540, 290);
+  x.fillStyle = "#fff"; x.font = "900 124px system-ui,sans-serif"; x.fillText("Quanto mi", 540, 450); x.fillText("conosci?", 540, 575);
+  var y = 660;
+  if (it) {
+    x.font = "800 56px system-ui,sans-serif"; var L = wrapLines(x, qPlay(it, quiz), 820).slice(0, 3), oh = 90, gap = 16, top = 56, hq = L.length*70, H = top + hq + 40 + 4*oh + 3*gap + 50;
+    x.fillStyle = "rgba(255,255,255,.1)"; rrect(x, 90, y, 900, H, 48); x.fill(); x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = 3; x.stroke();
+    x.fillStyle = "#fff"; L.forEach(function(l, i){ x.fillText(l, 540, y + top + 52 + i*70); });
+    var oy = y + top + hq + 40;
+    it.o.slice(0, 4).forEach(function(o, i){ var yy = oy + i*(oh+gap); x.fillStyle = "#fff"; rrect(x, 150, yy, 780, oh, 48); x.fill(); x.fillStyle = "#0A0A0C"; fitText(x, o, 700, 44, 700); x.fillText(o, 540, yy + 63); });
+    y += H;
+  } else { x.fillStyle = "#FFD6E5"; x.font = "700 56px system-ui,sans-serif"; x.fillText("12 domande su di me", 540, 820); y = 900; }
+  x.fillStyle = "#fff"; x.font = "800 72px system-ui,sans-serif"; x.fillText("Rispondi qui 👇", 540, y + 100);
+  /* sotto resta vuoto: lì va l'adesivo «Link» */
+  return b.c;
+}
+function mettiloInStoria(quiz, where){
+  var link = shareLinkFor(quiz), ios = isIOS(), fname = "storia-peperino.png";
+  pepeAct("cta", "storia-quiz"); ev("share", quiz.id, where === "risultati" ? "storia-r" : "storia-c");
+  try { navigator.clipboard.writeText(link).catch(function(){}); } catch(e){}
+  var steps = ios ? ["Apri Instagram (o WhatsApp › Stato) e scegli l'immagine appena salvata", "Tocca l'icona degli adesivi e scegli «Link»", "Incolla il link (è già copiato) e pubblica"]
+    : ["Nel menu che si apre scegli Instagram (Storia) o WhatsApp (Stato)", "Tocca l'icona degli adesivi e scegli «Link»", "Incolla il link (è già copiato) e pubblica"];
+  var guide = function(){ sheet('<h2>Mettilo in storia 📸</h2><p class="mut" style="font-size:14px;line-height:1.5;margin:0">'+(ios ? 'Ho salvato l\'immagine e copiato il link del quiz.' : 'Il link del quiz è già copiato.')+'</p><ol style="margin:0;padding-left:20px;line-height:1.6;font-size:15px">'+steps.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ol><p class="small mut" style="margin:0;line-height:1.45">L\'adesivo mettilo nello spazio vuoto in basso: chi lo tocca gioca al tuo quiz.</p><button class="btn p" id="stOk">Ho capito</button><button class="link" id="stCopy">Copia di nuovo il link</button>', function(o){ var k = o.querySelector("#stOk"), c = o.querySelector("#stCopy"); if (k) k.onclick = function(){ o.remove(); }; if (c) c.onclick = function(){ copyText(link); }; }); };
+  storiaQuizCanvas(quiz).toBlob(function(blob){
+    var f = null; try { f = new File([blob], fname, {type:"image/png"}); } catch(e){}
+    if (!ios && f && navigator.canShare && navigator.canShare({files:[f]})) { guide(); navigator.share({files:[f], text:"Quanto mi conosci? "+link}).catch(function(){}); return; }
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove(); guide();
+  }, "image/png");
+}
+function storiaCard(quiz){ if (!quiz || quiz.size === "due") return ""; return '<div class="card col" style="gap:10px;border:1.5px solid rgba(232,21,95,.7)"><span style="font-weight:800;font-size:19px">📸 Mettilo in storia</span><span class="mut" style="font-size:15px;line-height:1.45">Una storia pronta con una domanda vera del tuo quiz. Il link si copia da solo: aggiungi l\'adesivo «Link» e chi lo tocca gioca.</span><button class="btn p" data-storia="'+esc(quiz.id)+'">Mettilo in storia</button></div>'; }
+document.addEventListener("click", function(e){ var b = e.target && e.target.closest && e.target.closest("[data-storia]"); if (!b) return; var id = b.getAttribute("data-storia"), q = DB.localQuiz(id) || (S.R && S.R.quiz && S.R.quiz.id === id ? S.R.quiz : null); if (q) mettiloInStoria(q, location.hash.indexOf("risultati") >= 0 ? "risultati" : "creato"); });
 function shareLinkFor(quiz, inv){ var l = appBase()+"#/g/"+quizKeyFor(quiz); if (inv) l += "/i/"+inv.id+"/"+encodeURIComponent(inv.name); return l; }
 function playedInvite(plays, inv){ return plays.some(function(p){ return p.inv === inv.id || (!p.inv && same(p.name, inv.name)); }); }
 
@@ -1199,6 +1235,7 @@ function screenShare(id){
     '<div id="netBox">'+netHtml(id)+'</div>'+
     '<div id="cirShare">'+circleShareHtml(id, quiz)+'</div>'+
     launchHtml(quiz, inv, plays, groupMsg)+
+    storiaCard(quiz)+
     (wasSent(id) ? pushCard() : '')+
     '<button class="link" id="sApps">✉️ Gmail, SMS e altre app</button>'+
     '<details id="more"'+(S.more === id ? ' open' : '')+'><summary class="link" style="cursor:pointer;list-style:none;text-align:center;display:block">Altri modi: link, QR, storia Instagram'+(duo ? '' : ', scommessa')+'</summary><div class="col" style="gap:16px;margin-top:16px">'+
@@ -1953,7 +1990,7 @@ function drawResults(){
   if (R.offline) head += '<div class="card col" id="resOff" style="gap:8px;border:1px solid rgba(255,184,107,.6)">'+(R.denied ? '<span style="font-weight:800">🔒 Questi risultati si aprono da un altro dispositivo</span><span class="small mut" style="font-size:14px;line-height:1.45">Hai creato questo quiz sull\'app Peperino o in un altro browser: per vedere chi ha giocato apri «Il tuo quiz» da lì. Le partite dei tuoi amici sono salvate e non vanno perse.'+(plays.length ? ' Qui sotto vedi gli ultimi risultati salvati su questo telefono.' : '')+'</span>' : '<span style="font-weight:800">📡 Non riesco a collegarmi</span><span class="small mut" style="font-size:14px;line-height:1.45">'+(plays.length ? 'Questi sono gli ultimi risultati salvati: potrebbero essercene di nuovi.' : 'Non so ancora se qualcuno ha giocato: controlla la connessione.')+'</span>')+'<button class="btn w s" id="resRetry">Riprova</button></div>';
   if (R.offline && !plays.length) return render('<div class="screen">'+head.replace('Ancora nessuno ha giocato', R.denied ? 'Apri i risultati da dove hai creato il quiz' : 'I risultati non si caricano').replace('>In attesa<', R.denied ? '>Apri i risultati da dove hai creato il quiz<' : '>I risultati non si caricano<')+'</div>', wireRetry);
   function wireRetry(){ if ($("resRetry")) $("resRetry").onclick = function(){ screenResults(id); }; }
-  if (!plays.length) return render('<div class="screen">'+head+pushCard()+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+(duo?'':betCard(id, quiz, plays))+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a>'+sponsorCard()+'</div>', function(){ wireSponsor(); });
+  if (!plays.length) return render('<div class="screen">'+head+pushCard()+'<div class="card col" style="gap:10px"><span style="font-weight:800;font-size:18px">Ancora nessun risultato</span><span class="mut" style="font-size:14px;line-height:1.5">Manda il quiz ai tuoi amici: i risultati compaiono qui appena giocano.</span></div>'+(duo?'':betCard(id, quiz, plays))+missingBlock(id, quiz, plays)+'<a class="btn p" href="#/condividi/'+esc(id)+'">Invita gli amici</a>'+storiaCard(quiz)+sponsorCard()+'</div>', function(){ wireSponsor(); });
   var best = plays[0], sections = "";
   var free = '<div style="position:relative;border-radius:30px;background:var(--g2);color:#0A0A0C;padding:18px;display:flex;align-items:center;gap:14px;overflow:hidden"><span class="avatar" style="width:64px;height:64px;font-size:26px;background:#0A0A0C;color:#fff;transform:rotate(-6deg)">'+initial(best.name)+'</span><span class="col grow" style="gap:2px"><span style="font-size:11px;font-weight:800;letter-spacing:.1em">SVELATO GRATIS</span><span style="font-weight:800;font-size:22px">'+esc(best.name)+'</span><span style="font-size:13px;font-weight:600">'+esc(titleFor(best.score, best.gn))+(duo?'':' · ti conosce meglio di tutti')+'</span></span><span style="font-weight:800;font-size:22px">'+best.score+'/12</span></div>';
   var secretMsgs = R.messages.filter(function(m){ return !isBonus(m) && !isSecretM(m) && !isOffensive(m.body); }), bonusAns = R.messages.filter(isBonus);
@@ -2005,7 +2042,7 @@ function drawResults(){
   else if (!duo && plays.length === 1 && !(U.board && U.least)) lockHtml += '<div class="card col" id="due2" style="gap:4px"><span style="font-weight:800">🏆 Classifica e ultimo posto</span><span class="small mut" style="font-size:14px;line-height:1.45">Si aprono quando gioca almeno un altro amico: chi ti conosce meglio, e chi meno di tutti?</span></div>';
   render('<div class="screen">'+head+free+(duo?'':betCard(id, quiz, plays))+(duo?'':secretsBlock(id, R, plays))+teaser+sections+lockHtml+missingBlock(id, quiz, plays)+
     '<a class="li" href="#/segreti/'+esc(id)+'" style="text-decoration:none;padding:12px 14px;border:1px solid var(--line)"><span style="width:40px;height:40px;border-radius:50%;background:var(--g1);padding:8px;flex-shrink:0">'+KEY("#fff")+'</span><span class="col grow"><span style="font-size:15px;font-weight:800">'+(duo?'Altri segreti':'Pacchetti e altro')+'</span><span class="small mut">'+(duo?'Ritratto e pacchetti di domande':'Pacchetti di domande e altro')+'</span></span>'+CHEV+'</a>'+
-    (duo?'<a class="btn w" href="#/">Sfida un\'altra persona</a>':'<a class="btn w" href="#/condividi/'+esc(id)+'">Invita altri amici</a>')+
+    (duo?'<a class="btn w" href="#/">Sfida un\'altra persona</a>':'<a class="btn w" href="#/condividi/'+esc(id)+'">Invita altri amici</a>'+storiaCard(quiz))+
     '<p class="center small" style="color:var(--mut2)">Pagamento unico con Google Play</p>'+
     sponsorCard()+fbLink("risultati")+
   '</div>', function(){ wireRetry(); maybeAskRating(plays.length); wireSponsor(); if (!duo) wireSecrets(id, R, plays); 
