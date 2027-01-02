@@ -116,7 +116,12 @@ var TABS = [["home","Panoramica"],["inf","Influencer"],["dom","Domande"],["ios",
 var RATE = 0.10; /* commissione per ogni euro incassato da un cliente portato da un influencer (1 € → 0,10; offerta 3x2 da 2 € → 0,20) */
 var BONUS = [[100,5],[500,25],[1000,50]]; /* premi produzione: acquisti portati -> euro una tantum */
 function bonusOf(it){ return BONUS.filter(function(b){ return (it.sales||0) >= b[0]; }).reduce(function(a,b){ return a+b[1]; }, 0); }
-function earnOf(it){ return ((it.sales||0) + (it.bundles||0) + 2*(it.alls||0)) * RATE + bonusOf(it); }
+/* Percentuale per singolo codice (Massimo 30/12/2026 e 2/1/2027): creator 15%, creator da 100.000 follower e personaggi noti 25%; gli altri 10% che diventa 20% (su tutto) a 100 partite */
+var PIANI = {amb:"Ambasciatore · 10%, 20% a 100 partite", c15:"Creator · 15%", c25:"Creator 100.000+ o personaggio noto · 25%"};
+function pianoOf(it){ return PIANI[it.piano] ? it.piano : "amb"; }
+function rateOf(it){ var p = pianoOf(it); return p === "c15" ? 0.15 : p === "c25" ? 0.25 : ((it.plays||0) >= 100 ? 0.20 : 0.10); }
+function pctTxt(it){ var p = pianoOf(it), r = rateOf(it); return Math.round(r*100)+"%"+(p === "amb" ? ((it.plays||0) >= 100 ? " (100 partite raggiunte)" : " · "+(it.plays||0)+"/100 partite per il 20%") : ""); }
+function earnOf(it){ return ((it.sales||0) + (it.bundles||0) + 2*(it.alls||0)) * rateOf(it) + bonusOf(it); }
 var S = {tab:"home", user:null, demo:false, data:null, FB:null};
 
 /* ---------- Firebase ---------- */
@@ -157,7 +162,7 @@ function demoData(){
     req:[{id:"demo1", stato:"attesa", nome:"Elena", cognome:"Marini", email:"elena.m@gmail.com", social:[{p:"Instagram",u:"https://instagram.com/elena.ride"}], follower:"12.000", msg:"Faccio video di coppia e serate tra amici.", fiscale:"privato", cf:"MRNLNE90A41H501X", iban:"IT00X0000000000000000000000", intest:"Elena Marini", via:"Via Roma 1", cap:"00100", citta:"Roma", prov:"RM"}]};
 }
 /* Nomi usati per le prove: i loro quiz, partite e conteggi non compaiono nel pannello. Acquisti prima del 5/12 = prove rimborsate */
-var TEST_RE = /^(massimo ivan|test claude|tezt)$/i, TEST_SALES_BEFORE = new Date("2026-12-05T00:00:00+01:00"); /* 25/12/2026: i quiz di «Massimo Ivan» dal 19/12 in poi sono veri (li manda agli amici) */ var TEST_MASSIMO_BEFORE = new Date("2026-12-19T00:00:00+01:00");
+var TEST_RE = /^(massimo ivan|tezt)$|^((test|prova)\s*claude\s*)+$|^claude\s*(test|prova)/i, TEST_SALES_BEFORE = new Date("2026-12-05T00:00:00+01:00"); /* 25/12/2026: i quiz di «Massimo Ivan» dal 19/12 in poi sono veri (li manda agli amici) */ var TEST_MASSIMO_BEFORE = new Date("2026-12-19T00:00:00+01:00");
 function load(){
   S.data = null; view();
   if (S.demo || !online()) { S.data = demoData(); return view(); }
@@ -178,7 +183,7 @@ function load(){
       docs(F.query(F.collection(db,"iphone_waitlist"), F.orderBy("at","desc"))),
       F.getDoc(F.doc(db,"config","public")).then(function(d){ return d.exists() ? d.data() : {}; }).catch(function(){ return {}; }),
       cnt(F.collection(db,"pepe")),
-      F.getDocs(F.collection(db,"pepe_act")).then(function(q){ var o = {cta:0, sfida:0, ok:0, no:0, creato:0, si:0, nsi:0, figlio:0, tocca:{}}; q.forEach(function(d){ var v = d.data(); if (v.r === "inviato-si") o.si++; else if (v.r === "inviato-no") o.nsi++; else if (v.r === "figlio") o.figlio++; else if (v.r === "oro-tutte") o.oro = (o.oro||0)+1; else if (/^tocca-/.test(v.r||"")) o.tocca[v.r.slice(6)] = (o.tocca[v.r.slice(6)]||0)+1; else if (v.r === "creato") o.creato++; else if (v.r === "sfida") o.sfida++; else if (v.r === "indovinato") o.ok++; else if (v.r === "sbagliato") o.no++; else if (v.a === "cta") o.cta++; }); return o; }).catch(function(){ return null; }),
+      F.getDocs(F.collection(db,"pepe_act")).then(function(q){ var o = {cta:0, sfida:0, ok:0, no:0, creato:0, si:0, nsi:0, figlio:0, tocca:{}}; q.forEach(function(d){ var v = d.data(); if (v.r === "inviato-si") o.si++; else if (v.r === "inviato-no") o.nsi++; else if (v.r === "figlio") o.figlio++; else if (v.r === "regalo-invito") o.regalo = (o.regalo||0)+1; else if (v.r === "oro-tutte") o.oro = (o.oro||0)+1; else if (/^tocca-/.test(v.r||"")) o.tocca[v.r.slice(6)] = (o.tocca[v.r.slice(6)]||0)+1; else if (v.r === "creato") o.creato++; else if (v.r === "sfida") o.sfida++; else if (v.r === "indovinato") o.ok++; else if (v.r === "sbagliato") o.no++; else if (v.a === "cta") o.cta++; }); return o; }).catch(function(){ return null; }),
       F.getDocs(F.collection(db,"influencers")).then(function(q){ return q.docs.map(function(d){ var v = d.data(); v.code = d.id; return v; }); }).catch(function(){ return []; }),
       cnt(F.query(F.collection(db,"sales"), F.where("eur","==",2))),
       cnt(F.query(F.collection(db,"sales"), F.where("eur","==",3))),
@@ -315,7 +320,7 @@ function vHome(){
       kpi("Acquisti", fmt(D.sales), (D.bundles?fmt(D.bundles)+" da 2 € (3 verità) · ":"")+(D.alls?fmt(D.alls)+" da 3 € (tutte) · ":"")+"lordo "+eur(gross)+" · netto stimato "+eur(net))+
       kpi("Quiz che pagano", conv.toLocaleString("it-IT",{maximumFractionDigits:1})+"%", "sblocchi ogni 100 quiz")+
       kpi("Prenotazioni iPhone", fmt(waitN), "dal sito e dall\'app")+
-      kpi("Passaparola (piano 2027)", D.pepeAct ? fmt(D.pepeAct.si)+" inviati" : "–", (D.pepeAct ? "«L'hai mandato?»: sì "+D.pepeAct.si+", non ancora "+D.pepeAct.nsi+" · «Ora tocca a te»: installa "+(D.pepeAct.tocca.play||0)+", crea dal browser "+(D.pepeAct.tocca.web||0)+", crea in app "+(D.pepeAct.tocca.app||0)+" · nuovi creatori nati da un invito "+D.pepeAct.figlio+" · chiavi d'oro (tutte le verità) "+(D.pepeAct.oro||0)+" (contati dal 22/12/2026)" : "non letti"))+
+      kpi("Passaparola (piano 2027)", D.pepeAct ? fmt(D.pepeAct.si)+" inviati" : "–", (D.pepeAct ? "«L'hai mandato?»: sì "+D.pepeAct.si+", non ancora "+D.pepeAct.nsi+" · «Ora tocca a te»: installa "+(D.pepeAct.tocca.play||0)+", crea dal browser "+(D.pepeAct.tocca.web||0)+", crea in app "+(D.pepeAct.tocca.app||0)+" · nuovi creatori nati da un invito "+D.pepeAct.figlio+" (verità in regalo date "+(D.pepeAct.regalo||0)+")"+" · chiavi d'oro (tutte le verità) "+(D.pepeAct.oro||0)+" (contati dal 22/12/2026)" : "non letti"))+
       kpi("Test peperoncino", fmt(D.pepe||0), (D.pepeAct ? "sfide mandate "+D.pepeAct.sfida+" · amici che indovinano "+(D.pepeAct.ok+D.pepeAct.no)+" ("+D.pepeAct.ok+" giusti) · vanno al quiz "+D.pepeAct.cta+" · quiz creati "+D.pepeAct.creato : "passaggi non letti"))+
     '</div>'+
     '<div class="grid2"><div class="card"><div class="row between" style="margin-bottom:4px"><h2 style="margin:0">Ultimi 14 giorni</h2><div class="legend"><span><i style="background:#FF5C93"></i>Quiz</span><span><i style="background:#C7B5FF"></i>Partite</span></div></div><div class="bars">'+bars+'</div></div>'+
@@ -395,13 +400,13 @@ function vInf(){
   var rows = L.map(function(it){
     var earned = earnOf(it), owe = Math.max(0, earned - (it.paid||0)), rq = reqOf(it), bon = bonusOf(it);
     var nb = BONUS.filter(function(b){ return (it.sales||0) < b[0]; })[0];
-    return '<div class="card" style="margin-bottom:12px"><div class="row between" style="gap:10px;flex-wrap:wrap"><div><b style="font-size:17px">'+esc(it.name||it.code)+'</b> <span style="color:var(--mut)">'+esc(it.handle||"")+'</span><div style="color:var(--mut2);font-size:13px;margin-top:4px">Codice <b style="color:#fff">'+esc(it.code)+'</b></div></div>'+
+    return '<div class="card" style="margin-bottom:12px"><div class="row between" style="gap:10px;flex-wrap:wrap"><div><b style="font-size:17px">'+esc(it.name||it.code)+'</b> <span style="color:var(--mut)">'+esc(it.handle||"")+'</span><div style="color:var(--mut2);font-size:13px;margin-top:4px">Codice <b style="color:#fff">'+esc(it.code)+'</b> · commissione <b style="color:#fff" data-pct="'+esc(it.code)+'">'+pctTxt(it)+'</b></div><label style="display:block;color:var(--mut2);font-size:13px;margin-top:6px">Percentuale <select class="field" data-piano="'+esc(it.code)+'" style="display:inline-block;width:auto;padding:4px 8px;font-size:13px">'+Object.keys(PIANI).map(function(k){ return '<option value="'+k+'"'+(pianoOf(it)===k?' selected':'')+'>'+PIANI[k]+'</option>'; }).join("")+'</select></label></div>'+
       '<div style="text-align:right"><div style="font-size:22px;font-weight:800">'+eur(owe)+'</div><div style="color:var(--mut2);font-size:12px">da pagare · maturato '+eur(earned)+'</div></div></div>'+
-      '<div class="kpis" style="margin:14px 0 10px">'+kpi("Test fatti", fmt(it.pepe||0))+kpi("Quiz creati", fmt(it.quizzes||0))+kpi("Acquisti", fmt(it.sales||0), (it.bundles?fmt(it.bundles)+" da 2 € · ":"")+(it.alls?fmt(it.alls)+" da 3 € · ":"")+"premi "+eur(bon)+(nb?" · prossimo a "+fmt(nb[0]):""))+'</div>'+
+      '<div class="kpis" style="margin:14px 0 10px">'+kpi("Test fatti", fmt(it.pepe||0))+kpi("Quiz creati", fmt(it.quizzes||0))+kpi("Partite", fmt(it.plays||0))+kpi("Acquisti", fmt(it.sales||0), (it.bundles?fmt(it.bundles)+" da 2 € · ":"")+(it.alls?fmt(it.alls)+" da 3 € · ":"")+"premi "+eur(bon)+(nb?" · prossimo a "+fmt(nb[0]):""))+'</div>'+
       (rq ? '<details style="margin-bottom:10px;color:var(--mut);font-size:14px"><summary style="cursor:pointer;font-weight:700">Dati per il pagamento</summary><div style="line-height:1.7;margin-top:6px">'+esc(rq.nome+" "+rq.cognome)+' · '+esc(rq.email)+'<br>'+(rq.fiscale==="piva"?"P.IVA "+esc(rq.piva)+(rq.rs?" ("+esc(rq.rs)+")":"")+" · fattura":"Privato · ricevuta prestazione occasionale con ritenuta 20%")+'<br>CF '+esc(rq.cf)+'<br>'+esc(rq.via+", "+rq.cap+" "+rq.citta+" ("+rq.prov+")")+'<br>IBAN '+esc(rq.iban)+' · intestato a '+esc(rq.intest)+'</div></details>' : '')+
       '<div class="links"><button class="btn o" data-copy="https://peperino.app/peperoncino/?ref='+esc(it.code)+'">Copia link test</button><button class="btn o" data-copy="https://peperino.app/gioca/?ref='+esc(it.code)+'">Copia link app</button>'+(owe>0?'<button class="btn w" data-paid="'+esc(it.code)+'">Segna '+eur(owe)+' come pagati</button>':'')+'</div></div>';
   }).join("");
-  shell('<h1>Influencer</h1><p class="sub">Ogni ambasciatore ha un codice. Chi arriva dal suo link resta collegato a lui per 60 giorni: gli spettano '+eur(RATE)+' per ogni euro speso, più i premi produzione (100 acquisti +5 €, 500 +25 €, 1.000 +50 €). Si paga quando supera 25 €. Pagina pubblica: <a href="../ambasciatori/" target="_blank" rel="noopener">peperino.app/ambasciatori</a></p>'+
+  shell('<h1>Influencer</h1><p class="sub">Ogni ambasciatore ha un codice. Chi arriva dal suo link resta collegato a lui per 60 giorni: gli spetta la sua percentuale su ogni euro speso (10%, che diventa 20% su tutto a 100 partite; creator 15%; creator da 100.000 follower e personaggi noti 25%: si sceglie nella scheda), più i premi produzione (100 acquisti +5 €, 500 +25 €, 1.000 +50 €). Si paga quando supera 25 €. Pagina pubblica: <a href="../ambasciatori/" target="_blank" rel="noopener">peperino.app/ambasciatori</a></p>'+
     (pend.length ? '<h2>Richieste da valutare ('+pend.length+')</h2>'+reqRows : '')+
     '<div class="kpis">'+kpi("Influencer attivi", fmt(L.length))+kpi("Commissioni maturate", eur(tot))+kpi("Da pagare", eur(due), "prima di pagare, confronta con i report di Google Play")+'</div>'+
     '<div class="grid2"><div>'+(rows || '<div class="card"><p style="color:var(--mut);margin:0">Nessun influencer ancora. Aggiungi il primo qui accanto.</p></div>')+'</div>'+
@@ -410,9 +415,17 @@ function vInf(){
       '<label class="f">Profilo social<input class="field" id="inH" maxlength="40" placeholder="@giulia.ride"></label>'+
       '<label class="f">Email Google (per la sua pagina)<input class="field" id="inE" maxlength="120" placeholder="giulia@gmail.com"></label>'+
       '<label class="f">Codice (lettere, numeri, _ e -)<input class="field" id="inC" maxlength="24" placeholder="giulia"></label>'+
+      '<label class="f">Percentuale<select class="field" id="inP">'+Object.keys(PIANI).map(function(k){ return '<option value="'+k+'">'+PIANI[k]+'</option>'; }).join("")+'</select></label>'+
       '<p class="err" id="inErr"></p><button class="btn p" id="inAdd">Crea codice</button>'+
       '<p style="color:var(--mut2);font-size:12px;margin:6px 0 0;line-height:1.5">Il link da dare è peperino.app/peperoncino/?ref=CODICE (il test) oppure peperino.app/gioca/?ref=CODICE (l\'app).</p></div></div>');
   document.querySelectorAll("[data-copy]").forEach(function(b){ b.onclick = function(){ var t = b.getAttribute("data-copy"); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ toast("Link copiato"); }).catch(function(){ prompt("Copia il link", t); }); }; });
+  document.querySelectorAll("[data-piano]").forEach(function(sel){ sel.onchange = function(){
+    var code = sel.getAttribute("data-piano"), it = L.filter(function(x){ return x.code === code; })[0]; if (!it) return;
+    var old = it.piano, np = sel.value; it.piano = np; var rate = rateOf(it);
+    if (S.demo || !online()) { toast("Percentuale cambiata (anteprima)"); return vInf(); }
+    sel.disabled = true;
+    fb().then(function(x){ return x.F.setDoc(x.F.doc(x.db,"influencers",code), {piano:np, rate:rate}, {merge:true}); }).then(function(){ it.rate = rate; toast("Percentuale di "+(it.name||code)+": "+Math.round(rate*100)+"%"); vInf(); }).catch(function(){ it.piano = old; toast("Salvataggio non riuscito"); vInf(); });
+  }; });
   document.querySelectorAll("[data-paid]").forEach(function(b){ b.onclick = function(){
     var code = b.getAttribute("data-paid"), it = L.filter(function(x){ return x.code === code; })[0]; if (!it) return;
     var paid = Math.round(earnOf(it)*100)/100;
@@ -423,7 +436,7 @@ function vInf(){
   function welcome(r, code){
     var t = "Ciao "+r.nome+",\n\nbenvenuto tra gli ambasciatori Peperino! Il tuo codice è: "+code+"\n\n"+
       "I tuoi link (chi li apre resta collegato a te per 60 giorni):\n- Test «Che peperoncino sei?»: https://peperino.app/peperoncino/?ref="+code+"\n- App: https://peperino.app/gioca/?ref="+code+"\n\n"+
-      "Ricevi 0,10 € per ogni euro speso da chi arriva da te, più i premi produzione: +5 € a 100 acquisti, +25 € a 500, +50 € a 1.000.\n"+
+      (pianoOf(r) === "amb" ? "Ricevi 0,10 € per ogni euro speso da chi arriva da te (0,20 € su tutto quando i tuoi link arrivano a 100 partite), più" : "Ricevi "+(pianoOf(r) === "c25" ? "0,25" : "0,15")+" € per ogni euro speso da chi arriva da te, più")+" i premi produzione: +5 € a 100 acquisti, +25 € a 500, +50 € a 1.000.\n"+
       "Numeri e commissioni li vedi qui, entrando con questa email Google: https://peperino.app/ambasciatori/io/\n\n"+
       "Ricordati di scrivere “ADV” o “Pubblicità” in ogni contenuto su Peperino. Le regole complete: https://peperino.app/ambasciatori/accordo.html\n\nA presto,\nil team Peperino";
     location.href = "mailto:"+encodeURIComponent(r.email)+"?subject="+encodeURIComponent("Sei ambasciatore Peperino 🌶️")+"&body="+encodeURIComponent(t);
@@ -435,7 +448,10 @@ function vInf(){
     if (!code) return;
     if (!/^[a-z0-9_-]{2,24}$/.test(code)) return toast("Codice non valido");
     if ((S.data.inf||[]).some(function(x){ return x.code === code; })) return toast("Questo codice esiste già");
-    var d = {name:r.nome+" "+r.cognome, handle:h?"@"+h:"", email:r.email, rate:RATE, paid:0, reqId:r.id};
+    var pc = (prompt("Percentuale per "+r.nome+": scrivi 10 (ambasciatore, 20% a 100 partite), 15 (creator) o 25 (creator da 100.000 follower o personaggio noto)", "10") || "").trim();
+    var piano = pc === "15" ? "c15" : pc === "25" ? "c25" : pc === "10" ? "amb" : ""; if (!piano) return toast("Percentuale non valida: 10, 15 o 25");
+    r.piano = piano;
+    var d = {name:r.nome+" "+r.cognome, handle:h?"@"+h:"", email:r.email, piano:piano, rate:rateOf({piano:piano}), paid:0, reqId:r.id};
     var done = function(){ r.stato = "attivo"; r.code = code; d.code = code; d.pepe = d.quizzes = d.sales = 0; S.data.inf.push(d); toast("Ambasciatore attivato"); vInf(); welcome(r, code); };
     if (S.demo || !online()) return done();
     fb().then(function(x){ return x.F.setDoc(x.F.doc(x.db,"influencers",code), Object.assign({created:x.F.serverTimestamp()}, d)).then(function(){ return x.F.updateDoc(x.F.doc(x.db,"amb_requests",r.id), {stato:"attivo", code:code}); }); }).then(done).catch(function(){ toast("Salvataggio non riuscito"); });
@@ -451,7 +467,8 @@ function vInf(){
     if (!/^[a-z0-9_-]{2,24}$/.test(code)) { $("inErr").textContent = "Codice non valido: 2-24 caratteri, solo lettere, numeri, _ e -"; return; }
     if (!name) { $("inErr").textContent = "Scrivi il nome"; return; }
     if ((S.data.inf||[]).some(function(x){ return x.code === code; })) { $("inErr").textContent = "Questo codice esiste già"; return; }
-    var d = {name:name, handle:handle, email:email, rate:RATE, paid:0};
+    var piano = PIANI[$("inP").value] ? $("inP").value : "amb";
+    var d = {name:name, handle:handle, email:email, piano:piano, rate:rateOf({piano:piano}), paid:0};
     if (S.demo || !online()) { d.code = code; d.pepe = d.quizzes = d.sales = 0; S.data.inf.push(d); toast("Creato (anteprima)"); return vInf(); }
     $("inAdd").disabled = true;
     fb().then(function(x){ return x.F.setDoc(x.F.doc(x.db,"influencers",code), Object.assign({created:x.F.serverTimestamp()}, d)); }).then(function(){ d.code = code; d.pepe = d.quizzes = d.sales = 0; S.data.inf.push(d); toast("Codice creato"); vInf(); }).catch(function(){ $("inErr").textContent = "Salvataggio non riuscito"; $("inAdd").disabled = false; });
